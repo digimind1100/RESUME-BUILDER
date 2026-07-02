@@ -584,8 +584,8 @@ body {
   position: fixed;
   top: 70px;
   left: 50%;
-  width: min(1120px, calc(100vw - 48px));
-  padding: 30px 34px;
+  width: 100vw;
+  padding: 30px max(34px, calc((100vw - 1180px) / 2));
   background:
     linear-gradient(90deg, #ffffff 0%, #fbfdff 57%, #f4f8ff 100%);
   border: 1px solid #dbeafe;
