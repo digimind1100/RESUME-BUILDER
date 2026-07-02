@@ -136,27 +136,11 @@ function AvatarArt({ small = false }) {
 
 function HeroIllustration() {
   return (
-    <div className="fresh-hero-illustration" role="img" aria-label="Graduate holding a professional resume">
-      <div className="fresh-hero-person">
-        <AvatarArt />
-        <span className="fresh-hero-arm fresh-hero-arm-left" />
-        <span className="fresh-hero-arm fresh-hero-arm-right" />
-      </div>
-      <div className="fresh-hero-clipboard">
-        <span className="fresh-clip" />
-        <strong>RESUME</strong>
-        <span className="fresh-resume-photo" />
-        <span className="fresh-resume-line fresh-line-one" />
-        <span className="fresh-resume-line fresh-line-two" />
-        <span className="fresh-check-row"><FiCheck /> <i /></span>
-        <span className="fresh-check-row"><FiCheck /> <i /></span>
-        <span className="fresh-check-row"><FiCheck /> <i /></span>
-      </div>
-      <div className="fresh-plant" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-      </div>
+    <div className="fresh-hero-illustration fresh-hero-image-wrap">
+      <img
+        src="/images/resources-career-clarity.png"
+        alt="Editorial illustration showing career clarity and resume planning"
+      />
     </div>
   );
 }
