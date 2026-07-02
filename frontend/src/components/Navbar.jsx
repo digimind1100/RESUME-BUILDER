@@ -477,11 +477,12 @@ export default function Navbar() {
                   <h3>Content & Catagories</h3>
                 </div>
                 <div className="resources-category-list">
-                  <Link to={`${blogPath}#resume-tips`} onClick={handleLinkClick}>Resume Tips</Link>
-                  <Link to={`${blogPath}#cv-examples`} onClick={handleLinkClick}>CV Examples</Link>
-                  <Link to={`${blogPath}#cover-letter`} onClick={handleLinkClick}>Cover Letter</Link>
-                  <Link to={`${blogPath}#interview-tips`} onClick={handleLinkClick}>Interview Tips</Link>
+                  <Link to={`${blogPath}#resume-guides`} onClick={handleLinkClick}>Resume Guides</Link>
+                  <Link to={`${blogPath}#resume-examples`} onClick={handleLinkClick}>Resume Examples</Link>
+                  <Link to={`${blogPath}#cv-maker-guides`} onClick={handleLinkClick}>CV Maker Guides</Link>
                   <Link to={`${blogPath}#career-advice`} onClick={handleLinkClick}>Career Advice</Link>
+                  <Link to={`${blogPath}#international-careers`} onClick={handleLinkClick}>International Careers</Link>
+                  <Link to={`${blogPath}#cover-letter`} onClick={handleLinkClick}>Cover Letter</Link>
                 </div>
               </div>
 
