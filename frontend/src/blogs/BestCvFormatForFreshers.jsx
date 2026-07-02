@@ -26,6 +26,11 @@ const content = [
   { id: "best-format", label: "Best CV format" },
   { id: "include", label: "What freshers should include" },
   { id: "format", label: "How to format a fresher CV" },
+  { id: "sample", label: "Fresher CV sample" },
+  { id: "ats", label: "ATS formatting tips" },
+  { id: "mistakes", label: "Common mistakes" },
+  { id: "tailoring", label: "How to tailor your CV" },
+  { id: "faq", label: "Freshers CV FAQs" },
   { id: "tips", label: "Final tips" },
 ];
 
@@ -55,27 +60,27 @@ const benefits = [
 const formatSteps = [
   {
     title: "Keep the layout clean",
-    text: "Use standard headings, simple spacing, and readable fonts. Avoid heavy graphics, large icons, and complicated columns.",
+    text: "Use standard headings, simple spacing, and readable fonts. Avoid heavy graphics, large icons, and complicated columns because your goal is to make the recruiter understand your value within a few seconds.",
   },
   {
     title: "Place education before experience",
-    text: "Add your degree, university, graduation year, major subjects, and relevant academic work near the top.",
+    text: "Add your degree, university, graduation year, major subjects, and relevant academic work near the top. For freshers, education is often the strongest proof of preparation, so do not hide it under weak or unrelated experience.",
   },
   {
     title: "Use projects as experience",
-    text: "Include academic projects, internships, volunteer work, freelance tasks, or personal projects that prove useful skills.",
+    text: "Include academic projects, internships, volunteer work, freelance tasks, or personal projects that prove useful skills. Describe what you built, analyzed, supported, organized, wrote, designed, or improved.",
   },
   {
     title: "Match the CV to the job",
-    text: "Read the job description and adjust your summary, skills, and projects to match the role.",
+    text: "Read the job description and adjust your summary, skills, and projects to match the role. A focused CV for one job is usually stronger than a general CV sent to every employer.",
   },
   {
     title: "Use ATS-friendly wording",
-    text: "Write skills exactly as they appear in the job post when they honestly apply to you.",
+    text: "Write skills exactly as they appear in the job post when they honestly apply to you. If the employer asks for Microsoft Excel, customer support, social media, or data entry, use those exact phrases in relevant sections.",
   },
   {
     title: "Save in the right format",
-    text: "Use PDF unless the employer asks for a Word document, and keep the file name professional.",
+    text: "Use PDF unless the employer asks for a Word document, and keep the file name professional. A file name like Ali-Raza-Entry-Level-Accountant-CV.pdf looks more serious than final-cv-new-latest.pdf.",
   },
 ];
 
@@ -202,7 +207,7 @@ export default function BestCvFormatForFreshers() {
                   <i />
                   <span>June 22, 2026</span>
                   <i />
-                  <span>8 min read</span>
+                  <span>13 min read</span>
                 </div>
                 <div className="fresh-share" aria-label="Share this article">
                   <span>Share:</span>
@@ -234,6 +239,21 @@ export default function BestCvFormatForFreshers() {
                 format helps employers quickly understand your background and works well with Applicant
                 Tracking Systems.
               </p>
+              <p>
+                A good fresher CV does not try to pretend that you already have years of experience.
+                Instead, it presents your education, training, projects, internships, certifications,
+                and personal strengths in a confident order. Employers know that fresh graduates are
+                still learning. What they want to see is whether you can communicate clearly, follow
+                instructions, learn quickly, and bring useful skills to an entry-level role.
+              </p>
+              <p>
+                This guide is written for students, fresh graduates, and early-career job seekers who
+                are preparing a first professional CV for jobs in Pakistan or remote roles. You can
+                use the same structure for business, IT, engineering, accounting, customer service,
+                teaching, data entry, marketing, design, and many other entry-level positions. The
+                examples below focus on practical wording, clean formatting, and the sections that
+                make a fresher CV look complete without adding unnecessary personal information.
+              </p>
 
               <section id="best-format" className="fresh-section fresh-split-section">
                 <div>
@@ -241,6 +261,21 @@ export default function BestCvFormatForFreshers() {
                   <p>
                     Use a simple one-page layout when possible. Place your strongest details near the
                     top and keep every section easy to scan.
+                  </p>
+                  <p>
+                    For most freshers, the best format is a clean reverse chronological CV with a short
+                    summary, education, skills, projects, internships, certifications, and achievements.
+                    Reverse chronological means your latest education, internship, or project appears
+                    first. This format feels familiar to recruiters, works well with ATS software, and
+                    avoids the confusion that can happen when a fresher uses a heavily designed or
+                    skills-only resume.
+                  </p>
+                  <p>
+                    The top of your CV should answer four questions quickly: who you are, what you
+                    studied, what role you are targeting, and what useful skills you can bring. If a
+                    recruiter has to search for your degree, city, phone number, or main skills, the
+                    format is working against you. The fresher CV should feel calm, organized, and
+                    direct, with every section supporting the job you want.
                   </p>
                   <div className="fresh-sample-box">
                     <h3>Recommended Section Order</h3>
@@ -254,6 +289,13 @@ export default function BestCvFormatForFreshers() {
                       <li>Achievements or Activities</li>
                     </ol>
                   </div>
+                  <p>
+                    You can adjust this order depending on your background. If you completed a strong
+                    internship, place internships before projects. If you have no internship but built
+                    two impressive university projects, place projects before certifications. If you
+                    are applying for a technical role, your technical skills can appear above education
+                    as long as the education section is still easy to find.
+                  </p>
                 </div>
                 <MiniResumeArt />
               </section>
@@ -264,6 +306,30 @@ export default function BestCvFormatForFreshers() {
                   A fresher CV becomes stronger when it shows job-ready skills and proof of learning,
                   even without full-time experience.
                 </p>
+                <p>
+                  Start with contact information that is professional and current. Include your full
+                  name, phone number, email address, city, and LinkedIn profile if it is presentable.
+                  You usually do not need to add CNIC, religion, marital status, full home address, or
+                  personal family details. These details take space away from information that helps
+                  the employer decide whether to call you.
+                </p>
+                <p>
+                  Next, add a short professional summary of two to three lines. This is not an old-style
+                  objective where you simply say you want a challenging career. A better fresher summary
+                  explains your education, strongest skills, and target role. For example: "Recent BBA
+                  graduate with strong Excel, reporting, and communication skills. Completed academic
+                  projects in market research and customer analysis. Seeking an entry-level operations
+                  or administrative role where I can support documentation, coordination, and daily
+                  reporting."
+                </p>
+                <p>
+                  Your skills section should combine technical skills and soft skills, but it should
+                  not become a random list. Technical skills might include Excel, PowerPoint, Canva,
+                  WordPress, Python, SQL, QuickBooks, social media management, content writing, data
+                  entry, or customer support tools. Soft skills might include communication, teamwork,
+                  problem solving, time management, attention to detail, and adaptability. Only include
+                  skills you can discuss in an interview with confidence.
+                </p>
                 <div className="fresh-benefit-grid">
                   {benefits.map((benefit) => (
                     <div className="fresh-benefit" key={benefit.title}>
@@ -273,10 +339,25 @@ export default function BestCvFormatForFreshers() {
                     </div>
                   ))}
                 </div>
+                <p>
+                  Projects and internships are especially important because they turn your CV from a
+                  list of claims into proof. Instead of writing "good communication skills" only, you
+                  can mention that you presented a final year project to a panel, coordinated a group
+                  assignment, wrote a business report, handled customer queries during an internship,
+                  or created a social media campaign for a class project. Proof makes your CV more
+                  believable.
+                </p>
               </section>
 
               <section id="format" className="fresh-section fresh-how-to">
                 <h2>How to Format a Fresher CV</h2>
+                <p>
+                  Formatting is not only about making the page look attractive. It also controls how
+                  quickly a recruiter can understand your profile. Entry-level hiring teams may review
+                  many applications in a short time, so your CV should be designed for scanning. Use
+                  clear spacing, short paragraphs, bullet points, and section titles that match common
+                  recruitment language.
+                </p>
                 <div className="fresh-how-layout">
                   <ol>
                     {formatSteps.map((step) => (
@@ -294,10 +375,211 @@ export default function BestCvFormatForFreshers() {
                     <strong>ATS Friendly</strong>
                   </div>
                 </div>
+                <p>
+                  Keep your font size readable. A typical CV works well with 10.5 to 12 point body text
+                  and slightly larger headings. Avoid using too many font styles in one document. If
+                  your CV uses bold, italics, underlines, boxes, lines, icons, and multiple colors all
+                  at once, the design starts competing with the content. A fresher CV should look
+                  polished, not noisy.
+                </p>
+                <p>
+                  Use one column for the main content if possible. Two-column designs can look modern,
+                  but they sometimes create problems for applicant tracking systems and mobile viewing.
+                  If you use a two-column template, keep the most important information in normal text,
+                  not inside images or decorative shapes. A clean template from a resume builder can
+                  help, but the final test is simple: can someone understand your CV in 20 seconds?
+                </p>
+              </section>
+
+              <section id="sample" className="fresh-section">
+                <h2>Fresher CV Sample Structure</h2>
+                <p>
+                  Below is a practical structure you can follow when writing your first CV. You do not
+                  have to copy every word. Use it as a guide for tone, order, and level of detail. The
+                  strongest fresher CVs sound specific without becoming too long. They show learning,
+                  effort, and relevance to the role.
+                </p>
+                <div className="fresh-example-card">
+                  <h3>Sample Professional Summary</h3>
+                  <p>
+                    Recent Computer Science graduate with hands-on experience in HTML, CSS, JavaScript,
+                    and basic React development through university and personal projects. Built a
+                    student task tracker and portfolio website as academic projects. Seeking an
+                    entry-level frontend developer role where I can contribute clean code, learn from
+                    senior developers, and support real product improvements.
+                  </p>
+                </div>
+                <div className="fresh-example-card">
+                  <h3>Sample Education Entry</h3>
+                  <p>
+                    BS Computer Science, University of Karachi, 2026. Relevant coursework: Web
+                    Development, Database Systems, Software Engineering, Data Structures, Object
+                    Oriented Programming. Final year project: Online appointment booking system for a
+                    small clinic, built with a React interface and Node.js backend.
+                  </p>
+                </div>
+                <div className="fresh-example-card">
+                  <h3>Sample Project Description</h3>
+                  <p>
+                    Student Task Tracker: Designed and developed a responsive task management interface
+                    for students to track assignments, deadlines, and course notes. Created reusable UI
+                    components, added local storage for saved tasks, and tested the layout on desktop
+                    and mobile screens. Improved understanding of component structure, form handling,
+                    and user-focused design.
+                  </p>
+                </div>
+                <p>
+                  Notice that the sample project does not simply say "made a website." It explains what
+                  the project did, what tools were used, what responsibilities the student handled, and
+                  what skill was developed. This approach works for non-technical fields too. A business
+                  graduate can describe a market research project, an accounting fresher can describe
+                  a financial statement analysis assignment, and a teaching fresher can describe lesson
+                  planning or classroom observation experience.
+                </p>
+                <p>
+                  If you have internship experience, describe it with action words. For example, "Assisted
+                  with daily invoice entry, checked supporting documents, maintained Excel records, and
+                  coordinated with the accounts team for missing information." This is stronger than
+                  writing "worked as intern" because it shows the tasks you handled. Even small tasks
+                  matter when they are written clearly.
+                </p>
+              </section>
+
+              <section id="ats" className="fresh-section">
+                <h2>ATS Formatting Tips for Freshers</h2>
+                <p>
+                  Many companies use Applicant Tracking Systems to collect, filter, and search resumes.
+                  An ATS does not judge your personality or potential the way a human recruiter can. It
+                  reads text, detects headings, and searches for keywords that match the job description.
+                  That is why your CV should be both human-friendly and software-friendly.
+                </p>
+                <ul className="fresh-check-list">
+                  <li>Use simple headings such as Education, Skills, Projects, Internship, Certifications, and Achievements.</li>
+                  <li>Write important details as real text instead of placing them inside images or icons.</li>
+                  <li>Use common job keywords naturally, especially tools, skills, and role titles from the job post.</li>
+                  <li>Avoid complicated tables, excessive columns, text boxes, and decorative separators.</li>
+                  <li>Save as PDF unless the employer specifically requests DOC or DOCX format.</li>
+                </ul>
+                <p>
+                  ATS optimization does not mean stuffing keywords everywhere. If the job post mentions
+                  Excel, reporting, and data entry, include those terms only if they are true for you.
+                  You can place them in your skills section and support them in your project or internship
+                  descriptions. For example, "Prepared weekly sales summaries in Excel using filters,
+                  formulas, and basic charts" is more convincing than repeating "Excel" five times.
+                </p>
+                <p>
+                  Freshers should also avoid using creative labels for normal sections. "My Journey"
+                  might sound interesting, but "Education" is clearer. "What I Can Do" can be replaced
+                  with "Skills." Recruiters and systems both understand standard headings better. Simple
+                  language is not boring when it helps your CV perform better.
+                </p>
+              </section>
+
+              <section id="mistakes" className="fresh-section">
+                <h2>Common Fresher CV Mistakes to Avoid</h2>
+                <p>
+                  The most common fresher CV mistake is trying to fill space with weak information.
+                  Many students add long objectives, unnecessary personal details, school-level marks
+                  that are not relevant, or generic skills that every candidate writes. A better approach
+                  is to use the space for projects, tools, coursework, internships, certifications, and
+                  achievements that connect to the job.
+                </p>
+                <ul className="fresh-check-list">
+                  <li>Do not write a long objective that only says you want growth and a challenging environment.</li>
+                  <li>Do not use an unprofessional email address or an incomplete phone number.</li>
+                  <li>Do not claim expert-level skills if you only have basic knowledge.</li>
+                  <li>Do not send the same CV to every employer without changing keywords and examples.</li>
+                  <li>Do not use a colorful design that makes your CV harder to read.</li>
+                  <li>Do not leave projects out just because they were completed in university.</li>
+                </ul>
+                <p>
+                  Another mistake is writing duties without results or context. If you completed a
+                  university project, explain the purpose, your role, and the outcome. If you volunteered
+                  at an event, mention whether you handled registrations, coordinated participants,
+                  prepared material, or managed communication. These details show responsibility, even
+                  if the work was not a paid job.
+                </p>
+                <p>
+                  Grammar and spelling mistakes are especially damaging on a fresher CV because employers
+                  are often judging your attention to detail. Before applying, read your CV slowly,
+                  check dates, confirm phone number and email, and make sure every bullet starts in a
+                  consistent style. Ask one trusted person to review it. A ten-minute review can save
+                  you from losing a good opportunity because of a small avoidable error.
+                </p>
+              </section>
+
+              <section id="tailoring" className="fresh-section">
+                <h2>How to Tailor a Fresher CV for Each Job</h2>
+                <p>
+                  Tailoring does not mean rewriting your entire CV every time. It means adjusting the
+                  most visible sections so the employer can quickly see why you fit this specific role.
+                  Start by reading the job description carefully. Highlight the required degree, tools,
+                  technical skills, soft skills, and responsibilities. Then compare those requirements
+                  with your education, projects, internships, and certifications.
+                </p>
+                <p>
+                  For a data entry job, your summary and skills should mention typing accuracy, Excel,
+                  data checking, document handling, and attention to detail if those skills apply. For
+                  a social media role, highlight Canva, content writing, scheduling posts, basic analytics,
+                  and campaign projects. For an accounting role, emphasize Excel, bookkeeping basics,
+                  financial statements, invoicing, and any accounting software exposure.
+                </p>
+                <p>
+                  The easiest sections to tailor are the summary, skills, and project bullets. Keep your
+                  education and contact information stable, but reorder your skills so the most relevant
+                  ones appear first. Choose two or three projects that match the role best. If the job
+                  asks for communication and coordination, mention presentations, team projects, customer
+                  handling, event management, or documentation tasks where those strengths were used.
+                </p>
+                <p>
+                  A tailored CV feels more serious because it shows that you read the job post. Recruiters
+                  can quickly notice when a fresher sends a generic document. Even small changes, such
+                  as adding the target role in the summary and moving relevant skills upward, can make
+                  your application feel more aligned.
+                </p>
+              </section>
+
+              <section id="faq" className="fresh-section fresh-faqs">
+                <h2>Freshers CV FAQs</h2>
+                <h3>Should a fresher CV be one page?</h3>
+                <p>
+                  In most cases, yes. One page is enough for freshers because the goal is to present
+                  the strongest education, skills, projects, and internships without making the recruiter
+                  search through extra information. If you have several strong internships, major
+                  certifications, or technical projects, two pages can be acceptable, but only if every
+                  section adds value.
+                </p>
+                <h3>Should freshers add a photo?</h3>
+                <p>
+                  A photo is not required for most professional CVs. Some local employers may be used
+                  to seeing photos, but your skills and experience should still be the focus. If you
+                  add a photo, use a clean, professional image and make sure it does not take too much
+                  space. Never let a photo replace strong content.
+                </p>
+                <h3>What should I write if I have no internship?</h3>
+                <p>
+                  Use academic projects, volunteer work, freelance tasks, coursework, certifications,
+                  competitions, society work, and personal projects. Employers hiring freshers understand
+                  that not every student has internship access. What matters is whether you can show
+                  initiative and useful skills through the experience you do have.
+                </p>
+                <h3>Which file name is best for a fresher CV?</h3>
+                <p>
+                  Use a simple file name with your name and target role, such as Sara-Khan-Marketing-
+                  Assistant-CV.pdf or Ahmed-Raza-Junior-Developer-CV.pdf. Avoid vague names like newcv,
+                  latest-resume, final-final, or document1 because they look careless and can be hard
+                  for recruiters to organize.
+                </p>
               </section>
 
               <section id="tips" className="fresh-section fresh-final">
                 <h2>Final Tips</h2>
+                <p>
+                  The best CV format for freshers is simple, organized, and honest. Your goal is not
+                  to look like a senior professional. Your goal is to show that you are ready to learn,
+                  careful with details, and capable of contributing to an entry-level team. A clean CV
+                  helps employers see that potential without distraction.
+                </p>
                 <div className="fresh-final-layout">
                   <AvatarArt />
                   <ul>
@@ -305,8 +587,24 @@ export default function BestCvFormatForFreshers() {
                     <li>Proofread for grammar and spelling mistakes.</li>
                     <li>Keep your resume to one page when possible.</li>
                     <li>Update your resume regularly.</li>
+                    <li>Use projects, certifications, and internships as proof of your skills.</li>
+                    <li>Keep your formatting simple enough for both recruiters and ATS software.</li>
                   </ul>
                 </div>
+                <p>
+                  Before sending your CV, compare it with the job description one last time. Check
+                  whether your most relevant skills are easy to find. Make sure your summary names the
+                  kind of role you want. Confirm that your project and internship bullets include action
+                  words and useful details. If a recruiter reads only the top half of the page, they
+                  should still understand your profile.
+                </p>
+                <p>
+                  A fresher CV improves over time. After each course, project, internship, certification,
+                  or freelance assignment, update your CV while the details are still fresh. This habit
+                  saves time when a good job appears suddenly. It also helps you see your own progress,
+                  which can make interviews easier because you remember the examples behind every skill
+                  you listed.
+                </p>
 
                 <div className="fresh-inline-cta">
                   <span><FiStar /></span>

@@ -634,6 +634,75 @@
   font-weight: 650;
 }
 
+.fresh-example-card {
+  margin-top: 18px;
+  padding: 22px 24px;
+  border: 1px solid #dce7f7;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(15, 43, 88, 0.05);
+}
+
+.fresh-example-card h3 {
+  margin-bottom: 10px;
+}
+
+.fresh-example-card p {
+  margin: 0;
+}
+
+.fresh-check-list {
+  display: grid;
+  gap: 12px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fresh-check-list li {
+  position: relative;
+  padding: 13px 16px 13px 46px;
+  border: 1px solid #dce7f7;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #263853;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.fresh-check-list li::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 18px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #2563eb;
+}
+
+.fresh-check-list li::after {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 21px;
+  width: 5px;
+  height: 9px;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  transform: rotate(45deg);
+}
+
+.fresh-faqs h3 {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid #e3e9f2;
+}
+
+.fresh-faqs h3:first-of-type {
+  margin-top: 8px;
+}
+
 .fresh-mini-resume {
   position: relative;
   min-height: 215px;
