@@ -491,17 +491,7 @@ export default function Navbar() {
                 </div>
                 <Link to="/blog/best-cv-format-for-freshers-in-pakistan-2026" className="resources-latest-card" onClick={handleLinkClick}>
                   <span className="resources-latest-art" aria-hidden="true">
-                    <span className="resources-latest-avatar">
-                      <span className="resources-latest-avatar-hair" />
-                      <span className="resources-latest-avatar-face" />
-                      <span className="resources-latest-avatar-body" />
-                    </span>
-                    <span className="resources-latest-resume">
-                      <FiFileText />
-                      <i />
-                      <i />
-                      <b />
-                    </span>
+                    <img src="/images/resources-career-clarity.png" alt="" loading="lazy" />
                   </span>
                   <small>Resume Tips • 13 min read</small>
                   <strong>Best CV Format for Freshers (2026 Guide)</strong>
