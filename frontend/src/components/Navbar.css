@@ -728,6 +728,10 @@ body {
   font-family: Leelawadee, "Segoe UI", Arial, sans-serif;
   font-size: 14px;
   line-height: 1.52;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .resources-category-list {
@@ -799,6 +803,10 @@ body {
   font-family: Leelawadee, "Segoe UI", Arial, sans-serif;
   font-size: 13.5px;
   line-height: 1.48;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .resources-trust-row {

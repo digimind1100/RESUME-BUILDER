@@ -460,14 +460,14 @@ export default function Navbar() {
                   <span className="resources-feature-icon resources-feature-video"><FiPlayCircle aria-hidden="true" /></span>
                   <div>
                     <strong>Videos</strong>
-                    <p>Video guides to help you write better resumes and prepare for interviews.</p>
+                    <p>Video guides for better resumes and interview prep.</p>
                   </div>
                 </Link>
                 <Link to={`${blogPath}#tutorials`} className="resources-feature-link" onClick={handleLinkClick}>
                   <span className="resources-feature-icon resources-feature-tutorial"><FiBookOpen aria-hidden="true" /></span>
                   <div>
                     <strong>Tutorials</strong>
-                    <p>Step-by-step lessons for CV writing, ATS formatting, and job applications.</p>
+                    <p>Step-by-step lessons for CV writing and ATS formatting.</p>
                   </div>
                 </Link>
               </div>
@@ -495,7 +495,7 @@ export default function Navbar() {
                   </span>
                   <small>Resume Tips • 13 min read</small>
                   <strong>Best CV Format for Freshers (2026 Guide)</strong>
-                  <p>Learn the clean format fresh graduates should use to build a stronger first CV.</p>
+                  <p>Learn the clean format fresh graduates need for a stronger first CV.</p>
                 </Link>
                 <div className="resources-trust-row">
                   <span><FiStar aria-hidden="true" /></span>
