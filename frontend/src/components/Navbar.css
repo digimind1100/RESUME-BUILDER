@@ -580,6 +580,232 @@ body {
   min-height: 78px;
 }
 
+.resources-mega-menu {
+  position: fixed;
+  top: 70px;
+  left: 50%;
+  width: min(1040px, calc(100vw - 48px));
+  padding: 18px;
+  background:
+    linear-gradient(135deg, rgba(9, 13, 25, 0.98) 0%, rgba(17, 24, 39, 0.98) 45%, rgba(248, 250, 252, 0.98) 45%, rgba(255, 255, 255, 0.98) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  border-radius: 10px;
+  box-shadow: 0 28px 70px rgba(15, 23, 42, 0.24);
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 18px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 10px) scale(0.98);
+  transform-origin: top center;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.24s ease,
+    visibility 0.2s ease;
+}
+
+.resources-menu-parent::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 220px;
+  height: 30px;
+  transform: translateX(-50%);
+}
+
+.resources-menu-parent:hover .resources-mega-menu,
+.resources-menu-parent:focus-within .resources-mega-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0) scale(1);
+  pointer-events: auto;
+}
+
+.resources-menu-parent.mega-menu-suppressed:hover .resources-mega-menu,
+.resources-menu-parent.mega-menu-suppressed:focus-within .resources-mega-menu {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 10px) scale(0.98);
+  pointer-events: none;
+}
+
+.resources-mega-hero {
+  min-height: 100%;
+  padding: 24px;
+  border-radius: 8px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)),
+    #0b1220;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.resources-mega-hero::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  bottom: -70px;
+  width: 190px;
+  height: 190px;
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  transform: rotate(22deg);
+}
+
+.resources-premium-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f59e0b, #fef3c7);
+  color: #111827;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  box-shadow: 0 18px 32px rgba(245, 158, 11, 0.26);
+  position: relative;
+  z-index: 1;
+}
+
+.resources-premium-icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+.resources-mega-kicker {
+  margin: 0 0 9px;
+  color: #fbbf24;
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.resources-mega-hero h3 {
+  margin: 0 0 12px;
+  color: #ffffff;
+  font-family: "ADLaM Display", "Cooper Black", "Trebuchet MS", sans-serif;
+  font-size: 25px;
+  line-height: 1.12;
+  position: relative;
+  z-index: 1;
+}
+
+.resources-mega-hero p:last-child {
+  margin: 0;
+  color: #cbd5e1;
+  font-family: Leelawadee, "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.58;
+  position: relative;
+  z-index: 1;
+}
+
+.resources-mega-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.navbar-links .resources-mega-card {
+  min-height: 220px;
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  text-decoration: none;
+  white-space: normal;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease,
+    background 0.2s ease;
+  overflow: hidden;
+}
+
+.navbar-links .resources-mega-card::after {
+  display: none;
+}
+
+.resources-mega-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 44px rgba(15, 23, 42, 0.14);
+}
+
+.resources-mega-card span {
+  width: 48px;
+  height: 48px;
+  margin-bottom: auto;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+.resources-mega-card span svg {
+  width: 24px;
+  height: 24px;
+}
+
+.resources-mega-card strong {
+  margin-top: 28px;
+  color: #0f172a;
+  font-family: "ADLaM Display", "Cooper Black", "Trebuchet MS", sans-serif;
+  font-size: 18px;
+  line-height: 1.15;
+}
+
+.resources-mega-card p {
+  margin: 10px 0 0;
+  color: #475569;
+  font-family: Leelawadee, "Segoe UI", Arial, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.resources-mega-card-video {
+  background:
+    linear-gradient(180deg, rgba(239, 68, 68, 0.08), transparent 48%),
+    #ffffff;
+}
+
+.resources-mega-card-video span {
+  background: linear-gradient(135deg, #ef4444, #f97316);
+}
+
+.resources-mega-card-tutorial {
+  background:
+    linear-gradient(180deg, rgba(20, 184, 166, 0.1), transparent 48%),
+    #ffffff;
+}
+
+.resources-mega-card-tutorial span {
+  background: linear-gradient(135deg, #0f766e, #14b8a6);
+}
+
+.resources-mega-card-content {
+  background:
+    linear-gradient(180deg, rgba(79, 70, 229, 0.09), transparent 48%),
+    #ffffff;
+}
+
+.resources-mega-card-content span {
+  background: linear-gradient(135deg, #4f46e5, #2563eb);
+}
+
 /* Active / hover underline */
 .navbar-links li a::after {
   content: "";
@@ -791,15 +1017,35 @@ body {
     border-radius: 8px;
   }
 
+  .resources-mega-menu {
+    position: static;
+    width: auto;
+    margin: 0 12px 10px 12px;
+    padding: 12px;
+    display: none;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    pointer-events: none;
+    box-shadow: none;
+    border-radius: 8px;
+    background: #0b1220;
+  }
+
   .mega-menu-parent::after,
-  .templates-menu-parent::after {
+  .templates-menu-parent::after,
+  .resources-menu-parent::after {
     display: none;
   }
 
   .mega-menu-parent:hover .resume-mega-menu,
   .mega-menu-parent:focus-within .resume-mega-menu,
   .templates-menu-parent:hover .templates-mega-menu,
-  .templates-menu-parent:focus-within .templates-mega-menu {
+  .templates-menu-parent:focus-within .templates-mega-menu,
+  .resources-menu-parent:hover .resources-mega-menu,
+  .resources-menu-parent:focus-within .resources-mega-menu {
     display: none;
     opacity: 0;
     visibility: hidden;
@@ -820,6 +1066,16 @@ body {
   .templates-menu-parent.mega-menu-open .templates-mega-menu,
   .templates-menu-parent.mega-menu-open:hover .templates-mega-menu,
   .templates-menu-parent.mega-menu-open:focus-within .templates-mega-menu {
+    display: grid;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .resources-menu-parent.mega-menu-open .resources-mega-menu,
+  .resources-menu-parent.mega-menu-open:hover .resources-mega-menu,
+  .resources-menu-parent.mega-menu-open:focus-within .resources-mega-menu {
     display: grid;
     opacity: 1;
     visibility: visible;
@@ -913,6 +1169,47 @@ body {
 
   .templates-mega-card-wide {
     grid-column: auto;
+  }
+
+  .resources-mega-hero {
+    min-height: auto;
+    padding: 15px;
+    gap: 10px;
+  }
+
+  .resources-premium-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+
+  .resources-mega-hero h3 {
+    font-size: 18px;
+  }
+
+  .resources-mega-hero p:last-child {
+    font-size: 13px;
+  }
+
+  .resources-mega-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .navbar-links .resources-mega-card {
+    min-height: auto;
+    padding: 14px;
+  }
+
+  .resources-mega-card span {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 18px;
+  }
+
+  .resources-mega-card strong {
+    margin-top: 0;
+    font-size: 16px;
   }
 
   /* ===============================

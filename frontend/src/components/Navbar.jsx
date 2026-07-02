@@ -5,6 +5,7 @@ import SignupModal from "./auth/SignupModal";
 import { useAuth } from "../context/AuthContext";
 import {
   FiAward,
+  FiBookOpen,
   FiChevronDown,
   FiClock,
   FiCpu,
@@ -17,6 +18,7 @@ import {
   FiLayers,
   FiLogOut,
   FiMessageCircle,
+  FiPlayCircle,
   FiShield,
   FiSearch,
   FiStar,
@@ -60,6 +62,8 @@ export default function Navbar() {
   const [resumeMegaMenuSuppressed, setResumeMegaMenuSuppressed] = useState(false);
   const [templatesMegaMenuOpen, setTemplatesMegaMenuOpen] = useState(false);
   const [templatesMegaMenuSuppressed, setTemplatesMegaMenuSuppressed] = useState(false);
+  const [resourcesMegaMenuOpen, setResourcesMegaMenuOpen] = useState(false);
+  const [resourcesMegaMenuSuppressed, setResourcesMegaMenuSuppressed] = useState(false);
   const [showSignup, setShowSignup] = useState(false);
 
   const { user, isAuthenticated, logout, initializing } = useAuth();
@@ -90,16 +94,20 @@ export default function Navbar() {
     setMenuOpen(false);
     setResumeMegaMenuOpen(false);
     setTemplatesMegaMenuOpen(false);
+    setResourcesMegaMenuOpen(false);
     setResumeMegaMenuSuppressed(true);
     setTemplatesMegaMenuSuppressed(true);
+    setResourcesMegaMenuSuppressed(true);
     window.setTimeout(() => setResumeMegaMenuSuppressed(false), 450);
     window.setTimeout(() => setTemplatesMegaMenuSuppressed(false), 450);
+    window.setTimeout(() => setResourcesMegaMenuSuppressed(false), 450);
   };
 
   const handleHomeClick = () => {
     setMenuOpen(false);
     setResumeMegaMenuOpen(false);
     setTemplatesMegaMenuOpen(false);
+    setResourcesMegaMenuOpen(false);
     setResumeMegaMenuSuppressed(true);
     window.setTimeout(() => setResumeMegaMenuSuppressed(false), 450);
 
@@ -117,6 +125,7 @@ export default function Navbar() {
     setMenuOpen(false);
     setResumeMegaMenuOpen(false);
     setTemplatesMegaMenuOpen(false);
+    setResourcesMegaMenuOpen(false);
     setResumeMegaMenuSuppressed(true);
     window.setTimeout(() => setResumeMegaMenuSuppressed(false), 450);
 
@@ -205,6 +214,7 @@ export default function Navbar() {
                 onClick={() => {
                   setResumeMegaMenuSuppressed(false);
                   setTemplatesMegaMenuOpen(false);
+                  setResourcesMegaMenuOpen(false);
                   setResumeMegaMenuOpen((open) => !open);
                 }}
               >
@@ -236,6 +246,7 @@ export default function Navbar() {
                   setMenuOpen(false);
                   setResumeMegaMenuOpen(false);
                   setTemplatesMegaMenuOpen(false);
+                  setResourcesMegaMenuOpen(false);
                   setResumeMegaMenuSuppressed(true);
                   window.setTimeout(() => setResumeMegaMenuSuppressed(false), 450);
                 }}
@@ -318,6 +329,7 @@ export default function Navbar() {
                 onClick={() => {
                   setTemplatesMegaMenuSuppressed(false);
                   setResumeMegaMenuOpen(false);
+                  setResourcesMegaMenuOpen(false);
                   setTemplatesMegaMenuOpen((open) => !open);
                 }}
               >
@@ -381,6 +393,7 @@ export default function Navbar() {
                     setMenuOpen(false);
                     setResumeMegaMenuOpen(false);
                     setTemplatesMegaMenuOpen(false);
+                    setResourcesMegaMenuOpen(false);
                     setTemplatesMegaMenuSuppressed(true);
                     window.setTimeout(() => setTemplatesMegaMenuSuppressed(false), 450);
                   }}
@@ -416,7 +429,61 @@ export default function Navbar() {
           <li><Link to={policiesPath} onClick={handleLinkClick}>Policies</Link></li>
           {/* Pricing is hidden from the navbar. Restore this line to show it again. */}
           {/* <li><Link to="/pricing" onClick={handleLinkClick}>Pricing</Link></li> */}
-          <li><Link to={blogPath} onClick={handleLinkClick}>Resources</Link></li>
+          <li className={`mega-menu-parent resources-menu-parent ${resourcesMegaMenuOpen ? "mega-menu-open" : ""} ${resourcesMegaMenuSuppressed ? "mega-menu-suppressed" : ""}`}>
+            <div className="mega-menu-trigger-wrap">
+              <Link to={blogPath} className="mega-menu-trigger" onClick={handleLinkClick}>
+                Resources
+              </Link>
+              <button
+                type="button"
+                className="mega-menu-toggle"
+                aria-label={resourcesMegaMenuOpen ? "Close Resources menu" : "Open Resources menu"}
+                aria-expanded={resourcesMegaMenuOpen}
+                onClick={() => {
+                  setResourcesMegaMenuSuppressed(false);
+                  setResumeMegaMenuOpen(false);
+                  setTemplatesMegaMenuOpen(false);
+                  setResourcesMegaMenuOpen((open) => !open);
+                }}
+              >
+                <FiChevronDown className="mega-menu-arrow" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="resources-mega-menu">
+              <div className="resources-mega-hero">
+                <span className="resources-premium-icon">
+                  <FiStar aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="resources-mega-kicker">Career learning hub</p>
+                  <h3>Premium guidance for better resumes and smarter job moves</h3>
+                  <p>
+                    Explore focused videos, practical tutorials, and organized career content
+                    built for job seekers who want clear next steps.
+                  </p>
+                </div>
+              </div>
+
+              <div className="resources-mega-grid">
+                <Link to={`${blogPath}#videos`} className="resources-mega-card resources-mega-card-video" onClick={handleLinkClick}>
+                  <span><FiPlayCircle aria-hidden="true" /></span>
+                  <strong>Videos</strong>
+                  <p>Watch short career lessons, resume walkthroughs, and practical CV improvement tips.</p>
+                </Link>
+                <Link to={`${blogPath}#tutorials`} className="resources-mega-card resources-mega-card-tutorial" onClick={handleLinkClick}>
+                  <span><FiBookOpen aria-hidden="true" /></span>
+                  <strong>Tutorials</strong>
+                  <p>Follow step-by-step guides for resumes, cover letters, ATS formatting, and job search prep.</p>
+                </Link>
+                <Link to={`${blogPath}#content-categories`} className="resources-mega-card resources-mega-card-content" onClick={handleLinkClick}>
+                  <span><FiFileText aria-hidden="true" /></span>
+                  <strong>Content & Catagories</strong>
+                  <p>Browse resume tips, examples, cover letter advice, interview content, and career topics.</p>
+                </Link>
+              </div>
+            </div>
+          </li>
           <li><Link to={contactPath} onClick={handleLinkClick}>Contact</Link></li>
 
 
@@ -430,6 +497,7 @@ export default function Navbar() {
                   setMenuOpen(false);
                   setResumeMegaMenuOpen(false);
                   setTemplatesMegaMenuOpen(false);
+                  setResourcesMegaMenuOpen(false);
                 }}
               >
                 Sign In
@@ -453,6 +521,7 @@ export default function Navbar() {
                     setMenuOpen(false);
                     setResumeMegaMenuOpen(false);
                     setTemplatesMegaMenuOpen(false);
+                    setResourcesMegaMenuOpen(false);
                   }}
                 >
                   <FiLogOut size={16} />
@@ -471,6 +540,7 @@ export default function Navbar() {
               if (open) {
                 setResumeMegaMenuOpen(false);
                 setTemplatesMegaMenuOpen(false);
+                setResourcesMegaMenuOpen(false);
               }
               return !open;
             });
