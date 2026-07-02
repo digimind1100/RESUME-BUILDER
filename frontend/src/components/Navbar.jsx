@@ -451,36 +451,56 @@ export default function Navbar() {
             </div>
 
             <div className="resources-mega-menu">
-              <div className="resources-mega-hero">
-                <span className="resources-premium-icon">
-                  <FiStar aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="resources-mega-kicker">Career learning hub</p>
-                  <h3>Premium guidance for better resumes and smarter job moves</h3>
-                  <p>
-                    Explore focused videos, practical tutorials, and organized career content
-                    built for job seekers who want clear next steps.
-                  </p>
+              <div className="resources-menu-section resources-menu-main">
+                <div className="resources-menu-heading-row">
+                  <h3>Resources</h3>
+                  <Link to={blogPath} onClick={handleLinkClick}>View all</Link>
+                </div>
+                <Link to={`${blogPath}#videos`} className="resources-feature-link" onClick={handleLinkClick}>
+                  <span className="resources-feature-icon resources-feature-video"><FiPlayCircle aria-hidden="true" /></span>
+                  <div>
+                    <strong>Videos</strong>
+                    <p>Video guides to help you write better resumes and prepare for interviews.</p>
+                  </div>
+                </Link>
+                <Link to={`${blogPath}#tutorials`} className="resources-feature-link" onClick={handleLinkClick}>
+                  <span className="resources-feature-icon resources-feature-tutorial"><FiBookOpen aria-hidden="true" /></span>
+                  <div>
+                    <strong>Tutorials</strong>
+                    <p>Step-by-step lessons for CV writing, ATS formatting, and job applications.</p>
+                  </div>
+                </Link>
+              </div>
+
+              <div className="resources-menu-section resources-menu-categories">
+                <div className="resources-menu-heading-row">
+                  <h3>Content & Catagories</h3>
+                </div>
+                <div className="resources-category-list">
+                  <Link to={`${blogPath}#resume-tips`} onClick={handleLinkClick}>Resume Tips</Link>
+                  <Link to={`${blogPath}#cv-examples`} onClick={handleLinkClick}>CV Examples</Link>
+                  <Link to={`${blogPath}#cover-letter`} onClick={handleLinkClick}>Cover Letter</Link>
+                  <Link to={`${blogPath}#interview-tips`} onClick={handleLinkClick}>Interview Tips</Link>
+                  <Link to={`${blogPath}#career-advice`} onClick={handleLinkClick}>Career Advice</Link>
                 </div>
               </div>
 
-              <div className="resources-mega-grid">
-                <Link to={`${blogPath}#videos`} className="resources-mega-card resources-mega-card-video" onClick={handleLinkClick}>
-                  <span><FiPlayCircle aria-hidden="true" /></span>
-                  <strong>Videos</strong>
-                  <p>Watch short career lessons, resume walkthroughs, and practical CV improvement tips.</p>
+              <div className="resources-menu-section resources-menu-latest">
+                <div className="resources-menu-heading-row">
+                  <h3>Latest</h3>
+                </div>
+                <Link to="/blog/best-cv-format-for-freshers-in-pakistan-2026" className="resources-latest-card" onClick={handleLinkClick}>
+                  <span className="resources-latest-art" aria-hidden="true">
+                    <FiFileText />
+                  </span>
+                  <small>Resume Tips • 13 min read</small>
+                  <strong>Best CV Format for Freshers (2026 Guide)</strong>
+                  <p>Learn the clean format fresh graduates should use to build a stronger first CV.</p>
                 </Link>
-                <Link to={`${blogPath}#tutorials`} className="resources-mega-card resources-mega-card-tutorial" onClick={handleLinkClick}>
-                  <span><FiBookOpen aria-hidden="true" /></span>
-                  <strong>Tutorials</strong>
-                  <p>Follow step-by-step guides for resumes, cover letters, ATS formatting, and job search prep.</p>
-                </Link>
-                <Link to={`${blogPath}#content-categories`} className="resources-mega-card resources-mega-card-content" onClick={handleLinkClick}>
-                  <span><FiFileText aria-hidden="true" /></span>
-                  <strong>Content & Catagories</strong>
-                  <p>Browse resume tips, examples, cover letter advice, interview content, and career topics.</p>
-                </Link>
+                <div className="resources-trust-row">
+                  <span><FiStar aria-hidden="true" /></span>
+                  <p>Fresh guides for smarter applications.</p>
+                </div>
               </div>
             </div>
           </li>
