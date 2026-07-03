@@ -54,6 +54,7 @@ export default function Navbar() {
   const coverLetterPath = `${flowBasePath}/coverletter`;
   const policiesPath = `${flowBasePath}/policies`;
   const blogPath = `${flowBasePath}/blog`;
+  const contentCatagoriesPath = `${blogPath}/content-catagories`;
   const contactPath = `${flowBasePath}/contact`;
 
   const [showMenu, setShowMenu] = useState(false);
@@ -477,12 +478,12 @@ export default function Navbar() {
                   <h3>Content & Catagories</h3>
                 </div>
                 <div className="resources-category-list">
-                  <Link to={`${blogPath}#resume-guides`} onClick={handleLinkClick}>Resume Guides</Link>
-                  <Link to={`${blogPath}#resume-examples`} onClick={handleLinkClick}>Resume Examples</Link>
-                  <Link to={`${blogPath}#cv-maker-guides`} onClick={handleLinkClick}>CV Maker Guides</Link>
-                  <Link to={`${blogPath}#career-advice`} onClick={handleLinkClick}>Career Advice</Link>
-                  <Link to={`${blogPath}#international-careers`} onClick={handleLinkClick}>International Careers</Link>
-                  <Link to={`${blogPath}#cover-letter`} onClick={handleLinkClick}>Cover Letter</Link>
+                  <Link to={`${contentCatagoriesPath}#resume-guides`} onClick={handleLinkClick}>Resume Guides</Link>
+                  <Link to={`${contentCatagoriesPath}#resume-examples`} onClick={handleLinkClick}>Resume Examples</Link>
+                  <Link to={`${contentCatagoriesPath}#cv-maker-guides`} onClick={handleLinkClick}>CV Maker Guides</Link>
+                  <Link to={`${contentCatagoriesPath}#career-advice`} onClick={handleLinkClick}>Career Advice</Link>
+                  <Link to={`${contentCatagoriesPath}#international-careers`} onClick={handleLinkClick}>International Careers</Link>
+                  <Link to={`${contentCatagoriesPath}#cover-letter`} onClick={handleLinkClick}>Cover Letter</Link>
                 </div>
               </div>
 
