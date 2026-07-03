@@ -2,7 +2,6 @@ import React from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, useLocation } from "react-router-dom";
 import {
-  FiArrowRight,
   FiCheckCircle,
   FiFileText,
   FiGlobe,
@@ -19,122 +18,95 @@ const contentSections = [
   {
     id: "resume-guides",
     title: "Resume Guides",
-    purpose: "Step-by-step guides to help you write, improve, and polish a professional resume.",
+    purpose: "Start with the basics: format, structure, ATS clarity, achievements, keywords, and final checks.",
     count: "12 Articles",
-    tone: "blue",
     icon: FiFileText,
-    articles: [
-      ["Best CV Format for Freshers (2026 Guide)", "best-cv-format-for-freshers-in-pakistan-2026"],
-      ["How to Make an ATS Friendly Resume", "how-to-make-ats-friendly-resume-in-pakistan-2026"],
-      ["How to Write Work Experience on a Resume", "how-to-write-work-experience-on-a-resume"],
-      ["Best Skills for a Resume in 2026", "best-skills-for-a-resume-2026"],
-      ["How to Write a Professional Summary", "how-to-write-a-professional-summary"],
-      ["ATS Resume Guide", "ats-resume-guide"],
-      ["Resume Mistakes to Avoid", "resume-mistakes-to-avoid"],
-      ["How to Write Achievements on a Resume", "how-to-write-achievements-on-a-resume"],
-      ["One Page vs Two Page Resume", "one-page-vs-two-page-resume"],
-      ["Resume Checklist Before Applying", "resume-checklist-before-applying"],
-      ["ATS Keywords for Resumes", "ats-keywords-for-resumes"],
-      ["Resume vs CV - What's the Difference in Pakistan? (2026 Guide)", "resume-vs-cv-difference-pakistan-2026"],
-    ],
+    image: "/images/content-journey-roadmap.png",
+    alt: "Editorial illustration of a resume roadmap with checklist cards and progress markers",
+    focus: ["Format", "ATS", "Keywords", "Achievements"],
   },
   {
     id: "resume-examples",
     title: "Resume Examples",
-    purpose: "Profession-specific resume and CV examples for job seekers in different fields.",
+    purpose: "See how different professions present skills, responsibilities, measurable work, and profile summaries.",
     count: "16 Articles",
-    tone: "violet",
     icon: FiLayers,
-    articles: [
-      ["Software Engineer Resume Example", "software-engineer-resume-example-2026"],
-      ["Accountant Resume Example", "accountant-resume-example-2026"],
-      ["Teacher Resume Example", "teacher-resume-example-2026"],
-      ["Sales Executive Resume Example", "sales-executive-resume-example-2026"],
-      ["Graphic Designer Resume Example", "graphic-designer-resume-example-2026"],
-      ["Customer Service Representative Resume Example", "customer-service-representative-resume-example-2026"],
-      ["HR Manager Resume Example", "hr-manager-resume-example-2026"],
-      ["Textile Merchandiser Resume Example", "textile-merchandiser-resume-example-2026"],
-      ["Production Manager Resume Example", "production-manager-resume-example-2026"],
-      ["Data Entry Operator Resume Example", "data-entry-operator-resume-example-2026"],
-      ["Bank Job CV Format in Pakistan", "bank-job-cv-format-in-pakistan-2026"],
-      ["Nurse CV Example", "nurse-cv-example-2026"],
-      ["Civil Engineer CV Example", "civil-engineer-cv-example-2026"],
-      ["Mechanical Engineer CV Example", "mechanical-engineer-cv-example-2026"],
-      ["Electrician CV Example", "electrician-cv-example-2026"],
-      ["Office Assistant CV Example", "office-assistant-cv-example-2026"],
-    ],
+    image: "/images/content-role-examples.png",
+    alt: "Editorial illustration showing profession cards around a central resume",
+    focus: ["Software", "Finance", "Teaching", "Design"],
   },
   {
     id: "cv-maker-guides",
     title: "CV Maker Guides",
-    purpose: "Helpful guides for using an online CV maker and creating better CVs faster.",
+    purpose: "Learn how to use the CV maker wisely: templates, editing, design trends, and faster improvements.",
     count: "10 Articles",
-    tone: "teal",
     icon: FiPenTool,
-    articles: [
-      ["Free CV Maker Online: Create a Professional CV in Minutes", "free-cv-maker-online"],
-      ["Online CV Maker vs Microsoft Word", "online-cv-maker-vs-microsoft-word"],
-      ["Why Use an Online CV Maker Instead of Creating a CV Manually?", "why-use-online-cv-maker"],
-      ["How an AI CV Maker Saves Time for Job Seekers", "how-ai-cv-maker-saves-time"],
-      ["10 Features to Look for in a Professional CV Maker", "professional-cv-maker-features"],
-      ["Can a CV Maker Help You Get More Interviews?", "can-cv-maker-help-get-interviews"],
-      ["How to Edit Your CV After Creating It Online", "how-to-edit-cv-online"],
-      ["CV Design Trends for 2026", "cv-design-trends-2026"],
-      ["Common CV Questions Answered (Complete FAQ Guide)", "common-cv-questions-faq-guide"],
-      ["Best CV for Students With No Experience", "best-cv-for-students-no-experience"],
-    ],
+    image: "/images/content-cv-maker-workspace.png",
+    alt: "Editorial illustration of an online CV maker workspace with template panels",
+    focus: ["Templates", "Editing", "AI Help", "Design"],
   },
   {
     id: "career-advice",
     title: "Career Advice",
-    purpose: "Practical advice for fresh graduates, career changers, interns, and job seekers.",
+    purpose: "Build confidence for real applications, career changes, internships, remote jobs, and interview moments.",
     count: "8 Articles",
-    tone: "amber",
     icon: FiUserCheck,
-    articles: [
-      ["How to Create Your First CV After Graduation", "first-cv-after-graduation"],
-      ["Career Change CV: How to Highlight Transferable Skills", "career-change-cv-transferable-skills"],
-      ["How to Write a CV After a Career Break", "cv-after-career-break"],
-      ["How to Update Your CV for a New Job Application", "update-cv-for-new-job-application"],
-      ["How to Create a CV for an Internship", "cv-for-internship"],
-      ["How to Create a CV for Remote Jobs", "cv-for-remote-jobs"],
-      ["Government Job CV Guide", "government-job-cv-guide"],
-      ["Private Job CV Guide", "private-job-cv-guide"],
-    ],
+    image: "/images/content-career-pathway.png",
+    alt: "Editorial illustration showing a career path from graduation to interviews and global opportunities",
+    focus: ["First Job", "Career Break", "Remote Work", "Internship"],
   },
   {
     id: "international-careers",
     title: "International Careers",
-    purpose: "Guides for creating CVs for overseas jobs and international hiring standards.",
+    purpose: "Prepare CVs for overseas hiring expectations, destination-specific formats, and recruiter-friendly clarity.",
     count: "4 Articles",
-    tone: "green",
     icon: FiGlobe,
-    articles: [
-      ["How to Create a CV for Jobs in Dubai", "cv-for-jobs-in-dubai"],
-      ["How to Create a CV for Jobs in Saudi Arabia", "cv-for-jobs-in-saudi-arabia"],
-      ["How to Create a CV for Jobs in Qatar", "cv-for-jobs-in-qatar"],
-      ["How to Create a CV for Jobs in Canada", "cv-for-jobs-in-canada"],
-    ],
+    image: "/images/content-career-pathway.png",
+    alt: "Editorial illustration with a globe, suitcase, and career pathway",
+    focus: ["Dubai", "Saudi Arabia", "Qatar", "Canada"],
   },
   {
     id: "cover-letter",
     title: "Cover Letter",
-    purpose: "Cover letter writing guides, examples, and mistakes to avoid before applying.",
+    purpose: "Turn your resume into a stronger application with concise, role-matched cover letter guidance.",
     count: "2+ Articles",
-    tone: "rose",
     icon: FiMail,
-    articles: [
-      ["How to Write a Cover Letter in 2026", "how-to-write-a-cover-letter"],
-      ["Teacher Cover Letter Example", "teacher-cover-letter-example"],
-      ["Accountant Cover Letter Example", "accountant-cover-letter-example"],
-      ["Software Engineer Cover Letter Example", "software-engineer-cover-letter-example"],
-      ["Customer Service Cover Letter Example", "customer-service-cover-letter-example"],
-      ["Cover Letter Mistakes to Avoid", "cover-letter-mistakes-to-avoid"],
-      ["Email Cover Letter Guide", "email-cover-letter-guide"],
-      ["Cover Letter vs Resume", "cover-letter-vs-resume"],
-      ["Cover Letter for Fresh Graduates", "cover-letter-for-fresh-graduates"],
-    ],
+    image: "/images/content-journey-roadmap.png",
+    alt: "Editorial illustration of application documents and a guided checklist",
+    focus: ["Opening", "Role Match", "Proof", "Closing"],
   },
+];
+
+const journeySteps = [
+  {
+    number: "01",
+    title: "Find your starting point",
+    body: "Fresh graduate, experienced professional, career changer, overseas applicant, or student with no experience: the journey starts by choosing the content lane that matches your current job search.",
+  },
+  {
+    number: "02",
+    title: "Learn the structure",
+    body: "Understand what each CV section should do, how recruiters scan it, where ATS systems look for keywords, and how to keep every paragraph useful instead of decorative.",
+  },
+  {
+    number: "03",
+    title: "Model from examples",
+    body: "Profession examples help you see the difference between generic wording and role-specific proof. Use them to shape your own summary, skills, experience, and achievements.",
+  },
+  {
+    number: "04",
+    title: "Build and refine",
+    body: "Use the CV maker guides to turn ideas into a polished document, then revisit checklist, cover letter, and career advice content before sending applications.",
+  },
+];
+
+const learningPillars = [
+  "Write a clear professional profile that tells recruiters who you are quickly.",
+  "Choose skills that match the role instead of filling space with weak keywords.",
+  "Convert responsibilities into outcomes, numbers, improvements, and proof.",
+  "Understand when to use a one-page resume, two-page resume, CV, or cover letter.",
+  "Prepare application material for local and international job markets.",
+  "Use templates and online tools without making the CV look generic.",
 ];
 
 function useFlowBasePath() {
@@ -150,8 +122,6 @@ function useFlowBasePath() {
 export default function ContentAndCatagories() {
   const flowBasePath = useFlowBasePath();
   const blogBasePath = `${flowBasePath}/blog`;
-
-  const articlePath = (slug) => `${blogBasePath}/${slug}`;
 
   return (
     <main className="cc-page">
@@ -203,56 +173,130 @@ export default function ContentAndCatagories() {
           })}
         </nav>
 
-        <div className="cc-section-list">
+        <section className="cc-journey-intro">
+          <div className="cc-journey-copy">
+            <p className="cc-section-kicker">Start The Content Journey</p>
+            <h2>A guided library for building better applications</h2>
+            <p>
+              This page is designed as a starting point, not a wall of links. Move
+              through the content journey from resume fundamentals to examples,
+              CV maker help, career planning, international opportunities, and
+              cover letter support.
+            </p>
+            <div className="cc-journey-stats">
+              <span><strong>52+</strong> planned resources</span>
+              <span><strong>6</strong> content lanes</span>
+              <span><strong>2026</strong> job-search focus</span>
+            </div>
+          </div>
+          <figure className="cc-journey-figure">
+            <img src="/images/content-journey-roadmap.png" alt="Resume content journey roadmap illustration" />
+          </figure>
+        </section>
+
+        <section className="cc-roadmap">
+          {journeySteps.map((step) => (
+            <article className="cc-roadmap-step" key={step.number}>
+              <span>{step.number}</span>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </article>
+          ))}
+        </section>
+
+        <section className="cc-feature-band" id="resume-guides">
+          <div className="cc-feature-image">
+            <img src="/images/content-journey-roadmap.png" alt="Resume guide roadmap illustration" />
+          </div>
+          <div className="cc-feature-copy">
+            <p className="cc-section-kicker">Resume Guides</p>
+            <h2>Build the foundation before you choose a template</h2>
+            <p>
+              Strong resumes start with clear thinking. The resume guide lane
+              explains format, ATS behavior, professional summaries, work
+              experience, achievements, skills, keywords, length, and final
+              checks before applying.
+            </p>
+            <div className="cc-focus-grid">
+              {["ATS-ready structure", "Fresh graduate format", "Achievement writing", "Before-apply checklist"].map((item) => (
+                <span key={item}><FiCheckCircle /> {item}</span>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="cc-pillar-grid">
           {contentSections.map((section) => {
             const Icon = section.icon;
 
             return (
-              <section className="cc-category-row" id={section.id} key={section.id}>
-                <div className={`cc-visual cc-visual-${section.tone}`} aria-hidden="true">
-                  <span className="cc-visual-badge">
-                    <Icon />
-                  </span>
-                  <div className="cc-editorial-card">
-                    <span />
-                    <span />
-                    <span />
-                    <span />
-                  </div>
-                  <div className="cc-editorial-person">
-                    <i />
-                    <b />
-                  </div>
+              <article
+                className="cc-pillar-card"
+                id={section.id === "resume-guides" ? undefined : section.id}
+                key={section.id}
+              >
+                <div className="cc-pillar-image">
+                  <img src={section.image} alt={section.alt} />
                 </div>
-
-                <div className="cc-category-info">
+                <div className="cc-pillar-content">
+                  <span className="cc-pillar-icon"><Icon /></span>
+                  <span className="cc-count"><FiFileText aria-hidden="true" /> {section.count}</span>
                   <h2>{section.title}</h2>
                   <p>{section.purpose}</p>
+                  <div className="cc-tag-row">
+                    {section.focus.map((item) => (
+                      <span key={item}>{item}</span>
+                    ))}
+                  </div>
                 </div>
-
-                <div className="cc-article-box">
-                  {section.articles.map(([title, slug]) => (
-                    <Link to={articlePath(slug)} key={slug} className="cc-article-link">
-                      <span>{title}</span>
-                      <FiArrowRight aria-hidden="true" />
-                    </Link>
-                  ))}
-                </div>
-
-                <div className="cc-category-action">
-                  <a href={`#${section.id}`} className="cc-view-button">
-                    View All
-                    <FiArrowRight aria-hidden="true" />
-                  </a>
-                  <span className="cc-count">
-                    <FiFileText aria-hidden="true" />
-                    {section.count}
-                  </span>
-                </div>
-              </section>
+              </article>
             );
           })}
-        </div>
+        </section>
+
+        <section className="cc-workflow-panel">
+          <div className="cc-workflow-copy">
+            <p className="cc-section-kicker">CV Maker Workflow</p>
+            <h2>Turn guidance into a polished CV</h2>
+            <p>
+              The content journey becomes most useful when you apply it inside
+              the builder. Pick a template, write each section with intent,
+              review the wording, then adjust design and spacing so the final CV
+              feels clean, readable, and job-ready.
+            </p>
+            <ul>
+              {learningPillars.map((item) => (
+                <li key={item}><FiCheckCircle /> {item}</li>
+              ))}
+            </ul>
+          </div>
+          <figure className="cc-workflow-image">
+            <img src="/images/content-cv-maker-workspace.png" alt="Online CV maker workspace illustration" />
+          </figure>
+        </section>
+
+        <section className="cc-career-panel">
+          <figure className="cc-career-image">
+            <img src="/images/content-career-pathway.png" alt="Career and international job path illustration" />
+          </figure>
+          <div className="cc-career-copy">
+            <p className="cc-section-kicker">Career Direction</p>
+            <h2>Prepare for the next stage, not only the next document</h2>
+            <p>
+              Career content connects your CV to real decisions: first job,
+              internship, career break, remote work, government jobs, private
+              jobs, and overseas applications. The goal is to help job seekers
+              understand what to say, what to remove, and what proof matters for
+              each situation.
+            </p>
+            <div className="cc-career-cards">
+              <span>Local hiring</span>
+              <span>Remote roles</span>
+              <span>Overseas jobs</span>
+              <span>Cover letters</span>
+            </div>
+          </div>
+        </section>
 
         <section className="cc-newsletter">
           <div className="cc-news-icon">
