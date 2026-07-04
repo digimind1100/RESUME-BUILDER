@@ -91,26 +91,31 @@ export default function Navbar() {
     user?.fullName || user?.email || ""
   );
 
-  const handleLinkClick = () => {
-    setMenuOpen(false);
-    setResumeMegaMenuOpen(false);
-    setTemplatesMegaMenuOpen(false);
-    setResourcesMegaMenuOpen(false);
+  const suppressMegaMenus = () => {
     setResumeMegaMenuSuppressed(true);
     setTemplatesMegaMenuSuppressed(true);
     setResourcesMegaMenuSuppressed(true);
-    window.setTimeout(() => setResumeMegaMenuSuppressed(false), 450);
-    window.setTimeout(() => setTemplatesMegaMenuSuppressed(false), 450);
-    window.setTimeout(() => setResourcesMegaMenuSuppressed(false), 450);
+    window.setTimeout(() => setResumeMegaMenuSuppressed(false), 1200);
+    window.setTimeout(() => setTemplatesMegaMenuSuppressed(false), 1200);
+    window.setTimeout(() => setResourcesMegaMenuSuppressed(false), 1200);
   };
 
-  const handleHomeClick = () => {
+  const handleLinkClick = (event) => {
+    event?.currentTarget?.blur?.();
     setMenuOpen(false);
     setResumeMegaMenuOpen(false);
     setTemplatesMegaMenuOpen(false);
     setResourcesMegaMenuOpen(false);
-    setResumeMegaMenuSuppressed(true);
-    window.setTimeout(() => setResumeMegaMenuSuppressed(false), 450);
+    suppressMegaMenus();
+  };
+
+  const handleHomeClick = (event) => {
+    event?.currentTarget?.blur?.();
+    setMenuOpen(false);
+    setResumeMegaMenuOpen(false);
+    setTemplatesMegaMenuOpen(false);
+    setResourcesMegaMenuOpen(false);
+    suppressMegaMenus();
 
     if (
       isCvMakerFlow ||
@@ -127,8 +132,7 @@ export default function Navbar() {
     setResumeMegaMenuOpen(false);
     setTemplatesMegaMenuOpen(false);
     setResourcesMegaMenuOpen(false);
-    setResumeMegaMenuSuppressed(true);
-    window.setTimeout(() => setResumeMegaMenuSuppressed(false), 450);
+    suppressMegaMenus();
 
     let attempts = 0;
 
