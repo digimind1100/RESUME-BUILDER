@@ -11,10 +11,16 @@
   text-decoration: none;
 }
 
+.rg-top-tabs {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 22px 32px 0;
+}
+
 .rg-hero {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 42px 32px 34px;
+  padding: 34px 32px 34px;
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(390px, 1.05fr);
   gap: 38px;
@@ -377,13 +383,14 @@
 
 @media (max-width: 620px) {
   .rg-hero,
-  .rg-shell {
+  .rg-shell,
+  .rg-top-tabs {
     padding-left: 18px;
     padding-right: 18px;
   }
 
   .rg-hero {
-    padding-top: 28px;
+    padding-top: 26px;
   }
 
   .rg-hero h1 {

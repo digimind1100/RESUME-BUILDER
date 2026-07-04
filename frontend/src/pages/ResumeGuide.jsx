@@ -208,6 +208,29 @@ export default function ResumeGuide() {
         />
       </Helmet>
 
+      <section className="rg-top-tabs">
+        <nav className="rg-tabs" aria-label="Resume guide topics">
+          {resumeGuides.map((guide) => {
+            const Icon = guide.icon;
+            const isActive = activeGuide.id === guide.id;
+
+            return (
+              <button
+                type="button"
+                className={`rg-tab ${isActive ? "rg-tab-active" : ""}`}
+                key={guide.id}
+                onClick={() => setActiveGuideId(guide.id)}
+                aria-pressed={isActive}
+              >
+                <Icon aria-hidden="true" />
+                <span>{guide.tabTitle}</span>
+                <small>{guide.tabNote}</small>
+              </button>
+            );
+          })}
+        </nav>
+      </section>
+
       <section className="rg-hero">
         <div className="rg-hero-copy">
           <p className="rg-eyebrow">Resume Builder Library</p>
@@ -231,27 +254,6 @@ export default function ResumeGuide() {
       </section>
 
       <section className="rg-shell">
-        <nav className="rg-tabs" aria-label="Resume guide topics">
-          {resumeGuides.map((guide) => {
-            const Icon = guide.icon;
-            const isActive = activeGuide.id === guide.id;
-
-            return (
-              <button
-                type="button"
-                className={`rg-tab ${isActive ? "rg-tab-active" : ""}`}
-                key={guide.id}
-                onClick={() => setActiveGuideId(guide.id)}
-                aria-pressed={isActive}
-              >
-                <Icon aria-hidden="true" />
-                <span>{guide.tabTitle}</span>
-                <small>{guide.tabNote}</small>
-              </button>
-            );
-          })}
-        </nav>
-
         <section className="rg-active-panel">
           <div className="rg-panel-copy">
             <span className="rg-panel-badge">
