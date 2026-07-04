@@ -772,15 +772,15 @@ box-sizing: border-box;
   font-family: "Arial", Helvetica, sans-serif !important;
   font-size: var(--summary-size) !important;
   line-height: var(--body-line) !important;
-  word-spacing: 4px !important;
-  letter-spacing: 0.2px !important;
+  word-spacing: normal !important;
+  letter-spacing: normal !important;
 }
 .pdf-export .summary-input.pdf-summary-text {
   font-family: "Arial", Helvetica, sans-serif !important;
   font-size: var(--summary-size) !important;
   line-height: var(--body-line) !important;
-  word-spacing: 4px !important;
-  letter-spacing: 0.2px !important;
+  word-spacing: normal !important;
+  letter-spacing: normal !important;
 }
 /* ===============================
    HEADER FONT OVERRIDE
