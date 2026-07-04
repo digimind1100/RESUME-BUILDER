@@ -190,6 +190,19 @@ const handleImageUpload = (event) => {
         }));
     };
 
+    const resizeContactTextarea = (textarea) => {
+        if (!textarea) return;
+
+        textarea.style.height = "auto";
+        textarea.style.height = `${textarea.scrollHeight}px`;
+    };
+
+    const setContactTextareaRef = (textarea) => {
+        if (textarea) {
+            requestAnimationFrame(() => resizeContactTextarea(textarea));
+        }
+    };
+
     const handleArrayChange = (section, index, value) => {
         const updated = [...resumeData[section]];
         updated[index] = value;
@@ -655,48 +668,60 @@ if (isMobile) {
                                     <path d="M4 4h16a2 2 0 012 2v1l-10 6L2 7V6a2 2 0 012-2z" />
                                     <path d="M2 8l10 6 10-6v10a2 2 0 01-2 2H4a2 2 0 01-2-2V8z" />
                                 </svg>
-                                <input
-                                    className="contact-input"
+                                <textarea
+                                    className="contact-input contact-wrap-input"
+                                    rows={1}
+                                    ref={setContactTextareaRef}
                                     value={resumeData.contact.email}
-                                    onChange={(e) =>
+                                    onInput={(e) => resizeContactTextarea(e.target)}
+                                    onChange={(e) => {
+                                        resizeContactTextarea(e.target);
                                         handleNestedChange(
                                             "contact",
                                             "email",
                                             e.target.value
-                                        )
-                                    }
+                                        );
+                                    }}
                                 />
                             </div>
                             <div className="contact-row">
                                 <svg className="loc-icon" fill="#0066cc" viewBox="0 0 24 24">
                                     <path d="M12 2a7 7 0 017 7c0 5.25-7 13-7 13S5 14.25 5 9a7 7 0 017-7zm0 9.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z" />
                                 </svg>
-                                <input
-                                    className="contact-input"
+                                <textarea
+                                    className="contact-input contact-wrap-input"
+                                    rows={1}
+                                    ref={setContactTextareaRef}
                                     value={resumeData.contact.location}
-                                    onChange={(e) =>
+                                    onInput={(e) => resizeContactTextarea(e.target)}
+                                    onChange={(e) => {
+                                        resizeContactTextarea(e.target);
                                         handleNestedChange(
                                             "contact",
                                             "location",
                                             e.target.value
-                                        )
-                                    }
+                                        );
+                                    }}
                                 />
                             </div>
                             <div className="contact-row">
                                 <svg className="linked-icon" fill="#0066cc" viewBox="0 0 24 24">
                                     <path d="M4.98 3.5C4.98 4.88 3.87 6 2.49 6S0 4.88 0 3.5 1.11 1 2.49 1s2.49 1.12 2.49 2.5zM0.5 8h4V24h-4V8zM7.5 8h3.8v2.2h0.1c0.5-1 1.8-2.2 3.7-2.2 4 0 4.8 2.7 4.8 6.1V24h-4v-7.1c0-1.7 0-3.9-2.4-3.9s-2.7 1.8-2.7 3.8V24h-4V8z" />
                                 </svg>
-                                <input
-                                    className="contact-input"
+                                <textarea
+                                    className="contact-input contact-wrap-input"
+                                    rows={1}
+                                    ref={setContactTextareaRef}
                                     value={resumeData.contact.linkedin}
-                                    onChange={(e) =>
+                                    onInput={(e) => resizeContactTextarea(e.target)}
+                                    onChange={(e) => {
+                                        resizeContactTextarea(e.target);
                                         handleNestedChange(
                                             "contact",
                                             "linkedin",
                                             e.target.value
-                                        )
-                                    }
+                                        );
+                                    }}
                                 />
                             </div>
                         </section>

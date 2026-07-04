@@ -585,6 +585,17 @@ box-sizing: border-box;
   background: #fff;
 }
 
+.contact-wrap-input {
+  min-height: 18px;
+  height: auto;
+  resize: none;
+  overflow: hidden;
+  field-sizing: content;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 
 /* ===============================
    EDUCATION INPUTS
