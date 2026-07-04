@@ -432,7 +432,7 @@ export default function Navbar() {
           {/* <li><Link to="/pricing" onClick={handleLinkClick}>Pricing</Link></li> */}
           <li className={`mega-menu-parent resources-menu-parent ${resourcesMegaMenuOpen ? "mega-menu-open" : ""} ${resourcesMegaMenuSuppressed ? "mega-menu-suppressed" : ""}`}>
             <div className="mega-menu-trigger-wrap">
-              <Link to={blogPath} className="mega-menu-trigger" onClick={handleLinkClick}>
+              <Link to={contentCatagoriesPath} className="mega-menu-trigger" onClick={handleLinkClick}>
                 Resources
               </Link>
               <button
@@ -455,7 +455,7 @@ export default function Navbar() {
               <div className="resources-menu-section resources-menu-main">
                 <div className="resources-menu-heading-row">
                   <h3>Resources</h3>
-                  <Link to={blogPath} onClick={handleLinkClick}>View all</Link>
+                  <Link to={contentCatagoriesPath} onClick={handleLinkClick}>View all</Link>
                 </div>
                 <Link to={`${blogPath}#videos`} className="resources-feature-link" onClick={handleLinkClick}>
                   <span className="resources-feature-icon resources-feature-video"><FiPlayCircle aria-hidden="true" /></span>

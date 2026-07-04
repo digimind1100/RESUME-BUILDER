@@ -10,7 +10,7 @@
 }
 
 .cc-hero {
-  margin-top: 70px;
+  margin-top: 0;
   background:
     radial-gradient(circle at 9% 32%, rgba(37, 99, 235, 0.12), transparent 25%),
     radial-gradient(circle at 90% 45%, rgba(20, 184, 166, 0.12), transparent 22%),
@@ -45,7 +45,8 @@
 .cc-hero h1 {
   margin: 0;
   color: #071936;
-  font-family: "ADLaM Display", "Cooper Black", "Trebuchet MS", sans-serif;
+  font-family: "Inter", "Poppins", "Segoe UI", Arial, sans-serif;
+  font-weight: 850;
   font-size: clamp(38px, 5vw, 58px);
   line-height: 1.04;
 }
@@ -386,7 +387,8 @@
 .cc-category-info h2 {
   margin: 0 0 12px;
   color: #071936;
-  font-family: "ADLaM Display", "Cooper Black", "Trebuchet MS", sans-serif;
+  font-family: "Inter", "Poppins", "Segoe UI", Arial, sans-serif;
+  font-weight: 850;
   font-size: 24px;
   line-height: 1.18;
 }
@@ -524,7 +526,8 @@
 .cc-career-copy h2 {
   margin: 0;
   color: #071936;
-  font-family: "ADLaM Display", "Cooper Black", "Trebuchet MS", sans-serif;
+  font-family: "Inter", "Poppins", "Segoe UI", Arial, sans-serif;
+  font-weight: 850;
   font-size: clamp(30px, 3.4vw, 44px);
   line-height: 1.08;
 }
@@ -742,7 +745,8 @@
 .cc-pillar-content h2 {
   margin: 0 0 12px;
   color: #071936;
-  font-family: "ADLaM Display", "Cooper Black", "Trebuchet MS", sans-serif;
+  font-family: "Inter", "Poppins", "Segoe UI", Arial, sans-serif;
+  font-weight: 850;
   font-size: 28px;
   line-height: 1.14;
 }
@@ -1053,7 +1057,7 @@
 
 @media (max-width: 620px) {
   .cc-hero {
-    margin-top: 64px;
+    margin-top: 0;
   }
 
   .cc-hero-inner,
