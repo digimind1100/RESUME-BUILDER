@@ -64,30 +64,33 @@ export default function FlorenceClassic() {
         {
             title: "EMPLOYMENT TITLE HERE",
             company: "Company Name",
-
+            location: "location",
             duration: "2018 - 2020",
             intro:
                 "Brief description of your role and responsibilities under job title.",
             bullets: [
-                "Assisted with daily office operations including data entry, .",
-                "Communicated with customers professionally to answer inquiries, resolve",
-                "Supported sales activities by preparing quotations, following up with clients,",
+                "Assisted with daily office operations including data entry",
+                "Communicated with customers professionally to answer inquiries",
+                "Managed inventory by checking stock levels and updating records",
+                "Supported sales activities by preparing quotations and following up",
                 "Handled administrative tasks such as scheduling meetings,",
-                "Worked collaboratively with colleagues on various projects, contributing ideas",
+                "Worked collaboratively with colleagues on various projects ideas",
             ],
         },
         {
             title: "EMPLOYMENT TITLE HERE",
             company: "Company Name",
-
+            location: "location",
             duration: "2018 - 2020",
             intro:
                 "Brief description of your role and responsibilities under job title.",
             bullets: [
-                "Assisted with daily office operations including data entry, .",
-                "Communicated with customers professionally to answer inquiries, resolve",
-                "Supported sales activities by preparing quotations, following up with clients,",
-
+                "Assisted with daily office operations including data entry",
+                "Communicated with customers professionally to answer inquiries",
+                "Managed inventory by checking stock levels and updating records",
+                "Supported sales activities by preparing quotations and following up",
+                "Handled administrative tasks such as scheduling meetings,",
+                "Worked collaboratively with colleagues on various projects ideas",
             ],
         },]
     };
@@ -836,7 +839,7 @@ if (isMobile) {
                                     <div className="exp-date">
                                         <input
                                             className="exp-input"
-                                            value={`${job.company} | ${job.location} | ${job.duration}`}
+                                            value={`${job.company || ""} | ${job.location || "location"} | ${job.duration || ""}`}
                                             onChange={(e) => {
                                                 const parts = e.target.value.split("|");
 
