@@ -163,11 +163,20 @@ export default function ContentAndCatagories() {
         <nav className="cc-tabs" aria-label="Content catagories">
           {contentSections.map((section) => {
             const Icon = section.icon;
-
-            return (
-              <a href={`#${section.id}`} className="cc-tab" key={section.id}>
+            const tabContent = (
+              <>
                 <Icon aria-hidden="true" />
                 <span>{section.title}</span>
+              </>
+            );
+
+            return section.id === "resume-guides" ? (
+              <Link to={`${blogBasePath}/resume-guides`} className="cc-tab" key={section.id}>
+                {tabContent}
+              </Link>
+            ) : (
+              <a href={`#${section.id}`} className="cc-tab" key={section.id}>
+                {tabContent}
               </a>
             );
           })}
@@ -222,6 +231,9 @@ export default function ContentAndCatagories() {
                 <span key={item}><FiCheckCircle /> {item}</span>
               ))}
             </div>
+            <Link to={`${blogBasePath}/resume-guides`} className="cc-inline-link">
+              Open Resume Guides
+            </Link>
           </div>
         </section>
 
