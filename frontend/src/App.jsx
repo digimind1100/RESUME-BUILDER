@@ -38,6 +38,7 @@ import TestPagination from "./Template/TestPagination/TestPagination";
 import FlorenceClassic from "./Template/FlorenceClassic/FlorenceClassic";
 import Blog from "./pages/Blog";
 import ContentAndCatagories from "./pages/Content&Catagories";
+import ResumeGuide from "./pages/ResumeGuide";
 import BestCvFormatForFreshers from "./blogs/BestCvFormatForFreshers";
 import HowToMakeAtsFriendlyResume from "./blogs/HowToMakeAtsFriendlyResume";
 import SoftwareEngineerResume2026 from "./blogs/SoftwareEngineerResume2026";
@@ -204,6 +205,11 @@ function AppContent() {
         <Route path="/ai-resume-builder/blog/content-catagories" element={<ContentAndCatagories />} />
         <Route path="/resume-builder/blog/content-catagories" element={<ContentAndCatagories />} />
         <Route path="/cover-letter-builder/blog/content-catagories" element={<ContentAndCatagories />} />
+        <Route path="/blog/resume-guides" element={<ResumeGuide />} />
+        <Route path="/cv-maker/blog/resume-guides" element={<ResumeGuide />} />
+        <Route path="/ai-resume-builder/blog/resume-guides" element={<ResumeGuide />} />
+        <Route path="/resume-builder/blog/resume-guides" element={<ResumeGuide />} />
+        <Route path="/cover-letter-builder/blog/resume-guides" element={<ResumeGuide />} />
         <Route
           path="/blog/best-cv-format-for-freshers-in-pakistan-2026"
           element={<BestCvFormatForFreshers />}
