@@ -847,12 +847,14 @@
 }
 
 .fresh-how-to strong {
+  grid-column: 2;
   display: block;
   color: #0a1b3d;
   font-size: 17px;
 }
 
 .fresh-how-to p {
+  grid-column: 2;
   margin-top: 3px;
   font-size: 14px;
   line-height: 1.45;
