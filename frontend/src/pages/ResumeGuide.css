@@ -1,5 +1,9 @@
 .rg-page {
+  --rg-navbar-height: 70px;
+  --rg-guide-tabs-height: 84px;
+
   min-height: 100vh;
+  padding-top: var(--rg-guide-tabs-height);
   color: #0b1736;
   background:
     linear-gradient(180deg, #f6f9ff 0%, #ffffff 360px),
@@ -12,9 +16,11 @@
 }
 
 .rg-top-tabs {
-  position: sticky;
-  top: 70px;
-  z-index: 9990;
+  position: fixed;
+  top: var(--rg-navbar-height);
+  left: 0;
+  right: 0;
+  z-index: 99998;
   width: 100%;
   max-width: none;
   margin: 0;
@@ -28,7 +34,7 @@
 .rg-hero {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 18px 32px 34px;
+  padding: 8px 32px 34px;
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(390px, 1.05fr);
   gap: 38px;
@@ -390,6 +396,18 @@
   }
 }
 
+@media (max-width: 767px), (max-width: 900px) and (orientation: landscape) {
+  .rg-page {
+    --rg-navbar-height: 64px;
+  }
+}
+
+@media (max-width: 900px) and (orientation: landscape) {
+  .rg-page {
+    --rg-navbar-height: 56px;
+  }
+}
+
 @media (max-width: 900px) {
   .rg-hero {
     grid-template-columns: 1fr;
@@ -411,10 +429,13 @@
 
 @media (max-width: 620px) {
   .rg-hero,
-  .rg-shell,
-  .rg-top-tabs {
+  .rg-shell {
     padding-left: 18px;
     padding-right: 18px;
+  }
+
+  .rg-page {
+    padding-top: 0;
   }
 
   .rg-hero {
@@ -423,7 +444,7 @@
 
   .rg-top-tabs {
     position: static;
-    padding-top: 14px;
+    padding: 14px 18px 0;
     background: transparent;
     backdrop-filter: none;
     box-shadow: none;
