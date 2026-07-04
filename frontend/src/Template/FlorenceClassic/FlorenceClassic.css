@@ -756,12 +756,16 @@ box-sizing: border-box;
 .florence-page .summary-input {
   font-family: "Arial", Helvetica, sans-serif !important;
   font-size: var(--summary-size) !important;
-  line-height: var(--body-line);
+  line-height: var(--body-line) !important;
+  word-spacing: 4px !important;
+  letter-spacing: 0.2px !important;
 }
 .pdf-export .summary-input.pdf-summary-text {
   font-family: "Arial", Helvetica, sans-serif !important;
   font-size: var(--summary-size) !important;
-  line-height: var(--body-line);
+  line-height: var(--body-line) !important;
+  word-spacing: 4px !important;
+  letter-spacing: 0.2px !important;
 }
 /* ===============================
    HEADER FONT OVERRIDE
