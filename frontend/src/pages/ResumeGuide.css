@@ -12,9 +12,15 @@
 }
 
 .rg-top-tabs {
+  position: sticky;
+  top: 70px;
+  z-index: 9000;
   max-width: 1180px;
   margin: 0 auto;
   padding: 16px 32px 0;
+  background:
+    linear-gradient(180deg, rgba(246, 249, 255, 0.98) 0%, rgba(246, 249, 255, 0.88) 72%, rgba(246, 249, 255, 0) 100%);
+  backdrop-filter: blur(14px);
 }
 
 .rg-hero {
@@ -122,7 +128,7 @@
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 7px;
-  box-shadow: 0 18px 42px rgba(30, 64, 175, 0.08);
+  box-shadow: 0 14px 30px rgba(30, 64, 175, 0.1);
 }
 
 .rg-tab {
@@ -409,6 +415,13 @@
 
   .rg-hero {
     padding-top: 26px;
+  }
+
+  .rg-top-tabs {
+    position: static;
+    padding-top: 14px;
+    background: transparent;
+    backdrop-filter: none;
   }
 
   .rg-hero h1 {
