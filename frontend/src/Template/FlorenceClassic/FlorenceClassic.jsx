@@ -572,9 +572,9 @@ element.style.transformOrigin = "top left";
 element.style.zoom = "1";
 
 element.style.width = "794px";
-element.style.height = "1122px";
-element.style.minHeight = "1122px";
-element.style.maxHeight = "1122px";
+element.style.height = "1123px";
+element.style.minHeight = "1123px";
+element.style.maxHeight = "1123px";
 
 element.style.margin = "0";
 element.style.overflow = "hidden";
