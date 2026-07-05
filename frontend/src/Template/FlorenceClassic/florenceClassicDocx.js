@@ -257,7 +257,7 @@ const createProfileImageCell = (imageData) => {
           }),
           {
             alignment: AlignmentType.CENTER,
-            before: 110,
+            before: 120,
           }
         ),
       ]
