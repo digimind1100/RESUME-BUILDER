@@ -67,7 +67,6 @@ export default function FlorenceClassic() {
             "Time Management",
             "Critical Thinking",
             "Microsoft Office",
-            "Customer Service",
         ],
         experience: [{
             title: "EMPLOYMENT TITLE",
