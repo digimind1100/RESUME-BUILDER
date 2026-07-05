@@ -673,6 +673,51 @@ if (isMobile) {
       wrapper.appendChild(element);
       document.body.appendChild(wrapper);
 
+      const clonedBody = element.querySelector(".florence-body");
+      const clonedLeftColumn = element.querySelector(".florence-left");
+
+      if (clonedBody) {
+        clonedBody.style.alignItems = "flex-start";
+      }
+
+      if (clonedLeftColumn) {
+        clonedLeftColumn.style.alignSelf = "flex-start";
+      }
+
+      const originalContactInputs = originalElement.querySelectorAll(".contact-wrap-input");
+      const clonedContactInputs = element.querySelectorAll(".contact-wrap-input");
+
+      clonedContactInputs.forEach((textarea, index) => {
+        const originalTextarea = originalContactInputs[index];
+        const sourceTextarea = originalTextarea || textarea;
+        const computedStyle = window.getComputedStyle(sourceTextarea);
+        const div = document.createElement("div");
+
+        div.className = "contact-input contact-wrap-input";
+        div.textContent = sourceTextarea.value || sourceTextarea.textContent;
+
+        div.style.font = computedStyle.font;
+        div.style.color = computedStyle.color;
+        div.style.lineHeight = computedStyle.lineHeight;
+        div.style.letterSpacing = computedStyle.letterSpacing;
+        div.style.wordSpacing = computedStyle.wordSpacing;
+        div.style.padding = computedStyle.padding;
+        div.style.margin = computedStyle.margin;
+        div.style.border = computedStyle.border;
+        div.style.background = computedStyle.background;
+        div.style.boxSizing = computedStyle.boxSizing;
+        div.style.flex = "1 1 0";
+        div.style.width = "auto";
+        div.style.minWidth = "0";
+        div.style.maxWidth = "100%";
+        div.style.whiteSpace = "pre-wrap";
+        div.style.overflow = "visible";
+        div.style.overflowWrap = "anywhere";
+        div.style.wordBreak = "break-word";
+
+        textarea.replaceWith(div);
+      });
+
       const originalBulletInputs = originalElement.querySelectorAll(".bullet-input");
       const clonedBulletInputs = element.querySelectorAll(".bullet-input");
 
