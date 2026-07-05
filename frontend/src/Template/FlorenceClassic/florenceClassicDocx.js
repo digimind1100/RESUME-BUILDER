@@ -53,6 +53,7 @@ const textRun = (text, options = {}) =>
     color: options.color || COLORS.body,
     bold: Boolean(options.bold),
     characterSpacing: options.characterSpacing,
+    position: options.position,
   });
 
 const paragraph = (children = [], options = {}) =>
@@ -340,6 +341,7 @@ const createLeftColumn = (resumeData) => {
                       size: isLocation ? 34 : icon === "in" ? 18 : 20,
                       bold: isLocation || icon === "in",
                       color: COLORS.muted,
+                      position: isLocation ? 4 : undefined,
                     }),
                     { after: 55, line: 276 }
                   ),
