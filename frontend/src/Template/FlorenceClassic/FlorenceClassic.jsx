@@ -27,7 +27,8 @@ const cleanAiSummary = (summary) => {
         .trim();
 };
 
-const ETSY_PDF_RENDER_SCALE = 4;
+const ETSY_PDF_RENDER_SCALE = 3;
+const ETSY_PDF_JPEG_QUALITY = 0.96;
 const A4_WIDTH_MM = 210;
 const A4_HEIGHT_MM = 297;
 
@@ -814,17 +815,17 @@ if (isMobile) {
         logging: false,
       });
 
-      const imgData = canvas.toDataURL("image/png");
+      const imgData = canvas.toDataURL("image/jpeg", ETSY_PDF_JPEG_QUALITY);
 
       const pdf = new jsPDF({
         orientation: "p",
         unit: "mm",
         format: "a4",
-        compress: false,
+        compress: true,
         precision: 16,
       });
 
-      pdf.addImage(imgData, "PNG", 0, 0, A4_WIDTH_MM, A4_HEIGHT_MM);
+      pdf.addImage(imgData, "JPEG", 0, 0, A4_WIDTH_MM, A4_HEIGHT_MM, undefined, "SLOW");
 
       await savePdfAndUploadCopy({
         pdf,
