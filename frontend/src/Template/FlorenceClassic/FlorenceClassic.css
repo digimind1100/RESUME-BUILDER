@@ -498,6 +498,37 @@ box-sizing: border-box;
   margin-top: 0;
   border:none;
 }
+
+.intro-row {
+  position: relative;
+}
+
+.intro-remove-btn {
+  position: absolute;
+  top: 1px;
+  right: -18px;
+  width: 16px;
+  height: 16px;
+  border: none;
+  background: transparent;
+  color: #666;
+  cursor: pointer;
+  font: 12px/1 Arial, Helvetica, sans-serif;
+  opacity: 0;
+  padding: 0;
+}
+
+.intro-row:hover .intro-remove-btn,
+.intro-row:focus-within .intro-remove-btn {
+  opacity: 1;
+}
+
+.intro-remove-btn:hover,
+.intro-remove-btn:focus {
+  color: #111;
+  outline: none;
+}
+
 .exp-input{
   margin-bottom:18px;
 }
@@ -565,6 +596,10 @@ box-sizing: border-box;
 }
 
 .pdf-export .bullet-remove-btn {
+  display: none !important;
+}
+
+.pdf-export .intro-remove-btn {
   display: none !important;
 }
 
