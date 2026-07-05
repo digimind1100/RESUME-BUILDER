@@ -71,8 +71,7 @@ export default function FlorenceClassic() {
             company: "Company Name",
             location: "location",
             duration: "2020 - Present",
-            intro:
-                "Brief description of your role and responsibilities under job title.",
+           
             bullets: [
                 "Assisted with daily office operations including data entry",
                 "Communicated with customers professionally to answer inquiries",
@@ -87,8 +86,7 @@ export default function FlorenceClassic() {
             company: "Company Name",
             location: "location",
             duration: "2018 - 2020",
-            intro:
-                "Brief description of your role and responsibilities under job title.",
+          
             bullets: [
                 "Assisted with daily office operations including data entry",
                 "Communicated with customers professionally to answer inquiries",
@@ -103,8 +101,7 @@ export default function FlorenceClassic() {
             company: "Company Name",
             location: "location",
             duration: "2018 - 2020",
-            intro:
-                "Brief description of your role and responsibilities under job title.",
+            
             bullets: [
                 "Assisted with daily office operations including data entry",
                 "Communicated with customers professionally to answer inquiries",
