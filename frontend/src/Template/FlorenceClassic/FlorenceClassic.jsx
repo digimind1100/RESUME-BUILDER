@@ -784,6 +784,22 @@ if (isMobile) {
         textarea.replaceWith(div);
       });
 
+      if (clonedLeftColumn) {
+        const lastExperienceBullet =
+          element.querySelector(".job-block:last-of-type .experience-bullet li:last-child .bullet-input") ||
+          element.querySelector(".experience-bullet li:last-child .bullet-input");
+
+        if (lastExperienceBullet) {
+          const leftRect = clonedLeftColumn.getBoundingClientRect();
+          const bulletRect = lastExperienceBullet.getBoundingClientRect();
+          const alignedHeight = bulletRect.bottom - leftRect.top;
+
+          if (alignedHeight > 0) {
+            clonedLeftColumn.style.height = `${alignedHeight}px`;
+          }
+        }
+      }
+
       await new Promise((r) => setTimeout(r, 200));
 
       const canvas = await html2canvas(element, {
