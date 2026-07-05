@@ -912,8 +912,14 @@ if (isMobile) {
                                 type="button"
                                 className="summary-ai-btn no-pdf"
                                 onClick={generateSummarySuggestions}
+                                aria-label="Generate AI summary suggestions"
                             >
-                                AI Suggest
+                                <span className="summary-ai-logo">AI</span>
+                                <span className="summary-ai-sparkles" aria-hidden="true">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </span>
                             </button>
                         </div>
                         {showSummaryAi && (
