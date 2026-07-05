@@ -419,7 +419,7 @@ padding-bottom: 28px;
 }
 .contact-row {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 4px;
  
  
@@ -768,9 +768,12 @@ box-sizing: border-box;
 }
 
 .contact-wrap-input {
-  min-height: 20px;
+  min-height: 22px;
   height: auto;
-  line-height: 1.5;
+  border: none;
+  line-height: 1.55;
+  padding-top: 1px;
+  padding-bottom: 3px;
   resize: none;
   overflow: hidden;
   field-sizing: content;
