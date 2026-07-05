@@ -643,6 +643,20 @@ if (isMobile) {
       wrapper.appendChild(element);
       document.body.appendChild(wrapper);
 
+      const originalBulletInputs = originalElement.querySelectorAll(".bullet-input");
+      const clonedBulletInputs = element.querySelectorAll(".bullet-input");
+
+      clonedBulletInputs.forEach((textarea, index) => {
+        const originalTextarea = originalBulletInputs[index];
+
+        if (originalTextarea) {
+          textarea.value = originalTextarea.value;
+        }
+
+        textarea.style.height = "auto";
+        textarea.style.height = `${textarea.scrollHeight}px`;
+      });
+
       await new Promise((r) => setTimeout(r, 200));
 
       const canvas = await html2canvas(element, {
