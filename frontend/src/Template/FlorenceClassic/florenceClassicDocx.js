@@ -341,7 +341,7 @@ const createLeftColumn = (resumeData) => {
                       size: isLocation ? 32 : icon === "in" ? 18 : 20,
                       bold: isLocation || icon === "in",
                       color: COLORS.muted,
-                      position: isLocation ? 18 : undefined,
+                      position: isLocation ? 28 : undefined,
                     }),
                     { after: 55, line: 276 }
                   ),
