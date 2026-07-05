@@ -728,28 +728,7 @@ box-sizing: border-box;
 
 .pdf-export .bullet-input {
   border: none !important;
-  display: block !important;
-  flex: 1 !important;
   width: 100% !important;
-  min-height: auto !important;
-  white-space: pre-wrap !important;
-  overflow: visible !important;
-  overflow-wrap: anywhere !important;
-  word-break: break-word !important;
-}
-
-.pdf-export .pdf-contact-text {
-  display: block !important;
-  min-height: auto !important;
-  line-height: 1.45 !important;
-  white-space: pre-wrap !important;
-  overflow: visible !important;
-  overflow-wrap: anywhere !important;
-  word-break: break-word !important;
-}
-
-.pdf-export .contact-row {
-  align-items: flex-start !important;
 }
 
 .pdf-export .bullet-remove-btn {

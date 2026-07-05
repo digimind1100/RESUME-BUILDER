@@ -540,7 +540,6 @@ if (!originalElement) {
 }
 
 const element = originalElement.cloneNode(true);
-element.classList.add("pdf-export");
 element.querySelectorAll(".no-pdf").forEach((node) => node.remove());
 element.style.position = "relative";
 element.style.left = "0";
@@ -603,22 +602,6 @@ if (!element) {
 
         summaryInput.replaceWith(div);
       }
-
-      element.querySelectorAll(".contact-wrap-input").forEach((contactInput) => {
-        const div = document.createElement("div");
-        div.className = "contact-input contact-wrap-input pdf-contact-text";
-        div.textContent = contactInput.value || contactInput.textContent;
-
-        contactInput.replaceWith(div);
-      });
-
-      element.querySelectorAll(".bullet-input").forEach((bulletInput) => {
-        const div = document.createElement("div");
-        div.className = "bullet-input pdf-bullet-text";
-        div.textContent = bulletInput.value || bulletInput.textContent;
-
-        bulletInput.replaceWith(div);
-      });
 
       // ===============================
       // HIDDEN WRAPPER
