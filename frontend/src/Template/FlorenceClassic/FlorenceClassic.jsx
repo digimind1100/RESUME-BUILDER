@@ -677,6 +677,38 @@ if (isMobile) {
         textarea.replaceWith(div);
       });
 
+      const originalEducationInputs = originalElement.querySelectorAll(".education-input");
+      const clonedEducationInputs = element.querySelectorAll(".education-input");
+
+      clonedEducationInputs.forEach((textarea, index) => {
+        const originalTextarea = originalEducationInputs[index];
+        const sourceTextarea = originalTextarea || textarea;
+        const computedStyle = window.getComputedStyle(sourceTextarea);
+        const div = document.createElement("div");
+
+        div.className = "education-input";
+        div.textContent = sourceTextarea.value || sourceTextarea.textContent;
+
+        div.style.font = computedStyle.font;
+        div.style.color = computedStyle.color;
+        div.style.lineHeight = computedStyle.lineHeight;
+        div.style.letterSpacing = computedStyle.letterSpacing;
+        div.style.wordSpacing = computedStyle.wordSpacing;
+        div.style.padding = computedStyle.padding;
+        div.style.margin = computedStyle.margin;
+        div.style.border = computedStyle.border;
+        div.style.background = computedStyle.background;
+        div.style.boxSizing = computedStyle.boxSizing;
+        div.style.width = computedStyle.width;
+        div.style.minHeight = computedStyle.minHeight;
+        div.style.whiteSpace = "pre-wrap";
+        div.style.overflow = "visible";
+        div.style.overflowWrap = "anywhere";
+        div.style.wordBreak = "break-word";
+
+        textarea.replaceWith(div);
+      });
+
       await new Promise((r) => setTimeout(r, 200));
 
       const canvas = await html2canvas(element, {
