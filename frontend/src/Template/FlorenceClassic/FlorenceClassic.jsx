@@ -914,7 +914,6 @@ if (isMobile) {
                                 onClick={generateSummarySuggestions}
                                 aria-label="Generate AI summary suggestions"
                             >
-                                <span className="summary-ai-logo">AI</span>
                                 <span className="summary-ai-sparkles" aria-hidden="true">
                                     <span></span>
                                     <span></span>
