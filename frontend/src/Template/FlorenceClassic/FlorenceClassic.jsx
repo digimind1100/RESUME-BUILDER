@@ -27,6 +27,10 @@ const cleanAiSummary = (summary) => {
         .trim();
 };
 
+const ETSY_PDF_RENDER_SCALE = 4;
+const A4_WIDTH_MM = 210;
+const A4_HEIGHT_MM = 297;
+
 export default function FlorenceClassic() {
 
     const STORAGE_KEY = "FlorenceClassic";
@@ -803,16 +807,24 @@ if (isMobile) {
       await new Promise((r) => setTimeout(r, 200));
 
       const canvas = await html2canvas(element, {
-        scale: window.devicePixelRatio * 2,
+        scale: ETSY_PDF_RENDER_SCALE,
         useCORS: true,
         backgroundColor: "#ffffff",
+        imageTimeout: 15000,
+        logging: false,
       });
 
-      const imgData = canvas.toDataURL("image/jpeg", 1.0);
+      const imgData = canvas.toDataURL("image/png");
 
-      const pdf = new jsPDF("p", "mm", "a4");
+      const pdf = new jsPDF({
+        orientation: "p",
+        unit: "mm",
+        format: "a4",
+        compress: false,
+        precision: 16,
+      });
 
-      pdf.addImage(imgData, "JPEG", 0, 0, 210, 297);
+      pdf.addImage(imgData, "PNG", 0, 0, A4_WIDTH_MM, A4_HEIGHT_MM);
 
       await savePdfAndUploadCopy({
         pdf,
