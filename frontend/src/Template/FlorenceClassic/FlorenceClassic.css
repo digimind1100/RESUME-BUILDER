@@ -500,7 +500,7 @@ box-sizing: border-box;
   letter-spacing: 4px;
 }
 .skills-list {
-  line-height: 1.55;
+  line-height: 1.25;
 }
 
 .skills-list li {
@@ -857,7 +857,7 @@ box-sizing: border-box;
 .skill-input {
   width: 100%;
 
-  border: 2px solid transparent;
+  border: 1px solid transparent;
   outline: none;
 
   background: transparent;
@@ -869,7 +869,7 @@ box-sizing: border-box;
 
   font: inherit;
   color: inherit;
-  line-height: 1.55;
+  line-height: 1.25;
 
   transition:
     border-color 0.15s ease,
