@@ -60,6 +60,14 @@ export default function FlorenceClassic() {
             "Project Management",
             "Team Leadership",
             "Problem Solving",
+            "Time Management",
+            "Critical Thinking",
+            "Microsoft Office",
+            "Customer Service",
+            "Data Analysis",
+            "Strategic Planning",
+            "Attention to Detail",
+            "Adaptability",
         ],
         experience: [{
             title: "EMPLOYMENT TITLE",
@@ -113,10 +121,21 @@ export default function FlorenceClassic() {
         const education = Array.isArray(mergedData.education)
             ? mergedData.education.slice(0, 1)
             : defaultData.education;
+        const legacyDefaultSkills = [
+            "Communication",
+            "Project Management",
+            "Team Leadership",
+            "Problem Solving",
+        ];
+        const hasLegacyDefaultSkills =
+            Array.isArray(mergedData.skills) &&
+            mergedData.skills.length === legacyDefaultSkills.length &&
+            legacyDefaultSkills.every((skill, index) => mergedData.skills[index] === skill);
 
         return {
             ...mergedData,
             education: education.length > 0 ? education : defaultData.education,
+            skills: hasLegacyDefaultSkills ? defaultData.skills : mergedData.skills,
         };
     };
 
@@ -345,6 +364,13 @@ const handleImageUpload = (event) => {
                 experience: updatedExperience,
             };
         });
+    };
+
+    const handleRemoveSkill = (skillIndex) => {
+        setResumeData((prev) => ({
+            ...prev,
+            skills: prev.skills.filter((_, index) => index !== skillIndex),
+        }));
     };
 
     const loadResume = async () => {
@@ -1061,11 +1087,18 @@ if (isMobile) {
                                         <input
                                             className="skill-input"
                                             value={skill}
-                                            onInput={(e) => handleChange("skills", e.target.value)}
                                             onChange={(e) =>
                                                 handleArrayChange("skills", i, e.target.value)
                                             }
                                         />
+                                        <button
+                                            type="button"
+                                            className="skill-remove-btn no-pdf"
+                                            aria-label="Remove skill"
+                                            onClick={() => handleRemoveSkill(i)}
+                                        >
+                                            x
+                                        </button>
                                     </li>
                                 ))}
                             </ul>

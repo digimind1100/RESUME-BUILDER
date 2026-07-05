@@ -507,6 +507,11 @@ box-sizing: border-box;
   margin-bottom: 0;
 }
 
+.skills-bullet {
+  position: relative;
+  padding-right: 14px;
+}
+
 .skills-bullet li{
   padding-left: 6px;
   margin-left: 20px;
@@ -882,6 +887,36 @@ box-sizing: border-box;
 .skill-input:focus {
   border-color: #141414;
   background: #fff;
+}
+
+.skill-remove-btn {
+  position: absolute;
+  top: 2px;
+  right: -8px;
+  width: 14px;
+  height: 14px;
+  border: none;
+  background: transparent;
+  color: #666;
+  cursor: pointer;
+  font: 11px/1 Arial, Helvetica, sans-serif;
+  opacity: 0;
+  padding: 0;
+}
+
+.skills-bullet:hover .skill-remove-btn,
+.skills-bullet:focus-within .skill-remove-btn {
+  opacity: 1;
+}
+
+.skill-remove-btn:hover,
+.skill-remove-btn:focus {
+  color: #111;
+  outline: none;
+}
+
+.pdf-export .skill-remove-btn {
+  display: none !important;
 }
 
 
