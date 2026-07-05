@@ -111,6 +111,26 @@ const layoutTable = (rows, borders = noBorders) =>
     layout: "fixed",
   });
 
+const shortDivider = (width = 6) =>
+  new Table({
+    rows: [
+      new TableRow({
+        children: [
+          tableCell([paragraph(textRun("", { size: 2 }))], {
+            width: 100,
+            borders: {
+              ...noBorders,
+              bottom: thinBorder(COLORS.lightLine, 4),
+            },
+          }),
+        ],
+      }),
+    ],
+    width: { size: width, type: WidthType.PERCENTAGE },
+    borders: noBorders,
+    layout: "fixed",
+  });
+
 const bulletParagraph = (text) =>
   paragraph(textRun(text), {
     bullet: { reference: "resume-bullets", level: 0 },
@@ -258,9 +278,10 @@ const createSummaryBand = (resumeData, imageData) =>
             [
               sectionHeading("SUMMARY", {
                 before: 235,
-                after: 100,
-                underline: true,
+                after: 0,
               }),
+              shortDivider(7),
+              paragraph([], { after: 85 }),
               paragraph(textRun(resumeData.summary), {
                 after: 185,
                 line: 334,
@@ -306,7 +327,7 @@ const createLeftColumn = (resumeData) => {
                 [
                   paragraph(
                     textRun(icon, {
-                      size: isLocation ? 26 : icon === "in" ? 18 : 20,
+                      size: isLocation ? 34 : icon === "in" ? 18 : 20,
                       bold: isLocation || icon === "in",
                       color: COLORS.muted,
                     }),
