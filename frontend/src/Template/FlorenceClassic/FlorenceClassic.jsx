@@ -6,6 +6,27 @@ import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
 import { savePdfAndUploadCopy } from "../../services/resumePdfCopyService";
 
+const getApiBaseUrl = () => {
+    const rawUrl =
+        import.meta.env.VITE_API_URL ||
+        import.meta.env.VITE_API_BASE_URL ||
+        "http://localhost:3001";
+
+    return rawUrl.replace(/\/+$/, "").replace(/\/api$/, "");
+};
+
+const cleanAiSummary = (summary) => {
+    const text =
+        typeof summary === "string"
+            ? summary
+            : summary?.text || summary?.summary || summary?.title || "";
+
+    return text
+        .replace(/\*\*/g, "")
+        .replace(/^[-\s]+/, "")
+        .trim();
+};
+
 export default function FlorenceClassic() {
 
     const STORAGE_KEY = "FlorenceClassic";
@@ -111,6 +132,11 @@ const [profileImage, setProfileImage] = useState(
   "/images/cleanprofileimage.png"
 );
 
+    const [showSummaryAi, setShowSummaryAi] = useState(false);
+    const [summaryAiLoading, setSummaryAiLoading] = useState(false);
+    const [summaryAiError, setSummaryAiError] = useState("");
+    const [summarySuggestions, setSummarySuggestions] = useState([]);
+
 const handleImageUpload = (event) => {
   const file = event.target.files?.[0];
 
@@ -180,6 +206,69 @@ const handleImageUpload = (event) => {
             ...prev,
             [field]: value
         }));
+    };
+
+    const generateSummarySuggestions = async () => {
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+            window.dispatchEvent(new Event("openSignupModal"));
+            return;
+        }
+
+        const hasPremiumAccess = await checkPaymentStatus();
+
+        if (!hasPremiumAccess) {
+            setShowSummaryAi(true);
+            setSummaryAiError("AI summary suggestions are a premium feature. Please upgrade to use this option.");
+            setSummarySuggestions([]);
+            return;
+        }
+
+        try {
+            setShowSummaryAi(true);
+            setSummaryAiLoading(true);
+            setSummaryAiError("");
+
+            const response = await fetch(`${getApiBaseUrl()}/api/suggest`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`,
+                },
+                body: JSON.stringify({
+                    type: "summary",
+                    jobTitle: resumeData.jobTitle,
+                    currentSummary: resumeData.summary,
+                    experience: resumeData.experience,
+                    skills: resumeData.skills,
+                }),
+            });
+
+            if (!response.ok) {
+                throw new Error(`Request failed with status ${response.status}`);
+            }
+
+            const data = await response.json();
+            const rawItems = Array.isArray(data.items)
+                ? data.items
+                : [data.summary, data.text].filter(Boolean);
+            const cleanedItems = rawItems.map(cleanAiSummary).filter(Boolean);
+
+            if (cleanedItems.length === 0) {
+                setSummaryAiError("No AI summary suggestions found. Try adding a clearer job title or experience details.");
+                setSummarySuggestions([]);
+                return;
+            }
+
+            setSummarySuggestions(cleanedItems.slice(0, 3));
+        } catch (error) {
+            console.error("AI summary error:", error);
+            setSummaryAiError("Could not generate summary suggestions right now.");
+            setSummarySuggestions([]);
+        } finally {
+            setSummaryAiLoading(false);
+        }
     };
 
 
@@ -256,32 +345,6 @@ const handleImageUpload = (event) => {
 
     const handleRemoveExperienceIntro = (expIndex) => {
         handleExperienceChange(expIndex, "intro", "");
-    };
-
-    const handleAddExperienceIntro = (expIndex) => {
-        handleExperienceChange(
-            expIndex,
-            "intro",
-            "Brief description of your role and responsibilities under job title."
-        );
-    };
-
-    const handleAddBullet = (expIndex) => {
-        setResumeData((prev) => {
-            const updatedExperience = prev.experience.map((job, index) => {
-                if (index !== expIndex) return job;
-
-                return {
-                    ...job,
-                    bullets: [...job.bullets, "New experience detail"],
-                };
-            });
-
-            return {
-                ...prev,
-                experience: updatedExperience,
-            };
-        });
     };
 
     const loadResume = async () => {
@@ -477,6 +540,7 @@ if (!originalElement) {
 }
 
 const element = originalElement.cloneNode(true);
+element.querySelectorAll(".no-pdf").forEach((node) => node.remove());
 element.style.position = "relative";
 element.style.left = "0";
 element.style.top = "0";
@@ -679,7 +743,70 @@ if (isMobile) {
                         />
                     </div>
                     <section className="header-summary">
-                        <h4>SUMMARY</h4>
+                        <div className="summary-heading-row">
+                            <h4>SUMMARY</h4>
+                            <button
+                                type="button"
+                                className="summary-ai-btn no-pdf"
+                                onClick={generateSummarySuggestions}
+                            >
+                                AI Suggest
+                            </button>
+                        </div>
+                        {showSummaryAi && (
+                            <div className="summary-ai-panel no-pdf">
+                                <div className="summary-ai-panel-head">
+                                    <div>
+                                        <strong>Premium AI Summary</strong>
+                                        <span>Choose a polished profile opening.</span>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        className="summary-ai-close"
+                                        onClick={() => setShowSummaryAi(false)}
+                                        aria-label="Close AI summary suggestions"
+                                    >
+                                        x
+                                    </button>
+                                </div>
+
+                                {summaryAiLoading && (
+                                    <p className="summary-ai-status">Writing suggestions...</p>
+                                )}
+
+                                {!summaryAiLoading && summaryAiError && (
+                                    <p className="summary-ai-error">{summaryAiError}</p>
+                                )}
+
+                                {!summaryAiLoading && !summaryAiError && summarySuggestions.length > 0 && (
+                                    <div className="summary-ai-list">
+                                        {summarySuggestions.map((suggestion, index) => (
+                                            <button
+                                                type="button"
+                                                className="summary-ai-card"
+                                                key={`${suggestion}-${index}`}
+                                                onClick={() => {
+                                                    handleChange("summary", suggestion);
+                                                    setShowSummaryAi(false);
+                                                }}
+                                            >
+                                                <span>{suggestion}</span>
+                                                <em>Use</em>
+                                            </button>
+                                        ))}
+                                    </div>
+                                )}
+
+                                <button
+                                    type="button"
+                                    className="summary-ai-regenerate"
+                                    onClick={generateSummarySuggestions}
+                                    disabled={summaryAiLoading}
+                                >
+                                    Regenerate
+                                </button>
+                            </div>
+                        )}
                         <textarea
                             className="summary-input"
                             value={resumeData.summary}
@@ -897,7 +1024,7 @@ if (isMobile) {
                                             }}
                                         />
                                     </div>
-                                    {job.intro !== "" ? (
+                                    {job.intro !== "" && (
                                         <div className="intro-row">
                                             <input
                                                 className="jon-intro"
@@ -908,21 +1035,13 @@ if (isMobile) {
                                             />
                                             <button
                                                 type="button"
-                                                className="intro-remove-btn"
+                                                className="intro-remove-btn no-pdf"
                                                 aria-label="Remove experience intro"
                                                 onClick={() => handleRemoveExperienceIntro(i)}
                                             >
                                                 x
                                             </button>
                                         </div>
-                                    ) : (
-                                        <button
-                                            type="button"
-                                            className="intro-add-btn"
-                                            onClick={() => handleAddExperienceIntro(i)}
-                                        >
-                                            + Add intro
-                                        </button>
                                     )}
                                     <ul className="experience-bullet">
                                         {job.bullets.map((bullet, bi) => (
@@ -946,7 +1065,7 @@ if (isMobile) {
                                                 />
                                                 <button
                                                     type="button"
-                                                    className="bullet-remove-btn"
+                                                    className="bullet-remove-btn no-pdf"
                                                     aria-label="Remove bullet"
                                                     onClick={() => handleRemoveBullet(i, bi)}
                                                 >
@@ -955,13 +1074,6 @@ if (isMobile) {
                                             </li>
                                         ))}
                                     </ul>
-                                    <button
-                                        type="button"
-                                        className="bullet-add-btn"
-                                        onClick={() => handleAddBullet(i)}
-                                    >
-                                        + Add bullet
-                                    </button>
                                 </div>
                             ))}
 
