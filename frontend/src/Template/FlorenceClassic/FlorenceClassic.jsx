@@ -340,10 +340,6 @@ const handleImageUpload = (event) => {
         });
     };
 
-    const handleRemoveExperienceIntro = (expIndex) => {
-        handleExperienceChange(expIndex, "intro", "");
-    };
-
     const loadResume = async () => {
         try {
             const token = localStorage.getItem("token");
@@ -1021,25 +1017,7 @@ if (isMobile) {
                                             }}
                                         />
                                     </div>
-                                    {job.intro !== "" && (
-                                        <div className="intro-row">
-                                            <input
-                                                className="jon-intro"
-                                                value={job.intro}
-                                                onChange={(e) =>
-                                                    handleExperienceChange(i, "intro", e.target.value)
-                                                }
-                                            />
-                                            <button
-                                                type="button"
-                                                className="intro-remove-btn no-pdf"
-                                                aria-label="Remove experience intro"
-                                                onClick={() => handleRemoveExperienceIntro(i)}
-                                            >
-                                                x
-                                            </button>
-                                        </div>
-                                    )}
+                                  
                                     <ul className="experience-bullet">
                                         {job.bullets.map((bullet, bi) => (
                                             <li key={bi}>
