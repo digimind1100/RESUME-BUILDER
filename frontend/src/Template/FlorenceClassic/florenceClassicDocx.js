@@ -246,8 +246,8 @@ const createProfileImageCell = (imageData) => {
             type: imageData.type,
             data: imageData.data,
             transformation: {
-              width: 148,
-              height: 148,
+              width: 150,
+              height: 150,
             },
             altText: {
               title: "Profile photo",
@@ -257,7 +257,7 @@ const createProfileImageCell = (imageData) => {
           }),
           {
             alignment: AlignmentType.CENTER,
-            before: 95,
+            before: 100,
           }
         ),
       ]
