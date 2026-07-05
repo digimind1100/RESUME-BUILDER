@@ -66,7 +66,6 @@ export default function FlorenceClassic() {
             "Tailwind CSS",
             "Time Management",
             "Critical Thinking",
-            "Microsoft Office",
         ],
         experience: [{
             title: "EMPLOYMENT TITLE",
