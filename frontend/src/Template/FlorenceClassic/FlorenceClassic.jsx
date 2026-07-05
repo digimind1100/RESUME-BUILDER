@@ -938,10 +938,14 @@ if (isMobile) {
                             {resumeData.education.map((edu, i) => (
                                 <div key={i} className="edu-block">
 
-                                    <input
+                                    <textarea
                                         className="education-input"
+                                        rows={1}
+                                        ref={setTextareaRef}
                                         value={edu.degree}
+                                        onInput={(e) => resizeTextarea(e.target)}
                                         onChange={(e) => {
+                                            resizeTextarea(e.target);
                                             const updated = [...resumeData.education];
                                             updated[i].degree = e.target.value;
 
@@ -952,10 +956,14 @@ if (isMobile) {
                                         }}
                                     />
 
-                                    <input
+                                    <textarea
                                         className="education-input"
+                                        rows={1}
+                                        ref={setTextareaRef}
                                         value={edu.subject}
+                                        onInput={(e) => resizeTextarea(e.target)}
                                         onChange={(e) => {
+                                            resizeTextarea(e.target);
                                             const updated = [...resumeData.education];
                                             updated[i].subject = e.target.value;
 
@@ -966,10 +974,14 @@ if (isMobile) {
                                         }}
                                     />
 
-                                    <input
+                                    <textarea
                                         className="education-input"
+                                        rows={1}
+                                        ref={setTextareaRef}
                                         value={edu.university}
+                                        onInput={(e) => resizeTextarea(e.target)}
                                         onChange={(e) => {
+                                            resizeTextarea(e.target);
                                             const updated = [...resumeData.education];
                                             updated[i].university = e.target.value;
 
@@ -982,10 +994,14 @@ if (isMobile) {
 
 
 
-                                    <input
+                                    <textarea
                                         className="education-input"
+                                        rows={1}
+                                        ref={setTextareaRef}
                                         value={edu.year}
+                                        onInput={(e) => resizeTextarea(e.target)}
                                         onChange={(e) => {
+                                            resizeTextarea(e.target);
                                             const updated = [...resumeData.education];
                                             updated[i].year = e.target.value;
 
