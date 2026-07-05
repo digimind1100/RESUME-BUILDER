@@ -86,39 +86,39 @@
   outline-offset: 2px;
 }
 
-.template-layout .toolbar button:first-child {
+.template-layout .toolbar .toolbar-save-btn {
   background: linear-gradient(135deg, #0f172a, #1e3a8a);
   color: #ffffff;
   border-color: rgba(37, 99, 235, 0.44);
 }
 
-.template-layout .toolbar button:first-child:hover {
+.template-layout .toolbar .toolbar-save-btn:hover {
   background: linear-gradient(135deg, #111827, #2563eb);
 }
 
-.template-layout .toolbar button:nth-child(2) {
+.template-layout .toolbar .toolbar-templates-btn {
   border-color: rgba(212, 175, 55, 0.42);
   color: #5f4711;
   background: linear-gradient(180deg, #fffdf4, #ffffff);
 }
 
-.template-layout .toolbar button:nth-child(3) {
+.template-layout .toolbar .toolbar-reset-btn {
   color: #7f1d1d;
   border-color: rgba(185, 28, 28, 0.2);
 }
 
-.template-layout .toolbar button:nth-child(3):hover {
+.template-layout .toolbar .toolbar-reset-btn:hover {
   background: #fff7f7;
   border-color: rgba(185, 28, 28, 0.36);
 }
 
-.template-layout .toolbar button:last-child {
+.template-layout .toolbar .toolbar-download-btn {
   background: linear-gradient(135deg, #0f766e, #16a34a);
   color: #ffffff;
   border-color: rgba(22, 163, 74, 0.42);
 }
 
-.template-layout .toolbar button:last-child:hover {
+.template-layout .toolbar .toolbar-download-btn:hover {
   background: linear-gradient(135deg, #0f766e, #15803d);
 }
 

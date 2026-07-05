@@ -20,6 +20,7 @@ const TemplateLayout = ({
   checkPaymentStatus,
    onReset,
     onDownloadPDF,
+    onDownloadWordDocx,
 }) => {
 
   const [pendingAction, setPendingAction] = useState(null);
@@ -40,11 +41,11 @@ const TemplateLayout = ({
     window.location.reload();
   };
 
-  const runDownloadPDF = async () => {
+  const runDownload = async (format = "pdf") => {
     const token = localStorage.getItem("token");
 
     if (!token) {
-      setPendingAction("download");
+      setPendingAction(format === "word" ? "downloadWord" : "download");
       window.dispatchEvent(new Event("openSignupModal"));
       return;
     }
@@ -67,7 +68,7 @@ const TemplateLayout = ({
         return;
       }
     } catch (err) {
-      console.error("PDF access check error:", err.response?.data || err.message);
+      console.error("Download access check error:", err.response?.data || err.message);
 
       if (err.response?.status === 402 || err.response?.data?.paymentRequired) {
         setShowPaymentModal(true);
@@ -78,12 +79,16 @@ const TemplateLayout = ({
       return;
     }
 
-    await onDownloadPDF();
+    if (format === "word") {
+      await onDownloadWordDocx();
+    } else {
+      await onDownloadPDF();
+    }
 
     try {
       await API.post(
         "/stats/download",
-        { type: "nonAi" },
+        { type: "nonAi", format },
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -91,7 +96,7 @@ const TemplateLayout = ({
         }
       );
     } catch (err) {
-      console.error("PDF download mark error:", err.response?.data || err.message);
+      console.error("Download mark error:", err.response?.data || err.message);
     }
   };
 
@@ -139,13 +144,13 @@ const TemplateLayout = ({
 
   }, []);
 
-  const handleDownload = async () => {
+  const handleDownload = async (format = "pdf") => {
     console.log("CLICKED DOWNLOAD");
 
     const token = localStorage.getItem("token");
 
     if (!token || !isAuthenticated) {
-      setPendingAction("download");
+      setPendingAction(format === "word" ? "downloadWord" : "download");
       window.dispatchEvent(new Event("openSignupModal"));
       return;
     }
@@ -154,22 +159,28 @@ const TemplateLayout = ({
     console.log("HAS REVIEW ACCESS:", hasReviewed);
 
     if (!hasReviewed) {
-      setPendingAction("download");
+      setPendingAction(format === "word" ? "downloadWord" : "download");
       window.dispatchEvent(
         new CustomEvent("openReviewPopup", {
-          detail: { pendingAction: "download" },
+          detail: { pendingAction: format === "word" ? "downloadWord" : "download" },
         })
       );
       return;
     }
 
-    await runDownloadPDF();
+    await runDownload(format);
   };
 
   const continuePendingAction = async () => {
     if (pendingAction === "download") {
       setPendingAction(null);
-      await runDownloadPDF();
+      await runDownload("pdf");
+      return;
+    }
+
+    if (pendingAction === "downloadWord") {
+      setPendingAction(null);
+      await runDownload("word");
       return;
     }
 
@@ -182,7 +193,7 @@ const TemplateLayout = ({
   const handleSignupSuccess = async () => {
     setShowSignupModal(false);
 
-    if (pendingAction === "download" || pendingAction === "profileImage") {
+    if (pendingAction === "download" || pendingAction === "downloadWord" || pendingAction === "profileImage") {
       setTimeout(async () => {
         const hasReviewed = hasReviewAccess(user);
 
@@ -249,24 +260,31 @@ const TemplateLayout = ({
       {/* Top Bar */}
       <div className="toolbar no-pdf">
 
-        <button onClick={handleSaveResume}>
+        <button className="toolbar-save-btn" onClick={handleSaveResume}>
           Save Resume in Database
         </button>
 
 
         <button
+          className="toolbar-templates-btn"
           onClick={() => navigate("/templates")}
         >
           Templates
         </button>
 
-        <button onClick={onReset}>
+        <button className="toolbar-reset-btn" onClick={onReset}>
           Reset
         </button>
 
-        <button onClick={handleDownload}>
+        <button className="toolbar-download-btn" onClick={() => handleDownload("pdf")}>
           Download PDF
         </button>
+
+        {onDownloadWordDocx && (
+          <button className="toolbar-download-btn" onClick={() => handleDownload("word")}>
+            Download Word Docx
+          </button>
+        )}
 
       </div>
 

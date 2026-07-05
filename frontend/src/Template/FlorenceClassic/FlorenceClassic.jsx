@@ -5,6 +5,7 @@ import html2pdf from "html2pdf.js";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
 import { savePdfAndUploadCopy } from "../../services/resumePdfCopyService";
+import { downloadFlorenceClassicDocx } from "./florenceClassicDocx";
 
 const getApiBaseUrl = () => {
     const rawUrl =
@@ -847,6 +848,15 @@ if (isMobile) {
     }
   };
 
+  const handleDownloadWordDocx = async () => {
+    try {
+      await downloadFlorenceClassicDocx(resumeData);
+    } catch (error) {
+      console.error("Word DOCX download error:", error);
+      alert("Could not generate Word document right now.");
+    }
+  };
+
 
     return (
         <TemplateLayout templateId="FlorenceClassic"
@@ -856,6 +866,7 @@ if (isMobile) {
             checkPaymentStatus={checkPaymentStatus}
             onReset={handleResetFlorence}
             onDownloadPDF={handleDownloadPDF}
+            onDownloadWordDocx={handleDownloadWordDocx}
         >
          <div className="resume-mobile-wrap">
             <div className= "resume-a4 florence-page" ref={resumeContainerRef} >
