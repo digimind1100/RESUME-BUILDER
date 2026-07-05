@@ -338,12 +338,16 @@ const createLeftColumn = (resumeData) => {
                 [
                   paragraph(
                     textRun(icon, {
-                      size: isLocation ? 32 : icon === "in" ? 18 : 20,
+                      font: isLocation ? "Segoe UI Symbol" : "Arial",
+                      size: isLocation ? 24 : icon === "in" ? 18 : 20,
                       bold: isLocation || icon === "in",
                       color: COLORS.muted,
-                      position: isLocation ? 28 : undefined,
+                      position: undefined,
                     }),
-                    { after: 55, line: 276 }
+                    {
+                      after: isLocation ? 10 : 55,
+                      line: isLocation ? 220 : 276,
+                    }
                   ),
                 ],
                 {
@@ -351,9 +355,17 @@ const createLeftColumn = (resumeData) => {
                   margins: { top: 0, bottom: 0, left: 0, right: 40 },
                 }
               ),
-              tableCell([paragraph(textRun(value), { after: 55, line: 276 })], {
-                width: 84,
-              }),
+              tableCell(
+                [
+                  paragraph(textRun(value), {
+                    after: isLocation ? 10 : 55,
+                    line: 276,
+                  }),
+                ],
+                {
+                  width: 84,
+                }
+              ),
             ],
           })
       )
