@@ -52,12 +52,7 @@ export default function FlorenceClassic() {
                 subject: "Enter Your Major",
                 year: "2019 - 2021"
             },
-            {
-                degree: "BACHELOR'S DEGREE",
-                university: "Name of The University",
-                subject: "Enter Your Major",
-                year: "2015 - 2019"
-            }
+          
         ],
 
         skills: [
