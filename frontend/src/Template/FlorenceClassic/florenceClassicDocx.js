@@ -246,8 +246,8 @@ const createProfileImageCell = (imageData) => {
             type: imageData.type,
             data: imageData.data,
             transformation: {
-              width: 124,
-              height: 124,
+              width: 148,
+              height: 148,
             },
             altText: {
               title: "Profile photo",
@@ -257,7 +257,7 @@ const createProfileImageCell = (imageData) => {
           }),
           {
             alignment: AlignmentType.CENTER,
-            before: 195,
+            before: 95,
           }
         ),
       ]
@@ -338,10 +338,10 @@ const createLeftColumn = (resumeData) => {
                 [
                   paragraph(
                     textRun(icon, {
-                      size: isLocation ? 34 : icon === "in" ? 18 : 20,
+                      size: isLocation ? 28 : icon === "in" ? 18 : 20,
                       bold: isLocation || icon === "in",
                       color: COLORS.muted,
-                      position: isLocation ? 4 : undefined,
+                      position: isLocation ? 14 : undefined,
                     }),
                     { after: 55, line: 276 }
                   ),
