@@ -416,6 +416,7 @@ box-sizing: border-box;
 }
 
 .experience-bullet li {
+  position: relative;
   display: flex;
   align-items: flex-start;
   gap: 8px;
@@ -424,7 +425,7 @@ box-sizing: border-box;
 }
 
 .experience-bullet li::before {
-  content: "•";
+  content: "\2022";
   flex: 0 0 auto;
   line-height: inherit;
 }
@@ -464,6 +465,32 @@ box-sizing: border-box;
 .bullet-input:focus {
   border-color: #141414;
   background: #fff;
+}
+
+.bullet-remove-btn {
+  position: absolute;
+  top: 1px;
+  right: -18px;
+  width: 16px;
+  height: 16px;
+  border: none;
+  background: transparent;
+  color: #666;
+  cursor: pointer;
+  font: 12px/1 Arial, Helvetica, sans-serif;
+  opacity: 0;
+  padding: 0;
+}
+
+.experience-bullet li:hover .bullet-remove-btn,
+.experience-bullet li:focus-within .bullet-remove-btn {
+  opacity: 1;
+}
+
+.bullet-remove-btn:hover,
+.bullet-remove-btn:focus {
+  color: #111;
+  outline: none;
 }
 
 .jon-intro{
@@ -535,6 +562,10 @@ box-sizing: border-box;
 .pdf-export .bullet-input {
   border: none !important;
   width: 100% !important;
+}
+
+.pdf-export .bullet-remove-btn {
+  display: none !important;
 }
 
 .pdf-export * {

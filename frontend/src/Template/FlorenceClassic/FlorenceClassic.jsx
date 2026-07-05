@@ -236,6 +236,24 @@ const handleImageUpload = (event) => {
         }));
     };
 
+    const handleRemoveBullet = (expIndex, bulletIndex) => {
+        setResumeData((prev) => {
+            const updatedExperience = prev.experience.map((job, index) => {
+                if (index !== expIndex) return job;
+
+                return {
+                    ...job,
+                    bullets: job.bullets.filter((_, itemIndex) => itemIndex !== bulletIndex),
+                };
+            });
+
+            return {
+                ...prev,
+                experience: updatedExperience,
+            };
+        });
+    };
+
     const loadResume = async () => {
         try {
             const token = localStorage.getItem("token");
@@ -876,6 +894,14 @@ if (isMobile) {
                                                         });
                                                     }}
                                                 />
+                                                <button
+                                                    type="button"
+                                                    className="bullet-remove-btn"
+                                                    aria-label="Remove bullet"
+                                                    onClick={() => handleRemoveBullet(i, bi)}
+                                                >
+                                                    x
+                                                </button>
                                             </li>
                                         ))}
                                     </ul>
