@@ -770,7 +770,7 @@ box-sizing: border-box;
 .contact-wrap-input {
   min-height: 20px;
   height: auto;
-  line-height: 1.35;
+  line-height: 1.5;
   resize: none;
   overflow: hidden;
   field-sizing: content;
