@@ -193,16 +193,16 @@ const handleImageUpload = (event) => {
         }));
     };
 
-    const resizeContactTextarea = (textarea) => {
+    const resizeTextarea = (textarea) => {
         if (!textarea) return;
 
         textarea.style.height = "auto";
         textarea.style.height = `${textarea.scrollHeight}px`;
     };
 
-    const setContactTextareaRef = (textarea) => {
+    const setTextareaRef = (textarea) => {
         if (textarea) {
-            requestAnimationFrame(() => resizeContactTextarea(textarea));
+            requestAnimationFrame(() => resizeTextarea(textarea));
         }
     };
 
@@ -674,11 +674,11 @@ if (isMobile) {
                                 <textarea
                                     className="contact-input contact-wrap-input"
                                     rows={1}
-                                    ref={setContactTextareaRef}
+                                    ref={setTextareaRef}
                                     value={resumeData.contact.email}
-                                    onInput={(e) => resizeContactTextarea(e.target)}
+                                    onInput={(e) => resizeTextarea(e.target)}
                                     onChange={(e) => {
-                                        resizeContactTextarea(e.target);
+                                        resizeTextarea(e.target);
                                         handleNestedChange(
                                             "contact",
                                             "email",
@@ -694,11 +694,11 @@ if (isMobile) {
                                 <textarea
                                     className="contact-input contact-wrap-input"
                                     rows={1}
-                                    ref={setContactTextareaRef}
+                                    ref={setTextareaRef}
                                     value={resumeData.contact.location}
-                                    onInput={(e) => resizeContactTextarea(e.target)}
+                                    onInput={(e) => resizeTextarea(e.target)}
                                     onChange={(e) => {
-                                        resizeContactTextarea(e.target);
+                                        resizeTextarea(e.target);
                                         handleNestedChange(
                                             "contact",
                                             "location",
@@ -714,11 +714,11 @@ if (isMobile) {
                                 <textarea
                                     className="contact-input contact-wrap-input"
                                     rows={1}
-                                    ref={setContactTextareaRef}
+                                    ref={setTextareaRef}
                                     value={resumeData.contact.linkedin}
-                                    onInput={(e) => resizeContactTextarea(e.target)}
+                                    onInput={(e) => resizeTextarea(e.target)}
                                     onChange={(e) => {
-                                        resizeContactTextarea(e.target);
+                                        resizeTextarea(e.target);
                                         handleNestedChange(
                                             "contact",
                                             "linkedin",
@@ -859,10 +859,14 @@ if (isMobile) {
                                     <ul className="experience-bullet">
                                         {job.bullets.map((bullet, bi) => (
                                             <li key={bi}>
-                                                <input
+                                                <textarea
                                                     className="bullet-input"
+                                                    rows={1}
+                                                    ref={setTextareaRef}
                                                     value={bullet}
+                                                    onInput={(e) => resizeTextarea(e.target)}
                                                     onChange={(e) => {
+                                                        resizeTextarea(e.target);
                                                         const updated = [...resumeData.experience];
                                                         updated[i].bullets[bi] = e.target.value;
 
