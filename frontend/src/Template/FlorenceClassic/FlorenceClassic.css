@@ -499,6 +499,14 @@ box-sizing: border-box;
 .skills-heading{
   letter-spacing: 4px;
 }
+.skills-list {
+  line-height: 1.55;
+}
+
+.skills-list li {
+  margin-bottom: 0;
+}
+
 .skills-bullet li{
   padding-left: 6px;
   margin-left: 20px;
@@ -849,14 +857,14 @@ box-sizing: border-box;
 
   background: transparent;
 
-  padding: 2px 4px;
+  padding: 0 4px;
   margin: 0;
 
   box-sizing: border-box;
 
   font: inherit;
   color: inherit;
-  line-height: inherit;
+  line-height: 1.55;
 
   transition:
     border-color 0.15s ease,
