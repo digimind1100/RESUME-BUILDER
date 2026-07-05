@@ -265,6 +265,10 @@ const createProfileImageCell = (imageData) => {
   return tableCell(children, {
     width: 31,
     margins: { top: 0, bottom: 0, left: 0, right: 290 },
+    borders: {
+      ...noBorders,
+      bottom: thinBorder(),
+    },
   });
 };
 
@@ -287,7 +291,13 @@ const createSummaryBand = (resumeData, imageData) =>
                 line: 334,
               }),
             ],
-            { width: 69 }
+            {
+              width: 69,
+              borders: {
+                ...noBorders,
+                bottom: thinBorder(),
+              },
+            }
           ),
         ],
       }),
