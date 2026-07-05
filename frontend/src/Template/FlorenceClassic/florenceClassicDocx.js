@@ -118,16 +118,6 @@ const bulletParagraph = (text) =>
     line: 276,
   });
 
-const getImageType = (source = "", contentType = "") => {
-  const value = `${contentType} ${source}`.toLowerCase();
-
-  if (value.includes("png")) return "png";
-  if (value.includes("gif")) return "gif";
-  if (value.includes("bmp")) return "bmp";
-
-  return "jpg";
-};
-
 const fetchImageData = async (imageSource) => {
   if (!imageSource) return null;
 
@@ -136,12 +126,44 @@ const fetchImageData = async (imageSource) => {
 
     if (!response.ok) return null;
 
+    const blob = await response.blob();
+    const bitmap = await createImageBitmap(blob);
+    const size = Math.min(bitmap.width, bitmap.height);
+    const canvas = document.createElement("canvas");
+    const outputSize = 248;
+    const context = canvas.getContext("2d");
+
+    canvas.width = outputSize;
+    canvas.height = outputSize;
+
+    context.clearRect(0, 0, outputSize, outputSize);
+    context.save();
+    context.beginPath();
+    context.arc(outputSize / 2, outputSize / 2, outputSize / 2, 0, Math.PI * 2);
+    context.closePath();
+    context.clip();
+    context.drawImage(
+      bitmap,
+      (bitmap.width - size) / 2,
+      (bitmap.height - size) / 2,
+      size,
+      size,
+      0,
+      0,
+      outputSize,
+      outputSize
+    );
+    context.restore();
+
+    const circularBlob = await new Promise((resolve) => {
+      canvas.toBlob(resolve, "image/png");
+    });
+
+    bitmap.close?.();
+
     return {
-      data: await response.arrayBuffer(),
-      type: getImageType(
-        imageSource,
-        response.headers.get("content-type") || ""
-      ),
+      data: await circularBlob.arrayBuffer(),
+      type: "png",
     };
   } catch (error) {
     console.error("Profile image could not be added to Word document:", error);
@@ -162,10 +184,6 @@ const downloadBlob = (blob, fileName) => {
 };
 
 const createHeader = (resumeData) => [
-  paragraph([], {
-    after: 220,
-    border: { bottom: thinBorder() },
-  }),
   paragraph(
     textRun(safeText(resumeData.fullName).toUpperCase(), {
       font: "Georgia",
@@ -273,7 +291,7 @@ const createLeftColumn = (resumeData) => {
   const contactRows = [
     ["☎", resumeData.contact?.phone],
     ["✉", resumeData.contact?.email],
-    ["⌖", resumeData.contact?.location],
+    ["⌖", resumeData.contact?.location, true],
     ["in", resumeData.contact?.linkedin],
   ].filter(([, value]) => Boolean(value));
 
@@ -281,15 +299,15 @@ const createLeftColumn = (resumeData) => {
     sectionHeading("CONTACT", { after: 110 }),
     layoutTable(
       contactRows.map(
-        ([icon, value]) =>
+        ([icon, value, isLocation]) =>
           new TableRow({
             children: [
               tableCell(
                 [
                   paragraph(
                     textRun(icon, {
-                      size: icon === "in" ? 18 : 20,
-                      bold: icon === "in",
+                      size: isLocation ? 26 : icon === "in" ? 18 : 20,
+                      bold: isLocation || icon === "in",
                       color: COLORS.muted,
                     }),
                     { after: 55, line: 276 }
