@@ -850,7 +850,10 @@ if (isMobile) {
 
   const handleDownloadWordDocx = async () => {
     try {
-      await downloadFlorenceClassicDocx(resumeData);
+      await downloadFlorenceClassicDocx({
+        ...resumeData,
+        profileImage,
+      });
     } catch (error) {
       console.error("Word DOCX download error:", error);
       alert("Could not generate Word document right now.");

@@ -2,6 +2,7 @@ import {
   AlignmentType,
   BorderStyle,
   Document,
+  ImageRun,
   Packer,
   PageOrientation,
   Paragraph,
@@ -117,6 +118,37 @@ const bulletParagraph = (text) =>
     line: 276,
   });
 
+const getImageType = (source = "", contentType = "") => {
+  const value = `${contentType} ${source}`.toLowerCase();
+
+  if (value.includes("png")) return "png";
+  if (value.includes("gif")) return "gif";
+  if (value.includes("bmp")) return "bmp";
+
+  return "jpg";
+};
+
+const fetchImageData = async (imageSource) => {
+  if (!imageSource) return null;
+
+  try {
+    const response = await fetch(imageSource);
+
+    if (!response.ok) return null;
+
+    return {
+      data: await response.arrayBuffer(),
+      type: getImageType(
+        imageSource,
+        response.headers.get("content-type") || ""
+      ),
+    };
+  } catch (error) {
+    console.error("Profile image could not be added to Word document:", error);
+    return null;
+  }
+};
+
 const downloadBlob = (blob, fileName) => {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
@@ -130,6 +162,10 @@ const downloadBlob = (blob, fileName) => {
 };
 
 const createHeader = (resumeData) => [
+  paragraph([], {
+    after: 220,
+    border: { bottom: thinBorder() },
+  }),
   paragraph(
     textRun(safeText(resumeData.fullName).toUpperCase(), {
       font: "Georgia",
@@ -153,22 +189,53 @@ const createHeader = (resumeData) => [
     }),
     {
       alignment: AlignmentType.CENTER,
-      after: 420,
+      after: 150,
       line: 288,
-      border: { bottom: thinBorder() },
     }
   ),
+  paragraph([], {
+    after: 270,
+    border: { bottom: thinBorder() },
+  }),
 ];
 
-const createSummaryBand = (resumeData) =>
+const createProfileImageCell = (imageData) => {
+  const children = imageData
+    ? [
+        paragraph(
+          new ImageRun({
+            type: imageData.type,
+            data: imageData.data,
+            transformation: {
+              width: 124,
+              height: 124,
+            },
+            altText: {
+              title: "Profile photo",
+              description: "Candidate profile photo",
+              name: "Profile photo",
+            },
+          }),
+          {
+            alignment: AlignmentType.CENTER,
+            before: 195,
+          }
+        ),
+      ]
+    : [paragraph(textRun("", { size: 2 }))];
+
+  return tableCell(children, {
+    width: 31,
+    margins: { top: 0, bottom: 0, left: 0, right: 290 },
+  });
+};
+
+const createSummaryBand = (resumeData, imageData) =>
   layoutTable(
     [
       new TableRow({
         children: [
-          tableCell([paragraph(textRun("", { size: 2 }))], {
-            width: 31,
-            margins: { top: 0, bottom: 0, left: 0, right: 290 },
-          }),
+          createProfileImageCell(imageData),
           tableCell(
             [
               sectionHeading("SUMMARY", {
@@ -203,21 +270,44 @@ const createLeftColumn = (resumeData) => {
     primaryEducation.university,
     primaryEducation.year,
   ].filter(Boolean);
-  const contactLines = [
-    resumeData.contact?.phone,
-    resumeData.contact?.email,
-    resumeData.contact?.location,
-    resumeData.contact?.linkedin,
-  ].filter(Boolean);
+  const contactRows = [
+    ["☎", resumeData.contact?.phone],
+    ["✉", resumeData.contact?.email],
+    ["⌖", resumeData.contact?.location],
+    ["in", resumeData.contact?.linkedin],
+  ].filter(([, value]) => Boolean(value));
 
   return [
     sectionHeading("CONTACT", { after: 110 }),
-    ...contactLines.map((item, index) =>
-      paragraph(textRun(item), {
-        after: index === contactLines.length - 1 ? 250 : 55,
-        line: 276,
-      })
+    layoutTable(
+      contactRows.map(
+        ([icon, value]) =>
+          new TableRow({
+            children: [
+              tableCell(
+                [
+                  paragraph(
+                    textRun(icon, {
+                      size: icon === "in" ? 18 : 20,
+                      bold: icon === "in",
+                      color: COLORS.muted,
+                    }),
+                    { after: 55, line: 276 }
+                  ),
+                ],
+                {
+                  width: 16,
+                  margins: { top: 0, bottom: 0, left: 0, right: 40 },
+                }
+              ),
+              tableCell([paragraph(textRun(value), { after: 55, line: 276 })], {
+                width: 84,
+              }),
+            ],
+          })
+      )
     ),
+    paragraph([], { after: 195 }),
     paragraph([], { border: { bottom: thinBorder(COLORS.lightLine, 4) } }),
     sectionHeading("EDUCATION", { before: 235, after: 110 }),
     ...educationLines.map((item, index) =>
@@ -295,6 +385,7 @@ const createBody = (resumeData) =>
   ]);
 
 export const downloadFlorenceClassicDocx = async (resumeData) => {
+  const imageData = await fetchImageData(resumeData.profileImage);
   const doc = new Document({
     styles: {
       default: {
@@ -355,7 +446,7 @@ export const downloadFlorenceClassicDocx = async (resumeData) => {
         },
         children: [
           ...createHeader(resumeData),
-          createSummaryBand(resumeData),
+          createSummaryBand(resumeData, imageData),
           paragraph([], { after: 210 }),
           createBody(resumeData),
         ],
