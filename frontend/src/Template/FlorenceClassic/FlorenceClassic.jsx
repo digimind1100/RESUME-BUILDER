@@ -108,10 +108,22 @@ export default function FlorenceClassic() {
         },]
     };
 
+    const normalizeResumeData = (data = {}) => {
+        const mergedData = { ...defaultData, ...data };
+        const education = Array.isArray(mergedData.education)
+            ? mergedData.education.slice(0, 1)
+            : defaultData.education;
+
+        return {
+            ...mergedData,
+            education: education.length > 0 ? education : defaultData.education,
+        };
+    };
+
     const [resumeData, setResumeData] = useState(() => {
         try {
             const saved = localStorage.getItem(STORAGE_KEY);
-            return saved ? { ...defaultData, ...JSON.parse(saved) } : defaultData;
+            return saved ? normalizeResumeData(JSON.parse(saved)) : defaultData;
         } catch (err) {
             return defaultData;
         }
@@ -357,10 +369,7 @@ const handleImageUpload = (event) => {
             const result = await response.json();
 
             if (response.ok && result.success && result.resume) {
-                setResumeData({
-                    ...defaultData,
-                    ...result.resume,
-                });
+                setResumeData(normalizeResumeData(result.resume));
 
                 if (result.resume.profileImage) {
                     setProfileImage(result.resume.profileImage);
@@ -502,7 +511,7 @@ const handleImageUpload = (event) => {
     };
     // PAYMENT MODULE END
     const handleResetFlorence = () => {
-  setResumeData({ ...defaultData });
+  setResumeData(normalizeResumeData(defaultData));
 
   setProfileImage("/images/cleanprofileimage.png");
 };
