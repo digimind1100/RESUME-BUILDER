@@ -258,6 +258,32 @@ const handleImageUpload = (event) => {
         handleExperienceChange(expIndex, "intro", "");
     };
 
+    const handleAddExperienceIntro = (expIndex) => {
+        handleExperienceChange(
+            expIndex,
+            "intro",
+            "Brief description of your role and responsibilities under job title."
+        );
+    };
+
+    const handleAddBullet = (expIndex) => {
+        setResumeData((prev) => {
+            const updatedExperience = prev.experience.map((job, index) => {
+                if (index !== expIndex) return job;
+
+                return {
+                    ...job,
+                    bullets: [...job.bullets, "New experience detail"],
+                };
+            });
+
+            return {
+                ...prev,
+                experience: updatedExperience,
+            };
+        });
+    };
+
     const loadResume = async () => {
         try {
             const token = localStorage.getItem("token");
@@ -871,7 +897,7 @@ if (isMobile) {
                                             }}
                                         />
                                     </div>
-                                    {job.intro !== "" && (
+                                    {job.intro !== "" ? (
                                         <div className="intro-row">
                                             <input
                                                 className="jon-intro"
@@ -889,6 +915,14 @@ if (isMobile) {
                                                 x
                                             </button>
                                         </div>
+                                    ) : (
+                                        <button
+                                            type="button"
+                                            className="intro-add-btn"
+                                            onClick={() => handleAddExperienceIntro(i)}
+                                        >
+                                            + Add intro
+                                        </button>
                                     )}
                                     <ul className="experience-bullet">
                                         {job.bullets.map((bullet, bi) => (
@@ -921,6 +955,13 @@ if (isMobile) {
                                             </li>
                                         ))}
                                     </ul>
+                                    <button
+                                        type="button"
+                                        className="bullet-add-btn"
+                                        onClick={() => handleAddBullet(i)}
+                                    >
+                                        + Add bullet
+                                    </button>
                                 </div>
                             ))}
 

@@ -529,6 +529,33 @@ box-sizing: border-box;
   outline: none;
 }
 
+.intro-add-btn,
+.bullet-add-btn {
+  border: 1px dashed #999;
+  background: transparent;
+  color: #555;
+  cursor: pointer;
+  font: 11px/1.2 Arial, Helvetica, sans-serif;
+  padding: 2px 6px;
+}
+
+.intro-add-btn {
+  margin: 0 0 4px;
+}
+
+.bullet-add-btn {
+  margin: 0 0 12px 18px;
+}
+
+.intro-add-btn:hover,
+.intro-add-btn:focus,
+.bullet-add-btn:hover,
+.bullet-add-btn:focus {
+  border-color: #111;
+  color: #111;
+  outline: none;
+}
+
 .exp-input{
   margin-bottom:0px;
 }
@@ -600,6 +627,11 @@ box-sizing: border-box;
 }
 
 .pdf-export .intro-remove-btn {
+  display: none !important;
+}
+
+.pdf-export .intro-add-btn,
+.pdf-export .bullet-add-btn {
   display: none !important;
 }
 
