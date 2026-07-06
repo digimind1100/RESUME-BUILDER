@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, useLocation } from "react-router-dom";
 import {
@@ -122,6 +122,58 @@ function useFlowBasePath() {
 export default function ContentAndCatagories() {
   const flowBasePath = useFlowBasePath();
   const blogBasePath = `${flowBasePath}/blog`;
+  const tabsHolderRef = useRef(null);
+  const [tabsFixed, setTabsFixed] = useState(false);
+  const [tabsMetrics, setTabsMetrics] = useState({
+    height: 0,
+    left: 0,
+    top: 80,
+    width: 0,
+  });
+
+  useEffect(() => {
+    let animationFrame = 0;
+
+    const getStickyTop = () => {
+      const navbar = document.querySelector(".navbar");
+      const navbarHeight = navbar?.getBoundingClientRect().height || 70;
+      return navbarHeight + 10;
+    };
+
+    const updateTabsPosition = () => {
+      animationFrame = 0;
+
+      const holder = tabsHolderRef.current;
+      if (!holder) return;
+
+      const rect = holder.getBoundingClientRect();
+      const top = getStickyTop();
+      const nextFixed = rect.top <= top;
+
+      setTabsFixed(nextFixed);
+      setTabsMetrics({
+        height: rect.height,
+        left: rect.left,
+        top,
+        width: rect.width,
+      });
+    };
+
+    const scheduleUpdate = () => {
+      if (animationFrame) return;
+      animationFrame = window.requestAnimationFrame(updateTabsPosition);
+    };
+
+    updateTabsPosition();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+
+    return () => {
+      if (animationFrame) window.cancelAnimationFrame(animationFrame);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
+  }, []);
 
   return (
     <main className="cc-page">
@@ -160,31 +212,49 @@ export default function ContentAndCatagories() {
       </section>
 
       <section className="cc-shell">
-        <nav className="cc-tabs" aria-label="Content catagories">
-          {contentSections.map((section) => {
-            const Icon = section.icon;
-            const tabContent = (
-              <>
-                <Icon aria-hidden="true" />
-                <span>{section.title}</span>
-              </>
-            );
+        <div
+          className="cc-tabs-holder"
+          ref={tabsHolderRef}
+          style={tabsFixed ? { minHeight: `${tabsMetrics.height}px` } : undefined}
+        >
+          <nav
+            className={`cc-tabs${tabsFixed ? " cc-tabs-fixed" : ""}`}
+            style={
+              tabsFixed
+                ? {
+                    left: `${tabsMetrics.left}px`,
+                    top: `${tabsMetrics.top}px`,
+                    width: `${tabsMetrics.width}px`,
+                  }
+                : undefined
+            }
+            aria-label="Content catagories"
+          >
+            {contentSections.map((section) => {
+              const Icon = section.icon;
+              const tabContent = (
+                <>
+                  <Icon aria-hidden="true" />
+                  <span>{section.title}</span>
+                </>
+              );
 
-            return section.id === "resume-guides" || section.id === "resume-examples" ? (
-              <Link
-                to={`${blogBasePath}/${section.id}`}
-                className="cc-tab"
-                key={section.id}
-              >
-                {tabContent}
-              </Link>
-            ) : (
-              <a href={`#${section.id}`} className="cc-tab" key={section.id}>
-                {tabContent}
-              </a>
-            );
-          })}
-        </nav>
+              return section.id === "resume-guides" || section.id === "resume-examples" ? (
+                <Link
+                  to={`${blogBasePath}/${section.id}`}
+                  className="cc-tab"
+                  key={section.id}
+                >
+                  {tabContent}
+                </Link>
+              ) : (
+                <a href={`#${section.id}`} className="cc-tab" key={section.id}>
+                  {tabContent}
+                </a>
+              );
+            })}
+          </nav>
+        </div>
 
         <section className="cc-journey-intro">
           <div className="cc-journey-copy">
