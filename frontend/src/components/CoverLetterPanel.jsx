@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import "./CoverLetterPanel.css";
 import { downloadCoverLetterPDF } from "./downloadCoverLetterPDF";
+import { downloadCoverLetterDocx } from "./downloadCoverLetterDocx";
 import PaymentModal from "../components/payment/PaymentModal";
 import { useAuth } from "../context/AuthContext";
 import { FaLock } from "react-icons/fa";
@@ -310,6 +311,19 @@ const fullPreviewRef = useRef(null);
               }
             >
               Download PDF
+            </button>
+
+            <button
+              className="download-btn word-download-btn"
+              onClick={() =>
+                downloadCoverLetterDocx({
+                  previewElement: fullPreviewRef.current,
+                  contentElement: previewRef.current,
+                  fileName: "Cover-Letter.docx",
+                })
+              }
+            >
+              Download Word Doc
             </button>
 
             {!isMobile && (

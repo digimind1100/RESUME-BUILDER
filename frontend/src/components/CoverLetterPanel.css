@@ -99,6 +99,14 @@ margin-bottom: 20px;
   height: 33px;
 }
 
+.cover-letter-page .word-download-btn {
+  background-color: #0f766e;
+}
+
+.cover-letter-page .word-download-btn:hover {
+  background-color: #115e59;
+}
+
 .cover-letter-page .edit-lock-btn {
   background-color: #3bc742;
   color: white;
