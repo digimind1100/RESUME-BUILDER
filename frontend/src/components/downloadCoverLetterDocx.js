@@ -163,18 +163,18 @@ const createContactTable = (items) =>
                   new TextRun({
                     text: `${CONTACT_ICONS[index] || ""} `,
                     font: "Segoe UI Symbol",
-                    size: 17,
+                    size: 21,
                     color: "111827",
                   }),
                   new TextRun({
                     text: item,
                     font: "Arial",
-                    size: 17,
+                    size: 20,
                     color: "111827",
                   }),
                 ],
                 alignment: AlignmentType.CENTER,
-                spacing: { after: 0, line: 230, lineRule: "auto" },
+                spacing: { after: 0, line: 260, lineRule: "auto" },
               }),
             ],
             {
