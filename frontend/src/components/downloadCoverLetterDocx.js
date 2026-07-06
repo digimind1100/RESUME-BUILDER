@@ -219,6 +219,25 @@ const getContentParagraphs = (contentElement) => {
     }
 
     const tagName = node.tagName.toLowerCase();
+    const classList = node.classList;
+
+    if (classList?.contains("cover-signature-gap")) {
+      return [
+        new Paragraph({
+          children: [new TextRun({ text: "", font: "Arial", size: 22 })],
+          spacing: { before: 0, after: 760, line: 320, lineRule: "auto" },
+        }),
+      ];
+    }
+
+    if (classList?.contains("cover-letter-spacer")) {
+      return [
+        new Paragraph({
+          children: [new TextRun({ text: "", font: "Arial", size: 8 })],
+          spacing: { before: 0, after: 100, line: 120, lineRule: "auto" },
+        }),
+      ];
+    }
 
     if (tagName === "ul" || tagName === "ol") {
       return Array.from(node.querySelectorAll("li")).map(

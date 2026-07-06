@@ -59,6 +59,55 @@ const fullPreviewRef = useRef(null);
     day: "numeric",
   });
 
+  const escapeHtml = (value) =>
+    String(value || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+
+  const formatCoverLetterHtml = (text) => {
+    if (!text) return "";
+
+    const hasHtml = /<\/?[a-z][\s\S]*>/i.test(text);
+    if (hasHtml) return text;
+
+    const closingText = (endGreeting || "Sincerely,").trim();
+    const applicantName = (yourName || "Michael Anderson").trim();
+    const lines = String(text).replace(/\r\n/g, "\n").split("\n");
+    let insertedSignatureGap = false;
+
+    return lines
+      .map((line, index) => {
+        const trimmedLine = line.trim();
+        const nextLine = lines[index + 1]?.trim();
+
+        if (!trimmedLine) {
+          return '<div class="cover-letter-spacer"></div>';
+        }
+
+        if (
+          !insertedSignatureGap &&
+          trimmedLine.toLowerCase() === closingText.toLowerCase() &&
+          nextLine
+        ) {
+          insertedSignatureGap = true;
+          return `<div>${escapeHtml(trimmedLine)}</div><div class="cover-signature-gap"></div>`;
+        }
+
+        if (
+          insertedSignatureGap &&
+          trimmedLine.toLowerCase() === applicantName.toLowerCase()
+        ) {
+          return `<div class="cover-signature-name">${escapeHtml(trimmedLine)}</div>`;
+        }
+
+        return `<div>${escapeHtml(trimmedLine)}</div>`;
+      })
+      .join("");
+  };
+
   const execCommand = (command) => {
   document.execCommand(command, false, null);
 };
@@ -416,7 +465,9 @@ const fullPreviewRef = useRef(null);
               dangerouslySetInnerHTML={{
                 __html: isLoading
                   ? "Generating..."
-                  : generatedText || "Your generated cover letter will appear here..."
+                  : generatedText
+                    ? formatCoverLetterHtml(generatedText)
+                    : "Your generated cover letter will appear here..."
               }}
             />
           </div>
