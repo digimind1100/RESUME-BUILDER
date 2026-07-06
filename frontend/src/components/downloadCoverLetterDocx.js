@@ -1,13 +1,40 @@
 import {
   AlignmentType,
+  BorderStyle,
   Document,
   Packer,
   PageOrientation,
   Paragraph,
+  Table,
+  TableCell,
+  TableRow,
   TextRun,
+  VerticalAlign,
+  WidthType,
 } from "docx";
 
 const safeText = (value) => String(value || "").replace(/\u00a0/g, " ");
+
+const noneBorder = {
+  style: BorderStyle.NONE,
+  size: 0,
+  color: "FFFFFF",
+};
+
+const noBorders = {
+  top: noneBorder,
+  bottom: noneBorder,
+  left: noneBorder,
+  right: noneBorder,
+  insideHorizontal: noneBorder,
+  insideVertical: noneBorder,
+};
+
+const border = (color = "242424", size = 6) => ({
+  style: BorderStyle.SINGLE,
+  size,
+  color,
+});
 
 const downloadBlob = (blob, fileName) => {
   const url = URL.createObjectURL(blob);
@@ -78,6 +105,80 @@ const createParagraphFromBlock = (node, options = {}) => {
   });
 };
 
+const centeredText = (text, options = {}) =>
+  new Paragraph({
+    children: [
+      new TextRun({
+        text: safeText(text),
+        font: options.font || "Arial",
+        size: options.size || 22,
+        bold: Boolean(options.bold),
+        color: options.color || "111827",
+        characterSpacing: options.characterSpacing,
+      }),
+    ],
+    alignment: AlignmentType.CENTER,
+    spacing: {
+      before: options.before || 0,
+      after: options.after || 0,
+      line: options.line || 276,
+      lineRule: "auto",
+    },
+  });
+
+const tableCell = (children, options = {}) =>
+  new TableCell({
+    children,
+    width: options.width
+      ? { size: options.width, type: WidthType.PERCENTAGE }
+      : undefined,
+    margins: options.margins || {
+      top: 0,
+      bottom: 0,
+      left: 0,
+      right: 0,
+    },
+    borders: options.borders || noBorders,
+    verticalAlign: VerticalAlign.CENTER,
+  });
+
+const createContactTable = (items) =>
+  new Table({
+    rows: [
+      new TableRow({
+        children: items.map((item) =>
+          tableCell(
+            [
+              new Paragraph({
+                children: [
+                  new TextRun({
+                    text: item,
+                    font: "Arial",
+                    size: 17,
+                    color: "111827",
+                  }),
+                ],
+                alignment: AlignmentType.CENTER,
+                spacing: { after: 0, line: 230, lineRule: "auto" },
+              }),
+            ],
+            {
+              width: 100 / Math.max(items.length, 1),
+              margins: { top: 85, bottom: 85, left: 70, right: 70 },
+            }
+          )
+        ),
+      }),
+    ],
+    width: { size: 100, type: WidthType.PERCENTAGE },
+    borders: {
+      ...noBorders,
+      top: border("242424", 6),
+      bottom: border("242424", 6),
+    },
+    layout: "fixed",
+  });
+
 const splitPlainTextParagraphs = (text) =>
   safeText(text)
     .split(/\n{2,}|\r{2,}/)
@@ -141,8 +242,46 @@ export async function downloadCoverLetterDocx({
 }) {
   if (!previewElement || !contentElement) return;
 
-  const dateText = safeText(previewElement.querySelector(".cover-date")?.textContent);
+  const nameText = safeText(previewElement.querySelector(".cover-letter-head h1")?.textContent);
+  const titleText = safeText(previewElement.querySelector(".cover-letter-head p")?.textContent);
+  const contactItems = Array.from(
+    previewElement.querySelectorAll(".cover-contact-row span")
+  )
+    .map((item) => safeText(item.textContent))
+    .filter(Boolean);
+  const dateText = safeText(previewElement.querySelector(".cover-letter-date")?.textContent);
+  const recipientLines = Array.from(
+    previewElement.querySelectorAll(".cover-recipient-block div")
+  )
+    .map((item) => safeText(item.textContent))
+    .filter(Boolean);
   const children = [];
+
+  if (nameText) {
+    children.push(
+      centeredText(nameText.toUpperCase(), {
+        size: 34,
+        bold: true,
+        characterSpacing: 85,
+        after: 90,
+      })
+    );
+  }
+
+  if (titleText) {
+    children.push(
+      centeredText(titleText.toUpperCase(), {
+        size: 19,
+        bold: true,
+        characterSpacing: 95,
+        after: 160,
+      })
+    );
+  }
+
+  if (contactItems.length) {
+    children.push(createContactTable(contactItems));
+  }
 
   if (dateText) {
     children.push(
@@ -156,9 +295,32 @@ export async function downloadCoverLetterDocx({
           }),
         ],
         alignment: AlignmentType.RIGHT,
-        spacing: { after: 420, line: 320, lineRule: "auto" },
+        spacing: { before: 430, after: 280, line: 320, lineRule: "auto" },
       })
     );
+  }
+
+  if (recipientLines.length) {
+    recipientLines.forEach((line, index) => {
+      children.push(
+        new Paragraph({
+          children: [
+            new TextRun({
+              text: line,
+              font: "Arial",
+              size: 21,
+              color: "111827",
+              bold: index === 0,
+            }),
+          ],
+          spacing: {
+            after: index === recipientLines.length - 1 ? 360 : 35,
+            line: 280,
+            lineRule: "auto",
+          },
+        })
+      );
+    });
   }
 
   children.push(...getContentParagraphs(contentElement));

@@ -16,6 +16,11 @@ export default function CoverLetterPanel() {
   const [companyName, setCompanyName] = useState("");
   const [jobTitle, setJobTitle] = useState("");
   const [yourName, setYourName] = useState("");
+  const [phone, setPhone] = useState("+1 (512) 555-0187");
+  const [email, setEmail] = useState("michael.anderson@email.com");
+  const [location, setLocation] = useState("Austin, Texas, USA");
+  const [recipientName, setRecipientName] = useState("Hiring Manager");
+  const [companyAddress, setCompanyAddress] = useState("");
 
   const [startGreeting, setStartGreeting] = useState("Dear Hiring Manager,");
   const [endGreeting, setEndGreeting] = useState("Sincerely,");
@@ -93,6 +98,11 @@ const fullPreviewRef = useRef(null);
           companyName,
           jobTitle,
           yourName,
+          phone,
+          email,
+          location,
+          recipientName,
+          companyAddress,
           selfIntro,
           skillsInput,
           experienceInput,
@@ -265,6 +275,26 @@ const fullPreviewRef = useRef(null);
           <label>Your Name:</label>
           <input value={yourName} onChange={e => setYourName(e.target.value)} />
 
+          <label>Tel:</label>
+          <input value={phone} onChange={e => setPhone(e.target.value)} />
+
+          <label>Email:</label>
+          <input value={email} onChange={e => setEmail(e.target.value)} />
+
+          <label>Location:</label>
+          <input value={location} onChange={e => setLocation(e.target.value)} />
+
+          <label>Recipient Name:</label>
+          <input value={recipientName} onChange={e => setRecipientName(e.target.value)} />
+
+          <label>Company Address:</label>
+          <textarea
+            rows={3}
+            value={companyAddress}
+            onChange={e => setCompanyAddress(e.target.value)}
+            placeholder="123 Innovation Drive&#10;Austin, Texas 78701&#10;USA"
+          />
+
           <label>Start Greeting:</label>
           <input value={startGreeting} onChange={e => setStartGreeting(e.target.value)} />
 
@@ -338,36 +368,35 @@ const fullPreviewRef = useRef(null);
 
           <div
           ref={fullPreviewRef}
-            className="cover-letter-preview"
-            style={{
-              width: "100%",
-              maxWidth: "210mm",
-              minHeight: "276mm",
-              padding: "40px",
-              background: "white",
-              fontFamily: "Arial, sans-serif",
-              fontSize: "14px",
-              lineHeight: "1.6",
-              boxSizing: "border-box",
-              margin: "0 auto",
-              border: isEditing ? "2px solid #007bff" : "1px solid #ccc",
-            }}
+            className={`cover-letter-preview premium-cover-letter ${isEditing ? "is-editing" : ""}`}
           >
+            <header className="cover-letter-head">
+              <h1>{yourName || "MICHAEL ANDERSON"}</h1>
+              <p>{jobTitle || "SOFTWARE ENGINEER"}</p>
+              <div className="cover-contact-row">
+                <span><strong>Tel:</strong> {phone || "+1 (512) 555-0187"}</span>
+                <span><strong>Email:</strong> {email || "michael.anderson@email.com"}</span>
+                <span><strong>Location:</strong> {location || "Austin, Texas, USA"}</span>
+              </div>
+            </header>
 
-            {/* Date (NOT editable) */}
-            <div
-              style={{
-                textAlign: "right",
-                marginBottom: "25px",
-                marginTop: "10px",
-              }}
-            >
-              {formattedDate}
+            <div className="cover-letter-date">{formattedDate}</div>
+
+            <div className="cover-recipient-block">
+              <div>{recipientName || "Hiring Manager"}</div>
+              <div>{companyName || "Company Name"}</div>
+              {(companyAddress || "123 Innovation Drive\nAustin, Texas 78701\nUSA")
+                .split("\n")
+                .filter(Boolean)
+                .map((line, index) => (
+                  <div key={`${line}-${index}`}>{line}</div>
+                ))}
             </div>
 
             {/* Editable Letter Content */}
             <div
               ref={previewRef}
+              className="cover-letter-body"
               contentEditable={isEditing}
               suppressContentEditableWarning={true}
               onInput={() => {
@@ -379,11 +408,6 @@ const fullPreviewRef = useRef(null);
                 __html: isLoading
                   ? "Generating..."
                   : generatedText || "Your generated cover letter will appear here..."
-              }}
-              style={{
-                minHeight: "220mm",
-                outline: "none",
-                whiteSpace: "pre-wrap",
               }}
             />
           </div>
