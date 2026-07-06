@@ -126,6 +126,13 @@ const centeredText = (text, options = {}) =>
     },
   });
 
+const horizontalRule = () =>
+  new Paragraph({
+    children: [new TextRun({ text: "", font: "Arial", size: 2 })],
+    spacing: { before: 0, after: 0, line: 80, lineRule: "auto" },
+    border: { bottom: border("242424", 6) },
+  });
+
 const tableCell = (children, options = {}) =>
   new TableCell({
     children,
@@ -171,11 +178,7 @@ const createContactTable = (items) =>
       }),
     ],
     width: { size: 100, type: WidthType.PERCENTAGE },
-    borders: {
-      ...noBorders,
-      top: border("242424", 6),
-      bottom: border("242424", 6),
-    },
+    borders: noBorders,
     layout: "fixed",
   });
 
@@ -299,7 +302,9 @@ export async function downloadCoverLetterDocx({
   }
 
   if (contactItems.length) {
+    children.push(horizontalRule());
     children.push(createContactTable(contactItems));
+    children.push(horizontalRule());
   }
 
   if (dateText) {
@@ -313,7 +318,7 @@ export async function downloadCoverLetterDocx({
             color: "111827",
           }),
         ],
-        alignment: AlignmentType.RIGHT,
+        alignment: AlignmentType.LEFT,
         spacing: { before: 430, after: 280, line: 320, lineRule: "auto" },
       })
     );
