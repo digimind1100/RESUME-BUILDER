@@ -245,7 +245,7 @@ export async function downloadCoverLetterDocx({
   const nameText = safeText(previewElement.querySelector(".cover-letter-head h1")?.textContent);
   const titleText = safeText(previewElement.querySelector(".cover-letter-head p")?.textContent);
   const contactItems = Array.from(
-    previewElement.querySelectorAll(".cover-contact-row span")
+    previewElement.querySelectorAll(".cover-contact-text")
   )
     .map((item) => safeText(item.textContent))
     .filter(Boolean);

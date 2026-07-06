@@ -4,7 +4,7 @@ import { downloadCoverLetterPDF } from "./downloadCoverLetterPDF";
 import { downloadCoverLetterDocx } from "./downloadCoverLetterDocx";
 import PaymentModal from "../components/payment/PaymentModal";
 import { useAuth } from "../context/AuthContext";
-import { FaLock } from "react-icons/fa";
+import { FaEnvelope, FaLock, FaMapMarkerAlt, FaPhoneAlt } from "react-icons/fa";
 import ReviewPopup from "./review/ReviewPopup";
 import SignupModal from "./auth/SignupModal";
 import { hasReviewAccess } from "../utils/reviewAccess";
@@ -374,9 +374,18 @@ const fullPreviewRef = useRef(null);
               <h1>{yourName || "MICHAEL ANDERSON"}</h1>
               <p>{jobTitle || "SOFTWARE ENGINEER"}</p>
               <div className="cover-contact-row">
-                <span><strong>Tel:</strong> {phone || "+1 (512) 555-0187"}</span>
-                <span><strong>Email:</strong> {email || "michael.anderson@email.com"}</span>
-                <span><strong>Location:</strong> {location || "Austin, Texas, USA"}</span>
+                <span>
+                  <FaPhoneAlt className="cover-contact-icon" aria-hidden="true" />
+                  <span className="cover-contact-text">{phone || "+1 (512) 555-0187"}</span>
+                </span>
+                <span>
+                  <FaEnvelope className="cover-contact-icon" aria-hidden="true" />
+                  <span className="cover-contact-text">{email || "michael.anderson@email.com"}</span>
+                </span>
+                <span>
+                  <FaMapMarkerAlt className="cover-contact-icon" aria-hidden="true" />
+                  <span className="cover-contact-text">{location || "Austin, Texas, USA"}</span>
+                </span>
               </div>
             </header>
 
