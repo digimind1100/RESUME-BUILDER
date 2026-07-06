@@ -26,6 +26,7 @@ const COLORS = {
 
 const PAGE_WIDTH = 11906;
 const PAGE_HEIGHT = 16838;
+const PAGE_SHELL_HEIGHT = 15880;
 
 const safeText = (value) => String(value || "").trim();
 
@@ -114,7 +115,34 @@ const table = (rows, options = {}) =>
     layout: options.layout || "fixed",
   });
 
-const divider = (width = 12, color = COLORS.gold, size = 14) =>
+const centeredDivider = (width = 11, color = COLORS.gold, size = 14) => {
+  const sideWidth = (100 - width) / 2;
+
+  return table(
+    [
+      new TableRow({
+        children: [
+          tableCell([paragraph(textRun("", { size: 2 }))], {
+            width: sideWidth,
+          }),
+          tableCell([paragraph(textRun("", { size: 2 }))], {
+            width,
+            borders: {
+              ...noBorders,
+              bottom: border(color, size),
+            },
+          }),
+          tableCell([paragraph(textRun("", { size: 2 }))], {
+            width: sideWidth,
+          }),
+        ],
+      }),
+    ],
+    { width: 100 }
+  );
+};
+
+const fullDivider = (color = COLORS.gold, size = 8) =>
   table(
     [
       new TableRow({
@@ -129,11 +157,11 @@ const divider = (width = 12, color = COLORS.gold, size = 14) =>
         ],
       }),
     ],
-    { width }
+    { width: 100 }
   );
 
 const header = (referenceData) => [
-  divider(11, COLORS.gold, 16),
+  centeredDivider(11, COLORS.gold, 16),
   paragraph(
     textRun(safeText(referenceData.fullName).toUpperCase(), {
       font: "Georgia",
@@ -144,7 +172,7 @@ const header = (referenceData) => [
     }),
     {
       alignment: AlignmentType.CENTER,
-      before: 280,
+      before: 240,
       after: 110,
       line: 310,
     }
@@ -159,7 +187,7 @@ const header = (referenceData) => [
     }),
     {
       alignment: AlignmentType.CENTER,
-      after: 520,
+      after: 430,
       line: 260,
     }
   ),
@@ -208,7 +236,7 @@ const relationshipBadge = (relationship) =>
             ],
             {
               width: 100,
-              margins: { top: 95, bottom: 95, left: 145, right: 145 },
+              margins: { top: 72, bottom: 72, left: 145, right: 145 },
               fill: COLORS.paleGold,
               borders: {
                 top: border("E3CFAD", 4),
@@ -257,8 +285,8 @@ const referenceEntry = (reference, index) => {
                             }),
                             {
                               alignment: AlignmentType.CENTER,
-                              before: 150,
-                              after: 120,
+                              before: 125,
+                              after: 100,
                               line: 220,
                             }
                           ),
@@ -284,7 +312,7 @@ const referenceEntry = (reference, index) => {
             ],
             {
               width: 12,
-              margins: { top: 255, bottom: 0, left: 0, right: 180 },
+              margins: { top: 225, bottom: 0, left: 0, right: 180 },
             }
           ),
           tableCell(
@@ -297,7 +325,7 @@ const referenceEntry = (reference, index) => {
                   color: COLORS.navy,
                 }),
                 {
-                  before: 225,
+                  before: 180,
                   after: 70,
                   line: 300,
                   keepNext: true,
@@ -309,12 +337,12 @@ const referenceEntry = (reference, index) => {
                   color: detailIndex < 2 ? "263445" : COLORS.muted,
                 })
               ),
-              paragraph([], { after: 120 }),
+              paragraph([], { after: 90 }),
               relationshipBadge(reference.relationship),
             ],
             {
               width: 88,
-              margins: { top: 0, bottom: 260, left: 0, right: 0 },
+              margins: { top: 0, bottom: 170, left: 0, right: 0 },
               borders: {
                 ...noBorders,
                 top: border(index === 0 ? "D7B77B" : COLORS.softLine, 5),
@@ -335,20 +363,18 @@ const innerCanvas = (referenceData, references) =>
         children: [
           tableCell(
             [
-              paragraph([], {
-                after: 165,
-                border: { bottom: border(COLORS.gold, 8) },
-              }),
+              fullDivider(COLORS.gold, 8),
+              paragraph([], { after: 120 }),
               ...header(referenceData),
               ...references.map(referenceEntry),
               paragraph([], {
-                before: 80,
+                before: 40,
                 border: { bottom: border(COLORS.gold, 8) },
               }),
             ],
             {
               width: 100,
-              margins: { top: 360, bottom: 350, left: 760, right: 760 },
+              margins: { top: 300, bottom: 250, left: 760, right: 760 },
               fill: COLORS.white,
               borders: {
                 top: border("CDD4DE", 5),
@@ -370,7 +396,7 @@ const pageShell = (referenceData, references) =>
   table(
     [
       new TableRow({
-        height: { value: PAGE_HEIGHT, rule: "exact" },
+        height: { value: PAGE_SHELL_HEIGHT, rule: "exact" },
         children: [
           tableCell([paragraph(textRun("", { size: 2 }))], {
             width: 3,
@@ -379,7 +405,7 @@ const pageShell = (referenceData, references) =>
           }),
           tableCell([innerCanvas(referenceData, references)], {
             width: 97,
-            margins: { top: 640, bottom: 640, left: 550, right: 630 },
+            margins: { top: 430, bottom: 430, left: 550, right: 630 },
             fill: "FAFBFF",
           }),
         ],
