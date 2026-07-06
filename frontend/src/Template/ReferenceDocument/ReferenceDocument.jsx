@@ -133,11 +133,39 @@ export default function ReferenceDocument() {
   const handleDownloadPDF = async () => {
     if (!pageRef.current) return;
 
-    const canvas = await html2canvas(pageRef.current, {
-      scale: 3,
-      backgroundColor: "#ffffff",
-      useCORS: true,
+    const clonedPage = pageRef.current.cloneNode(true);
+    const wrapper = document.createElement("div");
+
+    clonedPage.querySelectorAll(".reference-header input").forEach((input) => {
+      const textNode = document.createElement("div");
+      textNode.className = input.className;
+      textNode.textContent = input.value || input.getAttribute("value") || "";
+      input.replaceWith(textNode);
     });
+
+    wrapper.style.position = "fixed";
+    wrapper.style.left = "0";
+    wrapper.style.top = "0";
+    wrapper.style.width = "794px";
+    wrapper.style.background = "#ffffff";
+    wrapper.style.pointerEvents = "none";
+    wrapper.style.opacity = "0";
+    wrapper.appendChild(clonedPage);
+    document.body.appendChild(wrapper);
+
+    let canvas;
+
+    try {
+      canvas = await html2canvas(clonedPage, {
+        scale: 3,
+        backgroundColor: "#ffffff",
+        useCORS: true,
+      });
+    } finally {
+      if (document.body.contains(wrapper)) {
+        document.body.removeChild(wrapper);
+      }
+    }
 
     const pdf = new jsPDF({
       orientation: "p",
