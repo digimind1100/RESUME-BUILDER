@@ -73,11 +73,12 @@ margin-bottom: 20px;
 
 .cover-letter-page .preview-buttons {
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
   gap: 10px;
   margin-bottom: 10px;
   width: 100%;
   max-width: 210mm;
+  flex-wrap: wrap;
 
 }
 

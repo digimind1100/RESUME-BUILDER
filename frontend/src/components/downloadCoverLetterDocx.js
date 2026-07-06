@@ -149,15 +149,23 @@ const tableCell = (children, options = {}) =>
     verticalAlign: VerticalAlign.CENTER,
   });
 
+const CONTACT_ICONS = ["☎", "✉", "⌖"];
+
 const createContactTable = (items) =>
   new Table({
     rows: [
       new TableRow({
-        children: items.map((item) =>
+        children: items.map((item, index) =>
           tableCell(
             [
               new Paragraph({
                 children: [
+                  new TextRun({
+                    text: `${CONTACT_ICONS[index] || ""} `,
+                    font: "Segoe UI Symbol",
+                    size: 17,
+                    color: "111827",
+                  }),
                   new TextRun({
                     text: item,
                     font: "Arial",
