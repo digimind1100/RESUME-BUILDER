@@ -300,6 +300,39 @@ const handleUseTemplate = (route) => {
           </div>
         </section>
 
+        <section className="templates-section reference-doc-section">
+          <div className="reference-doc-content">
+            <div className="reference-doc-copy">
+              <span className="template-pill">Reference Document</span>
+              <h2 className="section-title">Reference Page</h2>
+              <p className="section-subtitle">
+                A clean editable reference document that matches your resume set and
+                can be downloaded as PDF or Word after login and review.
+              </p>
+              <button
+                className="template-btn template-btn--primary reference-doc-btn"
+                onClick={() => handleUseTemplate("/reference-document")}
+              >
+                Reference Doc
+              </button>
+            </div>
+
+            <div className="reference-doc-preview" aria-hidden="true">
+              <div className="reference-doc-paper">
+                <strong>MICHAEL ANDERSON</strong>
+                <span>REFERENCE PAGE</span>
+                <p>John Smith</p>
+                <small>Senior Engineering Manager</small>
+                <small>TechNova Solutions</small>
+                <small>Austin, Texas</small>
+                <small>john.smith@email.com</small>
+                <small>+1 (512) 555-1234</small>
+                <em>Relationship: Direct Manager</em>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* ================= SIGNUP MODAL ================= */}
         {showSignup && (
           <SignupModal

@@ -36,6 +36,7 @@ import Pricing from "./components/Pricing";
 import ScrollToTop from "./components/ScrollToTop";
 import TestPagination from "./Template/TestPagination/TestPagination";
 import FlorenceClassic from "./Template/FlorenceClassic/FlorenceClassic";
+import ReferenceDocument from "./Template/ReferenceDocument/ReferenceDocument";
 import Blog from "./pages/Blog";
 import ContentAndCatagories from "./pages/Content&Catagories";
 import ResumeGuide from "./pages/ResumeGuide";
@@ -699,6 +700,7 @@ function AppContent() {
         <Route path="/neoEdge-pro" element={<Navigate to="/templates" replace />} />
         <Route path="/test-pagination" element={<Navigate to="/templates" replace />} />
         <Route path="/florence-classic" element={<FlorenceClassic />} />
+        <Route path="/reference-document" element={<ReferenceDocument />} />
 
 
         <Route path="/engineer-prime" element={<EngineerPrime />} />

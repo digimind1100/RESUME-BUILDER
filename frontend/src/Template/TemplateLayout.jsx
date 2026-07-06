@@ -12,15 +12,24 @@ import { NON_AI_TEMPLATE_GALLERY } from "../config/templateCatalog";
 
 const TEMPLATE_PICKER_SCROLL_KEY = "templatePickerScrollPosition";
 
+const REFERENCE_DOCUMENT_PICKER_ITEM = {
+  id: "ReferenceDocument",
+  name: "Reference Document",
+  route: "/reference-document",
+  thumbnail: null,
+};
+
 const TemplateLayout = ({
   templateId,
   children,
   onPreview,
   handleSaveResume,
+  saveButtonLabel = "Save Resume in Database",
   checkPaymentStatus,
    onReset,
     onDownloadPDF,
     onDownloadWordDocx,
+    wordDownloadButtonLabel = "Download Word Docx",
 }) => {
 
   const [pendingAction, setPendingAction] = useState(null);
@@ -211,7 +220,12 @@ const TemplateLayout = ({
     continuePendingAction();
   };
 
-  const activeTemplate = NON_AI_TEMPLATE_GALLERY.find(
+  const templatePickerItems = [
+    ...NON_AI_TEMPLATE_GALLERY,
+    REFERENCE_DOCUMENT_PICKER_ITEM,
+  ];
+
+  const activeTemplate = templatePickerItems.find(
     (template) =>
       template.id === templateId || template.route === location.pathname
   );
@@ -261,7 +275,7 @@ const TemplateLayout = ({
       <div className="toolbar no-pdf">
 
         <button className="toolbar-save-btn" onClick={handleSaveResume}>
-          Save Resume in Database
+          {saveButtonLabel}
         </button>
 
 
@@ -282,7 +296,7 @@ const TemplateLayout = ({
 
         {onDownloadWordDocx && (
           <button className="toolbar-download-btn" onClick={() => handleDownload("word")}>
-            Download Word Docx
+            {wordDownloadButtonLabel}
           </button>
         )}
 
@@ -301,7 +315,7 @@ const TemplateLayout = ({
             </div>
 
             <div className="template-picker-list">
-              {NON_AI_TEMPLATE_GALLERY.map((template) => (
+              {templatePickerItems.map((template) => (
                 <button
                   key={template.id}
                   type="button"
@@ -311,7 +325,13 @@ const TemplateLayout = ({
                   onClick={() => handleTemplateSelect(template.route)}
                   aria-current={activeTemplate?.id === template.id ? "page" : undefined}
                 >
-                  <img src={template.thumbnail} alt="" loading="lazy" />
+                  {template.thumbnail ? (
+                    <img src={template.thumbnail} alt="" loading="lazy" />
+                  ) : (
+                    <span className="template-picker-reference-thumb" aria-hidden="true">
+                      REF
+                    </span>
+                  )}
                   <span>{template.name}</span>
                 </button>
               ))}
