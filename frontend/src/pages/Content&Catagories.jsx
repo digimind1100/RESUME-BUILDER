@@ -170,8 +170,12 @@ export default function ContentAndCatagories() {
               </>
             );
 
-            return section.id === "resume-guides" ? (
-              <Link to={`${blogBasePath}/resume-guides`} className="cc-tab" key={section.id}>
+            return section.id === "resume-guides" || section.id === "resume-examples" ? (
+              <Link
+                to={`${blogBasePath}/${section.id}`}
+                className="cc-tab"
+                key={section.id}
+              >
                 {tabContent}
               </Link>
             ) : (
@@ -244,7 +248,7 @@ export default function ContentAndCatagories() {
             return (
               <article
                 className="cc-pillar-card"
-                id={section.id === "resume-guides" ? undefined : section.id}
+                id={section.id === "resume-guides" || section.id === "resume-examples" ? undefined : section.id}
                 key={section.id}
               >
                 <div className="cc-pillar-image">
@@ -260,6 +264,11 @@ export default function ContentAndCatagories() {
                       <span key={item}>{item}</span>
                     ))}
                   </div>
+                  {section.id === "resume-examples" && (
+                    <Link to={`${blogBasePath}/resume-examples`} className="cc-inline-link">
+                      Open Resume Examples
+                    </Link>
+                  )}
                 </div>
               </article>
             );

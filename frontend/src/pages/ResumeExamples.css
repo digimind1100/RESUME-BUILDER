@@ -1,0 +1,99 @@
+.re-page {
+  --rg-guide-tabs-height: 82px;
+}
+
+.re-top-tabs {
+  padding-left: 22px;
+  padding-right: 22px;
+}
+
+.re-tabs {
+  max-width: 1320px;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 5px;
+  padding: 8px;
+}
+
+.re-tab {
+  min-height: 52px;
+  padding: 6px 4px;
+  border-radius: 9px;
+}
+
+.re-tab svg {
+  width: 15px;
+  height: 15px;
+}
+
+.re-tab span {
+  font-size: 10.2px;
+}
+
+.re-tab small {
+  font-size: 8.4px;
+}
+
+.re-coming-soon {
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid #cfe0ff;
+  border-radius: 10px;
+  color: #0b57ff;
+  background: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+@media (max-width: 1180px) {
+  .re-page {
+    --rg-guide-tabs-height: 156px;
+  }
+
+  .re-tabs {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .re-tab {
+    min-height: 60px;
+  }
+
+  .re-tab svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .re-tab span {
+    font-size: 12px;
+  }
+
+  .re-tab small {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 900px) {
+  .re-page {
+    --rg-guide-tabs-height: 224px;
+  }
+
+  .re-tabs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .re-page {
+    padding-top: 0;
+  }
+
+  .re-tabs {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .re-tab {
+    min-height: 84px;
+  }
+}

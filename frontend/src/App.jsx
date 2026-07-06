@@ -40,6 +40,7 @@ import ReferenceDocument from "./Template/ReferenceDocument/ReferenceDocument";
 import Blog from "./pages/Blog";
 import ContentAndCatagories from "./pages/Content&Catagories";
 import ResumeGuide from "./pages/ResumeGuide";
+import ResumeExamples from "./pages/ResumeExamples";
 import BestCvFormatForFreshers from "./blogs/BestCvFormatForFreshers";
 import HowToMakeAtsFriendlyResume from "./blogs/HowToMakeAtsFriendlyResume";
 import SoftwareEngineerResume2026 from "./blogs/SoftwareEngineerResume2026";
@@ -211,6 +212,11 @@ function AppContent() {
         <Route path="/ai-resume-builder/blog/resume-guides" element={<ResumeGuide />} />
         <Route path="/resume-builder/blog/resume-guides" element={<ResumeGuide />} />
         <Route path="/cover-letter-builder/blog/resume-guides" element={<ResumeGuide />} />
+        <Route path="/blog/resume-examples" element={<ResumeExamples />} />
+        <Route path="/cv-maker/blog/resume-examples" element={<ResumeExamples />} />
+        <Route path="/ai-resume-builder/blog/resume-examples" element={<ResumeExamples />} />
+        <Route path="/resume-builder/blog/resume-examples" element={<ResumeExamples />} />
+        <Route path="/cover-letter-builder/blog/resume-examples" element={<ResumeExamples />} />
         <Route
           path="/blog/best-cv-format-for-freshers-in-pakistan-2026"
           element={<BestCvFormatForFreshers />}

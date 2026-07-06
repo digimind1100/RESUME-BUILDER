@@ -56,6 +56,7 @@ export default function Navbar() {
   const blogPath = `${flowBasePath}/blog`;
   const contentCatagoriesPath = `${blogPath}/content-catagories`;
   const resumeGuidesPath = `${blogPath}/resume-guides`;
+  const resumeExamplesPath = `${blogPath}/resume-examples`;
   const contactPath = `${flowBasePath}/contact`;
 
   const [showMenu, setShowMenu] = useState(false);
@@ -484,7 +485,7 @@ export default function Navbar() {
                 </div>
                 <div className="resources-category-list">
                   <Link to={resumeGuidesPath} onClick={handleLinkClick}>Resume Guides</Link>
-                  <Link to={`${contentCatagoriesPath}#resume-examples`} onClick={handleLinkClick}>Resume Examples</Link>
+                  <Link to={resumeExamplesPath} onClick={handleLinkClick}>Resume Examples</Link>
                   <Link to={`${contentCatagoriesPath}#cv-maker-guides`} onClick={handleLinkClick}>CV Maker Guides</Link>
                   <Link to={`${contentCatagoriesPath}#career-advice`} onClick={handleLinkClick}>Career Advice</Link>
                   <Link to={`${contentCatagoriesPath}#international-careers`} onClick={handleLinkClick}>International Careers</Link>
