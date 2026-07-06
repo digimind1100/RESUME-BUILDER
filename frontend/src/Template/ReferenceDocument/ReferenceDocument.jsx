@@ -187,63 +187,75 @@ export default function ReferenceDocument() {
     >
       <div className="reference-page-wrap">
         <div className="reference-page" ref={pageRef}>
-          <header className="reference-header">
-            <input
-              className="reference-name-input"
-              value={referenceData.fullName}
-              onChange={(event) => handleChange("fullName", event.target.value)}
-              aria-label="Candidate name"
-            />
-            <input
-              className="reference-title-input"
-              value={referenceData.documentTitle}
-              onChange={(event) =>
-                handleChange("documentTitle", event.target.value)
-              }
-              aria-label="Document title"
-            />
-          </header>
+          <div className="reference-page-border">
+            <header className="reference-header">
+              <div className="reference-header-rule" />
+              <input
+                className="reference-name-input"
+                value={referenceData.fullName}
+                onChange={(event) => handleChange("fullName", event.target.value)}
+                aria-label="Candidate name"
+              />
+              <input
+                className="reference-title-input"
+                value={referenceData.documentTitle}
+                onChange={(event) =>
+                  handleChange("documentTitle", event.target.value)
+                }
+                aria-label="Document title"
+              />
+            </header>
 
-          <main className="reference-list">
-            {referenceData.references.map((reference, index) => (
-              <section className="reference-entry" key={index}>
-                <input
-                  className="reference-person-input"
-                  value={reference.name}
-                  onChange={(event) =>
-                    handleReferenceChange(index, "name", event.target.value)
-                  }
-                  aria-label={`Reference ${index + 1} name`}
-                />
-                {["title", "company", "location", "email", "phone"].map((field) => (
-                  <input
-                    key={field}
-                    className="reference-field-input"
-                    value={reference[field]}
-                    onChange={(event) =>
-                      handleReferenceChange(index, field, event.target.value)
-                    }
-                    aria-label={`Reference ${index + 1} ${field}`}
-                  />
-                ))}
-                <div className="reference-relation-row">
-                  <span className="reference-relation-label">Relationship:</span>
-                  <input
-                    className="reference-relation-input"
-                    value={reference.relationship}
-                    onChange={(event) =>
-                      handleReferenceChange(
-                        index,
-                        "relationship",
-                        event.target.value
-                      )
-                    }
-                    aria-label={`Reference ${index + 1} relationship`}
-                  />
-                </div>
-              </section>
-            ))}
-          </main>
+            <main className="reference-list">
+              {referenceData.references.map((reference, index) => (
+                <section className="reference-entry" key={index}>
+                  <div className="reference-entry-index">
+                    {String(index + 1).padStart(2, "0")}
+                  </div>
+                  <div className="reference-entry-body">
+                    <input
+                      className="reference-person-input"
+                      value={reference.name}
+                      onChange={(event) =>
+                        handleReferenceChange(index, "name", event.target.value)
+                      }
+                      aria-label={`Reference ${index + 1} name`}
+                    />
+
+                    <div className="reference-detail-stack">
+                      {["title", "company", "location", "email", "phone"].map((field) => (
+                        <input
+                          key={field}
+                          className={`reference-field-input reference-field-${field}`}
+                          value={reference[field]}
+                          onChange={(event) =>
+                            handleReferenceChange(index, field, event.target.value)
+                          }
+                          aria-label={`Reference ${index + 1} ${field}`}
+                        />
+                      ))}
+                    </div>
+
+                    <div className="reference-relation-row">
+                      <span className="reference-relation-label">Relationship</span>
+                      <input
+                        className="reference-relation-input"
+                        value={reference.relationship}
+                        onChange={(event) =>
+                          handleReferenceChange(
+                            index,
+                            "relationship",
+                            event.target.value
+                          )
+                        }
+                        aria-label={`Reference ${index + 1} relationship`}
+                      />
+                    </div>
+                  </div>
+                </section>
+              ))}
+            </main>
+          </div>
         </div>
       </div>
     </TemplateLayout>

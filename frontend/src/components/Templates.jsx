@@ -303,12 +303,17 @@ const handleUseTemplate = (route) => {
         <section className="templates-section reference-doc-section">
           <div className="reference-doc-content">
             <div className="reference-doc-copy">
-              <span className="template-pill">Reference Document</span>
-              <h2 className="section-title">Reference Page</h2>
+              <span className="template-pill">Etsy-ready add-on</span>
+              <h2 className="section-title">Premium Reference Page</h2>
               <p className="section-subtitle">
-                A clean editable reference document that matches your resume set and
-                can be downloaded as PDF or Word after login and review.
+                A polished editable reference document designed for digital resume
+                bundles, client downloads, and matching career stationery sets.
               </p>
+              <div className="reference-doc-features">
+                <span>Editable</span>
+                <span>PDF</span>
+                <span>Word Doc</span>
+              </div>
               <button
                 className="template-btn template-btn--primary reference-doc-btn"
                 onClick={() => handleUseTemplate("/reference-document")}
@@ -319,15 +324,17 @@ const handleUseTemplate = (route) => {
 
             <div className="reference-doc-preview" aria-hidden="true">
               <div className="reference-doc-paper">
-                <strong>MICHAEL ANDERSON</strong>
-                <span>REFERENCE PAGE</span>
-                <p>John Smith</p>
-                <small>Senior Engineering Manager</small>
-                <small>TechNova Solutions</small>
-                <small>Austin, Texas</small>
-                <small>john.smith@email.com</small>
-                <small>+1 (512) 555-1234</small>
-                <em>Relationship: Direct Manager</em>
+                <div className="reference-doc-paper-inner">
+                  <i />
+                  <strong>MICHAEL ANDERSON</strong>
+                  <span>REFERENCE PAGE</span>
+                  <p>01</p>
+                  <b>John Smith</b>
+                  <small>Senior Engineering Manager</small>
+                  <small>TechNova Solutions</small>
+                  <small>Austin, Texas</small>
+                  <em>Relationship Direct Manager</em>
+                </div>
               </div>
             </div>
           </div>

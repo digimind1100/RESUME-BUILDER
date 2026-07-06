@@ -551,37 +551,63 @@
 
 .reference-doc-section {
   margin-top: 46px;
-  padding: 30px;
-  border-radius: 18px;
-  background: linear-gradient(135deg, #111827, #1f2937);
+  padding: 34px;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 92% 8%, rgba(191, 143, 68, 0.28), transparent 28%),
+    linear-gradient(135deg, #101827, #17213a 58%, #2e2a26);
   color: #ffffff;
-  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.22);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.26);
+  overflow: hidden;
 }
 
 .reference-doc-content {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 280px;
+  grid-template-columns: minmax(0, 1fr) 340px;
   align-items: center;
-  gap: 30px;
+  gap: 34px;
 }
 
 .reference-doc-copy .section-title {
   color: #ffffff;
   margin-top: 14px;
+  font-size: 1.85rem;
 }
 
 .reference-doc-copy .section-subtitle {
-  color: #d1d5db;
-  margin-bottom: 22px;
+  color: #d7dee8;
+  margin-bottom: 18px;
+  line-height: 1.7;
 }
 
 .reference-doc-copy .template-pill {
-  background: rgba(255, 255, 255, 0.12);
-  color: #dbeafe;
+  background: rgba(191, 143, 68, 0.18);
+  color: #f7e4be;
+  border: 1px solid rgba(247, 228, 190, 0.22);
+}
+
+.reference-doc-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 24px;
+}
+
+.reference-doc-features span {
+  padding: 7px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
 }
 
 .reference-doc-btn {
-  border-color: rgba(255, 255, 255, 0.28);
+  border-color: rgba(247, 228, 190, 0.38);
+  background: #f8fafc;
+  color: #111827;
 }
 
 .reference-doc-preview {
@@ -590,15 +616,36 @@
 }
 
 .reference-doc-paper {
-  width: 220px;
-  min-height: 300px;
-  padding: 28px 24px;
+  position: relative;
+  width: 238px;
+  min-height: 330px;
+  padding: 18px;
   box-sizing: border-box;
-  background: #ffffff;
+  background:
+    linear-gradient(90deg, #17213a 0 8px, transparent 8px),
+    #ffffff;
   color: #111827;
-  border-radius: 6px;
-  box-shadow: 0 20px 46px rgba(0, 0, 0, 0.32);
-  font-family: Arial, Helvetica, sans-serif;
+  border-radius: 4px;
+  box-shadow:
+    -14px 14px 0 rgba(191, 143, 68, 0.18),
+    0 24px 54px rgba(0, 0, 0, 0.36);
+  font-family: Georgia, "Times New Roman", serif;
+  transform: rotate(2deg);
+}
+
+.reference-doc-paper-inner {
+  min-height: 294px;
+  padding: 26px 20px;
+  border: 1px solid rgba(22, 33, 58, 0.18);
+  box-sizing: border-box;
+}
+
+.reference-doc-paper-inner i {
+  display: block;
+  width: 46px;
+  height: 2px;
+  margin: 0 auto 14px;
+  background: #bf8f44;
 }
 
 .reference-doc-paper strong,
@@ -609,34 +656,56 @@
 }
 
 .reference-doc-paper strong {
-  font-size: 13px;
+  color: #17213a;
+  font-size: 12px;
   letter-spacing: 0.08em;
 }
 
 .reference-doc-paper span {
-  margin: 6px 0 24px;
-  font-size: 9px;
+  margin: 6px 0 22px;
+  color: #8a6a36;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 8px;
   font-weight: 800;
   letter-spacing: 0.16em;
 }
 
 .reference-doc-paper p {
-  margin: 0 0 5px;
-  font-size: 12px;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 12px;
+  border: 1px solid rgba(191, 143, 68, 0.55);
+  color: #8a6a36;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 9px;
   font-weight: 800;
+}
+
+.reference-doc-paper b {
+  display: block;
+  margin-bottom: 5px;
+  color: #17213a;
+  font-size: 14px;
 }
 
 .reference-doc-paper small,
 .reference-doc-paper em {
   display: block;
-  margin-bottom: 4px;
-  font-size: 10px;
+  margin-bottom: 3px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 9px;
   font-style: normal;
   color: #374151;
 }
 
 .reference-doc-paper em {
-  margin-top: 4px;
+  margin-top: 12px;
+  padding: 6px 7px;
+  border: 1px solid rgba(191, 143, 68, 0.24);
+  background: rgba(191, 143, 68, 0.08);
   font-weight: 700;
 }
 
@@ -651,5 +720,9 @@
 
   .reference-doc-preview {
     justify-content: center;
+  }
+
+  .reference-doc-paper {
+    transform: none;
   }
 }
