@@ -1,6 +1,207 @@
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
+import {
+  FiAward,
+  FiBookOpen,
+  FiBriefcase,
+  FiCheck,
+  FiChevronLeft,
+  FiChevronRight,
+  FiClipboard,
+  FiEdit3,
+  FiFacebook,
+  FiFileText,
+  FiGlobe,
+  FiLinkedin,
+  FiMail,
+  FiMapPin,
+  FiSearch,
+  FiStar,
+  FiTarget,
+  FiTwitter,
+  FiUser,
+} from "react-icons/fi";
 import Footer from "../components/Footer";
 import "./Blog.css";
+import "../blogs/BlogArticle.css";
+
+const resumeVsCvContent = [
+  { id: "quick-answer", label: "Quick answer" },
+  { id: "what-is-cv", label: "What is a CV" },
+  { id: "what-is-resume", label: "What is a resume" },
+  { id: "differences", label: "Key differences" },
+  { id: "pakistan-use", label: "Pakistan usage" },
+  { id: "freshers", label: "For freshers" },
+  { id: "international", label: "International jobs" },
+  { id: "mistakes", label: "Mistakes to avoid" },
+  { id: "faq", label: "CV vs resume FAQs" },
+];
+
+const resumeVsCvBenefits = [
+  {
+    icon: <FiMapPin />,
+    title: "Pakistan context",
+    text: "Understand why local employers often say CV even when they expect a concise job document.",
+  },
+  {
+    icon: <FiTarget />,
+    title: "Right format choice",
+    text: "Choose a detailed CV or targeted resume based on the employer, role, and country.",
+  },
+  {
+    icon: <FiSearch />,
+    title: "ATS readiness",
+    text: "Keep the document clean, readable, and keyword-focused no matter what it is called.",
+  },
+  {
+    icon: <FiBriefcase />,
+    title: "Better applications",
+    text: "Send a document that matches recruiter expectations instead of worrying about the label.",
+  },
+];
+
+const cvIncludes = [
+  "Complete academic background",
+  "Detailed work experience",
+  "Research, publications, or teaching experience where relevant",
+  "Certifications and training",
+  "Projects, awards, and achievements",
+  "Professional memberships or licenses",
+];
+
+const resumeIncludes = [
+  "Target job title and summary",
+  "Most relevant skills",
+  "Recent and relevant work experience",
+  "Measurable achievements",
+  "Selected education and certifications",
+  "Projects or portfolio links that match the role",
+];
+
+const resumeVsCvDifferences = [
+  {
+    title: "Length",
+    text: "A CV can be longer and more detailed. A resume is usually one to two pages and focuses on the target job.",
+  },
+  {
+    title: "Purpose",
+    text: "A CV gives a broader career and academic record. A resume is a focused marketing document for one role.",
+  },
+  {
+    title: "Detail",
+    text: "A CV may include full academic history. A resume keeps only the most relevant education, skills, and experience.",
+  },
+  {
+    title: "Customization",
+    text: "A resume should be customized for every job. A CV can also be adjusted, but it often keeps more complete detail.",
+  },
+  {
+    title: "Usage in Pakistan",
+    text: "Local employers commonly ask for a CV, while multinational, remote, and overseas jobs often use the word resume.",
+  },
+];
+
+const decisionSteps = [
+  {
+    title: "Read the job post wording",
+    text:
+      "If the employer asks for a CV, send a professional CV. If they ask for a resume, send a concise targeted resume.",
+  },
+  {
+    title: "Check the employer type",
+    text:
+      "Local Pakistani companies often use CV. International companies, remote jobs, and overseas roles often prefer resume.",
+  },
+  {
+    title: "Match the role level",
+    text:
+      "Freshers and junior candidates should usually keep the document short. Senior or academic applicants may need more detail.",
+  },
+  {
+    title: "Keep it ATS-friendly",
+    text:
+      "Use readable text, standard headings, job-specific keywords, and a clean PDF unless the employer requests another format.",
+  },
+  {
+    title: "Focus on relevance",
+    text:
+      "Whether the file is called CV or resume, remove weak or unrelated details that do not support the target job.",
+  },
+];
+
+const resumeVsCvRelatedPosts = [
+  {
+    title: "Best CV Format for Freshers",
+    date: "June 22, 2026",
+    href: "/blog/best-cv-format-for-freshers-in-pakistan-2026",
+    icon: <FiClipboard />,
+  },
+  {
+    title: "How to Make an ATS Friendly Resume",
+    date: "June 22, 2026",
+    href: "/blog/how-to-make-ats-friendly-resume-in-pakistan-2026",
+    icon: <FiSearch />,
+  },
+  {
+    title: "One Page vs Two Page Resume",
+    date: "June 22, 2026",
+    href: "/blog/one-page-vs-two-page-resume",
+    icon: <FiFileText />,
+  },
+  {
+    title: "Resume Checklist Before Applying",
+    date: "June 8, 2026",
+    href: "/blog/resume-checklist-before-applying",
+    icon: <FiCheck />,
+  },
+];
+
+const resumeVsCvCategories = [
+  { label: "Resume Tips", icon: <FiEdit3 /> },
+  { label: "Cover Letter", icon: <FiMail /> },
+  { label: "Job Search", icon: <FiSearch /> },
+  { label: "Career Advice", icon: <FiBriefcase /> },
+  { label: "Interview Tips", icon: <FiUser /> },
+  { label: "CV Examples", icon: <FiFileText /> },
+];
+
+function FreshAvatarArt({ small = false }) {
+  return (
+    <span className={`fresh-avatar-art ${small ? "fresh-avatar-art-small" : ""}`} aria-hidden="true">
+      <span className="fresh-avatar-hair" />
+      <span className="fresh-avatar-face">
+        <span className="fresh-avatar-eye fresh-avatar-eye-left" />
+        <span className="fresh-avatar-eye fresh-avatar-eye-right" />
+        <span className="fresh-avatar-smile" />
+      </span>
+      <span className="fresh-avatar-shirt" />
+    </span>
+  );
+}
+
+function ResumeVsCvHeroIllustration() {
+  return (
+    <div className="fresh-hero-illustration fresh-hero-image-wrap">
+      <img
+        src="/images/resume-vs-cv-pakistan-guide.png"
+        alt="Editorial illustration comparing a CV and resume for Pakistani job seekers"
+      />
+    </div>
+  );
+}
+
+function ResumeVsCvMiniArt() {
+  return (
+    <div className="fresh-mini-resume" aria-hidden="true">
+      <span className="fresh-mini-head"><FreshAvatarArt small /></span>
+      <span />
+      <span />
+      <span className="fresh-mini-check"><FiCheck /></span>
+      <span className="fresh-mini-check"><FiCheck /></span>
+      <span className="fresh-mini-check"><FiCheck /></span>
+      <strong>CV</strong>
+    </div>
+  );
+}
 
 export default function BlogPost() {
   const { slug } = useParams();
@@ -894,6 +1095,427 @@ export default function BlogPost() {
     </>
   );
 }
+if (slug === "resume-vs-cv-difference-in-pakistan-2026") {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: "Resume vs CV: What's the Difference in Pakistan? (2026 Guide)",
+            description:
+              "Learn the key differences between a resume and CV in Pakistan in 2026. Understand which format to use for local and international job applications.",
+            author: { "@type": "Person", name: "Haider Zaidi" },
+            publisher: {
+              "@type": "Organization",
+              name: "ResumeBuilder.pk",
+              logo: { "@type": "ImageObject", url: "https://www.resumebuilder.pk/logo.png" },
+            },
+            datePublished: "2026-02-23",
+            dateModified: "2026-02-23",
+            mainEntityOfPage: {
+              "@type": "WebPage",
+              "@id": "https://www.resumebuilder.pk/blog/resume-vs-cv-difference-in-pakistan-2026",
+            },
+          }),
+        }}
+      />
+
+      <main className="fresh-blog-page">
+        <div className="fresh-blog-shell">
+          <nav className="fresh-breadcrumb" aria-label="Breadcrumb">
+            <Link to="/">Home</Link>
+            <span>Blog</span>
+            <span>Resume Tips</span>
+            <strong>Resume vs CV Difference in Pakistan</strong>
+          </nav>
+
+          <div className="fresh-blog-layout">
+            <article className="fresh-article">
+              <span className="fresh-pill">Resume Tips</span>
+              <h1>Resume vs CV: What's the Difference in Pakistan? (2026 Guide)</h1>
+
+              <div className="fresh-meta-share">
+                <div className="fresh-meta">
+                  <FreshAvatarArt small />
+                  <span>By Admin Team</span>
+                  <i />
+                  <span>February 23, 2026</span>
+                  <i />
+                  <span>10 min read</span>
+                </div>
+                <div className="fresh-share" aria-label="Share this article">
+                  <span>Share:</span>
+                  <a href="https://www.facebook.com/sharer/sharer.php" aria-label="Share on Facebook">
+                    <FiFacebook />
+                  </a>
+                  <a href="https://twitter.com/intent/tweet" aria-label="Share on Twitter">
+                    <FiTwitter />
+                  </a>
+                  <a href="https://www.linkedin.com/shareArticle" aria-label="Share on LinkedIn">
+                    <FiLinkedin />
+                  </a>
+                  <button type="button" aria-label="Copy article link">
+                    <FiGlobe />
+                  </button>
+                </div>
+              </div>
+
+              <ResumeVsCvHeroIllustration />
+
+              <p className="fresh-lede">
+                Many job seekers in Pakistan use the terms resume and CV interchangeably. In daily
+                hiring conversations this is normal, but there are important differences when you
+                apply for local, multinational, remote, or international jobs.
+              </p>
+              <p>
+                In Pakistan, employers commonly ask for a CV even when they expect a short,
+                professional, job-focused document. International employers are more likely to use
+                the word resume and expect a concise one to two page application.
+              </p>
+              <p>
+                This 2026 guide explains the practical difference between a resume and CV, when to
+                use each term, and how to prepare a document that looks professional no matter what
+                the employer calls it.
+              </p>
+
+              <section id="quick-answer" className="fresh-section">
+                <h2>Quick Answer: Resume or CV in Pakistan?</h2>
+                <p>
+                  For most local jobs in Pakistan, using the term CV is acceptable and widely
+                  understood. For international companies, remote roles, overseas jobs, and many
+                  multinational employers, resume is usually the preferred word.
+                </p>
+                <p>
+                  The more important point is structure. Whether the job post says CV or resume,
+                  your document should be clear, targeted, ATS-friendly, and easy for recruiters to
+                  scan.
+                </p>
+                <div className="fresh-benefit-grid">
+                  {resumeVsCvBenefits.map((benefit) => (
+                    <div className="fresh-benefit" key={benefit.title}>
+                      <span>{benefit.icon}</span>
+                      <strong>{benefit.title}</strong>
+                      <p>{benefit.text}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              <section id="what-is-cv" className="fresh-section fresh-split-section">
+                <div>
+                  <h2>What Is a CV?</h2>
+                  <p>
+                    A CV, or Curriculum Vitae, is traditionally a detailed document that includes
+                    your academic background, work experience, skills, certifications, projects, and
+                    achievements.
+                  </p>
+                  <p>
+                    In Pakistan, most employers use the word CV for almost every job application.
+                    That does not always mean they want a long academic document. Often they simply
+                    mean a professional job application document.
+                  </p>
+                </div>
+                <div className="fresh-sample-box">
+                  <h3>A CV often includes</h3>
+                  <ol>
+                    {cvIncludes.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ol>
+                </div>
+              </section>
+
+              <section id="what-is-resume" className="fresh-section fresh-split-section">
+                <div>
+                  <h2>What Is a Resume?</h2>
+                  <p>
+                    A resume is a shorter and more focused document, usually one to two pages. It
+                    highlights only the experience, skills, achievements, and qualifications that
+                    match a specific job.
+                  </p>
+                  <p>
+                    International companies and multinational organizations operating in Pakistan
+                    often prefer resumes because they are concise, targeted, and easier to screen
+                    quickly.
+                  </p>
+                </div>
+                <div className="fresh-sample-box">
+                  <h3>A resume usually includes</h3>
+                  <ol>
+                    {resumeIncludes.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ol>
+                </div>
+              </section>
+
+              <section id="differences" className="fresh-section">
+                <h2>Key Differences Between Resume and CV</h2>
+                <p>
+                  The difference is not only the name. A CV can be broad and detailed, while a
+                  resume should be focused on one target role.
+                </p>
+                {resumeVsCvDifferences.map((item) => (
+                  <div className="fresh-example-card" key={item.title}>
+                    <h3>{item.title}</h3>
+                    <p>{item.text}</p>
+                  </div>
+                ))}
+              </section>
+
+              <section id="pakistan-use" className="fresh-section fresh-how-to">
+                <h2>Which One Should You Use in Pakistan?</h2>
+                <p>
+                  Use the wording from the job post, but keep your document professional and
+                  relevant. This simple process will help you decide.
+                </p>
+                <div className="fresh-how-layout">
+                  <ol>
+                    {decisionSteps.map((step, index) => (
+                      <li key={step.title}>
+                        <span>{index + 1}</span>
+                        <strong>{step.title}</strong>
+                        <p>{step.text}</p>
+                      </li>
+                    ))}
+                  </ol>
+                  <div className="fresh-ats-card" aria-hidden="true">
+                    <ResumeVsCvMiniArt />
+                    <strong>RIGHT FORMAT</strong>
+                  </div>
+                </div>
+              </section>
+
+              <section id="freshers" className="fresh-section">
+                <h2>CV or Resume for Freshers?</h2>
+                <p>
+                  Fresh graduates in Pakistan can use either format, but the document should usually
+                  stay concise. A one-page or clean two-page CV is enough for most freshers if it
+                  includes education, skills, internships, projects, certifications, and relevant
+                  achievements.
+                </p>
+                <p>
+                  Avoid adding unnecessary personal details, long school history, or unrelated
+                  hobbies just to make the CV longer. For structure, read our guide on{" "}
+                  <Link to="/blog/best-cv-format-for-freshers-in-pakistan-2026">
+                    the best CV format for freshers
+                  </Link>
+                  .
+                </p>
+              </section>
+
+              <section id="international" className="fresh-section">
+                <h2>Resume or CV for International Jobs?</h2>
+                <p>
+                  For international jobs, remote roles, and overseas applications, the safest choice
+                  is usually a resume unless the employer specifically asks for a CV. Keep it
+                  concise, targeted, and achievement-focused.
+                </p>
+                <p>
+                  Regardless of terminology, your document should be professionally formatted and
+                  ATS-friendly. Learn more in our guide on{" "}
+                  <Link to="/blog/how-to-make-ats-friendly-resume-in-pakistan-2026">
+                    creating an ATS-friendly resume
+                  </Link>
+                  .
+                </p>
+                <ul className="fresh-check-list">
+                  <li>Use standard headings such as Summary, Skills, Experience, and Education.</li>
+                  <li>Keep the first page focused on the target job.</li>
+                  <li>Use keywords from the job description when they match your real background.</li>
+                  <li>Save as PDF unless the employer asks for another format.</li>
+                  <li>Use a professional file name with your name and target role.</li>
+                </ul>
+              </section>
+
+              <section id="mistakes" className="fresh-section">
+                <h2>Common Resume vs CV Mistakes</h2>
+                <p>
+                  Most confusion comes from focusing on the word instead of the employer's
+                  expectation. Avoid these mistakes before applying.
+                </p>
+                <ul className="fresh-check-list">
+                  <li>Sending a very long CV for a role that expects a concise resume.</li>
+                  <li>Using the same document for every job without customizing it.</li>
+                  <li>Adding complete academic history when it is not relevant.</li>
+                  <li>Calling the file final-cv-new-latest.pdf instead of using a professional name.</li>
+                  <li>Using a design that looks good visually but is difficult for ATS systems to read.</li>
+                  <li>Ignoring the exact wording and instructions in the job post.</li>
+                </ul>
+              </section>
+
+              <section id="faq" className="fresh-section fresh-faqs">
+                <h2>Resume vs CV FAQs</h2>
+                <h3>Is CV and resume the same in Pakistan?</h3>
+                <p>
+                  In everyday hiring language, many Pakistani employers use CV and resume to mean
+                  the same thing. Technically, a CV is more detailed and a resume is more targeted.
+                </p>
+                <h3>Should I write CV or resume on my file name?</h3>
+                <p>
+                  If the job post says CV, use CV. If it says resume, use resume. A file name like
+                  Ali-Raza-Accountant-CV.pdf or Ali-Raza-Accountant-Resume.pdf is professional.
+                </p>
+                <h3>Can freshers use a resume instead of a CV?</h3>
+                <p>
+                  Yes. Freshers can use a concise resume-style document, especially for
+                  multinational, remote, or international jobs.
+                </p>
+                <h3>Which is better for ATS?</h3>
+                <p>
+                  ATS systems care more about readable formatting, standard headings, and relevant
+                  keywords than whether the file is called CV or resume.
+                </p>
+              </section>
+
+              <section className="fresh-section fresh-final">
+                <h2>Focus on Clarity, Not the Label</h2>
+                <div className="fresh-final-layout">
+                  <FreshAvatarArt />
+                  <ul>
+                    <li>Use CV for most local Pakistani job applications.</li>
+                    <li>Use resume for international, remote, and multinational roles.</li>
+                    <li>Keep freshers' documents concise and relevant.</li>
+                    <li>Make every version clean, ATS-friendly, and easy to scan.</li>
+                    <li>Follow the wording and instructions in the job post.</li>
+                  </ul>
+                </div>
+                <p>
+                  Whether you call it a CV or resume, the most important factor is clarity and
+                  structure. Your document should help the employer understand your value quickly.
+                </p>
+                <div className="fresh-inline-cta">
+                  <span><FiStar /></span>
+                  <p>
+                    Create a professional CV or resume with clean sections, modern layouts, and
+                    job-ready formatting.
+                  </p>
+                  <Link to="/florence-classic">Create Your Resume Now</Link>
+                </div>
+              </section>
+
+              <nav className="fresh-post-nav" aria-label="Post navigation">
+                <Link to="/blog/ats-keywords-for-resumes">
+                  <FiChevronLeft />
+                  <span>
+                    <small>Previous Post</small>
+                    ATS Keywords for Resumes
+                  </span>
+                </Link>
+                <Link to="/blog/best-cv-format-for-freshers-in-pakistan-2026">
+                  <span>
+                    <small>Next Post</small>
+                    Best CV Format for Freshers
+                  </span>
+                  <FiChevronRight />
+                </Link>
+              </nav>
+            </article>
+
+            <aside className="fresh-sidebar" aria-label="Blog sidebar">
+              <section className="fresh-side-card fresh-author-card">
+                <h2>About the Author</h2>
+                <div className="fresh-author">
+                  <FreshAvatarArt />
+                  <div>
+                    <strong>Admin Team</strong>
+                    <p>
+                      We create practical resume, CV, and career guides to help job seekers build
+                      better applications.
+                    </p>
+                  </div>
+                </div>
+                <div className="fresh-author-links">
+                  <span><FiFileText /></span>
+                  <span><FiFacebook /></span>
+                  <span><FiLinkedin /></span>
+                  <span><FiMail /></span>
+                </div>
+              </section>
+
+              <section className="fresh-side-card">
+                <h2>Table of Contents</h2>
+                <ol className="fresh-toc">
+                  {resumeVsCvContent.map((item) => (
+                    <li key={item.id}>
+                      <a href={`#${item.id}`}>{item.label}</a>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+
+              <section className="fresh-side-card">
+                <h2>Related Posts</h2>
+                <div className="fresh-related-list">
+                  {resumeVsCvRelatedPosts.map((post) => (
+                    <Link to={post.href} key={post.title}>
+                      <span>{post.icon}</span>
+                      <strong>{post.title}</strong>
+                      <small>{post.date}</small>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+
+              <section className="fresh-side-card">
+                <h2>Categories</h2>
+                <ul className="fresh-categories">
+                  {resumeVsCvCategories.map((category) => (
+                    <li key={category.label}>
+                      <span>{category.icon}</span>
+                      {category.label}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </aside>
+          </div>
+        </div>
+
+        <footer className="fresh-blog-footer">
+          <div className="fresh-footer-grid">
+            <div>
+              <h2>Subscribe to Our Newsletter</h2>
+              <p>Get the latest resume tips, career advice, and job updates straight to your inbox.</p>
+              <form className="fresh-newsletter" onSubmit={(event) => event.preventDefault()}>
+                <input type="email" placeholder="Enter your email" aria-label="Email address" />
+                <button type="submit">Subscribe</button>
+              </form>
+            </div>
+            <div>
+              <h2>Quick Links</h2>
+              <Link to="/">Home</Link>
+              <Link to="/templates">Templates</Link>
+              <Link to="/blog/content-catagories">Resources</Link>
+              <Link to="/pricing">Pricing</Link>
+            </div>
+            <div>
+              <h2>Popular Links</h2>
+              <Link to="/blog/resume-guides">Resume Guides</Link>
+              <Link to="/">Free AI Resume Builder in Pakistan</Link>
+              <Link to="/templates">Resume Templates</Link>
+              <Link to="/blog">Blog</Link>
+            </div>
+            <div>
+              <h2>Follow Us</h2>
+              <div className="fresh-footer-social">
+                <a href="https://www.facebook.com/" aria-label="Facebook"><FiFacebook /></a>
+                <a href="https://www.instagram.com/" aria-label="Instagram"><FiGlobe /></a>
+                <a href="https://www.linkedin.com/" aria-label="LinkedIn"><FiLinkedin /></a>
+                <a href="https://www.youtube.com/" aria-label="YouTube"><FiGlobe /></a>
+              </div>
+              <p className="fresh-copyright">&copy; 2026 Resume Builder. All rights reserved.</p>
+            </div>
+          </div>
+        </footer>
+      </main>
+    </>
+  );
+}
+
 /* ================= BLOG 6 ================= */
 
 if (slug === "resume-vs-cv-difference-in-pakistan-2026") {
