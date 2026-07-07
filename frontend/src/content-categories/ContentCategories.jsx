@@ -230,7 +230,8 @@ export default function ContentAndCategories() {
 
               return section.id === "resume-guides" ||
                 section.id === "resume-examples" ||
-                section.id === "cv-maker-guides" ? (
+                section.id === "cv-maker-guides" ||
+                section.id === "career-advice" ? (
                 <Link
                   to={`${contentBasePath}/${section.id}`}
                   className="cc-tab"
@@ -333,6 +334,11 @@ export default function ContentAndCategories() {
                   {section.id === "cv-maker-guides" && (
                     <Link to={`${contentBasePath}/cv-maker-guides`} className="cc-inline-link">
                       Open CV Maker Guides
+                    </Link>
+                  )}
+                  {section.id === "career-advice" && (
+                    <Link to={`${contentBasePath}/career-advice`} className="cc-inline-link">
+                      Open Career Advice
                     </Link>
                   )}
                 </div>
