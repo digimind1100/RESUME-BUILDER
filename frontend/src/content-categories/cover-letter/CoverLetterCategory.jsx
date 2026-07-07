@@ -14,8 +14,8 @@ import "../resume-guides/ResumeGuide.css";
 const coverLetterGuides = [
   {
     id: "write-cover-letter",
-    tabTitle: "Write Letter",
-    tabNote: "2026 guide",
+    tabTitle: "Write",
+    tabNote: "Guide",
     title: "How to Write a Cover Letter in 2026",
     slug: "how-to-write-a-cover-letter",
     category: "Cover Letter Guide",
@@ -49,9 +49,69 @@ const coverLetterGuides = [
     outcomes: ["Show accuracy", "Mention tools", "Use finance proof"],
   },
   {
+    id: "software-engineer-cover-letter",
+    tabTitle: "Software",
+    tabNote: "Engineer",
+    title: "Software Engineer Cover Letter Example",
+    slug: "software-engineer-cover-letter-example",
+    category: "Software Engineer Cover Letter",
+    icon: FiFileText,
+    summary:
+      "Write a software engineer cover letter that connects projects, tools, debugging, product impact, and team collaboration.",
+    outcomes: ["Show projects", "Mention stack", "Prove impact"],
+  },
+  {
+    id: "customer-service-cover-letter",
+    tabTitle: "Customer",
+    tabNote: "Service",
+    title: "Customer Service Cover Letter Example",
+    slug: "customer-service-cover-letter-example",
+    category: "Customer Service Cover Letter",
+    icon: FiMail,
+    summary:
+      "Create a customer service cover letter focused on communication, complaint handling, CRM records, empathy, and service quality.",
+    outcomes: ["Show empathy", "Use CRM proof", "Resolve issues"],
+  },
+  {
+    id: "cover-letter-mistakes",
+    tabTitle: "Mistakes",
+    tabNote: "Avoid",
+    title: "Cover Letter Mistakes to Avoid",
+    slug: "cover-letter-mistakes-to-avoid",
+    category: "Cover Letter Mistakes",
+    icon: FiEdit3,
+    summary:
+      "Fix common cover letter problems such as generic wording, weak openings, long paragraphs, and missing role-specific proof.",
+    outcomes: ["Remove generic text", "Tighten structure", "Improve proof"],
+  },
+  {
+    id: "email-cover-letter",
+    tabTitle: "Email",
+    tabNote: "Guide",
+    title: "Email Cover Letter Guide",
+    slug: "email-cover-letter-guide",
+    category: "Email Cover Letter",
+    icon: FiMail,
+    summary:
+      "Learn how to write a professional job application email with subject line, message body, attachments, and signature.",
+    outcomes: ["Write subject", "Attach files", "Send clearly"],
+  },
+  {
+    id: "cover-letter-vs-resume",
+    tabTitle: "Vs Resume",
+    tabNote: "Compare",
+    title: "Cover Letter vs Resume",
+    slug: "cover-letter-vs-resume",
+    category: "Cover Letter vs Resume",
+    icon: FiFileText,
+    summary:
+      "Understand how a resume and cover letter work together, what each document should include, and when to use both.",
+    outcomes: ["Know purpose", "Avoid repetition", "Use both well"],
+  },
+  {
     id: "fresh-graduate-cover-letter",
     tabTitle: "Fresh Grad",
-    tabNote: "No experience",
+    tabNote: "Entry",
     title: "Cover Letter for Fresh Graduates",
     slug: "cover-letter-for-fresh-graduates",
     category: "Fresh Graduate Cover Letter",
@@ -63,7 +123,7 @@ const coverLetterGuides = [
 ];
 
 const coverLetterStats = [
-  ["2+", "Core articles"],
+  ["9", "Starter articles"],
   ["2026", "Application focus"],
   ["Letters", "Role-matched"],
 ];
@@ -75,7 +135,6 @@ export default function CoverLetterCategory() {
     [activeGuideId]
   );
   const ActiveIcon = activeGuide.icon;
-  const hasArticle = activeGuide.slug === "how-to-write-a-cover-letter";
 
   return (
     <main className="rg-page cl-page">
@@ -150,15 +209,11 @@ export default function CoverLetterCategory() {
               ))}
             </div>
             <div className="rg-panel-actions">
-              {hasArticle ? (
-                <Link to={`/content-categories/cover-letter/${activeGuide.slug}`} className="rg-primary-link">
-                  Read Full Guide
-                  <FiArrowRight aria-hidden="true" />
-                </Link>
-              ) : (
-                <span className="re-coming-soon">Article coming next</span>
-              )}
-              <span>{hasArticle ? "10 min read" : "Planned guide"}</span>
+              <Link to={`/content-categories/cover-letter/${activeGuide.slug}`} className="rg-primary-link">
+                Read Full Guide
+                <FiArrowRight aria-hidden="true" />
+              </Link>
+              <span>12 min read</span>
             </div>
           </div>
           <figure className="rg-panel-image">

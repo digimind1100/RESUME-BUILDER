@@ -75,6 +75,7 @@ import OnePageVsTwoPageResume from "./content-categories/resume-guides/OnePageVs
 import ResumeChecklistBeforeApplying from "./content-categories/resume-guides/ResumeChecklistBeforeApplying";
 import HowToWriteCoverLetter from "./content-categories/cover-letter/HowToWriteCoverLetter";
 import CoverLetterCategory from "./content-categories/cover-letter/CoverLetterCategory";
+import CoverLetterArticle, { coverLetterArticles } from "./content-categories/cover-letter/CoverLetterArticle";
 import AtsKeywordsForResumes from "./content-categories/resume-guides/AtsKeywordsForResumes";
 
 const routePrefixes = [
@@ -181,6 +182,10 @@ function getLegacyContentRedirect(pathname) {
 
   if (internationalCareerArticles.some((article) => article.slug === slug)) {
     return `/content-categories/international-career/${slug}`;
+  }
+
+  if (coverLetterArticles.some((article) => article.slug === slug)) {
+    return `/content-categories/cover-letter/${slug}`;
   }
 
   return null;
@@ -341,6 +346,7 @@ function AppContent() {
           path="/content-categories/cover-letter/how-to-write-a-cover-letter"
           element={<HowToWriteCoverLetter />}
         />
+        <Route path="/content-categories/cover-letter/:slug" element={<CoverLetterArticle />} />
         {resumeGuideArticleRoutes.map(({ slug, component: Component }) => (
           <Route
             key={`resume-guide-${slug}`}

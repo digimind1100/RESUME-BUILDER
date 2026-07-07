@@ -1,0 +1,637 @@
+import React from "react";
+import { Helmet } from "react-helmet-async";
+import { Link, Navigate, useParams } from "react-router-dom";
+import {
+  FiBriefcase,
+  FiCheck,
+  FiChevronLeft,
+  FiChevronRight,
+  FiClipboard,
+  FiFacebook,
+  FiFileText,
+  FiGlobe,
+  FiLinkedin,
+  FiMail,
+  FiSearch,
+  FiStar,
+  FiTwitter,
+  FiUser,
+} from "react-icons/fi";
+
+export const coverLetterArticles = [
+  {
+    slug: "how-to-write-a-cover-letter",
+    title: "How to Write a Cover Letter in 2026",
+    metaTitle: "How to Write a Cover Letter in 2026: Complete Guide",
+    metaDescription:
+      "Learn how to write a professional cover letter in 2026 with structure, examples, ATS-friendly tips, mistakes to avoid, and a cover letter generator.",
+    category: "Cover Letter Guide",
+    heroImage: "/images/cover-letter-writing-guide.png",
+    heroAlt: "Flat editorial illustration of a professional writing a cover letter with checklist cards",
+    ctaPath: "/cover-letter",
+    ctaLabel: "Create Cover Letter",
+    audience: "job seekers who want a strong general cover letter",
+    focus: "role fit, motivation, achievements, and a clear connection between the resume and employer needs",
+    opener:
+      "A cover letter is your chance to explain why your resume matters for a specific job. It should not repeat every detail from your CV. It should connect your strongest proof to the employer's role, show professional communication, and make the recruiter want to open your resume with more interest.",
+    sample:
+      "I am excited to apply for the Project Coordinator role. My experience supporting cross-functional teams, preparing reports, tracking deadlines, and improving communication between departments aligns closely with your requirements. I would welcome the opportunity to bring organized execution and clear follow-up to your team.",
+    proofPoints: ["Relevant achievement", "Role-specific skills", "Motivation for the company", "Clear closing"],
+    keywords: ["cover letter", "job application", "professional communication", "achievements", "role fit", "ATS-friendly", "hiring manager", "resume"],
+    mistakes: ["Using the same letter for every job", "Repeating the resume word for word", "Making the letter too long", "Opening with weak generic phrases"],
+    faqs: [
+      ["How long should a cover letter be?", "Most cover letters should be around 250 to 450 words, usually three to five short paragraphs."],
+      ["Should I write a new cover letter for every job?", "For every serious application, yes. You can reuse a structure, but the role, proof, and company connection should change."],
+      ["Can a cover letter help with ATS?", "Yes, if it uses relevant job keywords naturally and keeps the format simple and readable."],
+    ],
+  },
+  {
+    slug: "teacher-cover-letter-example",
+    title: "Teacher Cover Letter Example",
+    metaTitle: "Teacher Cover Letter Example: Complete Writing Guide",
+    metaDescription:
+      "Write a teacher cover letter with classroom skills, lesson planning, student support, communication, achievements, examples, and mistakes to avoid.",
+    category: "Teacher Cover Letter",
+    heroImage: "/images/teacher-cover-letter-example.png",
+    heroAlt: "Flat editorial illustration of a teacher preparing a cover letter with lesson plan cards",
+    ctaPath: "/teacher-elite",
+    ctaLabel: "Use Teacher Template",
+    audience: "teachers, fresh educators, subject teachers, and school applicants",
+    focus: "classroom management, lesson planning, student progress, parent communication, and school fit",
+    opener:
+      "A teacher cover letter should show more than your degree. Schools want to see how you plan lessons, support students, communicate with parents, manage classrooms, and contribute to the learning environment.",
+    sample:
+      "I am applying for the Teacher position at your school. My experience preparing lesson plans, supporting mixed-ability learners, assessing student progress, and communicating with parents has prepared me to contribute to a structured and caring classroom environment.",
+    proofPoints: ["Lesson planning", "Student progress", "Classroom management", "Parent communication"],
+    keywords: ["teacher cover letter", "lesson planning", "classroom management", "student assessment", "parent communication", "curriculum", "learning outcomes", "school"],
+    mistakes: ["Writing only about passion without classroom proof", "Ignoring the subject or grade level", "Using a generic school application letter", "Forgetting student progress examples"],
+    faqs: [
+      ["What should a teacher cover letter include?", "Include the role, subject or grade level, teaching strengths, classroom examples, student support, and why you fit the school."],
+      ["Can fresh teachers write a strong cover letter?", "Yes. Use teaching practice, coursework, projects, lesson planning, volunteering, and student support experience."],
+      ["Should I mention classroom management?", "Yes, if it is relevant. Schools value teachers who can create a structured and supportive learning environment."],
+    ],
+  },
+  {
+    slug: "accountant-cover-letter-example",
+    title: "Accountant Cover Letter Example",
+    metaTitle: "Accountant Cover Letter Example: Finance Cover Letter Guide",
+    metaDescription:
+      "Create an accountant cover letter with finance skills, reconciliation, reporting, tax support, Excel, accounting software, examples, and FAQs.",
+    category: "Accountant Cover Letter",
+    heroImage: "/images/accountant-cover-letter-example.png",
+    heroAlt: "Flat editorial illustration of an accountant cover letter with finance reports and checklist",
+    ctaPath: "/clean-professional",
+    ctaLabel: "Use Accountant Template",
+    audience: "accountants, finance assistants, bookkeepers, auditors, and junior accounting applicants",
+    focus: "accuracy, reporting, reconciliation, tax support, financial records, Excel, and accounting software",
+    opener:
+      "An accountant cover letter should immediately create trust. Employers want accuracy, confidentiality, reporting discipline, software confidence, and the ability to support financial decisions with clean records.",
+    sample:
+      "I am applying for the Accountant position. My experience with bookkeeping, bank reconciliation, invoice tracking, Excel reporting, and month-end documentation has helped finance teams maintain accurate records and complete reporting tasks on time.",
+    proofPoints: ["Reconciliation", "Financial reporting", "Tax or audit support", "Accounting software"],
+    keywords: ["accountant cover letter", "bookkeeping", "bank reconciliation", "financial reporting", "Excel", "tax documentation", "accounts payable", "accounts receivable"],
+    mistakes: ["Not showing accuracy or confidentiality", "Listing software without context", "Ignoring reporting deadlines", "Writing vague finance experience"],
+    faqs: [
+      ["What skills should an accountant cover letter mention?", "Mention reconciliation, reporting, bookkeeping, Excel, accounting software, tax support, documentation, and accuracy."],
+      ["Should I include numbers?", "Yes, if honest. Mention report volume, monthly closing, invoice counts, account types, or improvements where possible."],
+      ["Can a junior accountant use this format?", "Yes. Focus on internships, coursework, Excel, bookkeeping practice, and finance support tasks."],
+    ],
+  },
+  {
+    slug: "software-engineer-cover-letter-example",
+    title: "Software Engineer Cover Letter Example",
+    metaTitle: "Software Engineer Cover Letter Example: Developer Guide",
+    metaDescription:
+      "Write a software engineer cover letter with projects, technical skills, product impact, collaboration, examples, mistakes, FAQs, and template guidance.",
+    category: "Software Engineer Cover Letter",
+    heroImage: "/images/software-engineer-cover-letter-example.png",
+    heroAlt: "Flat editorial illustration of a software engineer cover letter with code cards and deployment checklist",
+    ctaPath: "/soft-tech",
+    ctaLabel: "Use Software Template",
+    audience: "software engineers, web developers, app developers, and junior programmers",
+    focus: "technical projects, product impact, problem solving, collaboration, tools, and measurable outcomes",
+    opener:
+      "A software engineer cover letter should translate technical work into business value. Recruiters do not need a long list of every language you know; they need to understand what you built, how you solved problems, and how you worked with a team.",
+    sample:
+      "I am applying for the Software Engineer role. My experience building responsive interfaces, integrating APIs, fixing production bugs, and collaborating with designers and backend developers aligns closely with your product-focused engineering needs.",
+    proofPoints: ["Projects shipped", "Technical stack", "Bug fixes", "Team collaboration"],
+    keywords: ["software engineer cover letter", "React", "JavaScript", "API integration", "debugging", "frontend", "backend", "Git", "Agile", "deployment"],
+    mistakes: ["Listing technologies without project proof", "Writing too much technical detail", "Ignoring product impact", "Not linking portfolio or GitHub when relevant"],
+    faqs: [
+      ["Should a software engineer cover letter mention tech stack?", "Yes, but connect tools to projects and outcomes instead of listing them randomly."],
+      ["Should I include GitHub?", "If it supports your application, include GitHub, portfolio, or project links in your resume or contact area."],
+      ["Can junior developers write a strong cover letter?", "Yes. Use personal projects, internships, coursework, open-source work, and problem-solving examples."],
+    ],
+  },
+  {
+    slug: "customer-service-cover-letter-example",
+    title: "Customer Service Cover Letter Example",
+    metaTitle: "Customer Service Cover Letter Example: Support Role Guide",
+    metaDescription:
+      "Write a customer service cover letter with communication skills, complaint handling, CRM, support examples, achievements, mistakes, and FAQs.",
+    category: "Customer Service Cover Letter",
+    heroImage: "/images/customer-service-cover-letter-example.png",
+    heroAlt: "Flat editorial illustration of a customer service cover letter with headset and support cards",
+    ctaPath: "/clean-professional",
+    ctaLabel: "Use Customer Service Template",
+    audience: "customer service representatives, call center agents, support staff, and client-facing applicants",
+    focus: "communication, problem solving, complaint handling, CRM usage, empathy, and response quality",
+    opener:
+      "A customer service cover letter should prove that you can communicate clearly, stay calm under pressure, solve customer issues, and protect the company's reputation during every interaction.",
+    sample:
+      "I am applying for the Customer Service Representative position. My experience handling customer queries, updating CRM records, resolving complaints, and coordinating with internal teams has helped improve response quality and customer satisfaction.",
+    proofPoints: ["Complaint handling", "CRM updates", "Customer satisfaction", "Team coordination"],
+    keywords: ["customer service cover letter", "customer support", "CRM", "complaint resolution", "communication", "empathy", "call center", "ticket handling"],
+    mistakes: ["Only saying you are friendly", "Not showing complaint resolution proof", "Ignoring CRM or ticketing tools", "Using a generic service letter"],
+    faqs: [
+      ["What should customer service cover letters include?", "Mention communication, complaint handling, CRM, customer satisfaction, teamwork, and examples of resolving issues."],
+      ["Should I mention call volume?", "Yes, if accurate. Numbers such as daily calls, tickets, response times, or satisfaction improvements can help."],
+      ["Is empathy important?", "Yes, but show it through examples such as calming upset customers or explaining solutions clearly."],
+    ],
+  },
+  {
+    slug: "cover-letter-mistakes-to-avoid",
+    title: "Cover Letter Mistakes to Avoid",
+    metaTitle: "Cover Letter Mistakes to Avoid in 2026",
+    metaDescription:
+      "Avoid common cover letter mistakes such as generic wording, repeating your resume, weak openings, poor formatting, missing keywords, and vague proof.",
+    category: "Cover Letter Mistakes",
+    heroImage: "/images/cover-letter-mistakes-guide.png",
+    heroAlt: "Flat editorial illustration of cover letter mistakes being corrected with checklist cards",
+    ctaPath: "/cover-letter",
+    ctaLabel: "Fix My Cover Letter",
+    audience: "job seekers reviewing a cover letter before applying",
+    focus: "removing generic wording, improving proof, tightening structure, and avoiding application red flags",
+    opener:
+      "Most cover letter mistakes are small, but they can make a strong candidate look careless. A weak opening, copied template, long paragraph, missing role match, or unsupported claim can reduce trust before the recruiter reaches your resume.",
+    sample:
+      "Instead of writing 'I am hardworking and suitable for your company,' write a role-matched line: 'My experience handling customer records, preparing reports, and coordinating follow-ups matches the administrative support needs described in your posting.'",
+    proofPoints: ["Specific opening", "Relevant proof", "Clean format", "Strong closing"],
+    keywords: ["cover letter mistakes", "generic cover letter", "cover letter tips", "job application mistakes", "ATS-friendly", "hiring manager", "professional letter"],
+    mistakes: ["Using To Whom It May Concern when a better greeting is possible", "Writing one giant paragraph", "Apologizing for missing experience", "Ending without a clear next step"],
+    faqs: [
+      ["What is the biggest cover letter mistake?", "The biggest mistake is sending a generic letter that could apply to any company or role."],
+      ["Can a cover letter be too long?", "Yes. If it is too long, recruiters may skip it. Keep it focused and easy to scan."],
+      ["Should I mention weaknesses?", "Usually no. Focus on relevant strengths, transferable skills, and readiness instead."],
+    ],
+  },
+  {
+    slug: "email-cover-letter-guide",
+    title: "Email Cover Letter Guide",
+    metaTitle: "Email Cover Letter Guide: Subject, Body, Attachments & Examples",
+    metaDescription:
+      "Learn how to write an email cover letter with subject lines, email body examples, resume attachments, formatting, mistakes, and professional tips.",
+    category: "Email Cover Letter",
+    heroImage: "/images/email-cover-letter-guide.png",
+    heroAlt: "Flat editorial illustration of an email cover letter with attachment and checklist cards",
+    ctaPath: "/cover-letter",
+    ctaLabel: "Create Email Cover Letter",
+    audience: "applicants sending resumes by email",
+    focus: "email subject lines, concise message body, attachments, file names, and professional follow-up",
+    opener:
+      "An email cover letter is shorter than a traditional letter, but it still needs structure. The subject line should be clear, the message should introduce your application, and the attachments should be easy for the recruiter to identify.",
+    sample:
+      "Subject: Application for Accountant Position - Ayesha Khan. Dear Hiring Manager, Please find attached my resume for the Accountant position. My experience in bookkeeping, reconciliation, Excel reporting, and monthly documentation aligns with your requirements. I would welcome the opportunity to discuss my application.",
+    proofPoints: ["Clear subject", "Short body", "Correct attachments", "Professional signature"],
+    keywords: ["email cover letter", "job application email", "subject line", "resume attachment", "cover letter email", "professional email", "hiring manager"],
+    mistakes: ["Leaving the subject line vague", "Forgetting attachments", "Using casual email language", "Sending files with unclear names"],
+    faqs: [
+      ["Is an email cover letter different from a normal cover letter?", "Yes. It is usually shorter and written directly in the email body, unless the employer asks for a separate letter attachment."],
+      ["What should the subject line say?", "Use the role title and your name, for example: Application for Teacher Position - Your Name."],
+      ["Should I attach both resume and cover letter?", "Follow the employer's instructions. If no instructions are given, attach your resume and keep the email body concise."],
+    ],
+  },
+  {
+    slug: "cover-letter-vs-resume",
+    title: "Cover Letter vs Resume",
+    metaTitle: "Cover Letter vs Resume: Key Differences and When to Use Each",
+    metaDescription:
+      "Understand cover letter vs resume differences, what each document should include, how they work together, and how to use them in job applications.",
+    category: "Cover Letter vs Resume",
+    heroImage: "/images/cover-letter-vs-resume-guide.png",
+    heroAlt: "Flat editorial illustration comparing a cover letter and resume with recruiter checklist",
+    ctaPath: "/templates",
+    ctaLabel: "View Resume Templates",
+    audience: "job seekers deciding how to use resumes and cover letters together",
+    focus: "document purpose, content differences, recruiter expectations, and application strategy",
+    opener:
+      "A resume and a cover letter are not the same document. Your resume shows structured proof: skills, experience, education, and achievements. Your cover letter explains why that proof matters for one specific role.",
+    sample:
+      "Resume line: Managed customer records and prepared weekly reports. Cover letter connection: My experience maintaining accurate customer records and preparing weekly reports matches your need for organized administrative support.",
+    proofPoints: ["Resume proves", "Cover letter explains", "Both target the role", "Both need keywords"],
+    keywords: ["cover letter vs resume", "resume", "CV", "job application", "cover letter purpose", "resume purpose", "application documents"],
+    mistakes: ["Repeating the resume exactly", "Using the cover letter as a second CV", "Sending only one document when both are requested", "Ignoring employer instructions"],
+    faqs: [
+      ["Is a cover letter more important than a resume?", "Usually the resume is the main document, but a strong cover letter can improve the application when it is requested or relevant."],
+      ["Can I apply without a cover letter?", "Sometimes yes, but if the employer asks for one, include it. For competitive roles, a tailored letter can help."],
+      ["Should both documents use the same style?", "They should feel consistent, but the resume is structured while the cover letter is written in paragraph form."],
+    ],
+  },
+  {
+    slug: "cover-letter-for-fresh-graduates",
+    title: "Cover Letter for Fresh Graduates",
+    metaTitle: "Cover Letter for Fresh Graduates: No Experience Guide",
+    metaDescription:
+      "Write a fresh graduate cover letter with no experience using education, projects, internships, skills, motivation, examples, and mistakes to avoid.",
+    category: "Fresh Graduate Cover Letter",
+    heroImage: "/images/fresh-graduate-cover-letter-guide.png",
+    heroAlt: "Flat editorial illustration of a fresh graduate writing a cover letter with project cards",
+    ctaPath: "/florence-classic",
+    ctaLabel: "Create Fresh Graduate CV",
+    audience: "fresh graduates, students, and entry-level applicants",
+    focus: "education, projects, internships, transferable skills, confidence, and first-job readiness",
+    opener:
+      "A fresh graduate cover letter should not apologize for limited experience. It should show education, projects, internships, skills, learning ability, and honest motivation for the role.",
+    sample:
+      "I am applying for the Junior Marketing Assistant role. As a recent graduate, I have completed coursework in consumer behavior, digital marketing, and research. My final-year project involved survey analysis, Excel charts, and a presentation on local brand promotion strategies.",
+    proofPoints: ["Education", "Projects", "Internships", "Transferable skills"],
+    keywords: ["fresh graduate cover letter", "entry-level", "no experience", "internship", "student projects", "communication", "teamwork", "first job"],
+    mistakes: ["Writing that you have nothing to offer", "Using a long generic objective", "Ignoring projects and coursework", "Adding unrelated personal details"],
+    faqs: [
+      ["Can I write a cover letter with no experience?", "Yes. Use education, projects, internships, volunteer work, certifications, and transferable skills as proof."],
+      ["Should fresh graduates mention GPA?", "Mention GPA only if it is strong or requested. Projects and skills often matter more."],
+      ["How do I sound confident?", "Focus on what you can contribute, what you have learned, and why the role matches your direction."],
+    ],
+  },
+];
+
+const relatedArticles = [
+  { title: "Best CV Format for Freshers", path: "/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026" },
+  { title: "Resume Checklist Before Applying", path: "/content-categories/resume-guides/resume-checklist-before-applying" },
+  { title: "ATS Keywords for Resumes", path: "/content-categories/resume-guides/ats-keywords-for-resumes" },
+  { title: "Resume Examples", path: "/content-categories/resume-examples" },
+];
+
+function normalizeSlug(value = "") {
+  return decodeURIComponent(value)
+    .trim()
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function findArticle(rawSlug) {
+  const normalized = normalizeSlug(rawSlug || "how-to-write-a-cover-letter");
+  return coverLetterArticles.find((article) => article.slug === normalized) || null;
+}
+
+function AvatarArt({ small = false }) {
+  return (
+    <span className={`fresh-avatar-art ${small ? "fresh-avatar-art-small" : ""}`} aria-hidden="true">
+      <span className="fresh-avatar-hair" />
+      <span className="fresh-avatar-face">
+        <span className="fresh-avatar-eye fresh-avatar-eye-left" />
+        <span className="fresh-avatar-eye fresh-avatar-eye-right" />
+        <span className="fresh-avatar-smile" />
+      </span>
+      <span className="fresh-avatar-shirt" />
+    </span>
+  );
+}
+
+function MiniLetterArt() {
+  return (
+    <div className="fresh-mini-resume" aria-hidden="true">
+      <span className="fresh-mini-head"><AvatarArt small /></span>
+      <span />
+      <span />
+      <span className="fresh-mini-check"><FiCheck /></span>
+      <span className="fresh-mini-check"><FiCheck /></span>
+      <span className="fresh-mini-check"><FiCheck /></span>
+      <strong>LETTER</strong>
+    </div>
+  );
+}
+
+export default function CoverLetterArticle() {
+  const { slug } = useParams();
+  const article = findArticle(slug);
+
+  if (!article) {
+    return <Navigate to="/content-categories/cover-letter" replace />;
+  }
+
+  const canonicalPath = `/content-categories/cover-letter/${article.slug}`;
+  const visibleRelated = relatedArticles.filter((related) => related.path !== canonicalPath);
+
+  return (
+    <>
+      <Helmet>
+        <title>{article.metaTitle}</title>
+        <meta name="description" content={article.metaDescription} />
+      </Helmet>
+
+      <main className="fresh-blog-page">
+        <div className="fresh-blog-shell">
+          <nav className="fresh-breadcrumb" aria-label="Breadcrumb">
+            <Link to="/">Home</Link>
+            <span>Resources</span>
+            <Link to="/content-categories/cover-letter">Cover Letter</Link>
+            <strong>{article.category}</strong>
+          </nav>
+
+          <div className="fresh-blog-layout">
+            <article className="fresh-article">
+              <span className="fresh-pill">{article.category}</span>
+              <h1>{article.title}</h1>
+
+              <div className="fresh-meta-share">
+                <div className="fresh-meta">
+                  <AvatarArt small />
+                  <span>By Admin Team</span>
+                  <i />
+                  <span>July 7, 2026</span>
+                  <i />
+                  <span>12 min read</span>
+                </div>
+                <div className="fresh-share" aria-label="Share this article">
+                  <span>Share:</span>
+                  <a href="https://www.facebook.com/sharer/sharer.php" aria-label="Share on Facebook"><FiFacebook /></a>
+                  <a href="https://twitter.com/intent/tweet" aria-label="Share on Twitter"><FiTwitter /></a>
+                  <a href="https://www.linkedin.com/shareArticle" aria-label="Share on LinkedIn"><FiLinkedin /></a>
+                  <button type="button" aria-label="Copy article link"><FiGlobe /></button>
+                </div>
+              </div>
+
+              <div className="fresh-hero-illustration fresh-hero-image-wrap">
+                <img src={article.heroImage} alt={article.heroAlt} />
+              </div>
+
+              <p className="fresh-lede">{article.opener}</p>
+              <p>
+                This guide is written for {article.audience}. The goal is to help you write a
+                cover letter that feels specific, useful, and connected to the job instead of a
+                copied template. A strong letter gives context to your resume and helps the
+                recruiter understand why your experience matters for this exact role.
+              </p>
+              <p>
+                For 2026 applications, the best cover letters are concise, keyword-aware, and built
+                around proof. They mention the target role, connect your strongest evidence to the
+                employer's needs, and close with confidence. The focus here is {article.focus}.
+              </p>
+
+              <div className="fresh-inline-cta">
+                <span><FiStar /></span>
+                <p>Create a professional cover letter with clean formatting and role-focused wording.</p>
+                <Link to={article.ctaPath}>{article.ctaLabel}</Link>
+              </div>
+
+              <section id="purpose" className="fresh-section">
+                <h2>What This Cover Letter Should Prove</h2>
+                <p>
+                  A cover letter should not try to explain your whole career. It should prove a few
+                  important things clearly: you understand the role, you have relevant evidence, you
+                  communicate professionally, and you are serious enough to customize the application.
+                  Recruiters can spot generic letters quickly, so the first job is to make the
+                  letter feel intentional.
+                </p>
+                <ul className="fresh-check-list">
+                  {article.proofPoints.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              </section>
+
+              <section id="structure" className="fresh-section">
+                <h2>Best Cover Letter Structure</h2>
+                <p>
+                  Use a simple structure: greeting, opening paragraph, proof paragraph, role-match
+                  paragraph, and closing paragraph. The opening should name the role and your fit.
+                  The proof paragraph should show one or two relevant examples. The role-match
+                  paragraph should explain why those examples matter to the employer. The closing
+                  should thank the reader and invite the next step.
+                </p>
+                <p>
+                  Keep paragraphs short. A recruiter should be able to scan the letter without
+                  fighting long blocks of text. If the employer asks for an email cover letter, make
+                  it shorter and put the most important proof in the first few lines.
+                </p>
+              </section>
+
+              <section id="example" className="fresh-section">
+                <h2>Example Wording</h2>
+                <div className="fresh-example-card">
+                  <p>{article.sample}</p>
+                </div>
+                <p>
+                  Use this as a model, not a sentence to copy blindly. Replace the role, skills,
+                  proof, and employer connection with your own details. The strongest cover letters
+                  sound like they were written for one job, not downloaded for every application.
+                </p>
+              </section>
+
+              <section id="keywords" className="fresh-section">
+                <h2>Keywords to Use Naturally</h2>
+                <p>
+                  Cover letter keywords should come from the job description and your real
+                  experience. Do not force every keyword into one paragraph. Use the most relevant
+                  words in a natural sentence where they support your proof.
+                </p>
+                <ul className="fresh-check-list">
+                  {article.keywords.map((keyword) => (
+                    <li key={keyword}>{keyword}</li>
+                  ))}
+                </ul>
+              </section>
+
+              <section id="writing-plan" className="fresh-section fresh-how-to">
+                <h2>Step-by-Step Writing Plan</h2>
+                <div className="fresh-how-layout">
+                  <ol>
+                    <li>
+                      <span>1</span>
+                      <strong>Study the job description</strong>
+                      <p>Underline the role title, required skills, repeated keywords, tools, responsibilities, and soft skills.</p>
+                    </li>
+                    <li>
+                      <span>2</span>
+                      <strong>Choose your strongest proof</strong>
+                      <p>Select one or two achievements, projects, duties, or examples that match the job most closely.</p>
+                    </li>
+                    <li>
+                      <span>3</span>
+                      <strong>Write a direct opening</strong>
+                      <p>Name the role and show your fit in the first paragraph so the recruiter sees relevance immediately.</p>
+                    </li>
+                    <li>
+                      <span>4</span>
+                      <strong>Close with a clear next step</strong>
+                      <p>Thank the employer, show interest, and invite a discussion without sounding desperate or overly casual.</p>
+                    </li>
+                  </ol>
+                  <div className="fresh-ats-card" aria-hidden="true">
+                    <MiniLetterArt />
+                    <strong>JOB READY</strong>
+                  </div>
+                </div>
+              </section>
+
+              <section id="mistakes" className="fresh-section">
+                <h2>Common Mistakes to Avoid</h2>
+                <ul className="fresh-check-list">
+                  {article.mistakes.map((mistake) => (
+                    <li key={mistake}>{mistake}</li>
+                  ))}
+                </ul>
+                <p>
+                  The safest test is simple: remove the company name and role title from your letter.
+                  If the same letter could still fit almost any job, it is too generic. Add role
+                  details, proof, and keywords that make it specific.
+                </p>
+              </section>
+
+              <section id="checklist" className="fresh-section">
+                <h2>Final Checklist Before Sending</h2>
+                <ul className="fresh-check-list">
+                  <li>The role title is correct and matches the job post.</li>
+                  <li>The opening paragraph explains why you are applying.</li>
+                  <li>The body includes proof, not only claims.</li>
+                  <li>The tone is professional, confident, and concise.</li>
+                  <li>The letter does not repeat the resume word for word.</li>
+                  <li>The file name, email subject, and attachments are clear.</li>
+                </ul>
+              </section>
+
+              <section id="faq" className="fresh-section fresh-faqs">
+                <h2>Frequently Asked Questions</h2>
+                {article.faqs.map(([question, answer]) => (
+                  <React.Fragment key={question}>
+                    <h3>{question}</h3>
+                    <p>{answer}</p>
+                  </React.Fragment>
+                ))}
+                <h3>Should I use a cover letter generator?</h3>
+                <p>
+                  A generator can help with structure and speed, but you should still edit the final
+                  letter so it matches the job description and your real experience.
+                </p>
+              </section>
+
+              <section id="related" className="fresh-section">
+                <h2>Related Articles</h2>
+                <ul className="fresh-check-list">
+                  {visibleRelated.map((related) => (
+                    <li key={related.path}>
+                      <Link to={related.path}>{related.title}</Link>
+                    </li>
+                  ))}
+                </ul>
+                <div className="fresh-inline-cta">
+                  <span><FiStar /></span>
+                  <p>Use the generator to create a clean first draft, then tailor it for the role.</p>
+                  <Link to="/cover-letter">Create Cover Letter</Link>
+                </div>
+              </section>
+
+              <nav className="fresh-post-nav" aria-label="Post navigation">
+                <Link to="/content-categories/cover-letter">
+                  <FiChevronLeft />
+                  <span>
+                    <small>More Guides</small>
+                    Cover Letter
+                  </span>
+                </Link>
+                <Link to="/cover-letter">
+                  <span>
+                    <small>Build Now</small>
+                    Cover Letter Generator
+                  </span>
+                  <FiChevronRight />
+                </Link>
+              </nav>
+            </article>
+
+            <aside className="fresh-sidebar" aria-label="Blog sidebar">
+              <section className="fresh-side-card fresh-author-card">
+                <h2>About the Author</h2>
+                <div className="fresh-author">
+                  <AvatarArt />
+                  <div>
+                    <strong>Admin Team</strong>
+                    <p>We create practical cover letter, resume, and career guides for job seekers.</p>
+                  </div>
+                </div>
+              </section>
+
+              <section className="fresh-side-card">
+                <h2>Table of Contents</h2>
+                <ol className="fresh-toc">
+                  <li><a href="#purpose">Purpose</a></li>
+                  <li><a href="#structure">Structure</a></li>
+                  <li><a href="#example">Example wording</a></li>
+                  <li><a href="#keywords">Keywords</a></li>
+                  <li><a href="#writing-plan">Writing plan</a></li>
+                  <li><a href="#mistakes">Mistakes</a></li>
+                  <li><a href="#faq">FAQs</a></li>
+                </ol>
+              </section>
+
+              <section className="fresh-side-card">
+                <h2>Related Posts</h2>
+                <div className="fresh-related-list">
+                  {visibleRelated.map((post) => (
+                    <Link to={post.path} key={post.path}>
+                      <span><FiFileText /></span>
+                      <strong>{post.title}</strong>
+                      <small>Career resource</small>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+
+              <section className="fresh-side-card">
+                <h2>Categories</h2>
+                <ul className="fresh-categories">
+                  {["Cover Letter", "Resume Guides", "ATS Resume", "Career Advice", "CV Maker"].map((category) => (
+                    <li key={category}>
+                      <span>{category === "Cover Letter" ? <FiMail /> : category === "ATS Resume" ? <FiSearch /> : category === "Career Advice" ? <FiBriefcase /> : <FiUser />}</span>
+                      {category}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </aside>
+          </div>
+        </div>
+
+        <footer className="fresh-blog-footer">
+          <div className="fresh-footer-grid">
+            <div>
+              <h2>Subscribe to Our Newsletter</h2>
+              <p>Get the latest resume tips, career advice, and job updates straight to your inbox.</p>
+              <form className="fresh-newsletter" onSubmit={(event) => event.preventDefault()}>
+                <input type="email" placeholder="Enter your email" aria-label="Email address" />
+                <button type="submit">Subscribe</button>
+              </form>
+            </div>
+            <div>
+              <h2>Quick Links</h2>
+              <Link to="/">Home</Link>
+              <Link to="/templates">Templates</Link>
+              <Link to="/content-categories">Resources</Link>
+              <Link to="/pricing">Pricing</Link>
+            </div>
+            <div>
+              <h2>Popular Links</h2>
+              <Link to="/content-categories/cover-letter">Cover Letter</Link>
+              <Link to="/cover-letter">Cover Letter Generator</Link>
+              <Link to="/content-categories/resume-guides">Resume Guides</Link>
+              <Link to="/content-categories/cv-maker-guides">CV Maker Guides</Link>
+            </div>
+            <div>
+              <h2>Follow Us</h2>
+              <div className="fresh-footer-social">
+                <a href="https://www.facebook.com/" aria-label="Facebook"><FiFacebook /></a>
+                <a href="https://www.linkedin.com/" aria-label="LinkedIn"><FiLinkedin /></a>
+                <a href="mailto:info@resumebuilder.pk" aria-label="Email"><FiMail /></a>
+                <a href={canonicalPath} aria-label="Current article"><FiGlobe /></a>
+              </div>
+              <p className="fresh-copyright">&copy; 2026 Resume Builder. All rights reserved.</p>
+            </div>
+          </div>
+        </footer>
+      </main>
+    </>
+  );
+}
