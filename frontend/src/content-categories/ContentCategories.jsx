@@ -396,7 +396,7 @@ export default function ContentAndCategories() {
       <footer className="cc-footer">
         <div className="cc-footer-inner">
           <div className="cc-footer-brand">
-            <Link to={flowBasePath || "/"} className="cc-footer-logo">
+            <Link to="/" className="cc-footer-logo">
               <img src="/logo.png" alt="Resume Builder" />
             </Link>
             <p>Create professional resumes easily with our free resume builder.</p>
@@ -410,8 +410,8 @@ export default function ContentAndCategories() {
 
           <div className="cc-footer-col">
             <h3>Quick Links</h3>
-            <Link to={flowBasePath || "/"}>Home</Link>
-            <Link to={`${flowBasePath}/templates`}>Templates</Link>
+            <Link to="/">Home</Link>
+            <Link to="/templates">Templates</Link>
             <Link to={contentBasePath}>Resources</Link>
             <Link to="/pricing">Pricing</Link>
           </div>
