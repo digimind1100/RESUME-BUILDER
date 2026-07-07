@@ -28,6 +28,8 @@ const cvMakerArticles = [
     metaDescription:
       "Learn how to use a free CV maker online to create a professional, ATS-friendly CV quickly with templates, sections, editing tips, and download guidance.",
     category: "CV Maker",
+    heroImage: "/images/cv-maker-free-online-guide.png",
+    heroAlt: "Editorial illustration of a job seeker using a free online CV maker with templates and download symbols",
     focus: "online CV creation",
     promise:
       "A free CV maker helps you move from a blank page to a structured, professional CV without fighting margins, fonts, spacing, or section order.",
@@ -52,6 +54,8 @@ const cvMakerArticles = [
     metaDescription:
       "Compare online CV makers and Microsoft Word for CV writing, formatting, ATS readability, editing speed, templates, and PDF download quality.",
     category: "Comparison",
+    heroImage: "/images/cv-maker-vs-word-guide.png",
+    heroAlt: "Editorial illustration comparing an online CV maker dashboard with a classic document editor",
     focus: "CV maker vs Word",
     promise:
       "Both tools can create a CV, but they solve different problems. Word gives manual control, while an online CV maker gives structure, speed, and layout consistency.",
@@ -76,6 +80,8 @@ const cvMakerArticles = [
     metaDescription:
       "Understand why job seekers use online CV makers for faster formatting, guided content, cleaner templates, easier editing, and stronger job applications.",
     category: "Workflow",
+    heroImage: "/images/cv-maker-online-vs-manual-guide.png",
+    heroAlt: "Editorial illustration showing manual CV papers becoming an organized online CV maker workflow",
     focus: "manual CV creation vs guided CV building",
     promise:
       "An online CV maker removes many layout decisions so you can spend more energy on content, achievements, keywords, and job targeting.",
@@ -100,6 +106,8 @@ const cvMakerArticles = [
     metaDescription:
       "Learn how an AI CV maker can help draft summaries, improve wording, suggest skills, tailor sections, and save time while keeping your CV accurate.",
     category: "AI CV Maker",
+    heroImage: "/images/ai-cv-maker-time-saving-guide.png",
+    heroAlt: "Editorial illustration of an AI CV maker helping a job seeker save time while improving a CV",
     focus: "AI-assisted CV writing",
     promise:
       "AI can speed up the first draft, improve weak wording, and suggest missing details, but the strongest CV still needs your review and real evidence.",
@@ -124,6 +132,8 @@ const cvMakerArticles = [
     metaDescription:
       "Review the most important CV maker features, including templates, ATS formatting, editing, PDF export, AI help, privacy, mobile support, and easy updates.",
     category: "Features",
+    heroImage: "/images/professional-cv-maker-features-guide.png",
+    heroAlt: "Editorial illustration of professional CV maker features with template cards, controls, and checklist items",
     focus: "professional CV maker features",
     promise:
       "The best CV maker is not the one with the most decoration. It is the one that helps you create a clean, readable, editable, and job-ready document.",
@@ -148,6 +158,8 @@ const cvMakerArticles = [
     metaDescription:
       "Find out how a CV maker can improve interview chances through cleaner structure, better formatting, ATS-friendly sections, and job-specific editing.",
     category: "Applications",
+    heroImage: "/images/cv-maker-more-interviews-guide.png",
+    heroAlt: "Editorial illustration of a CV moving through an application pipeline toward interview opportunities",
     focus: "interview-focused CV building",
     promise:
       "A CV maker can improve presentation and structure, but interviews come from the combination of relevant skills, clear evidence, job matching, and a polished application.",
@@ -172,6 +184,8 @@ const cvMakerArticles = [
     metaDescription:
       "Learn how to edit your online CV after creating it by improving summary, skills, experience, keywords, design, spacing, and final PDF quality.",
     category: "Editing",
+    heroImage: "/images/edit-cv-online-guide.png",
+    heroAlt: "Editorial illustration of editing an online CV with pencil, cursor, and before-and-after resume previews",
     focus: "CV editing workflow",
     promise:
       "The first CV draft is only the start. Editing turns a basic document into a targeted application that fits the role, company, and recruiter expectations.",
@@ -196,6 +210,8 @@ const cvMakerArticles = [
     metaDescription:
       "Explore useful CV design trends for 2026, including cleaner layouts, readable spacing, restrained color, ATS-friendly sections, and professional hierarchy.",
     category: "Design",
+    heroImage: "/images/cv-design-trends-2026-guide.png",
+    heroAlt: "Editorial illustration of modern CV design trends with layout cards, spacing grid, and color controls",
     focus: "modern CV design",
     promise:
       "Modern CV design in 2026 is about clarity, not decoration. The best designs help recruiters understand your value quickly.",
@@ -220,6 +236,8 @@ const cvMakerArticles = [
     metaDescription:
       "Get answers to common CV questions about length, format, photo, PDF, ATS, skills, templates, freshers, students, and online CV makers.",
     category: "FAQ",
+    heroImage: "/images/cv-questions-faq-guide.png",
+    heroAlt: "Editorial illustration of CV questions and answers with a resume, help cards, and checkmarks",
     focus: "common CV questions",
     promise:
       "Most CV problems come from small decisions: length, format, sections, file type, photo, keywords, and whether to tailor the document.",
@@ -244,6 +262,8 @@ const cvMakerArticles = [
     metaDescription:
       "Learn how students with no work experience can create a strong CV using education, projects, coursework, skills, volunteering, internships, and achievements.",
     category: "Students",
+    heroImage: "/images/student-cv-no-experience-guide.png",
+    heroAlt: "Editorial illustration of a student creating a first CV with projects, books, and skills checklist",
     focus: "student CV writing",
     promise:
       "Students can build a credible CV without formal experience by showing education, projects, skills, volunteering, coursework, and proof of learning.",
@@ -369,8 +389,8 @@ export default function CvMakerGuideArticle() {
 
               <div className="fresh-hero-illustration fresh-hero-image-wrap">
                 <img
-                  src="/images/content-cv-maker-workspace.png"
-                  alt="Editorial illustration of an online CV maker workspace with template panels and resume sections"
+                  src={article.heroImage}
+                  alt={article.heroAlt}
                 />
               </div>
 
@@ -613,13 +633,12 @@ export default function CvMakerGuideArticle() {
         <footer className="fresh-blog-footer">
           <div className="fresh-footer-grid">
             <div>
-              <h2>Create Your CV Online</h2>
-              <p>Use ResumeBuilder.pk to create a clean professional CV with guided sections.</p>
-              <div className="fresh-inline-cta">
-                <span><FiCheck /></span>
-                <p>Start with a template and edit your CV in minutes.</p>
-                <Link to="/cv-maker">Create My CV Now</Link>
-              </div>
+              <h2>Subscribe to Our Newsletter</h2>
+              <p>Get the latest resume tips, career advice, and job updates straight to your inbox.</p>
+              <form className="fresh-newsletter" onSubmit={(event) => event.preventDefault()}>
+                <input type="email" placeholder="Enter your email" aria-label="Email address" />
+                <button type="submit">Subscribe</button>
+              </form>
             </div>
             <div>
               <h2>Quick Links</h2>
