@@ -46,6 +46,136 @@ export const coverLetterArticles = [
     ],
   },
   {
+    slug: "how-long-should-a-cover-letter-be",
+    title: "How Long Should a Cover Letter Be?",
+    metaTitle: "How Long Should a Cover Letter Be? 2026 Length Guide",
+    metaDescription:
+      "Learn the ideal cover letter length for 2026 with word count, paragraph count, one-page rules, examples, mistakes, and formatting tips.",
+    category: "Cover Letter Length",
+    heroImage: "/images/cover-letter-length-guide.png",
+    heroAlt: "Editorial illustration of a cover letter length guide with word count, paragraph cards, checklist, and resume attachment",
+    ctaPath: "/cover-letter",
+    ctaLabel: "Create Cover Letter",
+    audience: "job seekers who want a concise cover letter that recruiters will actually read",
+    focus: "ideal word count, paragraph length, one-page structure, concise proof, and avoiding unnecessary details",
+    opener:
+      "A cover letter should be long enough to explain your fit, but short enough for a busy recruiter to read quickly. In most cases, the best cover letter length is one page, around 250 to 450 words, divided into three to five short paragraphs.",
+    sample:
+      "A strong cover letter can fit on one page: a direct opening, one focused proof paragraph, one role-match paragraph, and a confident closing. If a sentence does not support the job application, remove it.",
+    proofPoints: ["One-page length", "250 to 450 words", "Three to five paragraphs", "Focused proof"],
+    keywords: ["cover letter length", "one-page cover letter", "cover letter word count", "job application", "recruiter", "professional letter", "cover letter format", "resume"],
+    mistakes: ["Writing more than one page without a strong reason", "Using long paragraphs that are hard to scan", "Repeating every resume detail", "Adding personal history that does not support the role"],
+    faqs: [
+      ["Can a cover letter be half a page?", "Yes. A short cover letter can work well when it still names the role, gives relevant proof, and closes professionally."],
+      ["Is 500 words too long for a cover letter?", "It can be too long for many applications. If you reach 500 words, check whether every sentence is necessary."],
+      ["Should fresh graduates write shorter cover letters?", "Fresh graduates can use a shorter letter, but it should still include education, projects, internships, skills, or motivation."],
+    ],
+  },
+  {
+    slug: "how-to-start-a-cover-letter-that-gets-attention",
+    title: "How to Start a Cover Letter That Gets Attention",
+    metaTitle: "How to Start a Cover Letter That Gets Attention",
+    metaDescription:
+      "Learn how to start a cover letter with a strong opening paragraph, role match, examples, recruiter-focused wording, and mistakes to avoid.",
+    category: "Cover Letter Opening",
+    heroImage: "/images/cover-letter-opening-guide.png",
+    heroAlt: "Editorial illustration of a cover letter opening paragraph being written with recruiter attention and role-match cards",
+    ctaPath: "/cover-letter",
+    ctaLabel: "Start Cover Letter",
+    audience: "job seekers who want a stronger first paragraph for their cover letter",
+    focus: "opening lines, recruiter attention, role match, relevant proof, and avoiding generic introductions",
+    opener:
+      "The first paragraph of a cover letter decides whether the recruiter keeps reading. A strong opening names the role, shows why you fit, and gives a useful reason to review your resume. Avoid generic lines that could apply to every applicant.",
+    sample:
+      "I am applying for the Customer Support Officer role because my experience handling customer queries, updating CRM records, and resolving complaints matches the communication and service quality requirements in your job post.",
+    proofPoints: ["Target role", "Immediate relevance", "One strong proof point", "Professional tone"],
+    keywords: ["cover letter opening", "start a cover letter", "opening paragraph", "hiring manager", "job application", "role fit", "professional communication", "resume"],
+    mistakes: ["Starting with To Whom It May Concern when a better greeting is possible", "Opening with I am writing to apply and nothing else", "Talking about personal needs before employer needs", "Using dramatic or overly casual wording"],
+    faqs: [
+      ["What is the best first sentence for a cover letter?", "The best first sentence names the role and connects your strongest relevant skill or experience to the job."],
+      ["Should I mention the company name in the opening?", "Yes, if you can do it naturally and accurately. It helps the letter feel tailored."],
+      ["Can I start with an achievement?", "Yes. A relevant achievement can make the opening stronger when it connects directly to the job."],
+    ],
+  },
+  {
+    slug: "how-to-end-a-cover-letter-professionally",
+    title: "How to End a Cover Letter Professionally",
+    metaTitle: "How to End a Cover Letter Professionally",
+    metaDescription:
+      "Learn how to end a cover letter with a professional closing paragraph, call to action, thank-you line, examples, and mistakes to avoid.",
+    category: "Cover Letter Closing",
+    heroImage: "/images/cover-letter-ending-guide.png",
+    heroAlt: "Editorial illustration of a cover letter closing paragraph with signature, thank-you note, calendar, and interview cue",
+    ctaPath: "/cover-letter",
+    ctaLabel: "Finish Cover Letter",
+    audience: "job seekers who want a professional closing paragraph for their cover letter",
+    focus: "closing statement, gratitude, availability, next step, confidence, and polite professional tone",
+    opener:
+      "A good cover letter ending should leave the recruiter with confidence, not pressure. The closing paragraph should briefly restate your interest, thank the reader, and invite a conversation about how your skills match the role.",
+    sample:
+      "Thank you for reviewing my application. I would welcome the opportunity to discuss how my experience in reporting, coordination, and customer communication can support your team. I am available for an interview at your convenience.",
+    proofPoints: ["Thank the reader", "Restate role fit", "Invite discussion", "Use a professional sign-off"],
+    keywords: ["cover letter closing", "end a cover letter", "professional closing", "thank you", "interview", "job application", "hiring manager", "sign-off"],
+    mistakes: ["Sounding desperate for an interview", "Ending abruptly without a next step", "Using casual sign-offs", "Repeating the entire letter in the final paragraph"],
+    faqs: [
+      ["Should I ask for an interview in the closing?", "Yes, but keep it polite and confident. Invite a discussion instead of demanding a response."],
+      ["What sign-off should I use?", "Use professional sign-offs such as Sincerely, Regards, or Best regards."],
+      ["Can the closing paragraph be short?", "Yes. Two or three clear sentences are usually enough."],
+    ],
+  },
+  {
+    slug: "best-cover-letter-format-for-2026",
+    title: "The Best Cover Letter Format for 2026",
+    metaTitle: "The Best Cover Letter Format for 2026",
+    metaDescription:
+      "Use the best cover letter format for 2026 with clean sections, spacing, font guidance, ATS-friendly layout, examples, and mistakes to avoid.",
+    category: "Cover Letter Format",
+    heroImage: "/images/cover-letter-format-2026-guide.png",
+    heroAlt: "Editorial illustration of a formatted cover letter with header, salutation, body, closing, spacing guides, and checklist",
+    ctaPath: "/cover-letter",
+    ctaLabel: "Format Cover Letter",
+    audience: "job seekers who want a clean, modern, and recruiter-friendly cover letter format",
+    focus: "header, greeting, paragraph order, spacing, readable typography, ATS-friendly text, and professional layout",
+    opener:
+      "The best cover letter format for 2026 is simple, clean, and easy to scan. Use a professional header, a direct greeting, short paragraphs, clear spacing, and selectable text. The design should support your message, not distract from it.",
+    sample:
+      "Use this order: contact details, date, employer details if needed, greeting, opening paragraph, proof paragraph, role-match paragraph, closing paragraph, and professional sign-off.",
+    proofPoints: ["Professional header", "Clear greeting", "Short body paragraphs", "Readable spacing"],
+    keywords: ["cover letter format", "2026 cover letter", "ATS-friendly cover letter", "job application format", "professional letter", "header", "spacing", "font"],
+    mistakes: ["Using decorative layouts that hide text", "Writing one large block of text", "Mixing too many fonts or colors", "Forgetting contact details or sign-off"],
+    faqs: [
+      ["Should a cover letter be one page?", "Yes, in most cases. One page is the safest and most professional format."],
+      ["What font size is best?", "Use a readable size, usually around 10.5 to 12 points depending on the font."],
+      ["Should I save the cover letter as PDF?", "PDF is usually best unless the employer asks for Word or plain text."],
+    ],
+  },
+  {
+    slug: "top-cover-letter-mistakes-that-cost-you-interviews",
+    title: "Top Cover Letter Mistakes That Cost You Interviews",
+    metaTitle: "Top Cover Letter Mistakes That Cost You Interviews",
+    metaDescription:
+      "Avoid cover letter mistakes that cost interviews, including generic wording, weak proof, poor formatting, long paragraphs, and missing job match.",
+    category: "Cover Letter Mistakes",
+    heroImage: "/images/cover-letter-interview-mistakes-guide.png",
+    heroAlt: "Editorial illustration of cover letter mistakes being corrected with warning markers, checklist, and resume attachment",
+    ctaPath: "/cover-letter",
+    ctaLabel: "Fix Cover Letter",
+    audience: "job seekers who want to fix cover letter problems before applying",
+    focus: "mistakes that reduce interview chances, generic wording, missing proof, weak openings, poor formatting, and unclear role fit",
+    opener:
+      "Cover letter mistakes can quietly cost interviews because they make a candidate look generic, careless, or hard to match with the role. The goal is not to write a perfect essay. The goal is to write a focused application message that helps the recruiter trust your resume.",
+    sample:
+      "Weak: I am hardworking and need this opportunity. Stronger: My experience preparing reports, coordinating follow-ups, and maintaining accurate records matches the administrative support responsibilities in your job post.",
+    proofPoints: ["Specific role match", "Relevant proof", "Clean formatting", "Confident closing"],
+    keywords: ["cover letter mistakes", "interview mistakes", "generic cover letter", "job application", "hiring manager", "cover letter tips", "resume", "professional letter"],
+    mistakes: ["Sending the same letter to every employer", "Talking only about what you want", "Making claims without examples", "Ignoring the job description", "Submitting with spelling or formatting errors"],
+    faqs: [
+      ["Can a bad cover letter hurt my application?", "Yes. A weak or careless cover letter can reduce trust, especially when the employer requested one."],
+      ["What mistake costs the most interviews?", "The biggest mistake is a generic letter with no role-specific proof."],
+      ["Should I skip the cover letter if it is optional?", "If the role is competitive and you can write a tailored letter, sending one can help."],
+    ],
+  },
+  {
     slug: "teacher-cover-letter-example",
     title: "Teacher Cover Letter Example",
     metaTitle: "Teacher Cover Letter Example: Complete Writing Guide",

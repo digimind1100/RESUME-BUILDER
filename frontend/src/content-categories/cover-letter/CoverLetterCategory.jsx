@@ -25,6 +25,66 @@ const coverLetterGuides = [
     outcomes: ["Open clearly", "Match the role", "Close with confidence"],
   },
   {
+    id: "cover-letter-length",
+    tabTitle: "Length",
+    tabNote: "Words",
+    title: "How Long Should a Cover Letter Be?",
+    slug: "how-long-should-a-cover-letter-be",
+    category: "Cover Letter Length",
+    icon: FiFileText,
+    summary:
+      "Learn the ideal cover letter length for 2026, including word count, paragraph count, page length, and when a shorter letter works better.",
+    outcomes: ["Use the right length", "Avoid long letters", "Keep proof focused"],
+  },
+  {
+    id: "cover-letter-start",
+    tabTitle: "Start",
+    tabNote: "Opening",
+    title: "How to Start a Cover Letter That Gets Attention",
+    slug: "how-to-start-a-cover-letter-that-gets-attention",
+    category: "Cover Letter Opening",
+    icon: FiPenTool,
+    summary:
+      "Write a strong opening paragraph that names the role, shows immediate relevance, and gives recruiters a reason to keep reading.",
+    outcomes: ["Open with purpose", "Show role fit", "Avoid weak intros"],
+  },
+  {
+    id: "cover-letter-ending",
+    tabTitle: "End",
+    tabNote: "Closing",
+    title: "How to End a Cover Letter Professionally",
+    slug: "how-to-end-a-cover-letter-professionally",
+    category: "Cover Letter Closing",
+    icon: FiMail,
+    summary:
+      "Close your cover letter with confidence, gratitude, availability, and a professional next-step message.",
+    outcomes: ["Close clearly", "Sound confident", "Invite next steps"],
+  },
+  {
+    id: "cover-letter-format-2026",
+    tabTitle: "Format",
+    tabNote: "2026",
+    title: "The Best Cover Letter Format for 2026",
+    slug: "best-cover-letter-format-for-2026",
+    category: "Cover Letter Format",
+    icon: FiFileText,
+    summary:
+      "Use a modern cover letter format with clean spacing, clear sections, ATS-friendly text, and a professional application layout.",
+    outcomes: ["Format cleanly", "Use sections", "Stay ATS-friendly"],
+  },
+  {
+    id: "interview-costing-mistakes",
+    tabTitle: "Top Errors",
+    tabNote: "Interviews",
+    title: "Top Cover Letter Mistakes That Cost You Interviews",
+    slug: "top-cover-letter-mistakes-that-cost-you-interviews",
+    category: "Cover Letter Mistakes",
+    icon: FiEdit3,
+    summary:
+      "Avoid the cover letter mistakes that make recruiters lose trust before they review your resume.",
+    outcomes: ["Fix weak proof", "Remove generic lines", "Protect interviews"],
+  },
+  {
     id: "teacher-cover-letter",
     tabTitle: "Teacher",
     tabNote: "Example",
@@ -123,7 +183,7 @@ const coverLetterGuides = [
 ];
 
 const coverLetterStats = [
-  ["9", "Starter articles"],
+  ["14", "Starter articles"],
   ["2026", "Application focus"],
   ["Letters", "Role-matched"],
 ];
