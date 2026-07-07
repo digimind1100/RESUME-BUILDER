@@ -25,7 +25,7 @@ const cvMakerGuides = [
     title: "Free CV Maker Online: Create a Professional CV in Minutes",
     slug: "free-cv-maker-online-create-a-professional-cv-in-minutes",
     category: "CV Maker",
-    readTime: "Coming soon",
+    readTime: "12 min read",
     icon: FiPenTool,
     summary:
       "Learn how an online CV maker helps you choose a clean template, write each section, edit details, and download a professional CV quickly.",
@@ -38,7 +38,7 @@ const cvMakerGuides = [
     title: "Online CV Maker vs Microsoft Word",
     slug: "online-cv-maker-vs-microsoft-word",
     category: "Comparison",
-    readTime: "Coming soon",
+    readTime: "12 min read",
     icon: FiLayers,
     summary:
       "Compare online CV builders with Microsoft Word for formatting control, speed, ATS readability, template quality, and editing convenience.",
@@ -51,7 +51,7 @@ const cvMakerGuides = [
     title: "Why Use an Online CV Maker Instead of Creating a CV Manually?",
     slug: "why-use-an-online-cv-maker-instead-of-creating-a-cv-manually",
     category: "Workflow",
-    readTime: "Coming soon",
+    readTime: "12 min read",
     icon: FiZap,
     summary:
       "Understand why job seekers use guided CV tools to save time, reduce layout mistakes, and create more consistent applications.",
@@ -64,7 +64,7 @@ const cvMakerGuides = [
     title: "How an AI CV Maker Saves Time for Job Seekers",
     slug: "how-an-ai-cv-maker-saves-time-for-job-seekers",
     category: "AI Help",
-    readTime: "Coming soon",
+    readTime: "12 min read",
     icon: FiClock,
     summary:
       "Explore how AI assistance can help draft summaries, suggest skills, improve wording, and speed up CV editing without replacing human review.",
@@ -77,7 +77,7 @@ const cvMakerGuides = [
     title: "10 Features to Look for in a Professional CV Maker",
     slug: "features-to-look-for-in-a-professional-cv-maker",
     category: "Features",
-    readTime: "Coming soon",
+    readTime: "12 min read",
     icon: FiSliders,
     summary:
       "Review the most useful CV maker features: ATS-friendly templates, section editing, export quality, mobile support, privacy, and easy updates.",
@@ -90,7 +90,7 @@ const cvMakerGuides = [
     title: "Can a CV Maker Help You Get More Interviews?",
     slug: "can-a-cv-maker-help-you-get-more-interviews",
     category: "Applications",
-    readTime: "Coming soon",
+    readTime: "12 min read",
     icon: FiTrendingUp,
     summary:
       "Learn where a CV maker can improve interview chances and where your own content, job targeting, and achievements still matter most.",
@@ -103,7 +103,7 @@ const cvMakerGuides = [
     title: "How to Edit Your CV After Creating It Online",
     slug: "how-to-edit-your-cv-after-creating-it-online",
     category: "Editing",
-    readTime: "Coming soon",
+    readTime: "12 min read",
     icon: FiEdit3,
     summary:
       "Use a practical editing process for updating your summary, skills, experience, design, file name, and job-specific keywords.",
@@ -116,7 +116,7 @@ const cvMakerGuides = [
     title: "CV Design Trends for 2026",
     slug: "cv-design-trends-for-2026",
     category: "Design",
-    readTime: "Coming soon",
+    readTime: "12 min read",
     icon: FiStar,
     summary:
       "See which CV design trends are useful in 2026: cleaner layouts, restrained color, readable spacing, ATS-friendly sections, and role-focused hierarchy.",
@@ -129,7 +129,7 @@ const cvMakerGuides = [
     title: "Common CV Questions Answered (Complete FAQ Guide)",
     slug: "common-cv-questions-answered-complete-faq-guide",
     category: "FAQ",
-    readTime: "Coming soon",
+    readTime: "12 min read",
     icon: FiHelpCircle,
     summary:
       "Get simple answers to common CV questions about length, format, photos, PDF downloads, ATS, templates, and job-specific editing.",
@@ -142,7 +142,7 @@ const cvMakerGuides = [
     title: "Best CV for Students With No Experience",
     slug: "best-cv-for-students-with-no-experience",
     category: "Students",
-    readTime: "Coming soon",
+    readTime: "12 min read",
     icon: FiFileText,
     summary:
       "Learn how students can build a credible CV using education, projects, coursework, skills, volunteering, internships, and achievements.",
@@ -157,6 +157,7 @@ const guideStats = [
 ];
 
 export default function CvMakerGuides() {
+  const guideBasePath = "/content-categories/cv-maker-guides";
   const [activeGuideId, setActiveGuideId] = useState(cvMakerGuides[0].id);
   const activeGuide = useMemo(
     () => cvMakerGuides.find((guide) => guide.id === activeGuideId) || cvMakerGuides[0],
@@ -237,7 +238,10 @@ export default function CvMakerGuides() {
               ))}
             </div>
             <div className="rg-panel-actions">
-              <span className="re-coming-soon">Article coming next</span>
+              <Link to={`${guideBasePath}/${activeGuide.slug}`} className="rg-primary-link">
+                Read full guide
+                <FiArrowRight aria-hidden="true" />
+              </Link>
               <span>{activeGuide.readTime}</span>
             </div>
           </div>
@@ -283,3 +287,4 @@ export default function CvMakerGuides() {
     </main>
   );
 }
+

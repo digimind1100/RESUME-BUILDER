@@ -42,6 +42,7 @@ import ContentAndCategories from "./content-categories/ContentCategories";
 import ResumeGuide from "./content-categories/resume-guides/ResumeGuide";
 import ResumeExamples from "./content-categories/resume-examples/ResumeExamples";
 import CvMakerGuides from "./content-categories/cv-maker-guides/CvMakerGuides";
+import CvMakerGuideArticle from "./content-categories/cv-maker-guides/CvMakerGuideArticle";
 import BestCvFormatForFreshers from "./content-categories/resume-guides/BestCvFormatForFreshers";
 import HowToMakeAtsFriendlyResume from "./content-categories/resume-guides/HowToMakeAtsFriendlyResume";
 import SoftwareEngineerResume2026 from "./content-categories/resume-examples/SoftwareEngineerResume2026";
@@ -312,6 +313,7 @@ function AppContent() {
         <Route path="/content-categories/resume-guides" element={<ResumeGuide />} />
         <Route path="/content-categories/resume-examples" element={<ResumeExamples />} />
         <Route path="/content-categories/cv-maker-guides" element={<CvMakerGuides />} />
+        <Route path="/content-categories/cv-maker-guides/:slug" element={<CvMakerGuideArticle />} />
         <Route
           path="/content-categories/cover-letter/how-to-write-a-cover-letter"
           element={<HowToWriteCoverLetter />}
