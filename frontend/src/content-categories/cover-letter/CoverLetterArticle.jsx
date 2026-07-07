@@ -177,8 +177,8 @@ export const coverLetterArticles = [
   },
   {
     slug: "teacher-cover-letter-example",
-    title: "Teacher Cover Letter Example",
-    metaTitle: "Teacher Cover Letter Example: Complete Writing Guide",
+    title: "Teacher Cover Letter Example (2026)",
+    metaTitle: "Teacher Cover Letter Example (2026): Complete Writing Guide",
     metaDescription:
       "Write a teacher cover letter with classroom skills, lesson planning, student support, communication, achievements, examples, and mistakes to avoid.",
     category: "Teacher Cover Letter",
@@ -203,8 +203,8 @@ export const coverLetterArticles = [
   },
   {
     slug: "accountant-cover-letter-example",
-    title: "Accountant Cover Letter Example",
-    metaTitle: "Accountant Cover Letter Example: Finance Cover Letter Guide",
+    title: "Accountant Cover Letter Example (2026)",
+    metaTitle: "Accountant Cover Letter Example (2026): Finance Cover Letter Guide",
     metaDescription:
       "Create an accountant cover letter with finance skills, reconciliation, reporting, tax support, Excel, accounting software, examples, and FAQs.",
     category: "Accountant Cover Letter",
@@ -229,8 +229,8 @@ export const coverLetterArticles = [
   },
   {
     slug: "software-engineer-cover-letter-example",
-    title: "Software Engineer Cover Letter Example",
-    metaTitle: "Software Engineer Cover Letter Example: Developer Guide",
+    title: "Software Engineer Cover Letter Example (2026)",
+    metaTitle: "Software Engineer Cover Letter Example (2026): Developer Guide",
     metaDescription:
       "Write a software engineer cover letter with projects, technical skills, product impact, collaboration, examples, mistakes, FAQs, and template guidance.",
     category: "Software Engineer Cover Letter",
@@ -254,9 +254,35 @@ export const coverLetterArticles = [
     ],
   },
   {
+    slug: "graphic-designer-cover-letter-example",
+    title: "Graphic Designer Cover Letter Example (2026)",
+    metaTitle: "Graphic Designer Cover Letter Example (2026): Portfolio Cover Letter Guide",
+    metaDescription:
+      "Write a graphic designer cover letter for 2026 with portfolio proof, design tools, branding work, campaign examples, mistakes, FAQs, and template guidance.",
+    category: "Graphic Designer Cover Letter",
+    heroImage: "/images/graphic-designer-cover-letter-example.png",
+    heroAlt: "Editorial illustration of a graphic designer cover letter with portfolio boards, color swatches, typography cards, and design tools",
+    ctaPath: "/creative-bold",
+    ctaLabel: "Use Graphic Designer Template",
+    audience: "graphic designers, social media designers, branding designers, print designers, and freelance designers",
+    focus: "portfolio proof, design tools, brand identity, campaign visuals, client communication, deadlines, and creative problem solving",
+    opener:
+      "A graphic designer cover letter should connect your portfolio to the employer's design needs. The letter does not need to describe every visual you have created. It should explain your design focus, tools, project experience, and ability to deliver polished work on time.",
+    sample:
+      "I am applying for the Graphic Designer position. My experience creating social media creatives, brand identity assets, print-ready files, and campaign visuals using Photoshop, Illustrator, Canva, and Figma aligns closely with your marketing design needs.",
+    proofPoints: ["Portfolio link", "Design tools", "Brand or campaign proof", "Deadline control"],
+    keywords: ["graphic designer cover letter", "portfolio", "Photoshop", "Illustrator", "Figma", "Canva", "branding", "social media design", "print design", "typography"],
+    mistakes: ["Sending a cover letter without a portfolio link", "Listing tools without design project proof", "Overwriting the letter with creative phrases but no results", "Ignoring the exact design role in the job post"],
+    faqs: [
+      ["Should I include a portfolio link?", "Yes. A portfolio link is essential for most graphic designer applications."],
+      ["Should I mention design tools?", "Yes, but connect tools to actual work such as branding, social posts, packaging, print files, or UI layouts."],
+      ["Can fresh designers use this format?", "Yes. Use university projects, freelance work, internships, personal brand projects, and portfolio pieces as proof."],
+    ],
+  },
+  {
     slug: "customer-service-cover-letter-example",
-    title: "Customer Service Cover Letter Example",
-    metaTitle: "Customer Service Cover Letter Example: Support Role Guide",
+    title: "Customer Service Cover Letter Example (2026)",
+    metaTitle: "Customer Service Cover Letter Example (2026): Support Role Guide",
     metaDescription:
       "Write a customer service cover letter with communication skills, complaint handling, CRM, support examples, achievements, mistakes, and FAQs.",
     category: "Customer Service Cover Letter",
@@ -277,6 +303,84 @@ export const coverLetterArticles = [
       ["What should customer service cover letters include?", "Mention communication, complaint handling, CRM, customer satisfaction, teamwork, and examples of resolving issues."],
       ["Should I mention call volume?", "Yes, if accurate. Numbers such as daily calls, tickets, response times, or satisfaction improvements can help."],
       ["Is empathy important?", "Yes, but show it through examples such as calming upset customers or explaining solutions clearly."],
+    ],
+  },
+  {
+    slug: "sales-executive-cover-letter-example",
+    title: "Sales Executive Cover Letter Example (2026)",
+    metaTitle: "Sales Executive Cover Letter Example (2026): Sales Cover Letter Guide",
+    metaDescription:
+      "Write a sales executive cover letter for 2026 with target achievements, lead generation, CRM, negotiation, customer relationships, mistakes, and FAQs.",
+    category: "Sales Executive Cover Letter",
+    heroImage: "/images/sales-executive-cover-letter-example.png",
+    heroAlt: "Editorial illustration of a sales executive cover letter with CRM pipeline, target chart, revenue growth cards, and client follow-up checklist",
+    ctaPath: "/florence-classic",
+    ctaLabel: "Use Sales Executive Template",
+    audience: "sales executives, business development executives, field sales staff, retail sales applicants, and account officers",
+    focus: "sales targets, lead generation, CRM records, negotiation, client relationships, follow-up discipline, and revenue impact",
+    opener:
+      "A sales executive cover letter should quickly show that you understand targets, customers, and follow-up. Employers want proof that you can find leads, build relationships, present products, negotiate confidently, and help the business grow.",
+    sample:
+      "I am applying for the Sales Executive position. My experience generating leads, managing client follow-ups, updating CRM records, presenting products, and achieving monthly sales targets matches the customer acquisition needs described in your posting.",
+    proofPoints: ["Target achievement", "Lead generation", "CRM follow-up", "Customer relationships"],
+    keywords: ["sales executive cover letter", "lead generation", "sales targets", "CRM", "client acquisition", "negotiation", "revenue growth", "business development", "pipeline"],
+    mistakes: ["Writing energetic claims without sales proof", "Not mentioning targets, customers, or follow-up", "Using one letter for every sales industry", "Ignoring CRM and reporting experience"],
+    faqs: [
+      ["Should I include sales numbers?", "Yes, if you can share them professionally. Percentages work well when exact revenue figures are confidential."],
+      ["Can field sales experience help?", "Yes. Field sales shows discipline, customer handling, market knowledge, and confidence."],
+      ["Should fresh graduates apply with a cover letter?", "Yes. Fresh graduates can highlight presentations, internships, communication skills, part-time sales, and customer-facing work."],
+    ],
+  },
+  {
+    slug: "hr-manager-cover-letter-example",
+    title: "HR Manager Cover Letter Example (2026)",
+    metaTitle: "HR Manager Cover Letter Example (2026): Human Resources Guide",
+    metaDescription:
+      "Write an HR Manager cover letter for 2026 with recruitment, employee relations, onboarding, HR policies, payroll coordination, mistakes, and FAQs.",
+    category: "HR Manager Cover Letter",
+    heroImage: "/images/hr-manager-cover-letter-example.png",
+    heroAlt: "Editorial illustration of an HR manager cover letter with recruitment pipeline, employee profile cards, onboarding checklist, and policy folder",
+    ctaPath: "/elegant-classic",
+    ctaLabel: "Use HR Manager Template",
+    audience: "HR managers, assistant HR managers, HR officers, recruiters, and people operations professionals",
+    focus: "recruitment, employee relations, onboarding, policy implementation, payroll coordination, HR systems, compliance, and leadership",
+    opener:
+      "An HR manager cover letter should balance people skills with process discipline. Employers want to see that you can hire, onboard, document, resolve employee issues, support managers, and protect the organization through fair HR systems.",
+    sample:
+      "I am applying for the HR Manager position. My experience managing recruitment, onboarding, employee relations, attendance records, payroll coordination, and HR policy communication has prepared me to support both employees and business operations.",
+    proofPoints: ["Recruitment scope", "Employee relations", "HR policy work", "Reporting or HRIS"],
+    keywords: ["HR manager cover letter", "recruitment", "employee relations", "onboarding", "HR policy", "payroll", "performance management", "HRIS", "compliance"],
+    mistakes: ["Writing generic people-person claims without HR examples", "Ignoring documentation and compliance", "Not showing hiring or headcount scope", "Leaving out HR tools or reporting experience"],
+    faqs: [
+      ["What should an HR Manager cover letter include?", "Mention recruitment, employee relations, onboarding, policy work, HR systems, reporting, compliance, and leadership scope."],
+      ["Should I mention employee headcount?", "Yes, if accurate. Headcount, departments supported, and hiring volume help show responsibility level."],
+      ["Is payroll experience useful?", "Yes. Payroll coordination, attendance, leave records, and HR reporting are useful for many HR manager roles."],
+    ],
+  },
+  {
+    slug: "nurse-cover-letter-example",
+    title: "Nurse Cover Letter Example (2026)",
+    metaTitle: "Nurse Cover Letter Example (2026): Healthcare Application Guide",
+    metaDescription:
+      "Write a nurse cover letter for 2026 with patient care, clinical skills, shift reliability, communication, healthcare teamwork, mistakes, and FAQs.",
+    category: "Nurse Cover Letter",
+    heroImage: "/images/nurse-cover-letter-example.png",
+    heroAlt: "Editorial illustration of a nurse cover letter with patient care checklist, stethoscope, medical chart, shift schedule, and resume attachment",
+    ctaPath: "/medical-elites",
+    ctaLabel: "Use Nurse Template",
+    audience: "staff nurses, fresh nursing graduates, ward nurses, clinic nurses, and healthcare applicants",
+    focus: "patient care, clinical accuracy, medication support, shift reliability, communication, empathy, documentation, and healthcare teamwork",
+    opener:
+      "A nurse cover letter should show clinical care, reliability, empathy, and attention to detail. Hospitals and clinics need nurses who can support patients, follow procedures, communicate clearly, and work responsibly during busy shifts.",
+    sample:
+      "I am applying for the Staff Nurse position. My experience supporting patient care, monitoring vitals, maintaining records, assisting with medication routines, and communicating with patients and healthcare teams aligns with your clinical service needs.",
+    proofPoints: ["Patient care", "Clinical documentation", "Shift reliability", "Communication"],
+    keywords: ["nurse cover letter", "patient care", "clinical skills", "vital signs", "medication", "documentation", "hospital", "healthcare teamwork", "shift duty"],
+    mistakes: ["Writing only about compassion without clinical proof", "Leaving out documentation and procedure-following", "Not mentioning shift reliability", "Using vague healthcare wording instead of patient-care examples"],
+    faqs: [
+      ["What should a nurse cover letter include?", "Include patient care, clinical skills, documentation, teamwork, communication, shift reliability, and relevant departments or settings."],
+      ["Can fresh nurses write a strong cover letter?", "Yes. Use clinical rotations, internships, training, patient-care exposure, certifications, and practical nursing skills."],
+      ["Should I mention departments?", "Yes. Mention ICU, ER, ward, OPD, maternity, pediatrics, or other areas if relevant to the role."],
     ],
   },
   {

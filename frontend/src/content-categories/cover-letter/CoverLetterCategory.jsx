@@ -87,8 +87,8 @@ const coverLetterGuides = [
   {
     id: "teacher-cover-letter",
     tabTitle: "Teacher",
-    tabNote: "Example",
-    title: "Teacher Cover Letter Example",
+    tabNote: "2026",
+    title: "Teacher Cover Letter Example (2026)",
     slug: "teacher-cover-letter-example",
     category: "Teacher Cover Letter",
     icon: FiPenTool,
@@ -99,8 +99,8 @@ const coverLetterGuides = [
   {
     id: "accountant-cover-letter",
     tabTitle: "Accountant",
-    tabNote: "Example",
-    title: "Accountant Cover Letter Example",
+    tabNote: "2026",
+    title: "Accountant Cover Letter Example (2026)",
     slug: "accountant-cover-letter-example",
     category: "Accountant Cover Letter",
     icon: FiFileText,
@@ -111,8 +111,8 @@ const coverLetterGuides = [
   {
     id: "software-engineer-cover-letter",
     tabTitle: "Software",
-    tabNote: "Engineer",
-    title: "Software Engineer Cover Letter Example",
+    tabNote: "2026",
+    title: "Software Engineer Cover Letter Example (2026)",
     slug: "software-engineer-cover-letter-example",
     category: "Software Engineer Cover Letter",
     icon: FiFileText,
@@ -121,16 +121,64 @@ const coverLetterGuides = [
     outcomes: ["Show projects", "Mention stack", "Prove impact"],
   },
   {
+    id: "graphic-designer-cover-letter",
+    tabTitle: "Designer",
+    tabNote: "2026",
+    title: "Graphic Designer Cover Letter Example (2026)",
+    slug: "graphic-designer-cover-letter-example",
+    category: "Graphic Designer Cover Letter",
+    icon: FiPenTool,
+    summary:
+      "Write a graphic designer cover letter that connects portfolio work, design tools, branding, campaign visuals, and client communication.",
+    outcomes: ["Show portfolio", "Mention tools", "Prove design value"],
+  },
+  {
     id: "customer-service-cover-letter",
     tabTitle: "Customer",
-    tabNote: "Service",
-    title: "Customer Service Cover Letter Example",
+    tabNote: "2026",
+    title: "Customer Service Cover Letter Example (2026)",
     slug: "customer-service-cover-letter-example",
     category: "Customer Service Cover Letter",
     icon: FiMail,
     summary:
       "Create a customer service cover letter focused on communication, complaint handling, CRM records, empathy, and service quality.",
     outcomes: ["Show empathy", "Use CRM proof", "Resolve issues"],
+  },
+  {
+    id: "sales-executive-cover-letter",
+    tabTitle: "Sales",
+    tabNote: "2026",
+    title: "Sales Executive Cover Letter Example (2026)",
+    slug: "sales-executive-cover-letter-example",
+    category: "Sales Executive Cover Letter",
+    icon: FiFileText,
+    summary:
+      "Create a sales executive cover letter focused on targets, lead generation, CRM follow-up, negotiation, and customer relationships.",
+    outcomes: ["Show targets", "Use sales proof", "Close confidently"],
+  },
+  {
+    id: "hr-manager-cover-letter",
+    tabTitle: "HR",
+    tabNote: "2026",
+    title: "HR Manager Cover Letter Example (2026)",
+    slug: "hr-manager-cover-letter-example",
+    category: "HR Manager Cover Letter",
+    icon: FiEdit3,
+    summary:
+      "Write an HR manager cover letter that shows recruitment, employee relations, policy work, onboarding, and leadership impact.",
+    outcomes: ["Show HR scope", "Use people proof", "Mention systems"],
+  },
+  {
+    id: "nurse-cover-letter",
+    tabTitle: "Nurse",
+    tabNote: "2026",
+    title: "Nurse Cover Letter Example (2026)",
+    slug: "nurse-cover-letter-example",
+    category: "Nurse Cover Letter",
+    icon: FiMail,
+    summary:
+      "Prepare a nurse cover letter focused on patient care, clinical accuracy, shift reliability, communication, and healthcare teamwork.",
+    outcomes: ["Show patient care", "Mention clinical skills", "Build trust"],
   },
   {
     id: "cover-letter-mistakes",
@@ -183,7 +231,7 @@ const coverLetterGuides = [
 ];
 
 const coverLetterStats = [
-  ["14", "Starter articles"],
+  ["18", "Starter articles"],
   ["2026", "Application focus"],
   ["Letters", "Role-matched"],
 ];
