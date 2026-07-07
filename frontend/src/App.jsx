@@ -44,6 +44,7 @@ import ResumeExamples from "./content-categories/resume-examples/ResumeExamples"
 import CvMakerGuides from "./content-categories/cv-maker-guides/CvMakerGuides";
 import CvMakerGuideArticle from "./content-categories/cv-maker-guides/CvMakerGuideArticle";
 import CareerAdvice from "./content-categories/career-advice/CareerAdvice";
+import CareerAdviceArticle, { careerAdviceArticles } from "./content-categories/career-advice/CareerAdviceArticle";
 import BestCvFormatForFreshers from "./content-categories/resume-guides/BestCvFormatForFreshers";
 import HowToMakeAtsFriendlyResume from "./content-categories/resume-guides/HowToMakeAtsFriendlyResume";
 import SoftwareEngineerResume2026 from "./content-categories/resume-examples/SoftwareEngineerResume2026";
@@ -165,6 +166,10 @@ function getLegacyContentRedirect(pathname) {
 
   if (resumeExampleArticleRoutes.some((route) => route.slug === exampleSlug)) {
     return `/content-categories/resume-examples/${exampleSlug}`;
+  }
+
+  if (careerAdviceArticles.some((article) => article.slug === slug)) {
+    return `/content-categories/career-advice/${slug}`;
   }
 
   return null;
@@ -317,6 +322,7 @@ function AppContent() {
         <Route path="/content-categories/cv-maker-guides" element={<CvMakerGuides />} />
         <Route path="/content-categories/cv-maker-guides/:slug" element={<CvMakerGuideArticle />} />
         <Route path="/content-categories/career-advice" element={<CareerAdvice />} />
+        <Route path="/content-categories/career-advice/:slug" element={<CareerAdviceArticle />} />
         <Route
           path="/content-categories/cover-letter/how-to-write-a-cover-letter"
           element={<HowToWriteCoverLetter />}
