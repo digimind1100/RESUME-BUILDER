@@ -45,6 +45,7 @@ import CvMakerGuides from "./content-categories/cv-maker-guides/CvMakerGuides";
 import CvMakerGuideArticle from "./content-categories/cv-maker-guides/CvMakerGuideArticle";
 import CareerAdvice from "./content-categories/career-advice/CareerAdvice";
 import CareerAdviceArticle, { careerAdviceArticles } from "./content-categories/career-advice/CareerAdviceArticle";
+import InternationalCareer from "./content-categories/international-career/InternationalCareer";
 import BestCvFormatForFreshers from "./content-categories/resume-guides/BestCvFormatForFreshers";
 import HowToMakeAtsFriendlyResume from "./content-categories/resume-guides/HowToMakeAtsFriendlyResume";
 import SoftwareEngineerResume2026 from "./content-categories/resume-examples/SoftwareEngineerResume2026";
@@ -144,6 +145,9 @@ function getLegacyContentRedirect(pathname) {
   if (normalizedPath === "/blog/resume-examples") return "/content-categories/resume-examples";
   if (normalizedPath === "/blog/cv-maker-guides") return "/content-categories/cv-maker-guides";
   if (normalizedPath === "/blog/career-advice") return "/content-categories/career-advice";
+  if (normalizedPath === "/blog/international-careers" || normalizedPath === "/blog/international-career") {
+    return "/content-categories/international-career";
+  }
   if (
     normalizedPath === "/blog/how-to-write-a-cover-letter" ||
     normalizedPath === "/blog/how-to-write-professional-cover-letter-in-pakistan-2026"
@@ -323,6 +327,7 @@ function AppContent() {
         <Route path="/content-categories/cv-maker-guides/:slug" element={<CvMakerGuideArticle />} />
         <Route path="/content-categories/career-advice" element={<CareerAdvice />} />
         <Route path="/content-categories/career-advice/:slug" element={<CareerAdviceArticle />} />
+        <Route path="/content-categories/international-career" element={<InternationalCareer />} />
         <Route
           path="/content-categories/cover-letter/how-to-write-a-cover-letter"
           element={<HowToWriteCoverLetter />}

@@ -231,9 +231,14 @@ export default function ContentAndCategories() {
               return section.id === "resume-guides" ||
                 section.id === "resume-examples" ||
                 section.id === "cv-maker-guides" ||
-                section.id === "career-advice" ? (
+                section.id === "career-advice" ||
+                section.id === "international-careers" ? (
                 <Link
-                  to={`${contentBasePath}/${section.id}`}
+                  to={
+                    section.id === "international-careers"
+                      ? `${contentBasePath}/international-career`
+                      : `${contentBasePath}/${section.id}`
+                  }
                   className="cc-tab"
                   key={section.id}
                 >
@@ -339,6 +344,11 @@ export default function ContentAndCategories() {
                   {section.id === "career-advice" && (
                     <Link to={`${contentBasePath}/career-advice`} className="cc-inline-link">
                       Open Career Advice
+                    </Link>
+                  )}
+                  {section.id === "international-careers" && (
+                    <Link to={`${contentBasePath}/international-career`} className="cc-inline-link">
+                      Open International Career
                     </Link>
                   )}
                 </div>

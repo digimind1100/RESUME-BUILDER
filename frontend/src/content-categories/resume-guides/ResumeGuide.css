@@ -149,6 +149,10 @@
   grid-template-columns: repeat(8, minmax(0, 1fr));
 }
 
+.ic-tabs {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 .rg-tab {
   min-height: 54px;
   padding: 7px 5px;

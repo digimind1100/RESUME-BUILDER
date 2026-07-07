@@ -59,6 +59,7 @@ export default function Navbar() {
   const resumeExamplesPath = "/content-categories/resume-examples";
   const cvMakerGuidesPath = "/content-categories/cv-maker-guides";
   const careerAdvicePath = "/content-categories/career-advice";
+  const internationalCareerPath = "/content-categories/international-career";
   const contactPath = `${flowBasePath}/contact`;
 
   const [showMenu, setShowMenu] = useState(false);
@@ -490,7 +491,7 @@ export default function Navbar() {
                   <Link to={resumeExamplesPath} onClick={handleLinkClick}>Resume Examples</Link>
                   <Link to={cvMakerGuidesPath} onClick={handleLinkClick}>CV Maker Guides</Link>
                   <Link to={careerAdvicePath} onClick={handleLinkClick}>Career Advice</Link>
-                  <Link to={`${contentCategoriesPath}#international-careers`} onClick={handleLinkClick}>International Careers</Link>
+                  <Link to={internationalCareerPath} onClick={handleLinkClick}>International Careers</Link>
                   <Link to={`${contentCategoriesPath}#cover-letter`} onClick={handleLinkClick}>Cover Letter</Link>
                 </div>
               </div>

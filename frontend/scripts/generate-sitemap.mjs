@@ -89,6 +89,7 @@ const priorityByPath = new Map([
   ["/content-categories/resume-examples", "0.8"],
   ["/content-categories/cv-maker-guides", "0.8"],
   ["/content-categories/career-advice", "0.8"],
+  ["/content-categories/international-career", "0.8"],
   ["/policies", "0.6"],
   ["/contact", "0.6"]
 ]);
@@ -99,6 +100,7 @@ const contentCategoryRoutes = [
   "/content-categories/resume-examples",
   "/content-categories/cv-maker-guides",
   "/content-categories/career-advice",
+  "/content-categories/international-career",
   "/content-categories/career-advice/how-to-create-your-first-cv-after-graduation",
   "/content-categories/career-advice/career-change-cv-how-to-highlight-transferable-skills",
   "/content-categories/career-advice/how-to-write-a-cv-after-a-career-break",
@@ -216,7 +218,8 @@ function getChangefreq(route) {
     route === "/content-categories/resume-guides" ||
     route === "/content-categories/resume-examples" ||
     route === "/content-categories/cv-maker-guides" ||
-    route === "/content-categories/career-advice"
+    route === "/content-categories/career-advice" ||
+    route === "/content-categories/international-career"
   ) return "weekly";
   if (route === "/policies" || route === "/contact") return "yearly";
   return "monthly";
