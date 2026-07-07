@@ -74,6 +74,7 @@ import HowToWriteAchievementsResume from "./content-categories/resume-guides/How
 import OnePageVsTwoPageResume from "./content-categories/resume-guides/OnePageVsTwoPageResume";
 import ResumeChecklistBeforeApplying from "./content-categories/resume-guides/ResumeChecklistBeforeApplying";
 import HowToWriteCoverLetter from "./content-categories/cover-letter/HowToWriteCoverLetter";
+import CoverLetterCategory from "./content-categories/cover-letter/CoverLetterCategory";
 import AtsKeywordsForResumes from "./content-categories/resume-guides/AtsKeywordsForResumes";
 
 const routePrefixes = [
@@ -149,6 +150,7 @@ function getLegacyContentRedirect(pathname) {
   if (normalizedPath === "/blog/international-careers" || normalizedPath === "/blog/international-career") {
     return "/content-categories/international-career";
   }
+  if (normalizedPath === "/blog/cover-letter") return "/content-categories/cover-letter";
   if (
     normalizedPath === "/blog/how-to-write-a-cover-letter" ||
     normalizedPath === "/blog/how-to-write-professional-cover-letter-in-pakistan-2026"
@@ -334,6 +336,7 @@ function AppContent() {
         <Route path="/content-categories/career-advice/:slug" element={<CareerAdviceArticle />} />
         <Route path="/content-categories/international-career" element={<InternationalCareer />} />
         <Route path="/content-categories/international-career/:slug" element={<InternationalCareerArticle />} />
+        <Route path="/content-categories/cover-letter" element={<CoverLetterCategory />} />
         <Route
           path="/content-categories/cover-letter/how-to-write-a-cover-letter"
           element={<HowToWriteCoverLetter />}

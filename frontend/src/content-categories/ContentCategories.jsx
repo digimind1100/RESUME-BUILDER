@@ -232,11 +232,14 @@ export default function ContentAndCategories() {
                 section.id === "resume-examples" ||
                 section.id === "cv-maker-guides" ||
                 section.id === "career-advice" ||
-                section.id === "international-careers" ? (
+                section.id === "international-careers" ||
+                section.id === "cover-letter" ? (
                 <Link
                   to={
                     section.id === "international-careers"
                       ? `${contentBasePath}/international-career`
+                      : section.id === "cover-letter"
+                      ? `${contentBasePath}/cover-letter`
                       : `${contentBasePath}/${section.id}`
                   }
                   className="cc-tab"
@@ -349,6 +352,11 @@ export default function ContentAndCategories() {
                   {section.id === "international-careers" && (
                     <Link to={`${contentBasePath}/international-career`} className="cc-inline-link">
                       Open International Career
+                    </Link>
+                  )}
+                  {section.id === "cover-letter" && (
+                    <Link to={`${contentBasePath}/cover-letter`} className="cc-inline-link">
+                      Open Cover Letter
                     </Link>
                   )}
                 </div>
