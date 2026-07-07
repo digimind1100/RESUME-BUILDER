@@ -141,6 +141,10 @@
   box-shadow: 0 14px 30px rgba(30, 64, 175, 0.1);
 }
 
+.cmg-tabs {
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+}
+
 .rg-tab {
   min-height: 54px;
   padding: 7px 5px;
