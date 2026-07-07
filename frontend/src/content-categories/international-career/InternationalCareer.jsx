@@ -150,8 +150,11 @@ export default function InternationalCareer() {
               ))}
             </div>
             <div className="rg-panel-actions">
-              <span className="re-coming-soon">Article coming next</span>
-              <span>Country guide</span>
+              <Link to={`/content-categories/international-career/${activeGuide.slug}`} className="rg-primary-link">
+                Read Full Guide
+                <FiArrowRight aria-hidden="true" />
+              </Link>
+              <span>13 min read</span>
             </div>
           </div>
           <figure className="rg-panel-image">
