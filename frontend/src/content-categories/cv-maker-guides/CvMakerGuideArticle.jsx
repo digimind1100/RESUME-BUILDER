@@ -30,6 +30,8 @@ const cvMakerArticles = [
     category: "CV Maker",
     heroImage: "/images/cv-maker-free-online-guide.png",
     heroAlt: "Editorial illustration of a job seeker using a free online CV maker with templates and download symbols",
+    ctaPath: "/florence-classic",
+    ctaLabel: "Create My CV Now",
     focus: "online CV creation",
     promise:
       "A free CV maker helps you move from a blank page to a structured, professional CV without fighting margins, fonts, spacing, or section order.",
@@ -56,6 +58,8 @@ const cvMakerArticles = [
     category: "Comparison",
     heroImage: "/images/cv-maker-vs-word-guide.png",
     heroAlt: "Editorial illustration comparing an online CV maker dashboard with a classic document editor",
+    ctaPath: "/clean-professional",
+    ctaLabel: "Create My CV Now",
     focus: "CV maker vs Word",
     promise:
       "Both tools can create a CV, but they solve different problems. Word gives manual control, while an online CV maker gives structure, speed, and layout consistency.",
@@ -82,6 +86,8 @@ const cvMakerArticles = [
     category: "Workflow",
     heroImage: "/images/cv-maker-online-vs-manual-guide.png",
     heroAlt: "Editorial illustration showing manual CV papers becoming an organized online CV maker workflow",
+    ctaPath: "/minimal-accent",
+    ctaLabel: "Create My CV Now",
     focus: "manual CV creation vs guided CV building",
     promise:
       "An online CV maker removes many layout decisions so you can spend more energy on content, achievements, keywords, and job targeting.",
@@ -108,6 +114,8 @@ const cvMakerArticles = [
     category: "AI CV Maker",
     heroImage: "/images/ai-cv-maker-time-saving-guide.png",
     heroAlt: "Editorial illustration of an AI CV maker helping a job seeker save time while improving a CV",
+    ctaPath: "/soft-tech",
+    ctaLabel: "Create My CV Now",
     focus: "AI-assisted CV writing",
     promise:
       "AI can speed up the first draft, improve weak wording, and suggest missing details, but the strongest CV still needs your review and real evidence.",
@@ -134,6 +142,8 @@ const cvMakerArticles = [
     category: "Features",
     heroImage: "/images/professional-cv-maker-features-guide.png",
     heroAlt: "Editorial illustration of professional CV maker features with template cards, controls, and checklist items",
+    ctaPath: "/elegant-classic",
+    ctaLabel: "Create My CV Now",
     focus: "professional CV maker features",
     promise:
       "The best CV maker is not the one with the most decoration. It is the one that helps you create a clean, readable, editable, and job-ready document.",
@@ -160,6 +170,8 @@ const cvMakerArticles = [
     category: "Applications",
     heroImage: "/images/cv-maker-more-interviews-guide.png",
     heroAlt: "Editorial illustration of a CV moving through an application pipeline toward interview opportunities",
+    ctaPath: "/creative-bold",
+    ctaLabel: "Create My CV Now",
     focus: "interview-focused CV building",
     promise:
       "A CV maker can improve presentation and structure, but interviews come from the combination of relevant skills, clear evidence, job matching, and a polished application.",
@@ -186,6 +198,8 @@ const cvMakerArticles = [
     category: "Editing",
     heroImage: "/images/edit-cv-online-guide.png",
     heroAlt: "Editorial illustration of editing an online CV with pencil, cursor, and before-and-after resume previews",
+    ctaPath: "/teacher-elite",
+    ctaLabel: "Create My CV Now",
     focus: "CV editing workflow",
     promise:
       "The first CV draft is only the start. Editing turns a basic document into a targeted application that fits the role, company, and recruiter expectations.",
@@ -212,6 +226,8 @@ const cvMakerArticles = [
     category: "Design",
     heroImage: "/images/cv-design-trends-2026-guide.png",
     heroAlt: "Editorial illustration of modern CV design trends with layout cards, spacing grid, and color controls",
+    ctaPath: "/creative-bold",
+    ctaLabel: "Create My CV Now",
     focus: "modern CV design",
     promise:
       "Modern CV design in 2026 is about clarity, not decoration. The best designs help recruiters understand your value quickly.",
@@ -238,6 +254,8 @@ const cvMakerArticles = [
     category: "FAQ",
     heroImage: "/images/cv-questions-faq-guide.png",
     heroAlt: "Editorial illustration of CV questions and answers with a resume, help cards, and checkmarks",
+    ctaPath: "/clean-professional",
+    ctaLabel: "Create My CV Now",
     focus: "common CV questions",
     promise:
       "Most CV problems come from small decisions: length, format, sections, file type, photo, keywords, and whether to tailor the document.",
@@ -264,6 +282,8 @@ const cvMakerArticles = [
     category: "Students",
     heroImage: "/images/student-cv-no-experience-guide.png",
     heroAlt: "Editorial illustration of a student creating a first CV with projects, books, and skills checklist",
+    ctaPath: "/minimal-accent",
+    ctaLabel: "Create My CV Now",
     focus: "student CV writing",
     promise:
       "Students can build a credible CV without formal experience by showing education, projects, skills, volunteering, coursework, and proof of learning.",
@@ -411,7 +431,7 @@ export default function CvMakerGuideArticle() {
               <div className="fresh-inline-cta">
                 <span><FiStar /></span>
                 <p>Create a clean, professional CV with guided sections and ready-made templates.</p>
-                <Link to="/cv-maker">Create My CV Now</Link>
+                <Link to={article.ctaPath}>{article.ctaLabel}</Link>
               </div>
 
               <section id="best-for" className="fresh-section">
@@ -568,10 +588,10 @@ export default function CvMakerGuideArticle() {
                     CV Maker Guides
                   </span>
                 </Link>
-                <Link to="/cv-maker">
+                <Link to={article.ctaPath}>
                   <span>
                     <small>Build Now</small>
-                    Create CV
+                    {article.ctaLabel}
                   </span>
                   <FiChevronRight />
                 </Link>
