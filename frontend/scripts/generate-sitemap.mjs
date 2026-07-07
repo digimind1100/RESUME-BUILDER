@@ -118,7 +118,12 @@ const contentCategoryRoutes = [
   "/content-categories/resume-examples/textile-merchandiser-resume-example-2026",
   "/content-categories/resume-examples/production-manager-resume-example-2026",
   "/content-categories/resume-examples/data-entry-operator-resume-example-2026",
-  "/content-categories/resume-examples/bank-job-cv-format-in-pakistan-2026"
+  "/content-categories/resume-examples/bank-job-cv-format-in-pakistan-2026",
+  "/content-categories/resume-examples/nurse-cv-example-2026",
+  "/content-categories/resume-examples/civil-engineer-cv-example-2026",
+  "/content-categories/resume-examples/mechanical-engineer-cv-example-2026",
+  "/content-categories/resume-examples/electrical-engineer-cv-example-2026",
+  "/content-categories/resume-examples/office-assistant-cv-example-2026"
 ];
 
 function readText(relativePath) {

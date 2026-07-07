@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Electrical engineer CV example illustration</title>
+  <desc id="desc">Flat editorial illustration of an electrical engineer CV with circuit board, power symbols, test meter, and safety checklist.</desc>
+  <rect width="960" height="540" rx="28" fill="#f5f7ff"/>
+  <circle cx="148" cy="122" r="86" fill="#e1e9ff"/>
+  <circle cx="798" cy="130" r="102" fill="#fff0b8"/>
+  <circle cx="796" cy="410" r="124" fill="#e3f3ff"/>
+  <g transform="translate(660 280)" stroke="#31506f" stroke-width="10" stroke-linecap="round" fill="none">
+    <rect x="0" y="0" width="158" height="112" rx="26" fill="#fff"/>
+    <path d="M44 30h70M44 56h90M44 82h58"/>
+    <circle cx="25" cy="30" r="7" fill="#2c7be5" stroke="none"/>
+    <circle cx="25" cy="56" r="7" fill="#2c7be5" stroke="none"/>
+    <circle cx="25" cy="82" r="7" fill="#2c7be5" stroke="none"/>
+  </g>
+  <g transform="translate(350 70)">
+    <rect x="0" y="0" width="315" height="402" rx="26" fill="#fff" stroke="#b7c8dd" stroke-width="4"/>
+    <rect x="36" y="42" width="238" height="112" rx="20" fill="#eaf1ff"/>
+    <g stroke="#2c7be5" stroke-width="7" stroke-linecap="round" fill="none">
+      <path d="M78 130V74h48M126 74h52v56M178 100h58"/>
+      <circle cx="78" cy="130" r="10" fill="#2c7be5"/>
+      <circle cx="126" cy="74" r="10" fill="#2c7be5"/>
+      <circle cx="178" cy="130" r="10" fill="#2c7be5"/>
+      <circle cx="236" cy="100" r="10" fill="#2c7be5"/>
+    </g>
+    <path d="M151 185l-38 72h45l-30 70 78-94h-48l32-48z" fill="#f5b536"/>
+    <rect x="34" y="188" width="72" height="12" rx="6" fill="#d0dceb"/>
+    <rect x="34" y="222" width="62" height="12" rx="6" fill="#d0dceb"/>
+    <rect x="208" y="188" width="64" height="12" rx="6" fill="#d0dceb"/>
+    <rect x="206" y="222" width="70" height="12" rx="6" fill="#d0dceb"/>
+    <circle cx="252" cy="320" r="38" fill="#19a974"/>
+    <path d="M234 320l13 14 25-30" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(140 136)">
+    <circle cx="76" cy="58" r="50" fill="#26384d"/>
+    <circle cx="78" cy="84" r="42" fill="#f1ae7d"/>
+    <path d="M32 70c4-42 42-67 84-48 22 10 31 27 29 51-36-14-73-14-113-3z" fill="#1f3046"/>
+    <rect x="27" y="128" width="112" height="132" rx="28" fill="#2158ad"/>
+    <rect x="5" y="178" width="154" height="48" rx="18" fill="#f5b536"/>
+  </g>
+</svg>

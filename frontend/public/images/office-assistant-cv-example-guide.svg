@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Office assistant CV example illustration</title>
+  <desc id="desc">Flat editorial illustration of an office assistant CV with calendar, inbox, documents, filing folders, and task checklist.</desc>
+  <rect width="960" height="540" rx="28" fill="#f7f9ff"/>
+  <circle cx="142" cy="104" r="78" fill="#ddecff"/>
+  <circle cx="800" cy="126" r="102" fill="#e9f6df"/>
+  <rect x="646" y="326" width="228" height="112" rx="24" fill="#e7effb"/>
+  <g transform="translate(654 168)">
+    <rect width="170" height="130" rx="22" fill="#fff" stroke="#bdd0e5" stroke-width="4"/>
+    <rect y="0" width="170" height="38" rx="18" fill="#2c7be5"/>
+    <rect x="28" y="62" width="34" height="22" rx="6" fill="#d6e3f0"/>
+    <rect x="76" y="62" width="34" height="22" rx="6" fill="#d6e3f0"/>
+    <rect x="28" y="96" width="34" height="22" rx="6" fill="#f5b536"/>
+    <rect x="76" y="96" width="34" height="22" rx="6" fill="#d6e3f0"/>
+  </g>
+  <g transform="translate(350 70)">
+    <rect x="0" y="0" width="315" height="402" rx="26" fill="#fff" stroke="#b7c9dd" stroke-width="4"/>
+    <rect x="34" y="44" width="84" height="72" rx="18" fill="#eaf2ff"/>
+    <circle cx="76" cy="72" r="18" fill="#2c7be5"/>
+    <path d="M45 108c12-18 50-18 62 0" fill="#2c7be5"/>
+    <rect x="140" y="52" width="104" height="13" rx="7" fill="#9eb0c3"/>
+    <rect x="140" y="83" width="88" height="12" rx="6" fill="#d0ddeb"/>
+    <rect x="34" y="158" width="224" height="13" rx="7" fill="#d0ddeb"/>
+    <rect x="34" y="192" width="242" height="13" rx="7" fill="#d0ddeb"/>
+    <rect x="34" y="226" width="204" height="13" rx="7" fill="#d0ddeb"/>
+    <rect x="34" y="294" width="176" height="13" rx="7" fill="#d0ddeb"/>
+    <rect x="34" y="328" width="216" height="13" rx="7" fill="#d0ddeb"/>
+    <circle cx="258" cy="314" r="38" fill="#19a974"/>
+    <path d="M240 314l13 14 25-30" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(132 140)">
+    <circle cx="78" cy="58" r="50" fill="#26384d"/>
+    <circle cx="80" cy="84" r="42" fill="#f2af7f"/>
+    <path d="M34 70c8-45 55-64 92-36 14 11 20 24 19 40-34-16-72-15-111-4z" fill="#203047"/>
+    <rect x="28" y="128" width="112" height="132" rx="28" fill="#2c7be5"/>
+    <rect x="0" y="194" width="166" height="54" rx="18" fill="#fff" stroke="#bdd0e5" stroke-width="4"/>
+  </g>
+</svg>

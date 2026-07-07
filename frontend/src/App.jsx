@@ -54,6 +54,11 @@ import TextileMerchandiserResume2026 from "./content-categories/resume-examples/
 import ProductionManagerResume2026 from "./content-categories/resume-examples/ProductionManagerResume2026";
 import DataEntryOperatorResume2026 from "./content-categories/resume-examples/DataEntryOperatorResume2026";
 import BankJobCvFormatPakistan2026 from "./content-categories/resume-examples/BankJobCvFormatPakistan2026";
+import NurseCvExample2026 from "./content-categories/resume-examples/NurseCvExample2026";
+import CivilEngineerCvExample2026 from "./content-categories/resume-examples/CivilEngineerCvExample2026";
+import MechanicalEngineerCvExample2026 from "./content-categories/resume-examples/MechanicalEngineerCvExample2026";
+import ElectricalEngineerCvExample2026 from "./content-categories/resume-examples/ElectricalEngineerCvExample2026";
+import OfficeAssistantCvExample2026 from "./content-categories/resume-examples/OfficeAssistantCvExample2026";
 import HowToWriteWorkExperienceResume from "./content-categories/resume-guides/HowToWriteWorkExperienceResume";
 import BestSkillsForResume2026 from "./content-categories/resume-guides/BestSkillsForResume2026";
 import HowToWriteProfessionalSummary from "./content-categories/resume-guides/HowToWriteProfessionalSummary";
@@ -98,12 +103,21 @@ const resumeExampleArticleRoutes = [
   { slug: "production-manager-resume-example-2026", component: ProductionManagerResume2026 },
   { slug: "data-entry-operator-resume-example-2026", component: DataEntryOperatorResume2026 },
   { slug: "bank-job-cv-format-in-pakistan-2026", component: BankJobCvFormatPakistan2026 },
+  { slug: "nurse-cv-example-2026", component: NurseCvExample2026 },
+  { slug: "civil-engineer-cv-example-2026", component: CivilEngineerCvExample2026 },
+  { slug: "mechanical-engineer-cv-example-2026", component: MechanicalEngineerCvExample2026 },
+  { slug: "electrical-engineer-cv-example-2026", component: ElectricalEngineerCvExample2026 },
+  { slug: "office-assistant-cv-example-2026", component: OfficeAssistantCvExample2026 },
 ];
 
 const legacyGuideSlugAliases = new Map([
   ["top-resume-mistakes-to-avoid-in-pakistan-2026", "resume-mistakes-to-avoid"],
   ["best-resume-skills-for-jobs-in-pakistan-2026", "best-skills-for-a-resume-2026"],
   ["resume-vs-cv-difference-pakistan", "resume-vs-cv-difference-in-pakistan-2026"],
+]);
+
+const legacyExampleSlugAliases = new Map([
+  ["electrician-cv-example-2026", "electrical-engineer-cv-example-2026"],
 ]);
 
 function getLegacyContentRedirect(pathname) {
@@ -135,6 +149,7 @@ function getLegacyContentRedirect(pathname) {
 
   const slug = normalizedPath.replace("/blog/", "");
   const guideSlug = legacyGuideSlugAliases.get(slug) || slug;
+  const exampleSlug = legacyExampleSlugAliases.get(slug) || slug;
 
   if (
     resumeGuideArticleRoutes.some((route) => route.slug === guideSlug) ||
@@ -143,8 +158,8 @@ function getLegacyContentRedirect(pathname) {
     return `/content-categories/resume-guides/${guideSlug}`;
   }
 
-  if (resumeExampleArticleRoutes.some((route) => route.slug === slug)) {
-    return `/content-categories/resume-examples/${slug}`;
+  if (resumeExampleArticleRoutes.some((route) => route.slug === exampleSlug)) {
+    return `/content-categories/resume-examples/${exampleSlug}`;
   }
 
   return null;

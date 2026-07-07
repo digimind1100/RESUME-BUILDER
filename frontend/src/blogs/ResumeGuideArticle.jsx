@@ -20,6 +20,31 @@ import {
 
 const templateLinks = [
   {
+    match: "Nurse CV Example",
+    path: "/medical-elites",
+    label: "Create Nurse CV",
+  },
+  {
+    match: "Civil Engineer CV Example",
+    path: "/engineer-prime",
+    label: "Create Civil Engineer CV",
+  },
+  {
+    match: "Mechanical Engineer CV Example",
+    path: "/engineer-elites",
+    label: "Create Mechanical Engineer CV",
+  },
+  {
+    match: "Electrical Engineer CV Example",
+    path: "/engineer-prime",
+    label: "Create Electrical Engineer CV",
+  },
+  {
+    match: "Office Assistant CV Example",
+    path: "/florence-classic",
+    label: "Create Office Assistant CV",
+  },
+  {
     match: "Graphic Designer Resume Example",
     path: "/creative-bold",
     label: "Use Graphic Designer Template",
@@ -72,6 +97,51 @@ const templateLinks = [
 ];
 
 const articleProfiles = [
+  {
+    match: "Nurse CV Example",
+    category: "Healthcare",
+    heroImage: "/images/nurse-cv-example-guide.svg",
+    heroAlt:
+      "Flat editorial illustration of a nurse CV with patient chart, stethoscope, hospital checklist, and care symbols",
+    badge: "NURSE",
+    categories: ["CV Examples", "Healthcare", "Nursing", "Resume Examples", "ATS Resume", "Career Advice"],
+  },
+  {
+    match: "Civil Engineer CV Example",
+    category: "Civil Engineering",
+    heroImage: "/images/civil-engineer-cv-example-guide.svg",
+    heroAlt:
+      "Flat editorial illustration of a civil engineer CV with blueprint, hard hat, bridge plan, and project checklist",
+    badge: "CIVIL",
+    categories: ["CV Examples", "Engineering", "Construction", "Projects", "ATS Resume", "Career Advice"],
+  },
+  {
+    match: "Mechanical Engineer CV Example",
+    category: "Mechanical Engineering",
+    heroImage: "/images/mechanical-engineer-cv-example-guide.svg",
+    heroAlt:
+      "Flat editorial illustration of a mechanical engineer CV with gears, CAD panel, maintenance checklist, and factory shapes",
+    badge: "MECH",
+    categories: ["CV Examples", "Engineering", "Maintenance", "Production", "ATS Resume", "Career Advice"],
+  },
+  {
+    match: "Electrical Engineer CV Example",
+    category: "Electrical Engineering",
+    heroImage: "/images/electrical-engineer-cv-example-guide.svg",
+    heroAlt:
+      "Flat editorial illustration of an electrical engineer CV with circuit board, power symbols, test meter, and safety checklist",
+    badge: "ELEC",
+    categories: ["CV Examples", "Engineering", "Electrical", "Power Systems", "ATS Resume", "Career Advice"],
+  },
+  {
+    match: "Office Assistant CV Example",
+    category: "Administration",
+    heroImage: "/images/office-assistant-cv-example-guide.svg",
+    heroAlt:
+      "Flat editorial illustration of an office assistant CV with calendar, inbox, documents, filing folders, and task checklist",
+    badge: "ADMIN",
+    categories: ["CV Examples", "Office Jobs", "Administration", "Resume Examples", "ATS Resume", "Career Advice"],
+  },
   {
     match: "Sales Executive Resume Example",
     category: "Sales",
@@ -150,7 +220,9 @@ const content = [
   { id: "example", label: "Resume example" },
   { id: "skills", label: "Key skills" },
   { id: "how-to", label: "How to write" },
+  { id: "role-guide", label: "Role guide" },
   { id: "ats", label: "ATS tips" },
+  { id: "application-strategy", label: "Application strategy" },
   { id: "mistakes", label: "Mistakes to avoid" },
   { id: "faq", label: "FAQs" },
   { id: "related", label: "Related articles" },
@@ -203,6 +275,9 @@ export default function ResumeGuideArticle({ article }) {
   const visibleContent = article.relatedArticles?.length
     ? content
     : content.filter((item) => item.id !== "related");
+  const finalContent = article.detailSections?.length
+    ? visibleContent
+    : visibleContent.filter((item) => item.id !== "role-guide");
 
   return (
     <>
@@ -324,6 +399,20 @@ export default function ResumeGuideArticle({ article }) {
                 </div>
               </section>
 
+              {article.detailSections?.length > 0 && (
+                <section id="role-guide" className="fresh-section">
+                  <h2>{article.detailHeading || "Role-Specific CV Guide"}</h2>
+                  {article.detailSections.map((section) => (
+                    <React.Fragment key={section.heading}>
+                      <h3>{section.heading}</h3>
+                      {section.paragraphs.map((paragraph) => (
+                        <p key={paragraph}>{paragraph}</p>
+                      ))}
+                    </React.Fragment>
+                  ))}
+                </section>
+              )}
+
               <section id="ats" className="fresh-section">
                 <h2>ATS Tips for Better Shortlisting</h2>
                 <p>
@@ -344,6 +433,49 @@ export default function ResumeGuideArticle({ article }) {
                     Best CV Format for Freshers
                   </Link>{" "}
                   before applying for entry-level roles.
+                </p>
+              </section>
+
+              <section id="application-strategy" className="fresh-section">
+                <h2>How to Use This CV for Real Job Applications</h2>
+                <p>
+                  A strong CV is not only a document you create once. It should be adjusted for
+                  each serious job application. Before sending your {article.exampleHeading}, read
+                  the job description carefully and identify the employer's most important needs:
+                  role title, required skills, software, industry experience, responsibilities, and
+                  any preferred certifications. Then compare those points with your own CV. If the
+                  most relevant details are buried at the bottom, move them closer to the top.
+                </p>
+                <p>
+                  The professional summary should be the first place where the employer sees a match.
+                  Instead of writing a general statement, connect your experience to the target role.
+                  For example, mention the role family, your strongest technical or administrative
+                  skills, the environment you have worked in, and the value you can bring. Keep the
+                  summary honest and specific. A recruiter should understand your direction in a few
+                  seconds.
+                </p>
+                <p>
+                  The skills section should also change slightly from job to job. You do not need to
+                  rewrite everything, but you should reorder skills so the most relevant ones appear
+                  first. If the job advertisement asks for MS Excel, patient care, AutoCAD, preventive
+                  maintenance, project documentation, customer service, or any other specific skill
+                  that you truly have, make sure it appears in plain text. This helps both ATS systems
+                  and human recruiters.
+                </p>
+                <p>
+                  Experience bullets should show proof, not only responsibilities. A weak CV says you
+                  were responsible for tasks. A stronger CV explains what you handled, who you worked
+                  with, what tools you used, and what improved because of your work. Use numbers when
+                  possible, but do not invent them. If exact numbers are not available, describe scale
+                  with practical language such as daily reports, department coordination, site
+                  follow-up, patient handover, monthly records, or routine inspections.
+                </p>
+                <p>
+                  Finally, save a clean copy of your CV for each role type. One version may focus on
+                  operations, another on technical skills, another on administration, and another on
+                  fresh graduate potential. This small habit makes future applications faster and
+                  prevents the common mistake of sending one generic CV everywhere. The goal is to
+                  make every application feel relevant without changing your facts.
                 </p>
               </section>
 
@@ -450,7 +582,7 @@ export default function ResumeGuideArticle({ article }) {
               <section className="fresh-side-card">
                 <h2>Table of Contents</h2>
                 <ol className="fresh-toc">
-                  {visibleContent.map((item) => (
+                  {finalContent.map((item) => (
                     <li key={item.id}>
                       <a href={`#${item.id}`}>{item.label}</a>
                     </li>

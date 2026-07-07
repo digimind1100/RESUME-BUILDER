@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Civil engineer CV example illustration</title>
+  <desc id="desc">Flat editorial illustration of a civil engineer CV with blueprint, hard hat, bridge plan, and project checklist.</desc>
+  <defs>
+    <linearGradient id="civilBg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f2f7ff"/>
+      <stop offset="1" stop-color="#fff5e6"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" rx="28" fill="url(#civilBg)"/>
+  <circle cx="132" cy="110" r="78" fill="#dbe9ff" opacity=".75"/>
+  <circle cx="790" cy="120" r="94" fill="#ffe2a8" opacity=".72"/>
+  <rect x="652" y="332" width="214" height="114" rx="24" fill="#dbe9ff" opacity=".72"/>
+  <g transform="translate(105 302)" stroke="#30507a" stroke-width="12" stroke-linecap="round" fill="none">
+    <path d="M0 105h250"/>
+    <path d="M28 105l75-92 75 92"/>
+    <path d="M98 20l72 85"/>
+    <path d="M72 58h116"/>
+    <path d="M50 86h160"/>
+  </g>
+  <g transform="translate(354 72)">
+    <rect x="0" y="0" width="315" height="398" rx="26" fill="#fff" stroke="#b4c8df" stroke-width="4"/>
+    <rect x="32" y="44" width="246" height="94" rx="18" fill="#e9f2ff"/>
+    <path d="M54 118h196M54 94h196M54 70h196M82 50v84M129 50v84M177 50v84M226 50v84" stroke="#86a9d4" stroke-width="4"/>
+    <rect x="34" y="176" width="212" height="13" rx="7" fill="#c9d8e8"/>
+    <rect x="34" y="210" width="236" height="13" rx="7" fill="#c9d8e8"/>
+    <rect x="34" y="244" width="196" height="13" rx="7" fill="#c9d8e8"/>
+    <g fill="#f5b536">
+      <path d="M96 318c6-39 106-39 112 0z"/>
+      <rect x="78" y="313" width="148" height="28" rx="14"/>
+      <rect x="137" y="276" width="30" height="52" rx="10"/>
+    </g>
+    <circle cx="262" cy="318" r="38" fill="#2c7be5"/>
+    <path d="M244 318l13 14 25-30" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(180 124)">
+    <circle cx="74" cy="60" r="48" fill="#314761"/>
+    <circle cx="76" cy="83" r="42" fill="#f2ad7e"/>
+    <path d="M27 67c9-46 70-63 101-27 9 10 14 21 14 34-36-14-72-16-115-7z" fill="#26384d"/>
+    <rect x="28" y="128" width="108" height="132" rx="28" fill="#214f9a"/>
+    <rect x="5" y="168" width="166" height="54" rx="22" fill="#f5b536"/>
+  </g>
+</svg>
