@@ -124,25 +124,25 @@ const relatedPosts = [
   {
     title: "How to Write Achievements",
     date: "June 22, 2026",
-    href: "/blog/how-to-write-achievements-on-a-resume",
+    href: "/content-categories/resume-guides/how-to-write-achievements-on-a-resume",
     icon: <FiAward />,
   },
   {
     title: "Resume Checklist Before Applying",
     date: "June 8, 2026",
-    href: "/blog/resume-checklist-before-applying",
+    href: "/content-categories/resume-guides/resume-checklist-before-applying",
     icon: <FiCheck />,
   },
   {
     title: "Best CV Format for Freshers",
     date: "June 22, 2026",
-    href: "/blog/best-cv-format-for-freshers-in-pakistan-2026",
+    href: "/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026",
     icon: <FiClipboard />,
   },
   {
     title: "ATS Resume Guide",
     date: "June 22, 2026",
-    href: "/blog/ats-resume-guide",
+    href: "/content-categories/resume-guides/ats-resume-guide",
     icon: <FiSearch />,
   },
 ];
@@ -305,11 +305,11 @@ export default function OnePageVsTwoPageResume() {
                     You can start with{" "}
                     <Link to="/templates">professional resume templates</Link> and compare your
                     structure with our{" "}
-                    <Link to="/blog/software-engineer-resume-example-2026">
+                    <Link to="/content-categories/resume-examples/software-engineer-resume-example-2026">
                       Software Engineer Resume Example
                     </Link>{" "}
                     or{" "}
-                    <Link to="/blog/best-cv-format-for-freshers-in-pakistan-2026">
+                    <Link to="/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026">
                       Best CV Format for Freshers
                     </Link>
                     .
@@ -505,14 +505,14 @@ export default function OnePageVsTwoPageResume() {
               </section>
 
               <nav className="fresh-post-nav" aria-label="Post navigation">
-                <Link to="/blog/how-to-write-achievements-on-a-resume">
+                <Link to="/content-categories/resume-guides/how-to-write-achievements-on-a-resume">
                   <FiChevronLeft />
                   <span>
                     <small>Previous Post</small>
                     How to Write Achievements
                   </span>
                 </Link>
-                <Link to="/blog/resume-checklist-before-applying">
+                <Link to="/content-categories/resume-guides/resume-checklist-before-applying">
                   <span>
                     <small>Next Post</small>
                     Resume Checklist Before Applying
@@ -596,12 +596,12 @@ export default function OnePageVsTwoPageResume() {
               <h2>Quick Links</h2>
               <Link to="/">Home</Link>
               <Link to="/templates">Templates</Link>
-              <Link to="/blog/content-categories">Resources</Link>
+              <Link to="/content-categories">Resources</Link>
               <Link to="/pricing">Pricing</Link>
             </div>
             <div>
               <h2>Popular Links</h2>
-              <Link to="/blog/resume-guides">Resume Guides</Link>
+              <Link to="/content-categories/resume-guides">Resume Guides</Link>
               <Link to="/cv-maker">CV Maker</Link>
               <Link to="/cover-letter">Cover Letter Generator</Link>
               <Link to="/blog">Blog</Link>
@@ -622,3 +622,4 @@ export default function OnePageVsTwoPageResume() {
     </>
   );
 }
+

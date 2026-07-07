@@ -1,5 +1,5 @@
 import React from "react";
-import ResumeGuideArticle from "./ResumeGuideArticle";
+import ResumeGuideArticle from "../../blogs/ResumeGuideArticle";
 
 const article = {
   metaTitle: "Bank Job CV Format in Pakistan (2026): Complete Guide",
@@ -104,3 +104,4 @@ const article = {
 export default function BankJobCvFormatPakistan2026() {
   return <ResumeGuideArticle article={article} />;
 }
+

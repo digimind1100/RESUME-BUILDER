@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
   FiArrowRight,
   FiCheckCircle,
@@ -178,19 +178,8 @@ const guideStats = [
   ["ATS", "Readable structure"],
 ];
 
-function useFlowBasePath() {
-  const { pathname } = useLocation();
-
-  if (pathname.startsWith("/cover-letter-builder/")) return "/cover-letter-builder";
-  if (pathname.startsWith("/resume-builder/")) return "/resume-builder";
-  if (pathname.startsWith("/ai-resume-builder/")) return "/ai-resume-builder";
-  if (pathname.startsWith("/cv-maker/")) return "/cv-maker";
-  return "";
-}
-
 export default function ResumeGuide() {
-  const flowBasePath = useFlowBasePath();
-  const blogBasePath = `${flowBasePath}/blog`;
+  const guideBasePath = "/content-categories/resume-guides";
   const [activeGuideId, setActiveGuideId] = useState(resumeGuides[0].id);
   const activeGuide = useMemo(
     () => resumeGuides.find((guide) => guide.id === activeGuideId) || resumeGuides[0],
@@ -271,7 +260,7 @@ export default function ResumeGuide() {
               ))}
             </div>
             <div className="rg-panel-actions">
-              <Link to={`${blogBasePath}/${activeGuide.slug}`} className="rg-primary-link">
+              <Link to={`${guideBasePath}/${activeGuide.slug}`} className="rg-primary-link">
                 Read full guide
                 <FiArrowRight aria-hidden="true" />
               </Link>

@@ -88,25 +88,25 @@ const relatedPosts = [
   {
     title: "ATS Resume Guide",
     date: "June 8, 2026",
-    href: "/blog/ats-resume-guide",
+    href: "/content-categories/resume-guides/ats-resume-guide",
     icon: <FiClipboard />,
   },
   {
     title: "Best Skills for a Resume",
     date: "June 8, 2026",
-    href: "/blog/best-skills-for-a-resume-2026",
+    href: "/content-categories/resume-guides/best-skills-for-a-resume-2026",
     icon: <FiAward />,
   },
   {
     title: "How to Write Work Experience",
     date: "June 8, 2026",
-    href: "/blog/how-to-write-work-experience-on-a-resume",
+    href: "/content-categories/resume-guides/how-to-write-work-experience-on-a-resume",
     icon: <FiBriefcase />,
   },
   {
     title: "Resume Checklist Before Applying",
     date: "June 8, 2026",
-    href: "/blog/resume-checklist-before-applying",
+    href: "/content-categories/resume-guides/resume-checklist-before-applying",
     icon: <FiCheck />,
   },
 ];
@@ -601,14 +601,14 @@ export default function BestCvFormatForFreshers() {
               </section>
 
               <nav className="fresh-post-nav" aria-label="Post navigation">
-                <Link to="/blog/resume-mistakes-to-avoid">
+                <Link to="/content-categories/resume-guides/resume-mistakes-to-avoid">
                   <FiChevronLeft />
                   <span>
                     <small>Previous Post</small>
                     Resume Mistakes to Avoid in 2026
                   </span>
                 </Link>
-                <Link to="/blog/best-skills-for-a-resume-2026">
+                <Link to="/content-categories/resume-guides/best-skills-for-a-resume-2026">
                   <span>
                     <small>Next Post</small>
                     Best Skills for Your Resume in 2026
@@ -718,3 +718,4 @@ export default function BestCvFormatForFreshers() {
     </>
   );
 }
+

@@ -1,5 +1,5 @@
 import React from "react";
-import ResumeGuideArticle from "./ResumeGuideArticle";
+import ResumeGuideArticle from "../../blogs/ResumeGuideArticle";
 
 const article = {
   metaTitle: "Sales Executive Resume Example (2026): Complete Guide & Template",
@@ -102,15 +102,15 @@ const article = {
   relatedArticles: [
     {
       title: "ATS Resume Guide",
-      path: "/blog/ats-resume-guide"
+      path: "/content-categories/resume-guides/ats-resume-guide"
     },
     {
       title: "Resume Checklist Before Applying",
-      path: "/blog/resume-checklist-before-applying"
+      path: "/content-categories/resume-guides/resume-checklist-before-applying"
     },
     {
       title: "Best Skills for a Resume",
-      path: "/blog/best-skills-for-a-resume-2026"
+      path: "/content-categories/resume-guides/best-skills-for-a-resume-2026"
     }
   ]
 };
@@ -118,3 +118,5 @@ const article = {
 export default function SalesExecutiveResume2026() {
   return <ResumeGuideArticle article={article} />;
 }
+
+

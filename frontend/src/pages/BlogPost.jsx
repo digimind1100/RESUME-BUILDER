@@ -132,25 +132,25 @@ const resumeVsCvRelatedPosts = [
   {
     title: "Best CV Format for Freshers",
     date: "June 22, 2026",
-    href: "/blog/best-cv-format-for-freshers-in-pakistan-2026",
+    href: "/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026",
     icon: <FiClipboard />,
   },
   {
     title: "How to Make an ATS Friendly Resume",
     date: "June 22, 2026",
-    href: "/blog/how-to-make-ats-friendly-resume-in-pakistan-2026",
+    href: "/content-categories/resume-guides/how-to-make-ats-friendly-resume-in-pakistan-2026",
     icon: <FiSearch />,
   },
   {
     title: "One Page vs Two Page Resume",
     date: "June 22, 2026",
-    href: "/blog/one-page-vs-two-page-resume",
+    href: "/content-categories/resume-guides/one-page-vs-two-page-resume",
     icon: <FiFileText />,
   },
   {
     title: "Resume Checklist Before Applying",
     date: "June 8, 2026",
-    href: "/blog/resume-checklist-before-applying",
+    href: "/content-categories/resume-guides/resume-checklist-before-applying",
     icon: <FiCheck />,
   },
 ];
@@ -236,7 +236,7 @@ export default function BlogPost() {
               "dateModified": "2026-02-21",
               "mainEntityOfPage": {
                 "@type": "WebPage",
-                "@id": "https://www.resumebuilder.pk/blog/best-cv-format-for-freshers-in-pakistan-2026"
+                "@id": "https://www.resumebuilder.pk/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026"
               }
             })
           }}
@@ -264,7 +264,7 @@ export default function BlogPost() {
                   "@type": "ListItem",
                   "position": 3,
                   "name": "Best CV Format for Freshers in Pakistan (2026)",
-                  "item": "https://www.resumebuilder.pk/blog/best-cv-format-for-freshers-in-pakistan-2026"
+                  "item": "https://www.resumebuilder.pk/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026"
                 }
               ]
             })
@@ -441,7 +441,7 @@ export default function BlogPost() {
               "dateModified": "2026-02-22",
               "mainEntityOfPage": {
                 "@type": "WebPage",
-                "@id": "https://www.resumebuilder.pk/blog/how-to-make-ats-friendly-resume-in-pakistan-2026"
+                "@id": "https://www.resumebuilder.pk/content-categories/resume-guides/how-to-make-ats-friendly-resume-in-pakistan-2026"
               }
             })
           }}
@@ -469,7 +469,7 @@ export default function BlogPost() {
                   "@type": "ListItem",
                   "position": 3,
                   "name": "How to Make an ATS Friendly Resume in Pakistan (2026)",
-                  "item": "https://www.resumebuilder.pk/blog/how-to-make-ats-friendly-resume-in-pakistan-2026"
+                  "item": "https://www.resumebuilder.pk/content-categories/resume-guides/how-to-make-ats-friendly-resume-in-pakistan-2026"
                 }
               ]
             })
@@ -598,7 +598,7 @@ export default function BlogPost() {
 
             <p>
               If you are unsure about your format, read our guide on{" "}
-              <a href="/blog/best-cv-format-for-freshers-in-pakistan-2026">
+              <a href="/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026">
                 Best CV Format for Freshers in Pakistan
               </a>{" "}
               to ensure your structure is correct.
@@ -654,7 +654,7 @@ export default function BlogPost() {
               "dateModified": "2026-02-23",
               "mainEntityOfPage": {
                 "@type": "WebPage",
-                "@id": "https://www.resumebuilder.pk/blog/how-to-write-professional-cover-letter-in-pakistan-2026"
+                "@id": "https://www.resumebuilder.pk/content-categories/cover-letter/how-to-write-a-cover-letter"
               }
             })
           }}
@@ -682,7 +682,7 @@ export default function BlogPost() {
                   "@type": "ListItem",
                   "position": 3,
                   "name": "How to Write a Professional Cover Letter in Pakistan (2026)",
-                  "item": "https://www.resumebuilder.pk/blog/how-to-write-professional-cover-letter-in-pakistan-2026"
+                  "item": "https://www.resumebuilder.pk/content-categories/cover-letter/how-to-write-a-cover-letter"
                 }
               ]
             })
@@ -790,7 +790,7 @@ export default function BlogPost() {
               "dateModified": "2026-02-23",
               "mainEntityOfPage": {
                 "@type": "WebPage",
-                "@id": "https://www.resumebuilder.pk/blog/top-resume-mistakes-to-avoid-in-pakistan-2026"
+                "@id": "https://www.resumebuilder.pk/content-categories/resume-guides/resume-mistakes-to-avoid"
               }
             })
           }}
@@ -818,7 +818,7 @@ export default function BlogPost() {
                   "@type": "ListItem",
                   "position": 3,
                   "name": "Top Resume Mistakes to Avoid in Pakistan (2026)",
-                  "item": "https://www.resumebuilder.pk/blog/top-resume-mistakes-to-avoid-in-pakistan-2026"
+                  "item": "https://www.resumebuilder.pk/content-categories/resume-guides/resume-mistakes-to-avoid"
                 }
               ]
             })
@@ -843,7 +843,7 @@ export default function BlogPost() {
 
             <p>
               Always tailor your resume based on the job requirements. If you're unsure about formatting, read our guide on{" "}
-              <a href="/blog/best-cv-format-for-freshers-in-pakistan-2026">
+              <a href="/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026">
                 the best CV format for freshers in Pakistan
               </a>.
             </p>
@@ -855,7 +855,7 @@ export default function BlogPost() {
 
             <p>
               Learn how to create an optimized resume in our guide on{" "}
-              <a href="/blog/how-to-make-ats-friendly-resume-in-pakistan-2026">
+              <a href="/content-categories/resume-guides/how-to-make-ats-friendly-resume-in-pakistan-2026">
                 making an ATS-friendly resume
               </a>.
             </p>
@@ -896,7 +896,7 @@ export default function BlogPost() {
 
             <p>
               Learn how to write one in our{" "}
-              <a href="/blog/how-to-write-professional-cover-letter-in-pakistan-2026">
+              <a href="/content-categories/cover-letter/how-to-write-a-cover-letter">
                 professional cover letter guide
               </a>.
             </p>
@@ -946,7 +946,7 @@ export default function BlogPost() {
         "dateModified": "2026-02-23",
         "mainEntityOfPage": {
           "@type": "WebPage",
-          "@id": "https://www.resumebuilder.pk/blog/best-resume-skills-for-jobs-in-pakistan-2026"
+          "@id": "https://www.resumebuilder.pk/content-categories/resume-guides/best-skills-for-a-resume-2026"
         }
       })
     }}
@@ -976,7 +976,7 @@ export default function BlogPost() {
             "@type": "ListItem",
             "position": 3,
             "name": "Best Resume Skills for Jobs in Pakistan (2026)",
-            "item": "https://www.resumebuilder.pk/blog/best-resume-skills-for-jobs-in-pakistan-2026"
+            "item": "https://www.resumebuilder.pk/content-categories/resume-guides/best-skills-for-a-resume-2026"
           }
         ]
       })
@@ -1002,7 +1002,7 @@ export default function BlogPost() {
 
           <p>
             Learn more about optimizing your CV in our guide on{" "}
-            <a href="/blog/how-to-make-ats-friendly-resume-in-pakistan-2026">
+            <a href="/content-categories/resume-guides/how-to-make-ats-friendly-resume-in-pakistan-2026">
               making an ATS-friendly resume
             </a>.
           </p>
@@ -1043,7 +1043,7 @@ export default function BlogPost() {
 
           <p>
             You can also review our guide on{" "}
-            <a href="/blog/best-cv-format-for-freshers-in-pakistan-2026">
+            <a href="/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026">
               the best CV format for freshers
             </a>.
           </p>
@@ -1068,7 +1068,7 @@ export default function BlogPost() {
 
           <p>
             For more mistakes, read our article on{" "}
-            <a href="/blog/top-resume-mistakes-to-avoid-in-pakistan-2026">
+            <a href="/content-categories/resume-guides/resume-mistakes-to-avoid">
               resume mistakes to avoid
             </a>.
           </p>
@@ -1117,7 +1117,7 @@ if (slug === "resume-vs-cv-difference-in-pakistan-2026") {
             dateModified: "2026-02-23",
             mainEntityOfPage: {
               "@type": "WebPage",
-              "@id": "https://www.resumebuilder.pk/blog/resume-vs-cv-difference-in-pakistan-2026",
+              "@id": "https://www.resumebuilder.pk/content-categories/resume-guides/resume-vs-cv-difference-in-pakistan-2026",
             },
           }),
         }}
@@ -1300,7 +1300,7 @@ if (slug === "resume-vs-cv-difference-in-pakistan-2026") {
                 <p>
                   Avoid adding unnecessary personal details, long school history, or unrelated
                   hobbies just to make the CV longer. For structure, read our guide on{" "}
-                  <Link to="/blog/best-cv-format-for-freshers-in-pakistan-2026">
+                  <Link to="/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026">
                     the best CV format for freshers
                   </Link>
                   .
@@ -1317,7 +1317,7 @@ if (slug === "resume-vs-cv-difference-in-pakistan-2026") {
                 <p>
                   Regardless of terminology, your document should be professionally formatted and
                   ATS-friendly. Learn more in our guide on{" "}
-                  <Link to="/blog/how-to-make-ats-friendly-resume-in-pakistan-2026">
+                  <Link to="/content-categories/resume-guides/how-to-make-ats-friendly-resume-in-pakistan-2026">
                     creating an ATS-friendly resume
                   </Link>
                   .
@@ -1398,14 +1398,14 @@ if (slug === "resume-vs-cv-difference-in-pakistan-2026") {
               </section>
 
               <nav className="fresh-post-nav" aria-label="Post navigation">
-                <Link to="/blog/ats-keywords-for-resumes">
+                <Link to="/content-categories/resume-guides/ats-keywords-for-resumes">
                   <FiChevronLeft />
                   <span>
                     <small>Previous Post</small>
                     ATS Keywords for Resumes
                   </span>
                 </Link>
-                <Link to="/blog/best-cv-format-for-freshers-in-pakistan-2026">
+                <Link to="/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026">
                   <span>
                     <small>Next Post</small>
                     Best CV Format for Freshers
@@ -1489,12 +1489,12 @@ if (slug === "resume-vs-cv-difference-in-pakistan-2026") {
               <h2>Quick Links</h2>
               <Link to="/">Home</Link>
               <Link to="/templates">Templates</Link>
-              <Link to="/blog/content-categories">Resources</Link>
+              <Link to="/content-categories">Resources</Link>
               <Link to="/pricing">Pricing</Link>
             </div>
             <div>
               <h2>Popular Links</h2>
-              <Link to="/blog/resume-guides">Resume Guides</Link>
+              <Link to="/content-categories/resume-guides">Resume Guides</Link>
               <Link to="/">Free AI Resume Builder in Pakistan</Link>
               <Link to="/templates">Resume Templates</Link>
               <Link to="/blog">Blog</Link>
@@ -1547,7 +1547,7 @@ if (slug === "resume-vs-cv-difference-in-pakistan-2026") {
         "dateModified": "2026-02-23",
         "mainEntityOfPage": {
           "@type": "WebPage",
-          "@id": "https://www.resumebuilder.pk/blog/resume-vs-cv-difference-in-pakistan-2026"
+          "@id": "https://www.resumebuilder.pk/content-categories/resume-guides/resume-vs-cv-difference-in-pakistan-2026"
         }
       })
     }}
@@ -1577,7 +1577,7 @@ if (slug === "resume-vs-cv-difference-in-pakistan-2026") {
             "@type": "ListItem",
             "position": 3,
             "name": "Resume vs CV – What’s the Difference in Pakistan? (2026)",
-            "item": "https://www.resumebuilder.pk/blog/resume-vs-cv-difference-in-pakistan-2026"
+            "item": "https://www.resumebuilder.pk/content-categories/resume-guides/resume-vs-cv-difference-in-pakistan-2026"
           }
         ]
       })
@@ -1630,7 +1630,7 @@ if (slug === "resume-vs-cv-difference-in-pakistan-2026") {
 
           <p>
             Regardless of terminology, your document should be professionally formatted and ATS-friendly. Learn more in our guide on{" "}
-            <a href="/blog/how-to-make-ats-friendly-resume-in-pakistan-2026">
+            <a href="/content-categories/resume-guides/how-to-make-ats-friendly-resume-in-pakistan-2026">
               creating an ATS-friendly resume
             </a>.
           </p>
@@ -1638,7 +1638,7 @@ if (slug === "resume-vs-cv-difference-in-pakistan-2026") {
           <h2>CV or Resume for Freshers?</h2>
           <p>
             Fresh graduates in Pakistan can use either format, but keeping it concise (1–2 pages) is recommended. For formatting tips, check our guide on{" "}
-            <a href="/blog/best-cv-format-for-freshers-in-pakistan-2026">
+            <a href="/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026">
               the best CV format for freshers
             </a>.
           </p>
@@ -1672,3 +1672,5 @@ if (slug === "resume-vs-cv-difference-in-pakistan-2026") {
   );
 
 }
+
+

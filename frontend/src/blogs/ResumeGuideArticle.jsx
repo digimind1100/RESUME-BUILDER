@@ -340,7 +340,7 @@ export default function ResumeGuideArticle({ article }) {
                   If you want a clean starting point, explore our{" "}
                   <Link to="/templates">professional resume templates</Link>. Fresh graduates can
                   also review the{" "}
-                  <Link to="/blog/best-cv-format-for-freshers-in-pakistan-2026">
+                  <Link to="/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026">
                     Best CV Format for Freshers
                   </Link>{" "}
                   before applying for entry-level roles.
@@ -379,7 +379,7 @@ export default function ResumeGuideArticle({ article }) {
                 <p>{article.finalParagraph}</p>
                 <p>
                   For technical roles, you may also find useful ideas in our{" "}
-                  <Link to="/blog/software-engineer-resume-example-2026">
+                  <Link to="/content-categories/resume-examples/software-engineer-resume-example-2026">
                     Software Engineer Resume Example
                   </Link>
                   . For all roles, the right structure, honest achievements, and a clear layout can
@@ -409,14 +409,14 @@ export default function ResumeGuideArticle({ article }) {
               )}
 
               <nav className="fresh-post-nav" aria-label="Post navigation">
-                <Link to="/blog/resume-examples">
+                <Link to="/content-categories/resume-examples">
                   <FiChevronLeft />
                   <span>
                     <small>More Examples</small>
                     Resume Examples
                   </span>
                 </Link>
-                <Link to="/blog/content-categories">
+                <Link to="/content-categories">
                   <span>
                     <small>Explore More</small>
                     Content & Categories
@@ -502,14 +502,14 @@ export default function ResumeGuideArticle({ article }) {
               <h2>Quick Links</h2>
               <Link to="/">Home</Link>
               <Link to="/templates">Templates</Link>
-              <Link to="/blog/content-categories">Resources</Link>
+              <Link to="/content-categories">Resources</Link>
               <Link to="/pricing">Pricing</Link>
             </div>
             <div>
               <h2>Popular Links</h2>
-              <Link to="/blog/resume-examples">Resume Examples</Link>
-              <Link to="/blog/resume-guides">Resume Guides</Link>
-              <Link to="/blog/ats-keywords-for-resumes">ATS Keywords</Link>
+              <Link to="/content-categories/resume-examples">Resume Examples</Link>
+              <Link to="/content-categories/resume-guides">Resume Guides</Link>
+              <Link to="/content-categories/resume-guides/ats-keywords-for-resumes">ATS Keywords</Link>
               <Link to="/blog">Blog</Link>
             </div>
             <div>
@@ -528,3 +528,4 @@ export default function ResumeGuideArticle({ article }) {
     </>
   );
 }
+

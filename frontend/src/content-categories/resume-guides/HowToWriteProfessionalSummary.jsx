@@ -112,25 +112,25 @@ const relatedPosts = [
   {
     title: "Best Skills for a Resume",
     date: "June 22, 2026",
-    href: "/blog/best-skills-for-a-resume-2026",
+    href: "/content-categories/resume-guides/best-skills-for-a-resume-2026",
     icon: <FiAward />,
   },
   {
     title: "How to Write Work Experience",
     date: "June 22, 2026",
-    href: "/blog/how-to-write-work-experience-on-a-resume",
+    href: "/content-categories/resume-guides/how-to-write-work-experience-on-a-resume",
     icon: <FiBriefcase />,
   },
   {
     title: "Software Engineer Resume Example",
     date: "June 8, 2026",
-    href: "/blog/software-engineer-resume-example-2026",
+    href: "/content-categories/resume-examples/software-engineer-resume-example-2026",
     icon: <FiFileText />,
   },
   {
     title: "Best CV Format for Freshers",
     date: "June 22, 2026",
-    href: "/blog/best-cv-format-for-freshers-in-pakistan-2026",
+    href: "/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026",
     icon: <FiClipboard />,
   },
 ];
@@ -292,7 +292,7 @@ export default function HowToWriteProfessionalSummary() {
                   </p>
                   <p>
                     If you are building your first resume, also read{" "}
-                    <Link to="/blog/best-cv-format-for-freshers-in-pakistan-2026">
+                    <Link to="/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026">
                       Best CV Format for Freshers
                     </Link>{" "}
                     to understand how your summary should fit with education, skills, projects, and
@@ -345,7 +345,7 @@ export default function HowToWriteProfessionalSummary() {
                   You can start with{" "}
                   <Link to="/templates">professional resume templates</Link> and compare your
                   structure with our{" "}
-                  <Link to="/blog/software-engineer-resume-example-2026">
+                  <Link to="/content-categories/resume-examples/software-engineer-resume-example-2026">
                     Software Engineer Resume Example
                   </Link>{" "}
                   to see how a focused opening supports the full resume.
@@ -487,14 +487,14 @@ export default function HowToWriteProfessionalSummary() {
               </section>
 
               <nav className="fresh-post-nav" aria-label="Post navigation">
-                <Link to="/blog/best-skills-for-a-resume-2026">
+                <Link to="/content-categories/resume-guides/best-skills-for-a-resume-2026">
                   <FiChevronLeft />
                   <span>
                     <small>Previous Post</small>
                     Best Skills for a Resume
                   </span>
                 </Link>
-                <Link to="/blog/ats-resume-guide">
+                <Link to="/content-categories/resume-guides/ats-resume-guide">
                   <span>
                     <small>Next Post</small>
                     ATS Resume Guide
@@ -578,12 +578,12 @@ export default function HowToWriteProfessionalSummary() {
               <h2>Quick Links</h2>
               <Link to="/">Home</Link>
               <Link to="/templates">Templates</Link>
-              <Link to="/blog/content-categories">Resources</Link>
+              <Link to="/content-categories">Resources</Link>
               <Link to="/pricing">Pricing</Link>
             </div>
             <div>
               <h2>Popular Links</h2>
-              <Link to="/blog/resume-guides">Resume Guides</Link>
+              <Link to="/content-categories/resume-guides">Resume Guides</Link>
               <Link to="/cv-maker">CV Maker</Link>
               <Link to="/cover-letter">Cover Letter Generator</Link>
               <Link to="/blog">Blog</Link>
@@ -604,3 +604,4 @@ export default function HowToWriteProfessionalSummary() {
     </>
   );
 }
+

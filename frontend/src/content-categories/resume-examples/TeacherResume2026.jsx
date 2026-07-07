@@ -120,19 +120,19 @@ const article = {
   relatedArticles: [
     {
       title: "Resume Checklist Before Applying",
-      path: "/blog/resume-checklist-before-applying",
+      path: "/content-categories/resume-guides/resume-checklist-before-applying",
     },
     {
       title: "How to Write a Professional Summary",
-      path: "/blog/how-to-write-a-professional-summary",
+      path: "/content-categories/resume-guides/how-to-write-a-professional-summary",
     },
     {
       title: "ATS Keywords for Resumes",
-      path: "/blog/ats-keywords-for-resumes",
+      path: "/content-categories/resume-guides/ats-keywords-for-resumes",
     },
     {
       title: "How to Write Work Experience",
-      path: "/blog/how-to-write-work-experience-on-a-resume",
+      path: "/content-categories/resume-guides/how-to-write-work-experience-on-a-resume",
     },
   ],
 };
@@ -151,25 +151,25 @@ const relatedPosts = [
   {
     title: "Resume Checklist Before Applying",
     date: "June 8, 2026",
-    href: "/blog/resume-checklist-before-applying",
+    href: "/content-categories/resume-guides/resume-checklist-before-applying",
     icon: <FiCheck />,
   },
   {
     title: "How to Write a Professional Summary",
     date: "June 22, 2026",
-    href: "/blog/how-to-write-a-professional-summary",
+    href: "/content-categories/resume-guides/how-to-write-a-professional-summary",
     icon: <FiEdit3 />,
   },
   {
     title: "ATS Keywords for Resumes",
     date: "June 16, 2026",
-    href: "/blog/ats-keywords-for-resumes",
+    href: "/content-categories/resume-guides/ats-keywords-for-resumes",
     icon: <FiSearch />,
   },
   {
     title: "How to Write Work Experience",
     date: "June 8, 2026",
-    href: "/blog/how-to-write-work-experience-on-a-resume",
+    href: "/content-categories/resume-guides/how-to-write-work-experience-on-a-resume",
     icon: <FiBriefcase />,
   },
 ];
@@ -357,7 +357,7 @@ export default function TeacherResume2026() {
                   If you want a clean starting point, explore our{" "}
                   <Link to="/templates">professional resume templates</Link>. Fresh graduates can
                   also review the{" "}
-                  <Link to="/blog/best-cv-format-for-freshers-in-pakistan-2026">
+                  <Link to="/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026">
                     Best CV Format for Freshers
                   </Link>{" "}
                   before applying for entry-level roles.
@@ -398,7 +398,7 @@ export default function TeacherResume2026() {
                 <p>{article.finalParagraph}</p>
                 <p>
                   For technical roles, you may also find useful ideas in our{" "}
-                  <Link to="/blog/software-engineer-resume-example-2026">
+                  <Link to="/content-categories/resume-examples/software-engineer-resume-example-2026">
                     Software Engineer Resume Example
                   </Link>
                   . For all roles, the right structure, honest achievements, and a clear layout can
@@ -428,14 +428,14 @@ export default function TeacherResume2026() {
               )}
 
               <nav className="fresh-post-nav" aria-label="Post navigation">
-                <Link to="/blog/accountant-resume-example-2026">
+                <Link to="/content-categories/resume-examples/accountant-resume-example-2026">
                   <FiChevronLeft />
                   <span>
                     <small>Previous Post</small>
                     Accountant Resume Example
                   </span>
                 </Link>
-                <Link to="/blog/resume-examples">
+                <Link to="/content-categories/resume-examples">
                   <span>
                     <small>More Examples</small>
                     Resume Examples
@@ -519,14 +519,14 @@ export default function TeacherResume2026() {
               <h2>Quick Links</h2>
               <Link to="/">Home</Link>
               <Link to="/templates">Templates</Link>
-              <Link to="/blog/content-categories">Resources</Link>
+              <Link to="/content-categories">Resources</Link>
               <Link to="/pricing">Pricing</Link>
             </div>
             <div>
               <h2>Popular Links</h2>
-              <Link to="/blog/resume-examples">Resume Examples</Link>
-              <Link to="/blog/resume-guides">Resume Guides</Link>
-              <Link to="/blog/ats-keywords-for-resumes">ATS Keywords</Link>
+              <Link to="/content-categories/resume-examples">Resume Examples</Link>
+              <Link to="/content-categories/resume-guides">Resume Guides</Link>
+              <Link to="/content-categories/resume-guides/ats-keywords-for-resumes">ATS Keywords</Link>
               <Link to="/blog">Blog</Link>
             </div>
             <div>
@@ -545,3 +545,5 @@ export default function TeacherResume2026() {
     </>
   );
 }
+
+

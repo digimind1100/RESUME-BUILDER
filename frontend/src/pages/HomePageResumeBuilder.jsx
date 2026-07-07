@@ -83,7 +83,7 @@ function ResumeBuilderSEOContent() {
           Our ATS Resume Builder keeps your layout clean so applicant tracking
           systems can read your headings, skills, work history, and education
           sections more reliably. For more guidance, read our{" "}
-          <Link to="/resume-builder/blog/how-to-make-ats-friendly-resume-in-pakistan-2026">
+          <Link to="/content-categories/resume-guides/how-to-make-ats-friendly-resume-in-pakistan-2026">
             ATS-friendly resume guide for Pakistan
           </Link>
           .
@@ -91,9 +91,9 @@ function ResumeBuilderSEOContent() {
 
         <p>
           You can also improve your resume with our{" "}
-          <Link to="/resume-builder/blog/ats-resume-guide">ATS resume guide</Link>
+          <Link to="/content-categories/resume-guides/ats-resume-guide">ATS resume guide</Link>
           {" "}and{" "}
-          <Link to="/resume-builder/blog/ats-keywords-for-resumes">
+          <Link to="/content-categories/resume-guides/ats-keywords-for-resumes">
             ATS keywords for resumes
           </Link>
           .
@@ -119,7 +119,7 @@ function ResumeBuilderSEOContent() {
 
         <p>
           Before applying, compare your skills with our guide to the{" "}
-          <Link to="/resume-builder/blog/best-skills-for-a-resume-2026">
+          <Link to="/content-categories/resume-guides/best-skills-for-a-resume-2026">
             best skills for a resume in 2026
           </Link>
           .
@@ -201,3 +201,5 @@ export default function HomePageResumeBuilder() {
     </>
   );
 }
+
+

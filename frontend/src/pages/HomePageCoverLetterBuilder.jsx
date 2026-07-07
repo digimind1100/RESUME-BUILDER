@@ -97,7 +97,7 @@ function CoverLetterBuilderSEOContent() {
 
         <p>
           For practical writing guidance, read our{" "}
-          <Link to="/cover-letter-builder/blog/how-to-write-a-cover-letter">
+          <Link to="/content-categories/cover-letter/how-to-write-a-cover-letter">
             how to write a cover letter
           </Link>{" "}
           guide before sending your application.
@@ -136,7 +136,7 @@ function CoverLetterBuilderSEOContent() {
           <Link to="/cover-letter-builder/templates">Resume Builder</Link> for
           creating ATS-friendly resumes with professional templates and PDF
           download. For stronger applications, review our{" "}
-          <Link to="/cover-letter-builder/blog/resume-checklist-before-applying">
+          <Link to="/content-categories/resume-guides/resume-checklist-before-applying">
             resume checklist before applying
           </Link>
           .
@@ -220,3 +220,6 @@ export default function HomePageCoverLetterBuilder() {
     </>
   );
 }
+
+
+

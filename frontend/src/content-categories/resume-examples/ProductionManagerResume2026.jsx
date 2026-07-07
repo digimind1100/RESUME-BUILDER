@@ -1,5 +1,5 @@
 import React from "react";
-import ResumeGuideArticle from "./ResumeGuideArticle";
+import ResumeGuideArticle from "../../blogs/ResumeGuideArticle";
 
 const article = {
   metaTitle: "Production Manager Resume Example (2026): Guide & Template",
@@ -104,3 +104,4 @@ const article = {
 export default function ProductionManagerResume2026() {
   return <ResumeGuideArticle article={article} />;
 }
+

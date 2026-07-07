@@ -88,25 +88,25 @@ const relatedPosts = [
   {
     title: "Software Engineer Resume Example",
     date: "June 8, 2026",
-    href: "/blog/software-engineer-resume-example-2026",
+    href: "/content-categories/resume-examples/software-engineer-resume-example-2026",
     icon: <FiFileText />,
   },
   {
     title: "Best CV Format for Freshers",
     date: "June 22, 2026",
-    href: "/blog/best-cv-format-for-freshers-in-pakistan-2026",
+    href: "/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026",
     icon: <FiClipboard />,
   },
   {
     title: "Resume Checklist Before Applying",
     date: "June 8, 2026",
-    href: "/blog/resume-checklist-before-applying",
+    href: "/content-categories/resume-guides/resume-checklist-before-applying",
     icon: <FiCheck />,
   },
   {
     title: "Best Skills for a Resume",
     date: "June 8, 2026",
-    href: "/blog/best-skills-for-a-resume-2026",
+    href: "/content-categories/resume-guides/best-skills-for-a-resume-2026",
     icon: <FiAward />,
   },
 ];
@@ -277,7 +277,7 @@ export default function HowToWriteWorkExperienceResume() {
                     If you are a fresher, include internships, volunteer work, freelance projects,
                     family business support, university projects, or part-time work. Fresh graduates
                     can also review{" "}
-                    <Link to="/blog/best-cv-format-for-freshers-in-pakistan-2026">
+                    <Link to="/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026">
                       Best CV Format for Freshers
                     </Link>{" "}
                     to understand how to present limited experience professionally.
@@ -334,7 +334,7 @@ export default function HowToWriteWorkExperienceResume() {
                   You can also start with{" "}
                   <Link to="/templates">professional resume templates</Link> and compare your
                   structure with our{" "}
-                  <Link to="/blog/software-engineer-resume-example-2026">
+                  <Link to="/content-categories/resume-examples/software-engineer-resume-example-2026">
                     Software Engineer Resume Example
                   </Link>{" "}
                   to see how role-specific experience can be organized.
@@ -477,14 +477,14 @@ export default function HowToWriteWorkExperienceResume() {
               </section>
 
               <nav className="fresh-post-nav" aria-label="Post navigation">
-                <Link to="/blog/how-to-make-ats-friendly-resume-in-pakistan-2026">
+                <Link to="/content-categories/resume-guides/how-to-make-ats-friendly-resume-in-pakistan-2026">
                   <FiChevronLeft />
                   <span>
                     <small>Previous Post</small>
                     How to Make an ATS Friendly Resume
                   </span>
                 </Link>
-                <Link to="/blog/best-skills-for-a-resume-2026">
+                <Link to="/content-categories/resume-guides/best-skills-for-a-resume-2026">
                   <span>
                     <small>Next Post</small>
                     Best Skills for a Resume
@@ -568,12 +568,12 @@ export default function HowToWriteWorkExperienceResume() {
               <h2>Quick Links</h2>
               <Link to="/">Home</Link>
               <Link to="/templates">Templates</Link>
-              <Link to="/blog/content-categories">Resources</Link>
+              <Link to="/content-categories">Resources</Link>
               <Link to="/pricing">Pricing</Link>
             </div>
             <div>
               <h2>Popular Links</h2>
-              <Link to="/blog/resume-guides">Resume Guides</Link>
+              <Link to="/content-categories/resume-guides">Resume Guides</Link>
               <Link to="/cv-maker">CV Maker</Link>
               <Link to="/cover-letter">Cover Letter Generator</Link>
               <Link to="/blog">Blog</Link>
@@ -594,3 +594,4 @@ export default function HowToWriteWorkExperienceResume() {
     </>
   );
 }
+

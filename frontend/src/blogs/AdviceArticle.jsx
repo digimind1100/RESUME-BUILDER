@@ -76,11 +76,11 @@ export default function AdviceArticle({ article }) {
           You can start with{" "}
           <Link to="/templates">professional resume templates</Link> and compare your structure with
           our{" "}
-          <Link to="/blog/software-engineer-resume-example-2026">
+          <Link to="/content-categories/resume-examples/software-engineer-resume-example-2026">
             Software Engineer Resume Example
           </Link>{" "}
           or{" "}
-          <Link to="/blog/best-cv-format-for-freshers-in-pakistan-2026">
+          <Link to="/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026">
             Best CV Format for Freshers
           </Link>
           .
@@ -135,3 +135,4 @@ export default function AdviceArticle({ article }) {
     </>
   );
 }
+

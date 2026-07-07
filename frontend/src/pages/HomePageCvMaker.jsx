@@ -84,7 +84,7 @@ function CvMakerSEOContent() {
           You do not need graphic design experience to build a professional CV.
           Our CV Creator keeps the layout clean while you focus on writing strong
           content. If you are a fresher, read our guide on{" "}
-          <Link to="/blog/best-cv-format-for-freshers-in-pakistan-2026">
+          <Link to="/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026">
             the best CV format for freshers in Pakistan
           </Link>{" "}
           before choosing your template.
@@ -108,7 +108,7 @@ function CvMakerSEOContent() {
         <p>
           For better screening results, pair your Online CV Builder workflow with
           our guide on{" "}
-          <Link to="/blog/how-to-make-ats-friendly-resume-in-pakistan-2026">
+          <Link to="/content-categories/resume-guides/how-to-make-ats-friendly-resume-in-pakistan-2026">
             how to make an ATS-friendly resume in Pakistan
           </Link>
           .
@@ -125,7 +125,7 @@ function CvMakerSEOContent() {
 
         <p>
           Before sending your CV, review the essentials in our{" "}
-          <Link to="/blog/resume-checklist-before-applying">
+          <Link to="/content-categories/resume-guides/resume-checklist-before-applying">
             resume checklist before applying
           </Link>{" "}
           so your document is complete, accurate, and ready to submit.
@@ -211,3 +211,4 @@ export default function HomePageCvMaker() {
     </>
   );
 }
+

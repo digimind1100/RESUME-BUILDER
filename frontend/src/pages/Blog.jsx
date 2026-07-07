@@ -2,6 +2,40 @@ import { Link, useLocation } from "react-router-dom";
 import Footer from "../components/Footer";
 import "./Blog.css";
 
+const resumeGuideSlugs = new Set([
+  "best-cv-format-for-freshers-in-pakistan-2026",
+  "how-to-make-ats-friendly-resume-in-pakistan-2026",
+  "how-to-write-work-experience-on-a-resume",
+  "best-skills-for-a-resume-2026",
+  "how-to-write-a-professional-summary",
+  "ats-resume-guide",
+  "resume-mistakes-to-avoid",
+  "how-to-write-achievements-on-a-resume",
+  "one-page-vs-two-page-resume",
+  "resume-checklist-before-applying",
+  "ats-keywords-for-resumes",
+  "resume-vs-cv-difference-in-pakistan-2026",
+]);
+
+const resumeGuideAliases = new Map([
+  ["top-resume-mistakes-to-avoid-in-pakistan-2026", "resume-mistakes-to-avoid"],
+  ["best-resume-skills-for-jobs-in-pakistan-2026", "best-skills-for-a-resume-2026"],
+]);
+
+const resumeExampleSlugs = new Set([
+  "software-engineer-resume-example-2026",
+  "accountant-resume-example-2026",
+  "teacher-resume-example-2026",
+  "sales-executive-resume-example-2026",
+  "graphic-designer-resume-example-2026",
+  "customer-service-representative-resume-example-2026",
+  "hr-manager-resume-example-2026",
+  "textile-merchandiser-resume-example-2026",
+  "production-manager-resume-example-2026",
+  "data-entry-operator-resume-example-2026",
+  "bank-job-cv-format-in-pakistan-2026",
+]);
+
 export default function Blog() {
   const location = useLocation();
   const blogBasePath =
@@ -17,7 +51,23 @@ export default function Blog() {
       : location.pathname === "/cv-maker/blog" || location.pathname.startsWith("/cv-maker/blog/")
       ? "/cv-maker/blog"
       : "/blog";
-  const blogLink = (slug) => `${blogBasePath}/${slug}`;
+  const blogLink = (slug) => {
+    const guideSlug = resumeGuideAliases.get(slug) || slug;
+
+    if (resumeGuideSlugs.has(guideSlug)) {
+      return `/content-categories/resume-guides/${guideSlug}`;
+    }
+
+    if (resumeExampleSlugs.has(slug)) {
+      return `/content-categories/resume-examples/${slug}`;
+    }
+
+    if (slug === "how-to-write-a-cover-letter") {
+      return "/content-categories/cover-letter/how-to-write-a-cover-letter";
+    }
+
+    return `${blogBasePath}/${slug}`;
+  };
 
   return (
     <>

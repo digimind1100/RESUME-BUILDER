@@ -108,25 +108,25 @@ const relatedPosts = [
   {
     title: "Resume Checklist Before Applying",
     date: "June 8, 2026",
-    href: "/blog/resume-checklist-before-applying",
+    href: "/content-categories/resume-guides/resume-checklist-before-applying",
     icon: <FiCheck />,
   },
   {
     title: "How to Write Work Experience",
     date: "June 22, 2026",
-    href: "/blog/how-to-write-work-experience-on-a-resume",
+    href: "/content-categories/resume-guides/how-to-write-work-experience-on-a-resume",
     icon: <FiBriefcase />,
   },
   {
     title: "Best Skills for a Resume",
     date: "June 22, 2026",
-    href: "/blog/best-skills-for-a-resume-2026",
+    href: "/content-categories/resume-guides/best-skills-for-a-resume-2026",
     icon: <FiAward />,
   },
   {
     title: "ATS Resume Guide",
     date: "June 22, 2026",
-    href: "/blog/ats-resume-guide",
+    href: "/content-categories/resume-guides/ats-resume-guide",
     icon: <FiShield />,
   },
 ];
@@ -287,11 +287,11 @@ export default function ResumeMistakesToAvoid2026() {
                     You can start with{" "}
                     <Link to="/templates">professional resume templates</Link> and compare your
                     structure with our{" "}
-                    <Link to="/blog/software-engineer-resume-example-2026">
+                    <Link to="/content-categories/resume-examples/software-engineer-resume-example-2026">
                       Software Engineer Resume Example
                     </Link>{" "}
                     or{" "}
-                    <Link to="/blog/best-cv-format-for-freshers-in-pakistan-2026">
+                    <Link to="/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026">
                       Best CV Format for Freshers
                     </Link>
                     .
@@ -500,14 +500,14 @@ export default function ResumeMistakesToAvoid2026() {
               </section>
 
               <nav className="fresh-post-nav" aria-label="Post navigation">
-                <Link to="/blog/ats-resume-guide">
+                <Link to="/content-categories/resume-guides/ats-resume-guide">
                   <FiChevronLeft />
                   <span>
                     <small>Previous Post</small>
                     ATS Resume Guide
                   </span>
                 </Link>
-                <Link to="/blog/how-to-write-achievements-on-a-resume">
+                <Link to="/content-categories/resume-guides/how-to-write-achievements-on-a-resume">
                   <span>
                     <small>Next Post</small>
                     How to Write Achievements
@@ -591,12 +591,12 @@ export default function ResumeMistakesToAvoid2026() {
               <h2>Quick Links</h2>
               <Link to="/">Home</Link>
               <Link to="/templates">Templates</Link>
-              <Link to="/blog/content-categories">Resources</Link>
+              <Link to="/content-categories">Resources</Link>
               <Link to="/pricing">Pricing</Link>
             </div>
             <div>
               <h2>Popular Links</h2>
-              <Link to="/blog/resume-guides">Resume Guides</Link>
+              <Link to="/content-categories/resume-guides">Resume Guides</Link>
               <Link to="/cv-maker">CV Maker</Link>
               <Link to="/cover-letter">Cover Letter Generator</Link>
               <Link to="/blog">Blog</Link>
@@ -617,3 +617,4 @@ export default function ResumeMistakesToAvoid2026() {
     </>
   );
 }
+

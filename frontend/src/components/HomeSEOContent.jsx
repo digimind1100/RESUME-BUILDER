@@ -17,7 +17,7 @@ export default function HomeSEOContent() {
               designed specifically for students and professionals in Pakistan.
               If you are unsure about the right CV structure, you can read our
               detailed guide on{" "}
-              <a href="/blog/best-cv-format-for-freshers-in-pakistan-2026">
+              <a href="/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026">
                 the best CV format for freshers in Pakistan
               </a>{" "}
               to understand how to structure your resume properly.
@@ -144,7 +144,7 @@ export default function HomeSEOContent() {
           <p>
             Not sure where to start? Learn the ideal CV structure in our complete
             guide on{" "}
-            <a href="/blog/best-cv-format-for-freshers-in-pakistan-2026">
+            <a href="/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026">
               CV format for fresh graduates in Pakistan (2026)
             </a>{" "}
             and then build your resume with confidence.
@@ -154,3 +154,4 @@ export default function HomeSEOContent() {
     </section>
   );
 }
+

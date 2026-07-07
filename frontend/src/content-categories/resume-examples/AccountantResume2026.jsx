@@ -113,25 +113,25 @@ const relatedPosts = [
   {
     title: "Resume Checklist Before Applying",
     date: "June 8, 2026",
-    href: "/blog/resume-checklist-before-applying",
+    href: "/content-categories/resume-guides/resume-checklist-before-applying",
     icon: <FiCheck />,
   },
   {
     title: "How to Write a Professional Summary",
     date: "June 22, 2026",
-    href: "/blog/how-to-write-a-professional-summary",
+    href: "/content-categories/resume-guides/how-to-write-a-professional-summary",
     icon: <FiEdit3 />,
   },
   {
     title: "ATS Keywords for Resumes",
     date: "June 16, 2026",
-    href: "/blog/ats-keywords-for-resumes",
+    href: "/content-categories/resume-guides/ats-keywords-for-resumes",
     icon: <FiSearch />,
   },
   {
     title: "Software Engineer Resume Example",
     date: "June 22, 2026",
-    href: "/blog/software-engineer-resume-example-2026",
+    href: "/content-categories/resume-examples/software-engineer-resume-example-2026",
     icon: <FiFileText />,
   },
 ];
@@ -352,7 +352,7 @@ export default function AccountantResume2026() {
                   If you want a clean starting point, explore our{" "}
                   <Link to="/templates">professional resume templates</Link>. Fresh graduates can
                   also review the{" "}
-                  <Link to="/blog/best-cv-format-for-freshers-in-pakistan-2026">
+                  <Link to="/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026">
                     Best CV Format for Freshers
                   </Link>{" "}
                   before applying for entry-level roles.
@@ -422,14 +422,14 @@ export default function AccountantResume2026() {
               </section>
 
               <nav className="fresh-post-nav" aria-label="Post navigation">
-                <Link to="/blog/software-engineer-resume-example-2026">
+                <Link to="/content-categories/resume-examples/software-engineer-resume-example-2026">
                   <FiChevronLeft />
                   <span>
                     <small>Previous Post</small>
                     Software Engineer Resume Example
                   </span>
                 </Link>
-                <Link to="/blog/teacher-resume-example-2026">
+                <Link to="/content-categories/resume-examples/teacher-resume-example-2026">
                   <span>
                     <small>Next Post</small>
                     Teacher Resume Example
@@ -513,14 +513,14 @@ export default function AccountantResume2026() {
               <h2>Quick Links</h2>
               <Link to="/">Home</Link>
               <Link to="/templates">Templates</Link>
-              <Link to="/blog/content-categories">Resources</Link>
+              <Link to="/content-categories">Resources</Link>
               <Link to="/pricing">Pricing</Link>
             </div>
             <div>
               <h2>Popular Links</h2>
-              <Link to="/blog/resume-examples">Resume Examples</Link>
-              <Link to="/blog/resume-guides">Resume Guides</Link>
-              <Link to="/blog/ats-keywords-for-resumes">ATS Keywords</Link>
+              <Link to="/content-categories/resume-examples">Resume Examples</Link>
+              <Link to="/content-categories/resume-guides">Resume Guides</Link>
+              <Link to="/content-categories/resume-guides/ats-keywords-for-resumes">ATS Keywords</Link>
               <Link to="/blog">Blog</Link>
             </div>
             <div>
@@ -539,3 +539,5 @@ export default function AccountantResume2026() {
     </>
   );
 }
+
+

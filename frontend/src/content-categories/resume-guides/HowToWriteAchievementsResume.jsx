@@ -134,25 +134,25 @@ const relatedPosts = [
   {
     title: "How to Write Work Experience",
     date: "June 22, 2026",
-    href: "/blog/how-to-write-work-experience-on-a-resume",
+    href: "/content-categories/resume-guides/how-to-write-work-experience-on-a-resume",
     icon: <FiBriefcase />,
   },
   {
     title: "Best Skills for a Resume",
     date: "June 22, 2026",
-    href: "/blog/best-skills-for-a-resume-2026",
+    href: "/content-categories/resume-guides/best-skills-for-a-resume-2026",
     icon: <FiAward />,
   },
   {
     title: "Resume Mistakes to Avoid",
     date: "June 22, 2026",
-    href: "/blog/resume-mistakes-to-avoid",
+    href: "/content-categories/resume-guides/resume-mistakes-to-avoid",
     icon: <FiCheck />,
   },
   {
     title: "Resume Checklist Before Applying",
     date: "June 8, 2026",
-    href: "/blog/resume-checklist-before-applying",
+    href: "/content-categories/resume-guides/resume-checklist-before-applying",
     icon: <FiClipboard />,
   },
 ];
@@ -308,11 +308,11 @@ export default function HowToWriteAchievementsResume() {
                     You can start with{" "}
                     <Link to="/templates">professional resume templates</Link> and compare your
                     structure with our{" "}
-                    <Link to="/blog/software-engineer-resume-example-2026">
+                    <Link to="/content-categories/resume-examples/software-engineer-resume-example-2026">
                       Software Engineer Resume Example
                     </Link>{" "}
                     or{" "}
-                    <Link to="/blog/best-cv-format-for-freshers-in-pakistan-2026">
+                    <Link to="/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026">
                       Best CV Format for Freshers
                     </Link>
                     .
@@ -485,14 +485,14 @@ export default function HowToWriteAchievementsResume() {
               </section>
 
               <nav className="fresh-post-nav" aria-label="Post navigation">
-                <Link to="/blog/resume-mistakes-to-avoid">
+                <Link to="/content-categories/resume-guides/resume-mistakes-to-avoid">
                   <FiChevronLeft />
                   <span>
                     <small>Previous Post</small>
                     Resume Mistakes to Avoid
                   </span>
                 </Link>
-                <Link to="/blog/one-page-vs-two-page-resume">
+                <Link to="/content-categories/resume-guides/one-page-vs-two-page-resume">
                   <span>
                     <small>Next Post</small>
                     One Page vs Two Page Resume
@@ -576,12 +576,12 @@ export default function HowToWriteAchievementsResume() {
               <h2>Quick Links</h2>
               <Link to="/">Home</Link>
               <Link to="/templates">Templates</Link>
-              <Link to="/blog/content-categories">Resources</Link>
+              <Link to="/content-categories">Resources</Link>
               <Link to="/pricing">Pricing</Link>
             </div>
             <div>
               <h2>Popular Links</h2>
-              <Link to="/blog/resume-guides">Resume Guides</Link>
+              <Link to="/content-categories/resume-guides">Resume Guides</Link>
               <Link to="/cv-maker">CV Maker</Link>
               <Link to="/cover-letter">Cover Letter Generator</Link>
               <Link to="/blog">Blog</Link>
@@ -602,3 +602,4 @@ export default function HowToWriteAchievementsResume() {
     </>
   );
 }
+

@@ -84,9 +84,42 @@ const priorityByPath = new Map([
   ["/features", "0.8"],
   ["/cover-letter", "0.8"],
   ["/blog", "0.8"],
+  ["/content-categories", "0.8"],
+  ["/content-categories/resume-guides", "0.8"],
+  ["/content-categories/resume-examples", "0.8"],
   ["/policies", "0.6"],
   ["/contact", "0.6"]
 ]);
+
+const contentCategoryRoutes = [
+  "/content-categories",
+  "/content-categories/resume-guides",
+  "/content-categories/resume-examples",
+  "/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026",
+  "/content-categories/resume-guides/how-to-make-ats-friendly-resume-in-pakistan-2026",
+  "/content-categories/resume-guides/how-to-write-work-experience-on-a-resume",
+  "/content-categories/resume-guides/best-skills-for-a-resume-2026",
+  "/content-categories/resume-guides/how-to-write-a-professional-summary",
+  "/content-categories/resume-guides/ats-resume-guide",
+  "/content-categories/resume-guides/resume-mistakes-to-avoid",
+  "/content-categories/resume-guides/how-to-write-achievements-on-a-resume",
+  "/content-categories/resume-guides/one-page-vs-two-page-resume",
+  "/content-categories/resume-guides/resume-checklist-before-applying",
+  "/content-categories/resume-guides/ats-keywords-for-resumes",
+  "/content-categories/resume-guides/resume-vs-cv-difference-in-pakistan-2026",
+  "/content-categories/cover-letter/how-to-write-a-cover-letter",
+  "/content-categories/resume-examples/software-engineer-resume-example-2026",
+  "/content-categories/resume-examples/accountant-resume-example-2026",
+  "/content-categories/resume-examples/teacher-resume-example-2026",
+  "/content-categories/resume-examples/sales-executive-resume-example-2026",
+  "/content-categories/resume-examples/graphic-designer-resume-example-2026",
+  "/content-categories/resume-examples/customer-service-representative-resume-example-2026",
+  "/content-categories/resume-examples/hr-manager-resume-example-2026",
+  "/content-categories/resume-examples/textile-merchandiser-resume-example-2026",
+  "/content-categories/resume-examples/production-manager-resume-example-2026",
+  "/content-categories/resume-examples/data-entry-operator-resume-example-2026",
+  "/content-categories/resume-examples/bank-job-cv-format-in-pakistan-2026"
+];
 
 function readText(relativePath) {
   return fs.readFileSync(path.join(rootDir, relativePath), "utf8");
@@ -100,6 +133,7 @@ function normalizeRoute(route) {
   if (normalized.startsWith("/ai-resume-builder/")) return null;
   if (normalized.startsWith("/resume-builder/")) return null;
   if (normalized.startsWith("/cover-letter-builder/")) return null;
+  if (normalized.startsWith("/blog/")) return null;
   if (excludedPaths.has(normalized)) return null;
   if (normalized.startsWith("/admin")) return null;
   return normalized.replace(/\/$/, "") || "/";
@@ -150,7 +184,10 @@ function getChangefreq(route) {
     route === "/resume-builder" ||
     route === "/cover-letter-builder" ||
     route === "/cv-maker/templates" ||
-    route === "/blog"
+    route === "/blog" ||
+    route === "/content-categories" ||
+    route === "/content-categories/resume-guides" ||
+    route === "/content-categories/resume-examples"
   ) return "weekly";
   if (route === "/policies" || route === "/contact") return "yearly";
   return "monthly";
@@ -158,7 +195,7 @@ function getChangefreq(route) {
 
 function getPriority(route) {
   if (priorityByPath.has(route)) return priorityByPath.get(route);
-  if (route.startsWith("/blog/")) return "0.7";
+  if (route.startsWith("/content-categories/")) return "0.7";
   return "0.7";
 }
 
@@ -193,7 +230,9 @@ ${urls}
 `;
 }
 
-const routes = Array.from(new Set([...getRoutePathsFromApp(), ...getBlogLinksFromSource()])).sort(
+const routes = Array.from(
+  new Set([...getRoutePathsFromApp(), ...getBlogLinksFromSource(), ...contentCategoryRoutes])
+).sort(
   (a, b) => {
     if (a === "/") return -1;
     if (b === "/") return 1;

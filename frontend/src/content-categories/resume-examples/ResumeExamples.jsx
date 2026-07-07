@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
   FiActivity,
   FiArrowRight,
@@ -21,7 +21,7 @@ import {
   FiUsers,
   FiZap,
 } from "react-icons/fi";
-import "./ResumeGuide.css";
+import "../resume-guides/ResumeGuide.css";
 import "./ResumeExamples.css";
 
 const resumeExamples = [
@@ -257,19 +257,8 @@ const exampleStats = [
   ["Jobs", "Profession-specific"],
 ];
 
-function useFlowBasePath() {
-  const { pathname } = useLocation();
-
-  if (pathname.startsWith("/cover-letter-builder/")) return "/cover-letter-builder";
-  if (pathname.startsWith("/resume-builder/")) return "/resume-builder";
-  if (pathname.startsWith("/ai-resume-builder/")) return "/ai-resume-builder";
-  if (pathname.startsWith("/cv-maker/")) return "/cv-maker";
-  return "";
-}
-
 export default function ResumeExamples() {
-  const flowBasePath = useFlowBasePath();
-  const blogBasePath = `${flowBasePath}/blog`;
+  const exampleBasePath = "/content-categories/resume-examples";
   const [activeExampleId, setActiveExampleId] = useState(resumeExamples[0].id);
   const activeExample = useMemo(
     () => resumeExamples.find((example) => example.id === activeExampleId) || resumeExamples[0],
@@ -351,7 +340,7 @@ export default function ResumeExamples() {
             </div>
             <div className="rg-panel-actions">
               {activeExample.isLive ? (
-                <Link to={`${blogBasePath}/${activeExample.slug}`} className="rg-primary-link">
+                <Link to={`${exampleBasePath}/${activeExample.slug}`} className="rg-primary-link">
                   Read full example
                   <FiArrowRight aria-hidden="true" />
                 </Link>
@@ -393,3 +382,5 @@ export default function ResumeExamples() {
     </main>
   );
 }
+
+

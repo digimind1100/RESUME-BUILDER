@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
   FiCheckCircle,
   FiFileText,
@@ -109,19 +109,8 @@ const learningPillars = [
   "Use templates and online tools without making the CV look generic.",
 ];
 
-function useFlowBasePath() {
-  const { pathname } = useLocation();
-
-  if (pathname.startsWith("/cover-letter-builder/")) return "/cover-letter-builder";
-  if (pathname.startsWith("/resume-builder/")) return "/resume-builder";
-  if (pathname.startsWith("/ai-resume-builder/")) return "/ai-resume-builder";
-  if (pathname.startsWith("/cv-maker/")) return "/cv-maker";
-  return "";
-}
-
 export default function ContentAndCategories() {
-  const flowBasePath = useFlowBasePath();
-  const blogBasePath = `${flowBasePath}/blog`;
+  const contentBasePath = "/content-categories";
   const tabsHolderRef = useRef(null);
   const [tabsFixed, setTabsFixed] = useState(false);
   const [tabsMetrics, setTabsMetrics] = useState({
@@ -241,7 +230,7 @@ export default function ContentAndCategories() {
 
               return section.id === "resume-guides" || section.id === "resume-examples" ? (
                 <Link
-                  to={`${blogBasePath}/${section.id}`}
+                  to={`${contentBasePath}/${section.id}`}
                   className="cc-tab"
                   key={section.id}
                 >
@@ -305,7 +294,7 @@ export default function ContentAndCategories() {
                 <span key={item}><FiCheckCircle /> {item}</span>
               ))}
             </div>
-            <Link to={`${blogBasePath}/resume-guides`} className="cc-inline-link">
+            <Link to={`${contentBasePath}/resume-guides`} className="cc-inline-link">
               Open Resume Guides
             </Link>
           </div>
@@ -335,7 +324,7 @@ export default function ContentAndCategories() {
                     ))}
                   </div>
                   {section.id === "resume-examples" && (
-                    <Link to={`${blogBasePath}/resume-examples`} className="cc-inline-link">
+                    <Link to={`${contentBasePath}/resume-examples`} className="cc-inline-link">
                       Open Resume Examples
                     </Link>
                   )}
@@ -423,14 +412,14 @@ export default function ContentAndCategories() {
             <h3>Quick Links</h3>
             <Link to={flowBasePath || "/"}>Home</Link>
             <Link to={`${flowBasePath}/templates`}>Templates</Link>
-            <Link to={blogBasePath}>Resources</Link>
+            <Link to={contentBasePath}>Resources</Link>
             <Link to="/pricing">Pricing</Link>
           </div>
 
           <div className="cc-footer-col">
             <h3>Resources</h3>
-            <Link to={blogBasePath}>Blog</Link>
-            <Link to={`${blogBasePath}/content-categories`}>Content & Categories</Link>
+            <Link to="/blog">Blog</Link>
+            <Link to={contentBasePath}>Content & Categories</Link>
             <Link to="/contact">Contact Us</Link>
             <Link to="/policies">FAQ</Link>
           </div>

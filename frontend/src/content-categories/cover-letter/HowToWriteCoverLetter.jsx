@@ -388,17 +388,17 @@ export default function HowToWriteCoverLetter() {
         <h2>Related Articles</h2>
         <ul>
           <li>
-            <Link to="/blog/how-to-make-ats-friendly-resume-in-pakistan-2026">
+            <Link to="/content-categories/resume-guides/how-to-make-ats-friendly-resume-in-pakistan-2026">
               How to Make an ATS Friendly Resume
             </Link>
           </li>
           <li>
-            <Link to="/blog/top-resume-mistakes-to-avoid-in-pakistan-2026">
+            <Link to="/content-categories/resume-guides/resume-mistakes-to-avoid">
               Top Resume Mistakes to Avoid in Pakistan (2026)
             </Link>
           </li>
           <li>
-            <Link to="/blog/best-resume-skills-for-jobs-in-pakistan-2026">
+            <Link to="/content-categories/resume-guides/best-skills-for-a-resume-2026">
               Best Resume Skills for Jobs in Pakistan (2026)
             </Link>
           </li>
@@ -426,3 +426,4 @@ export default function HowToWriteCoverLetter() {
     </>
   );
 }
+

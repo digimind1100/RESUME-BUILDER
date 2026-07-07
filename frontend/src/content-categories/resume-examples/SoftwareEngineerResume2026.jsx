@@ -150,25 +150,25 @@ const relatedPosts = [
   {
     title: "Resume Checklist Before Applying",
     date: "June 8, 2026",
-    href: "/blog/resume-checklist-before-applying",
+    href: "/content-categories/resume-guides/resume-checklist-before-applying",
     icon: <FiCheck />,
   },
   {
     title: "How to Write a Professional Summary",
     date: "June 22, 2026",
-    href: "/blog/how-to-write-a-professional-summary",
+    href: "/content-categories/resume-guides/how-to-write-a-professional-summary",
     icon: <FiEdit3 />,
   },
   {
     title: "ATS Keywords for Resumes",
     date: "June 16, 2026",
-    href: "/blog/ats-keywords-for-resumes",
+    href: "/content-categories/resume-guides/ats-keywords-for-resumes",
     icon: <FiSearch />,
   },
   {
     title: "Best Skills for a Resume",
     date: "June 19, 2026",
-    href: "/blog/best-skills-for-a-resume-2026",
+    href: "/content-categories/resume-guides/best-skills-for-a-resume-2026",
     icon: <FiTarget />,
   },
 ];
@@ -383,7 +383,7 @@ export default function SoftwareEngineerResume2026() {
                 <p>
                   Choose skills that match the job description and that you can confidently explain
                   in an interview. For broader guidance, see our{" "}
-                  <Link to="/blog/best-skills-for-a-resume-2026">Best Skills for a Resume</Link>{" "}
+                  <Link to="/content-categories/resume-guides/best-skills-for-a-resume-2026">Best Skills for a Resume</Link>{" "}
                   guide.
                 </p>
               </section>
@@ -456,9 +456,9 @@ export default function SoftwareEngineerResume2026() {
                 </ul>
                 <p>
                   You can also review the{" "}
-                  <Link to="/blog/ats-keywords-for-resumes">ATS Keywords for Resumes</Link>{" "}
+                  <Link to="/content-categories/resume-guides/ats-keywords-for-resumes">ATS Keywords for Resumes</Link>{" "}
                   guide and our{" "}
-                  <Link to="/blog/resume-checklist-before-applying">
+                  <Link to="/content-categories/resume-guides/resume-checklist-before-applying">
                     Resume Checklist Before Applying
                   </Link>
                   .
@@ -531,14 +531,14 @@ export default function SoftwareEngineerResume2026() {
               </section>
 
               <nav className="fresh-post-nav" aria-label="Post navigation">
-                <Link to="/blog/resume-examples">
+                <Link to="/content-categories/resume-examples">
                   <FiChevronLeft />
                   <span>
                     <small>Previous Page</small>
                     Resume Examples
                   </span>
                 </Link>
-                <Link to="/blog/accountant-resume-example-2026">
+                <Link to="/content-categories/resume-examples/accountant-resume-example-2026">
                   <span>
                     <small>Next Post</small>
                     Accountant Resume Example
@@ -622,14 +622,14 @@ export default function SoftwareEngineerResume2026() {
               <h2>Quick Links</h2>
               <Link to="/">Home</Link>
               <Link to="/templates">Templates</Link>
-              <Link to="/blog/content-categories">Resources</Link>
+              <Link to="/content-categories">Resources</Link>
               <Link to="/pricing">Pricing</Link>
             </div>
             <div>
               <h2>Popular Links</h2>
-              <Link to="/blog/resume-examples">Resume Examples</Link>
-              <Link to="/blog/resume-guides">Resume Guides</Link>
-              <Link to="/blog/ats-resume-guide">ATS Resume Guide</Link>
+              <Link to="/content-categories/resume-examples">Resume Examples</Link>
+              <Link to="/content-categories/resume-guides">Resume Guides</Link>
+              <Link to="/content-categories/resume-guides/ats-resume-guide">ATS Resume Guide</Link>
               <Link to="/blog">Blog</Link>
             </div>
             <div>
@@ -648,3 +648,5 @@ export default function SoftwareEngineerResume2026() {
     </>
   );
 }
+
+

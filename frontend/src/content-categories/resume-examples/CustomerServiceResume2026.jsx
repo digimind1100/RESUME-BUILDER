@@ -1,5 +1,5 @@
 import React from "react";
-import ResumeGuideArticle from "./ResumeGuideArticle";
+import ResumeGuideArticle from "../../blogs/ResumeGuideArticle";
 
 const article = {
   metaTitle: "Customer Service Representative Resume Example (2026)",
@@ -104,3 +104,4 @@ const article = {
 export default function CustomerServiceResume2026() {
   return <ResumeGuideArticle article={article} />;
 }
+

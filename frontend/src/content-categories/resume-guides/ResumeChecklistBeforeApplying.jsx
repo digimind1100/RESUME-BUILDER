@@ -133,25 +133,25 @@ const relatedPosts = [
   {
     title: "One Page vs Two Page Resume",
     date: "June 22, 2026",
-    href: "/blog/one-page-vs-two-page-resume",
+    href: "/content-categories/resume-guides/one-page-vs-two-page-resume",
     icon: <FiFileText />,
   },
   {
     title: "Resume Mistakes to Avoid",
     date: "June 22, 2026",
-    href: "/blog/resume-mistakes-to-avoid",
+    href: "/content-categories/resume-guides/resume-mistakes-to-avoid",
     icon: <FiAlertCircle />,
   },
   {
     title: "ATS Keywords for Resumes",
     date: "June 16, 2026",
-    href: "/blog/ats-keywords-for-resumes",
+    href: "/content-categories/resume-guides/ats-keywords-for-resumes",
     icon: <FiSearch />,
   },
   {
     title: "Best CV Format for Freshers",
     date: "June 22, 2026",
-    href: "/blog/best-cv-format-for-freshers-in-pakistan-2026",
+    href: "/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026",
     icon: <FiClipboard />,
   },
 ];
@@ -399,7 +399,7 @@ export default function ResumeChecklistBeforeApplying() {
                   If you are unsure about structure, start with{" "}
                   <Link to="/templates">professional resume templates</Link> and compare your
                   content with the{" "}
-                  <Link to="/blog/ats-resume-guide">ATS Resume Guide</Link>.
+                  <Link to="/content-categories/resume-guides/ats-resume-guide">ATS Resume Guide</Link>.
                 </p>
               </section>
 
@@ -439,7 +439,7 @@ export default function ResumeChecklistBeforeApplying() {
                 </ul>
                 <p>
                   For a deeper review, read our guide on{" "}
-                  <Link to="/blog/resume-mistakes-to-avoid">Resume Mistakes to Avoid</Link>.
+                  <Link to="/content-categories/resume-guides/resume-mistakes-to-avoid">Resume Mistakes to Avoid</Link>.
                 </p>
               </section>
 
@@ -494,14 +494,14 @@ export default function ResumeChecklistBeforeApplying() {
               </section>
 
               <nav className="fresh-post-nav" aria-label="Post navigation">
-                <Link to="/blog/one-page-vs-two-page-resume">
+                <Link to="/content-categories/resume-guides/one-page-vs-two-page-resume">
                   <FiChevronLeft />
                   <span>
                     <small>Previous Post</small>
                     One Page vs Two Page Resume
                   </span>
                 </Link>
-                <Link to="/blog/ats-keywords-for-resumes">
+                <Link to="/content-categories/resume-guides/ats-keywords-for-resumes">
                   <span>
                     <small>Next Post</small>
                     ATS Keywords for Resumes
@@ -585,12 +585,12 @@ export default function ResumeChecklistBeforeApplying() {
               <h2>Quick Links</h2>
               <Link to="/">Home</Link>
               <Link to="/templates">Templates</Link>
-              <Link to="/blog/content-categories">Resources</Link>
+              <Link to="/content-categories">Resources</Link>
               <Link to="/pricing">Pricing</Link>
             </div>
             <div>
               <h2>Popular Links</h2>
-              <Link to="/blog/resume-guides">Resume Guides</Link>
+              <Link to="/content-categories/resume-guides">Resume Guides</Link>
               <Link to="/cv-maker">CV Maker</Link>
               <Link to="/cover-letter">Cover Letter Generator</Link>
               <Link to="/blog">Blog</Link>
@@ -611,3 +611,4 @@ export default function ResumeChecklistBeforeApplying() {
     </>
   );
 }
+

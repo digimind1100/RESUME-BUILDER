@@ -38,32 +38,117 @@ import TestPagination from "./Template/TestPagination/TestPagination";
 import FlorenceClassic from "./Template/FlorenceClassic/FlorenceClassic";
 import ReferenceDocument from "./Template/ReferenceDocument/ReferenceDocument";
 import Blog from "./pages/Blog";
-import ContentAndCategories from "./pages/Content&Categories";
-import ResumeGuide from "./pages/ResumeGuide";
-import ResumeExamples from "./pages/ResumeExamples";
-import BestCvFormatForFreshers from "./blogs/BestCvFormatForFreshers";
-import HowToMakeAtsFriendlyResume from "./blogs/HowToMakeAtsFriendlyResume";
-import SoftwareEngineerResume2026 from "./blogs/SoftwareEngineerResume2026";
-import AccountantResume2026 from "./blogs/AccountantResume2026";
-import TeacherResume2026 from "./blogs/TeacherResume2026";
-import SalesExecutiveResume2026 from "./blogs/SalesExecutiveResume2026";
-import GraphicDesignerResume2026 from "./blogs/GraphicDesignerResume2026";
-import CustomerServiceResume2026 from "./blogs/CustomerServiceResume2026";
-import HrManagerResume2026 from "./blogs/HrManagerResume2026";
-import TextileMerchandiserResume2026 from "./blogs/TextileMerchandiserResume2026";
-import ProductionManagerResume2026 from "./blogs/ProductionManagerResume2026";
-import DataEntryOperatorResume2026 from "./blogs/DataEntryOperatorResume2026";
-import BankJobCvFormatPakistan2026 from "./blogs/BankJobCvFormatPakistan2026";
-import HowToWriteWorkExperienceResume from "./blogs/HowToWriteWorkExperienceResume";
-import BestSkillsForResume2026 from "./blogs/BestSkillsForResume2026";
-import HowToWriteProfessionalSummary from "./blogs/HowToWriteProfessionalSummary";
-import AtsResumeGuide from "./blogs/AtsResumeGuide";
-import ResumeMistakesToAvoid2026 from "./blogs/ResumeMistakesToAvoid2026";
-import HowToWriteAchievementsResume from "./blogs/HowToWriteAchievementsResume";
-import OnePageVsTwoPageResume from "./blogs/OnePageVsTwoPageResume";
-import ResumeChecklistBeforeApplying from "./blogs/ResumeChecklistBeforeApplying";
-import HowToWriteCoverLetter from "./blogs/HowToWriteCoverLetter";
-import AtsKeywordsForResumes from "./blogs/AtsKeywordsForResumes";
+import ContentAndCategories from "./content-categories/ContentCategories";
+import ResumeGuide from "./content-categories/resume-guides/ResumeGuide";
+import ResumeExamples from "./content-categories/resume-examples/ResumeExamples";
+import BestCvFormatForFreshers from "./content-categories/resume-guides/BestCvFormatForFreshers";
+import HowToMakeAtsFriendlyResume from "./content-categories/resume-guides/HowToMakeAtsFriendlyResume";
+import SoftwareEngineerResume2026 from "./content-categories/resume-examples/SoftwareEngineerResume2026";
+import AccountantResume2026 from "./content-categories/resume-examples/AccountantResume2026";
+import TeacherResume2026 from "./content-categories/resume-examples/TeacherResume2026";
+import SalesExecutiveResume2026 from "./content-categories/resume-examples/SalesExecutiveResume2026";
+import GraphicDesignerResume2026 from "./content-categories/resume-examples/GraphicDesignerResume2026";
+import CustomerServiceResume2026 from "./content-categories/resume-examples/CustomerServiceResume2026";
+import HrManagerResume2026 from "./content-categories/resume-examples/HrManagerResume2026";
+import TextileMerchandiserResume2026 from "./content-categories/resume-examples/TextileMerchandiserResume2026";
+import ProductionManagerResume2026 from "./content-categories/resume-examples/ProductionManagerResume2026";
+import DataEntryOperatorResume2026 from "./content-categories/resume-examples/DataEntryOperatorResume2026";
+import BankJobCvFormatPakistan2026 from "./content-categories/resume-examples/BankJobCvFormatPakistan2026";
+import HowToWriteWorkExperienceResume from "./content-categories/resume-guides/HowToWriteWorkExperienceResume";
+import BestSkillsForResume2026 from "./content-categories/resume-guides/BestSkillsForResume2026";
+import HowToWriteProfessionalSummary from "./content-categories/resume-guides/HowToWriteProfessionalSummary";
+import AtsResumeGuide from "./content-categories/resume-guides/AtsResumeGuide";
+import ResumeMistakesToAvoid2026 from "./content-categories/resume-guides/ResumeMistakesToAvoid2026";
+import HowToWriteAchievementsResume from "./content-categories/resume-guides/HowToWriteAchievementsResume";
+import OnePageVsTwoPageResume from "./content-categories/resume-guides/OnePageVsTwoPageResume";
+import ResumeChecklistBeforeApplying from "./content-categories/resume-guides/ResumeChecklistBeforeApplying";
+import HowToWriteCoverLetter from "./content-categories/cover-letter/HowToWriteCoverLetter";
+import AtsKeywordsForResumes from "./content-categories/resume-guides/AtsKeywordsForResumes";
+
+const routePrefixes = [
+  "/cv-maker",
+  "/ai-resume-builder",
+  "/resume-builder",
+  "/cover-letter-builder",
+];
+
+const resumeGuideArticleRoutes = [
+  { slug: "best-cv-format-for-freshers-in-pakistan-2026", component: BestCvFormatForFreshers },
+  { slug: "how-to-make-ats-friendly-resume-in-pakistan-2026", component: HowToMakeAtsFriendlyResume },
+  { slug: "how-to-write-work-experience-on-a-resume", component: HowToWriteWorkExperienceResume },
+  { slug: "best-skills-for-a-resume-2026", component: BestSkillsForResume2026 },
+  { slug: "how-to-write-a-professional-summary", component: HowToWriteProfessionalSummary },
+  { slug: "ats-resume-guide", component: AtsResumeGuide },
+  { slug: "resume-mistakes-to-avoid", component: ResumeMistakesToAvoid2026 },
+  { slug: "how-to-write-achievements-on-a-resume", component: HowToWriteAchievementsResume },
+  { slug: "one-page-vs-two-page-resume", component: OnePageVsTwoPageResume },
+  { slug: "resume-checklist-before-applying", component: ResumeChecklistBeforeApplying },
+  { slug: "ats-keywords-for-resumes", component: AtsKeywordsForResumes },
+];
+
+const resumeExampleArticleRoutes = [
+  { slug: "software-engineer-resume-example-2026", component: SoftwareEngineerResume2026 },
+  { slug: "accountant-resume-example-2026", component: AccountantResume2026 },
+  { slug: "teacher-resume-example-2026", component: TeacherResume2026 },
+  { slug: "sales-executive-resume-example-2026", component: SalesExecutiveResume2026 },
+  { slug: "graphic-designer-resume-example-2026", component: GraphicDesignerResume2026 },
+  { slug: "customer-service-representative-resume-example-2026", component: CustomerServiceResume2026 },
+  { slug: "hr-manager-resume-example-2026", component: HrManagerResume2026 },
+  { slug: "textile-merchandiser-resume-example-2026", component: TextileMerchandiserResume2026 },
+  { slug: "production-manager-resume-example-2026", component: ProductionManagerResume2026 },
+  { slug: "data-entry-operator-resume-example-2026", component: DataEntryOperatorResume2026 },
+  { slug: "bank-job-cv-format-in-pakistan-2026", component: BankJobCvFormatPakistan2026 },
+];
+
+const legacyGuideSlugAliases = new Map([
+  ["top-resume-mistakes-to-avoid-in-pakistan-2026", "resume-mistakes-to-avoid"],
+  ["best-resume-skills-for-jobs-in-pakistan-2026", "best-skills-for-a-resume-2026"],
+  ["resume-vs-cv-difference-pakistan", "resume-vs-cv-difference-in-pakistan-2026"],
+]);
+
+function getLegacyContentRedirect(pathname) {
+  const trimmedPath = pathname.replace(/\/+$/, "") || "/";
+  let normalizedPath = trimmedPath;
+
+  for (const prefix of routePrefixes) {
+    if (normalizedPath === `${prefix}/blog`) return "/blog";
+    if (normalizedPath.startsWith(`${prefix}/blog/`)) {
+      normalizedPath = normalizedPath.slice(prefix.length);
+      break;
+    }
+  }
+
+  if (normalizedPath === "/blog/content-catagories" || normalizedPath === "/blog/content-categories") {
+    return "/content-categories";
+  }
+
+  if (normalizedPath === "/blog/resume-guides") return "/content-categories/resume-guides";
+  if (normalizedPath === "/blog/resume-examples") return "/content-categories/resume-examples";
+  if (
+    normalizedPath === "/blog/how-to-write-a-cover-letter" ||
+    normalizedPath === "/blog/how-to-write-professional-cover-letter-in-pakistan-2026"
+  ) {
+    return "/content-categories/cover-letter/how-to-write-a-cover-letter";
+  }
+
+  if (!normalizedPath.startsWith("/blog/")) return null;
+
+  const slug = normalizedPath.replace("/blog/", "");
+  const guideSlug = legacyGuideSlugAliases.get(slug) || slug;
+
+  if (
+    resumeGuideArticleRoutes.some((route) => route.slug === guideSlug) ||
+    guideSlug === "resume-vs-cv-difference-in-pakistan-2026"
+  ) {
+    return `/content-categories/resume-guides/${guideSlug}`;
+  }
+
+  if (resumeExampleArticleRoutes.some((route) => route.slug === slug)) {
+    return `/content-categories/resume-examples/${slug}`;
+  }
+
+  return null;
+}
 
 function AppContent() {
   const location = useLocation();
@@ -91,7 +176,11 @@ function AppContent() {
 
   const isLocal = import.meta.env.DEV;
   const isAdminRoute = location.pathname.startsWith("/admin");
+  const legacyContentRedirect = getLegacyContentRedirect(location.pathname);
 
+  if (legacyContentRedirect) {
+    return <Navigate to={legacyContentRedirect} replace />;
+  }
 
 
   return (
@@ -202,6 +291,28 @@ function AppContent() {
         <Route path="/ai-resume-builder/blog" element={<Blog />} />
         <Route path="/resume-builder/blog" element={<Blog />} />
         <Route path="/cover-letter-builder/blog" element={<Blog />} />
+        <Route path="/content-categories" element={<ContentAndCategories />} />
+        <Route path="/content-categories/resume-guides" element={<ResumeGuide />} />
+        <Route path="/content-categories/resume-examples" element={<ResumeExamples />} />
+        <Route
+          path="/content-categories/cover-letter/how-to-write-a-cover-letter"
+          element={<HowToWriteCoverLetter />}
+        />
+        {resumeGuideArticleRoutes.map(({ slug, component: Component }) => (
+          <Route
+            key={`resume-guide-${slug}`}
+            path={`/content-categories/resume-guides/${slug}`}
+            element={<Component />}
+          />
+        ))}
+        {resumeExampleArticleRoutes.map(({ slug, component: Component }) => (
+          <Route
+            key={`resume-example-${slug}`}
+            path={`/content-categories/resume-examples/${slug}`}
+            element={<Component />}
+          />
+        ))}
+        <Route path="/content-categories/resume-guides/:slug" element={<BlogPost />} />
         <Route path="/blog/content-categories" element={<ContentAndCategories />} />
         <Route path="/cv-maker/blog/content-categories" element={<ContentAndCategories />} />
         <Route path="/ai-resume-builder/blog/content-categories" element={<ContentAndCategories />} />

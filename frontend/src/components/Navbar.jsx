@@ -54,9 +54,9 @@ export default function Navbar() {
   const coverLetterPath = `${flowBasePath}/coverletter`;
   const policiesPath = `${flowBasePath}/policies`;
   const blogPath = `${flowBasePath}/blog`;
-  const contentCategoriesPath = `${blogPath}/content-categories`;
-  const resumeGuidesPath = `${blogPath}/resume-guides`;
-  const resumeExamplesPath = `${blogPath}/resume-examples`;
+  const contentCategoriesPath = "/content-categories";
+  const resumeGuidesPath = "/content-categories/resume-guides";
+  const resumeExamplesPath = "/content-categories/resume-examples";
   const contactPath = `${flowBasePath}/contact`;
 
   const [showMenu, setShowMenu] = useState(false);
@@ -497,7 +497,7 @@ export default function Navbar() {
                 <div className="resources-menu-heading-row">
                   <h3>Latest</h3>
                 </div>
-                <Link to="/blog/best-cv-format-for-freshers-in-pakistan-2026" className="resources-latest-card" onClick={handleLinkClick}>
+                <Link to="/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026" className="resources-latest-card" onClick={handleLinkClick}>
                   <span className="resources-latest-art" aria-hidden="true">
                     <img src="/images/resources-career-clarity.png" alt="" loading="lazy" />
                   </span>
@@ -622,3 +622,4 @@ export default function Navbar() {
     </>
   );
 }
+

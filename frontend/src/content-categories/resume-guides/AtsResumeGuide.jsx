@@ -119,25 +119,25 @@ const relatedPosts = [
   {
     title: "How to Make an ATS Friendly Resume",
     date: "June 22, 2026",
-    href: "/blog/how-to-make-ats-friendly-resume-in-pakistan-2026",
+    href: "/content-categories/resume-guides/how-to-make-ats-friendly-resume-in-pakistan-2026",
     icon: <FiShield />,
   },
   {
     title: "ATS Keywords for Resumes",
     date: "June 8, 2026",
-    href: "/blog/ats-keywords-for-resumes",
+    href: "/content-categories/resume-guides/ats-keywords-for-resumes",
     icon: <FiSearch />,
   },
   {
     title: "Resume Checklist Before Applying",
     date: "June 8, 2026",
-    href: "/blog/resume-checklist-before-applying",
+    href: "/content-categories/resume-guides/resume-checklist-before-applying",
     icon: <FiCheck />,
   },
   {
     title: "Best CV Format for Freshers",
     date: "June 22, 2026",
-    href: "/blog/best-cv-format-for-freshers-in-pakistan-2026",
+    href: "/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026",
     icon: <FiClipboard />,
   },
 ];
@@ -310,11 +310,11 @@ export default function AtsResumeGuide() {
                     You can start with{" "}
                     <Link to="/templates">professional resume templates</Link> and compare your
                     structure with our{" "}
-                    <Link to="/blog/software-engineer-resume-example-2026">
+                    <Link to="/content-categories/resume-examples/software-engineer-resume-example-2026">
                       Software Engineer Resume Example
                     </Link>{" "}
                     or{" "}
-                    <Link to="/blog/best-cv-format-for-freshers-in-pakistan-2026">
+                    <Link to="/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026">
                       Best CV Format for Freshers
                     </Link>
                     .
@@ -479,14 +479,14 @@ export default function AtsResumeGuide() {
               </section>
 
               <nav className="fresh-post-nav" aria-label="Post navigation">
-                <Link to="/blog/how-to-write-a-professional-summary">
+                <Link to="/content-categories/resume-guides/how-to-write-a-professional-summary">
                   <FiChevronLeft />
                   <span>
                     <small>Previous Post</small>
                     How to Write a Professional Summary
                   </span>
                 </Link>
-                <Link to="/blog/resume-mistakes-to-avoid">
+                <Link to="/content-categories/resume-guides/resume-mistakes-to-avoid">
                   <span>
                     <small>Next Post</small>
                     Resume Mistakes to Avoid
@@ -570,12 +570,12 @@ export default function AtsResumeGuide() {
               <h2>Quick Links</h2>
               <Link to="/">Home</Link>
               <Link to="/templates">Templates</Link>
-              <Link to="/blog/content-categories">Resources</Link>
+              <Link to="/content-categories">Resources</Link>
               <Link to="/pricing">Pricing</Link>
             </div>
             <div>
               <h2>Popular Links</h2>
-              <Link to="/blog/resume-guides">Resume Guides</Link>
+              <Link to="/content-categories/resume-guides">Resume Guides</Link>
               <Link to="/cv-maker">CV Maker</Link>
               <Link to="/cover-letter">Cover Letter Generator</Link>
               <Link to="/blog">Blog</Link>
@@ -596,3 +596,4 @@ export default function AtsResumeGuide() {
     </>
   );
 }
+

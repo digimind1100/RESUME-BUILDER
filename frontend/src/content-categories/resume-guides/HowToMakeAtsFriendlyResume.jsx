@@ -88,19 +88,19 @@ const relatedPosts = [
   {
     title: "Best CV Format for Freshers",
     date: "June 22, 2026",
-    href: "/blog/best-cv-format-for-freshers-in-pakistan-2026",
+    href: "/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026",
     icon: <FiFileText />,
   },
   {
     title: "ATS Keywords for Resumes",
     date: "June 8, 2026",
-    href: "/blog/ats-keywords-for-resumes",
+    href: "/content-categories/resume-guides/ats-keywords-for-resumes",
     icon: <FiSearch />,
   },
   {
     title: "Resume Checklist Before Applying",
     date: "June 8, 2026",
-    href: "/blog/resume-checklist-before-applying",
+    href: "/content-categories/resume-guides/resume-checklist-before-applying",
     icon: <FiClipboard />,
   },
 ];
@@ -308,7 +308,7 @@ export default function HowToMakeAtsFriendlyResume() {
                 </p>
                 <p>
                   If you are not sure where to start, read our guide on{" "}
-                  <Link to="/blog/ats-keywords-for-resumes">ATS Keywords for Resumes</Link>. It
+                  <Link to="/content-categories/resume-guides/ats-keywords-for-resumes">ATS Keywords for Resumes</Link>. It
                   explains how to find the right terms and use them without making the resume sound
                   robotic.
                 </p>
@@ -398,7 +398,7 @@ export default function HowToMakeAtsFriendlyResume() {
                 <p>
                   For fresh graduates, the same rules apply. If you are building your first CV, start
                   with a clean structure from{" "}
-                  <Link to="/blog/best-cv-format-for-freshers-in-pakistan-2026">
+                  <Link to="/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026">
                     Best CV Format for Freshers
                   </Link>{" "}
                   and then apply the ATS rules from this guide.
@@ -420,7 +420,7 @@ export default function HowToMakeAtsFriendlyResume() {
                 </div>
                 <p>
                   You can also use the full{" "}
-                  <Link to="/blog/resume-checklist-before-applying">
+                  <Link to="/content-categories/resume-guides/resume-checklist-before-applying">
                     Resume Checklist Before Applying
                   </Link>{" "}
                   to review your resume before sending it to employers.
@@ -460,14 +460,14 @@ export default function HowToMakeAtsFriendlyResume() {
               </section>
 
               <nav className="fresh-post-nav" aria-label="Post navigation">
-                <Link to="/blog/best-cv-format-for-freshers-in-pakistan-2026">
+                <Link to="/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026">
                   <FiChevronLeft />
                   <span>
                     <small>Previous Post</small>
                     Best CV Format for Freshers
                   </span>
                 </Link>
-                <Link to="/blog/ats-keywords-for-resumes">
+                <Link to="/content-categories/resume-guides/ats-keywords-for-resumes">
                   <span>
                     <small>Next Post</small>
                     ATS Keywords for Resumes
@@ -551,12 +551,12 @@ export default function HowToMakeAtsFriendlyResume() {
               <h2>Quick Links</h2>
               <Link to="/">Home</Link>
               <Link to="/templates">Templates</Link>
-              <Link to="/blog/content-categories">Resources</Link>
+              <Link to="/content-categories">Resources</Link>
               <Link to="/pricing">Pricing</Link>
             </div>
             <div>
               <h2>Popular Links</h2>
-              <Link to="/blog/resume-guides">Resume Guides</Link>
+              <Link to="/content-categories/resume-guides">Resume Guides</Link>
               <Link to="/cv-maker">CV Maker</Link>
               <Link to="/cover-letter">Cover Letter Generator</Link>
               <Link to="/blog">Blog</Link>
@@ -577,3 +577,4 @@ export default function HowToMakeAtsFriendlyResume() {
     </>
   );
 }
+
