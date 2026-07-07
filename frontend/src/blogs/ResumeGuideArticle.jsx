@@ -100,7 +100,7 @@ const articleProfiles = [
   {
     match: "Nurse CV Example",
     category: "Healthcare",
-    heroImage: "/images/nurse-cv-example-guide.svg",
+    heroImage: "/images/nurse-cv-example-guide.png",
     heroAlt:
       "Flat editorial illustration of a nurse CV with patient chart, stethoscope, hospital checklist, and care symbols",
     badge: "NURSE",
@@ -109,7 +109,7 @@ const articleProfiles = [
   {
     match: "Civil Engineer CV Example",
     category: "Civil Engineering",
-    heroImage: "/images/civil-engineer-cv-example-guide.svg",
+    heroImage: "/images/civil-engineer-cv-example-guide.png",
     heroAlt:
       "Flat editorial illustration of a civil engineer CV with blueprint, hard hat, bridge plan, and project checklist",
     badge: "CIVIL",
@@ -118,7 +118,7 @@ const articleProfiles = [
   {
     match: "Mechanical Engineer CV Example",
     category: "Mechanical Engineering",
-    heroImage: "/images/mechanical-engineer-cv-example-guide.svg",
+    heroImage: "/images/mechanical-engineer-cv-example-guide.png",
     heroAlt:
       "Flat editorial illustration of a mechanical engineer CV with gears, CAD panel, maintenance checklist, and factory shapes",
     badge: "MECH",
@@ -127,7 +127,7 @@ const articleProfiles = [
   {
     match: "Electrical Engineer CV Example",
     category: "Electrical Engineering",
-    heroImage: "/images/electrical-engineer-cv-example-guide.svg",
+    heroImage: "/images/electrical-engineer-cv-example-guide.png",
     heroAlt:
       "Flat editorial illustration of an electrical engineer CV with circuit board, power symbols, test meter, and safety checklist",
     badge: "ELEC",
@@ -136,7 +136,7 @@ const articleProfiles = [
   {
     match: "Office Assistant CV Example",
     category: "Administration",
-    heroImage: "/images/office-assistant-cv-example-guide.svg",
+    heroImage: "/images/office-assistant-cv-example-guide.png",
     heroAlt:
       "Flat editorial illustration of an office assistant CV with calendar, inbox, documents, filing folders, and task checklist",
     badge: "ADMIN",
