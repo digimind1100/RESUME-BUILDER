@@ -568,7 +568,7 @@ export default function HowToWriteWorkExperienceResume() {
               <h2>Quick Links</h2>
               <Link to="/">Home</Link>
               <Link to="/templates">Templates</Link>
-              <Link to="/blog/content-catagories">Resources</Link>
+              <Link to="/blog/content-categories">Resources</Link>
               <Link to="/pricing">Pricing</Link>
             </div>
             <div>

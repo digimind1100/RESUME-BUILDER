@@ -12,7 +12,7 @@ import {
   FiUserCheck,
 } from "react-icons/fi";
 import { FaFacebookF, FaInstagram, FaLinkedinIn, FaYoutube } from "react-icons/fa";
-import "./ContentCatagories.css";
+import "./ContentCategories.css";
 
 const contentSections = [
   {
@@ -119,7 +119,7 @@ function useFlowBasePath() {
   return "";
 }
 
-export default function ContentAndCatagories() {
+export default function ContentAndCategories() {
   const flowBasePath = useFlowBasePath();
   const blogBasePath = `${flowBasePath}/blog`;
   const tabsHolderRef = useRef(null);
@@ -178,7 +178,7 @@ export default function ContentAndCatagories() {
   return (
     <main className="cc-page">
       <Helmet>
-        <title>Content & Catagories | Resume Builder</title>
+        <title>Content & Categories | Resume Builder</title>
         <meta
           name="description"
           content="Browse resume guides, resume examples, CV maker guides, career advice, international career articles, and cover letter resources."
@@ -192,7 +192,7 @@ export default function ContentAndCatagories() {
           </div>
           <div className="cc-hero-copy">
             <p className="cc-eyebrow">Resume Builder Library</p>
-            <h1>Content & Catagories</h1>
+            <h1>Content & Categories</h1>
             <p>
               Explore our content by category and find the best guides, examples,
               and career resources to build a stronger resume.
@@ -228,7 +228,7 @@ export default function ContentAndCatagories() {
                   }
                 : undefined
             }
-            aria-label="Content catagories"
+            aria-label="Content Categories"
           >
             {contentSections.map((section) => {
               const Icon = section.icon;
@@ -430,7 +430,7 @@ export default function ContentAndCatagories() {
           <div className="cc-footer-col">
             <h3>Resources</h3>
             <Link to={blogBasePath}>Blog</Link>
-            <Link to={`${blogBasePath}/content-catagories`}>Content & Catagories</Link>
+            <Link to={`${blogBasePath}/content-categories`}>Content & Categories</Link>
             <Link to="/contact">Contact Us</Link>
             <Link to="/policies">FAQ</Link>
           </div>

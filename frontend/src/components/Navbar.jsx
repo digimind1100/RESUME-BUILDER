@@ -54,7 +54,7 @@ export default function Navbar() {
   const coverLetterPath = `${flowBasePath}/coverletter`;
   const policiesPath = `${flowBasePath}/policies`;
   const blogPath = `${flowBasePath}/blog`;
-  const contentCatagoriesPath = `${blogPath}/content-catagories`;
+  const contentCategoriesPath = `${blogPath}/content-categories`;
   const resumeGuidesPath = `${blogPath}/resume-guides`;
   const resumeExamplesPath = `${blogPath}/resume-examples`;
   const contactPath = `${flowBasePath}/contact`;
@@ -438,7 +438,7 @@ export default function Navbar() {
           {/* <li><Link to="/pricing" onClick={handleLinkClick}>Pricing</Link></li> */}
           <li className={`mega-menu-parent resources-menu-parent ${resourcesMegaMenuOpen ? "mega-menu-open" : ""} ${resourcesMegaMenuSuppressed ? "mega-menu-suppressed" : ""}`}>
             <div className="mega-menu-trigger-wrap">
-              <Link to={contentCatagoriesPath} className="mega-menu-trigger" onClick={handleLinkClick}>
+              <Link to={contentCategoriesPath} className="mega-menu-trigger" onClick={handleLinkClick}>
                 Resources
               </Link>
               <button
@@ -461,7 +461,7 @@ export default function Navbar() {
               <div className="resources-menu-section resources-menu-main">
                 <div className="resources-menu-heading-row">
                   <h3>Resources</h3>
-                  <Link to={contentCatagoriesPath} onClick={handleLinkClick}>View all</Link>
+                  <Link to={contentCategoriesPath} onClick={handleLinkClick}>View all</Link>
                 </div>
                 <Link to={`${blogPath}#videos`} className="resources-feature-link" onClick={handleLinkClick}>
                   <span className="resources-feature-icon resources-feature-video"><FiPlayCircle aria-hidden="true" /></span>
@@ -481,15 +481,15 @@ export default function Navbar() {
 
               <div className="resources-menu-section resources-menu-categories">
                 <div className="resources-menu-heading-row">
-                  <h3>Content & Catagories</h3>
+                  <h3>Content & Categories</h3>
                 </div>
                 <div className="resources-category-list">
                   <Link to={resumeGuidesPath} onClick={handleLinkClick}>Resume Guides</Link>
                   <Link to={resumeExamplesPath} onClick={handleLinkClick}>Resume Examples</Link>
-                  <Link to={`${contentCatagoriesPath}#cv-maker-guides`} onClick={handleLinkClick}>CV Maker Guides</Link>
-                  <Link to={`${contentCatagoriesPath}#career-advice`} onClick={handleLinkClick}>Career Advice</Link>
-                  <Link to={`${contentCatagoriesPath}#international-careers`} onClick={handleLinkClick}>International Careers</Link>
-                  <Link to={`${contentCatagoriesPath}#cover-letter`} onClick={handleLinkClick}>Cover Letter</Link>
+                  <Link to={`${contentCategoriesPath}#cv-maker-guides`} onClick={handleLinkClick}>CV Maker Guides</Link>
+                  <Link to={`${contentCategoriesPath}#career-advice`} onClick={handleLinkClick}>Career Advice</Link>
+                  <Link to={`${contentCategoriesPath}#international-careers`} onClick={handleLinkClick}>International Careers</Link>
+                  <Link to={`${contentCategoriesPath}#cover-letter`} onClick={handleLinkClick}>Cover Letter</Link>
                 </div>
               </div>
 

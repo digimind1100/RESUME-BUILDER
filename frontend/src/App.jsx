@@ -38,7 +38,7 @@ import TestPagination from "./Template/TestPagination/TestPagination";
 import FlorenceClassic from "./Template/FlorenceClassic/FlorenceClassic";
 import ReferenceDocument from "./Template/ReferenceDocument/ReferenceDocument";
 import Blog from "./pages/Blog";
-import ContentAndCatagories from "./pages/Content&Catagories";
+import ContentAndCategories from "./pages/Content&Categories";
 import ResumeGuide from "./pages/ResumeGuide";
 import ResumeExamples from "./pages/ResumeExamples";
 import BestCvFormatForFreshers from "./blogs/BestCvFormatForFreshers";
@@ -202,11 +202,16 @@ function AppContent() {
         <Route path="/ai-resume-builder/blog" element={<Blog />} />
         <Route path="/resume-builder/blog" element={<Blog />} />
         <Route path="/cover-letter-builder/blog" element={<Blog />} />
-        <Route path="/blog/content-catagories" element={<ContentAndCatagories />} />
-        <Route path="/cv-maker/blog/content-catagories" element={<ContentAndCatagories />} />
-        <Route path="/ai-resume-builder/blog/content-catagories" element={<ContentAndCatagories />} />
-        <Route path="/resume-builder/blog/content-catagories" element={<ContentAndCatagories />} />
-        <Route path="/cover-letter-builder/blog/content-catagories" element={<ContentAndCatagories />} />
+        <Route path="/blog/content-categories" element={<ContentAndCategories />} />
+        <Route path="/cv-maker/blog/content-categories" element={<ContentAndCategories />} />
+        <Route path="/ai-resume-builder/blog/content-categories" element={<ContentAndCategories />} />
+        <Route path="/resume-builder/blog/content-categories" element={<ContentAndCategories />} />
+        <Route path="/cover-letter-builder/blog/content-categories" element={<ContentAndCategories />} />
+        <Route path="/blog/content-catagories" element={<Navigate to="/blog/content-categories" replace />} />
+        <Route path="/cv-maker/blog/content-catagories" element={<Navigate to="/cv-maker/blog/content-categories" replace />} />
+        <Route path="/ai-resume-builder/blog/content-catagories" element={<Navigate to="/ai-resume-builder/blog/content-categories" replace />} />
+        <Route path="/resume-builder/blog/content-catagories" element={<Navigate to="/resume-builder/blog/content-categories" replace />} />
+        <Route path="/cover-letter-builder/blog/content-catagories" element={<Navigate to="/cover-letter-builder/blog/content-categories" replace />} />
         <Route path="/blog/resume-guides" element={<ResumeGuide />} />
         <Route path="/cv-maker/blog/resume-guides" element={<ResumeGuide />} />
         <Route path="/ai-resume-builder/blog/resume-guides" element={<ResumeGuide />} />

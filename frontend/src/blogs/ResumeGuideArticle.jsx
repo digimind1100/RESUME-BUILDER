@@ -416,10 +416,10 @@ export default function ResumeGuideArticle({ article }) {
                     Resume Examples
                   </span>
                 </Link>
-                <Link to="/blog/content-catagories">
+                <Link to="/blog/content-categories">
                   <span>
                     <small>Explore More</small>
-                    Content & Catagories
+                    Content & Categories
                   </span>
                   <FiChevronRight />
                 </Link>
@@ -502,7 +502,7 @@ export default function ResumeGuideArticle({ article }) {
               <h2>Quick Links</h2>
               <Link to="/">Home</Link>
               <Link to="/templates">Templates</Link>
-              <Link to="/blog/content-catagories">Resources</Link>
+              <Link to="/blog/content-categories">Resources</Link>
               <Link to="/pricing">Pricing</Link>
             </div>
             <div>

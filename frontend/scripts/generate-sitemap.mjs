@@ -41,6 +41,7 @@ const excludedPaths = new Set([
   "/teacher-elite",
   "/coverletter",
   "/coverletter-generator",
+  "/blog/content-catagories",
   "/cv-maker/templates",
   "/cv-maker/features",
   "/cv-maker/cover-letter",
