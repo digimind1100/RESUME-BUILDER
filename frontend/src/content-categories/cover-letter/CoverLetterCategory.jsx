@@ -205,15 +205,15 @@ const coverLetterGuides = [
     outcomes: ["Write subject", "Attach files", "Send clearly"],
   },
   {
-    id: "cover-letter-vs-resume",
-    tabTitle: "Vs Resume",
+    id: "cv-and-cover-letter",
+    tabTitle: "CV + Letter",
     tabNote: "Compare",
-    title: "Cover Letter vs Resume",
-    slug: "cover-letter-vs-resume",
-    category: "Cover Letter vs Resume",
+    title: "CV and Cover Letter: How They Work Together",
+    slug: "cv-and-cover-letter",
+    category: "CV and Cover Letter",
     icon: FiFileText,
     summary:
-      "Understand how a resume and cover letter work together, what each document should include, and when to use both.",
+      "Understand how your CV and cover letter work together, what each document should include, and how to use both in job applications.",
     outcomes: ["Know purpose", "Avoid repetition", "Use both well"],
   },
   {

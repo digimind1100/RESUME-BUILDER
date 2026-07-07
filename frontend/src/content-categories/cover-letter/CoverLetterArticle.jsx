@@ -436,29 +436,29 @@ export const coverLetterArticles = [
     ],
   },
   {
-    slug: "cover-letter-vs-resume",
-    title: "Cover Letter vs Resume",
-    metaTitle: "Cover Letter vs Resume: Key Differences and When to Use Each",
+    slug: "cv-and-cover-letter",
+    title: "CV and Cover Letter: How They Work Together",
+    metaTitle: "CV and Cover Letter: How to Use Both in Job Applications",
     metaDescription:
-      "Understand cover letter vs resume differences, what each document should include, how they work together, and how to use them in job applications.",
-    category: "Cover Letter vs Resume",
-    heroImage: "/images/cover-letter-vs-resume-guide.png",
-    heroAlt: "Flat editorial illustration comparing a cover letter and resume with recruiter checklist",
+      "Learn how to use a CV and cover letter together, what each document should include, how they support job applications, and when employers expect both.",
+    category: "CV and Cover Letter",
+    heroImage: "/images/cv-and-cover-letter-guide.png",
+    heroAlt: "Flat editorial illustration comparing a CV and cover letter with recruiter checklist",
     ctaPath: "/templates",
     ctaLabel: "View Resume Templates",
-    audience: "job seekers deciding how to use resumes and cover letters together",
-    focus: "document purpose, content differences, recruiter expectations, and application strategy",
+    audience: "job seekers deciding how to use a CV and cover letter together",
+    focus: "CV purpose, cover letter purpose, document differences, recruiter expectations, and complete application strategy",
     opener:
-      "A resume and a cover letter are not the same document. Your resume shows structured proof: skills, experience, education, and achievements. Your cover letter explains why that proof matters for one specific role.",
+      "A CV and cover letter are two different parts of the same job application. Your CV shows structured proof: skills, experience, education, and achievements. Your cover letter explains why that proof matters for one specific role.",
     sample:
-      "Resume line: Managed customer records and prepared weekly reports. Cover letter connection: My experience maintaining accurate customer records and preparing weekly reports matches your need for organized administrative support.",
-    proofPoints: ["Resume proves", "Cover letter explains", "Both target the role", "Both need keywords"],
-    keywords: ["cover letter vs resume", "resume", "CV", "job application", "cover letter purpose", "resume purpose", "application documents"],
-    mistakes: ["Repeating the resume exactly", "Using the cover letter as a second CV", "Sending only one document when both are requested", "Ignoring employer instructions"],
+      "CV line: Managed customer records and prepared weekly reports. Cover letter connection: My experience maintaining accurate customer records and preparing weekly reports matches your need for organized administrative support.",
+    proofPoints: ["CV proves", "Cover letter explains", "Both target the role", "Both need keywords"],
+    keywords: ["cv and cover letter", "CV", "cover letter", "job application", "application documents", "cover letter purpose", "CV purpose", "CV and cover letter examples"],
+    mistakes: ["Repeating the CV exactly", "Using the cover letter as a second CV", "Sending only one document when both are requested", "Ignoring employer instructions"],
     faqs: [
-      ["Is a cover letter more important than a resume?", "Usually the resume is the main document, but a strong cover letter can improve the application when it is requested or relevant."],
-      ["Can I apply without a cover letter?", "Sometimes yes, but if the employer asks for one, include it. For competitive roles, a tailored letter can help."],
-      ["Should both documents use the same style?", "They should feel consistent, but the resume is structured while the cover letter is written in paragraph form."],
+      ["Is a cover letter more important than a CV?", "Usually the CV is the main document, but a strong cover letter can improve the application when it is requested or relevant."],
+      ["Can I apply with only a CV and no cover letter?", "Sometimes yes, but if the employer asks for both, include both. For competitive roles, a tailored letter can help."],
+      ["Should my CV and cover letter use the same style?", "They should feel consistent, but the CV is structured while the cover letter is written in paragraph form."],
     ],
   },
   {
@@ -496,6 +496,10 @@ const relatedArticles = [
   { title: "Resume Examples", path: "/content-categories/resume-examples" },
 ];
 
+const articleSlugAliases = new Map([
+  ["cover-letter-vs-resume", "cv-and-cover-letter"],
+]);
+
 function normalizeSlug(value = "") {
   return decodeURIComponent(value)
     .trim()
@@ -507,7 +511,8 @@ function normalizeSlug(value = "") {
 
 function findArticle(rawSlug) {
   const normalized = normalizeSlug(rawSlug || "how-to-write-a-cover-letter");
-  return coverLetterArticles.find((article) => article.slug === normalized) || null;
+  const canonicalSlug = articleSlugAliases.get(normalized) || normalized;
+  return coverLetterArticles.find((article) => article.slug === canonicalSlug) || null;
 }
 
 function AvatarArt({ small = false }) {
@@ -547,6 +552,12 @@ export default function CoverLetterArticle() {
   }
 
   const canonicalPath = `/content-categories/cover-letter/${article.slug}`;
+  const normalizedSlug = slug ? normalizeSlug(slug) : article.slug;
+
+  if (slug && normalizedSlug !== article.slug) {
+    return <Navigate to={canonicalPath} replace />;
+  }
+
   const visibleRelated = relatedArticles.filter((related) => related.path !== canonicalPath);
 
   return (

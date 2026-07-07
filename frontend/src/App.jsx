@@ -128,6 +128,10 @@ const legacyExampleSlugAliases = new Map([
   ["electrician-cv-example-2026", "electrical-engineer-cv-example-2026"],
 ]);
 
+const legacyCoverLetterSlugAliases = new Map([
+  ["cover-letter-vs-resume", "cv-and-cover-letter"],
+]);
+
 function getLegacyContentRedirect(pathname) {
   const trimmedPath = pathname.replace(/\/+$/, "") || "/";
   let normalizedPath = trimmedPath;
@@ -184,8 +188,10 @@ function getLegacyContentRedirect(pathname) {
     return `/content-categories/international-career/${slug}`;
   }
 
-  if (coverLetterArticles.some((article) => article.slug === slug)) {
-    return `/content-categories/cover-letter/${slug}`;
+  const coverLetterSlug = legacyCoverLetterSlugAliases.get(slug) || slug;
+
+  if (coverLetterArticles.some((article) => article.slug === coverLetterSlug)) {
+    return `/content-categories/cover-letter/${coverLetterSlug}`;
   }
 
   return null;

@@ -153,7 +153,7 @@ const contentCategoryRoutes = [
   "/content-categories/cover-letter/nurse-cover-letter-example",
   "/content-categories/cover-letter/cover-letter-mistakes-to-avoid",
   "/content-categories/cover-letter/email-cover-letter-guide",
-  "/content-categories/cover-letter/cover-letter-vs-resume",
+  "/content-categories/cover-letter/cv-and-cover-letter",
   "/content-categories/cover-letter/cover-letter-for-fresh-graduates",
   "/content-categories/resume-examples/software-engineer-resume-example-2026",
   "/content-categories/resume-examples/accountant-resume-example-2026",
