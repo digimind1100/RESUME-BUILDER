@@ -220,7 +220,16 @@
   grid-template-columns: minmax(0, 1fr) 360px;
   gap: 36px;
   align-items: center;
+  scroll-margin-top: calc(var(--rg-navbar-height) + var(--rg-guide-tabs-height) + 18px);
   box-shadow: 0 24px 52px rgba(15, 23, 42, 0.08);
+}
+
+@media (min-width: 901px) {
+  .rg-active-panel {
+    position: sticky;
+    top: calc(var(--rg-navbar-height) + var(--rg-guide-tabs-height) + 16px);
+    z-index: 20;
+  }
 }
 
 .rg-panel-badge {

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import {
@@ -71,11 +71,35 @@ const internationalStats = [
 
 export default function InternationalCareer() {
   const [activeGuideId, setActiveGuideId] = useState(internationalGuides[0].id);
+  const activePanelRef = useRef(null);
   const activeGuide = useMemo(
     () => internationalGuides.find((guide) => guide.id === activeGuideId) || internationalGuides[0],
     [activeGuideId]
   );
   const ActiveIcon = activeGuide.icon;
+
+  const bringActivePanelIntoView = () => {
+    window.setTimeout(() => {
+      const panel = activePanelRef.current;
+      if (!panel) return;
+
+      const navbarHeight =
+        document.querySelector(".navbar")?.getBoundingClientRect().height || 70;
+      const tabsHeight =
+        document.querySelector(".rg-top-tabs")?.getBoundingClientRect().height || 0;
+      const panelTop = panel.getBoundingClientRect().top + window.scrollY;
+
+      window.scrollTo({
+        top: Math.max(0, panelTop - navbarHeight - tabsHeight - 14),
+        behavior: "smooth",
+      });
+    }, 0);
+  };
+
+  const handleTabClick = (guideId) => {
+    setActiveGuideId(guideId);
+    bringActivePanelIntoView();
+  };
 
   return (
     <main className="rg-page ic-page">
@@ -98,7 +122,7 @@ export default function InternationalCareer() {
                 type="button"
                 className={`rg-tab ${isActive ? "rg-tab-active" : ""}`}
                 key={guide.id}
-                onClick={() => setActiveGuideId(guide.id)}
+                onClick={() => handleTabClick(guide.id)}
                 aria-pressed={isActive}
               >
                 <Icon aria-hidden="true" />
@@ -133,7 +157,7 @@ export default function InternationalCareer() {
       </section>
 
       <section className="rg-shell">
-        <section className="rg-active-panel">
+        <section className="rg-active-panel" ref={activePanelRef}>
           <div className="rg-panel-copy">
             <span className="rg-panel-badge">
               <ActiveIcon aria-hidden="true" />
