@@ -16,7 +16,7 @@
 .cle-hero {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 156px 32px 42px;
+  padding: 146px 32px 42px;
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(380px, 1.05fr);
   column-gap: 42px;
@@ -26,11 +26,15 @@
 
 .cle-hero-tabs {
   grid-column: 1 / -1;
-  position: sticky;
+  position: fixed;
   top: calc(var(--cle-navbar-height) + 10px);
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 50;
+  width: min(1116px, calc(100% - 64px));
+  box-sizing: border-box;
   min-height: 54px;
-  margin: -66px 0 22px;
+  margin: 0;
   padding: 8px;
   border: 1px solid rgba(207, 224, 255, 0.9);
   border-radius: 18px;
@@ -186,7 +190,7 @@
 .cle-section,
 .cle-intent-card,
 .cle-country-card {
-  scroll-margin-top: calc(var(--cle-navbar-height) + 86px);
+  scroll-margin-top: calc(var(--cle-navbar-height) + 96px);
 }
 
 .cle-section-heading {
@@ -526,7 +530,7 @@
   }
 
   .cle-hero {
-    padding-top: 168px;
+    padding-top: 146px;
   }
 
   .cle-hero,
@@ -567,9 +571,10 @@
   }
 
   .cle-hero-tabs {
-    position: sticky;
+    position: fixed;
     top: calc(var(--cle-navbar-height) + 10px);
-    margin: -58px 0 16px;
+    width: calc(100% - 36px);
+    margin: 0;
     display: flex;
     overflow-x: auto;
     scrollbar-width: none;
