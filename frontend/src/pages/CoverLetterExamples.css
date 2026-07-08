@@ -16,7 +16,7 @@
 .cle-hero {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 112px 32px 42px;
+  padding: 156px 32px 42px;
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(380px, 1.05fr);
   column-gap: 42px;
@@ -30,7 +30,7 @@
   top: calc(var(--cle-navbar-height) + 10px);
   z-index: 50;
   min-height: 54px;
-  margin: -78px 0 18px;
+  margin: -66px 0 22px;
   padding: 8px;
   border: 1px solid rgba(207, 224, 255, 0.9);
   border-radius: 18px;
@@ -525,6 +525,10 @@
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
+  .cle-hero {
+    padding-top: 168px;
+  }
+
   .cle-hero,
   .cle-split-section,
   .cle-country-section,
@@ -559,22 +563,28 @@
   }
 
   .cle-hero {
-    padding-top: 98px;
+    padding-top: 146px;
   }
 
   .cle-hero-tabs {
     position: sticky;
     top: calc(var(--cle-navbar-height) + 10px);
-    margin-top: -70px;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    overflow: visible;
+    margin: -58px 0 16px;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .cle-hero-tabs::-webkit-scrollbar {
+    display: none;
   }
 
   .cle-hero-tabs a {
+    flex: 0 0 auto;
     min-height: 36px;
-    padding: 0 8px;
+    padding: 0 12px;
     font-size: 12px;
-    white-space: normal;
+    white-space: nowrap;
   }
 
   .cle-hero h1 {
