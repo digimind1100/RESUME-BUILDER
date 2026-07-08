@@ -16,7 +16,7 @@
 .cle-hero {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 112px 32px 42px;
+  padding: 50px 32px 42px;
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(380px, 1.05fr);
   column-gap: 42px;
