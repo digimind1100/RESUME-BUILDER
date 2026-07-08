@@ -53,8 +53,21 @@ const quickExamples = [
   ["HR Manager Cover Letter", "/content-categories/cover-letter/hr-manager-cover-letter-example"],
 ];
 
+const heroTabs = [
+  ["Jobs", "#cover-letter-jobs"],
+  ["Students", "#cover-letter-students"],
+  ["Internships", "#cover-letter-internships"],
+  ["Resume", "#cover-letter-resume"],
+  ["Word", "#cover-letter-word"],
+  ["UK", "#cover-letter-uk"],
+  ["NZ", "#cover-letter-nz"],
+  ["Australia", "#cover-letter-australia"],
+  ["Roles", "#role-cover-letter-examples"],
+];
+
 const searchIntentExamples = [
   {
+    id: "cover-letter-jobs",
     title: "Cover Letter Examples for Jobs",
     text: "Use this when you are applying for a specific job post and need to connect your resume to the employer's requirements.",
     image: "/images/cover-letter-writing-guide.png",
@@ -63,6 +76,7 @@ const searchIntentExamples = [
     link: "/cover-letter-builder",
   },
   {
+    id: "cover-letter-students",
     title: "Cover Letter Examples for Students",
     text: "Best for students and fresh graduates who need to present education, projects, skills, internships, and motivation clearly.",
     image: "/images/fresh-graduate-cover-letter-guide.png",
@@ -71,6 +85,7 @@ const searchIntentExamples = [
     link: "/content-categories/cover-letter/cover-letter-for-fresh-graduates",
   },
   {
+    id: "cover-letter-internships",
     title: "Cover Letter Examples for Internships",
     text: "Focus on learning ability, coursework, projects, volunteer work, communication, and why the internship fits your goals.",
     image: "/images/career-internship-cv.png",
@@ -79,6 +94,7 @@ const searchIntentExamples = [
     link: "/cover-letter-builder",
   },
   {
+    id: "cover-letter-resume",
     title: "Cover Letter Examples for Resume",
     text: "Use your cover letter to explain the most relevant proof from your resume instead of repeating every section again.",
     image: "/images/cv-and-cover-letter-guide.png",
@@ -87,6 +103,7 @@ const searchIntentExamples = [
     link: "/content-categories/cover-letter/cv-and-cover-letter",
   },
   {
+    id: "cover-letter-word",
     title: "Cover Letter Examples for Word",
     text: "If you plan to edit in Microsoft Word, keep the format simple: one page, readable spacing, and no complex graphics.",
     image: "/images/cover-letter-format-2026-guide.png",
@@ -98,16 +115,19 @@ const searchIntentExamples = [
 
 const countryExamples = [
   {
+    id: "cover-letter-uk",
     title: "Cover Letter Examples UK",
     text: "UK-style letters should be concise, professional, and aligned with the role description. Use British spelling and a direct closing.",
     note: "Future article candidate",
   },
   {
+    id: "cover-letter-nz",
     title: "Cover Letter Examples NZ",
     text: "New Zealand applications often value clear communication, practical experience, teamwork, and honest motivation for the role.",
     note: "Future article candidate",
   },
   {
+    id: "cover-letter-australia",
     title: "Cover Letter Examples for Australia",
     text: "Australian cover letters should be role-specific, achievement-led, and easy to scan for recruiters and hiring managers.",
     note: "Future article candidate",
@@ -160,6 +180,14 @@ export default function CoverLetterExamples() {
       </Helmet>
 
       <section className="cle-hero">
+        <nav className="cle-hero-tabs" aria-label="Cover letter example categories">
+          {heroTabs.map(([label, target]) => (
+            <a href={target} key={label}>
+              {label}
+            </a>
+          ))}
+        </nav>
+
         <div className="cle-hero-copy">
           <p className="cle-eyebrow">Cover Letter Library</p>
           <h1>Cover Letter Examples</h1>
@@ -205,7 +233,7 @@ export default function CoverLetterExamples() {
         </span>
       </section>
 
-      <section className="cle-section">
+      <section className="cle-section" id="role-cover-letter-examples">
         <div className="cle-section-heading">
           <p className="cle-eyebrow">Featured Samples</p>
           <h2>Professional Cover Letter Examples by Job</h2>
@@ -247,7 +275,7 @@ export default function CoverLetterExamples() {
           {searchIntentExamples.map((example) => {
             const Icon = example.icon;
             return (
-              <article className="cle-intent-card" key={example.title}>
+              <article className="cle-intent-card" id={example.id} key={example.title}>
                 <img src={example.image} alt={`${example.title} illustration`} />
                 <div className="cle-intent-copy">
                   <span className="cle-intent-icon">
@@ -327,7 +355,7 @@ export default function CoverLetterExamples() {
 
         <div className="cle-country-grid">
           {countryExamples.map((example) => (
-            <article className="cle-country-card" key={example.title}>
+            <article className="cle-country-card" id={example.id} key={example.title}>
               <span>
                 <FiGlobe aria-hidden="true" />
                 {example.note}
