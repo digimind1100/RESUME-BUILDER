@@ -4,8 +4,10 @@ import {
   FiArrowRight,
   FiBriefcase,
   FiCheckCircle,
+  FiDownload,
   FiEdit3,
   FiFileText,
+  FiGlobe,
   FiMail,
   FiStar,
   FiUserCheck,
@@ -51,6 +53,67 @@ const quickExamples = [
   ["HR Manager Cover Letter", "/content-categories/cover-letter/hr-manager-cover-letter-example"],
 ];
 
+const searchIntentExamples = [
+  {
+    title: "Cover Letter Examples for Jobs",
+    text: "Use this when you are applying for a specific job post and need to connect your resume to the employer's requirements.",
+    image: "/images/cover-letter-writing-guide.png",
+    icon: FiBriefcase,
+    action: "Create a job letter",
+    link: "/cover-letter-builder",
+  },
+  {
+    title: "Cover Letter Examples for Students",
+    text: "Best for students and fresh graduates who need to present education, projects, skills, internships, and motivation clearly.",
+    image: "/images/fresh-graduate-cover-letter-guide.png",
+    icon: FiUserCheck,
+    action: "Read student example",
+    link: "/content-categories/cover-letter/cover-letter-for-fresh-graduates",
+  },
+  {
+    title: "Cover Letter Examples for Internships",
+    text: "Focus on learning ability, coursework, projects, volunteer work, communication, and why the internship fits your goals.",
+    image: "/images/career-internship-cv.png",
+    icon: FiStar,
+    action: "Build internship letter",
+    link: "/cover-letter-builder",
+  },
+  {
+    title: "Cover Letter Examples for Resume",
+    text: "Use your cover letter to explain the most relevant proof from your resume instead of repeating every section again.",
+    image: "/images/cv-and-cover-letter-guide.png",
+    icon: FiFileText,
+    action: "Compare both documents",
+    link: "/content-categories/cover-letter/cv-and-cover-letter",
+  },
+  {
+    title: "Cover Letter Examples for Word",
+    text: "If you plan to edit in Microsoft Word, keep the format simple: one page, readable spacing, and no complex graphics.",
+    image: "/images/cover-letter-format-2026-guide.png",
+    icon: FiDownload,
+    action: "Create editable letter",
+    link: "/cover-letter-builder",
+  },
+];
+
+const countryExamples = [
+  {
+    title: "Cover Letter Examples UK",
+    text: "UK-style letters should be concise, professional, and aligned with the role description. Use British spelling and a direct closing.",
+    note: "Future article candidate",
+  },
+  {
+    title: "Cover Letter Examples NZ",
+    text: "New Zealand applications often value clear communication, practical experience, teamwork, and honest motivation for the role.",
+    note: "Future article candidate",
+  },
+  {
+    title: "Cover Letter Examples for Australia",
+    text: "Australian cover letters should be role-specific, achievement-led, and easy to scan for recruiters and hiring managers.",
+    note: "Future article candidate",
+  },
+];
+
 const writingSteps = [
   {
     icon: FiUserCheck,
@@ -76,7 +139,7 @@ export default function CoverLetterExamples() {
     name: "Cover Letter Examples",
     url: "https://www.resumebuilder.pk/cover-letter-examples",
     description:
-      "Browse professional cover letter examples for teachers, accountants, software engineers, customer service roles, fresh graduates, and more.",
+      "Browse professional cover letter examples for jobs, students, internships, resumes, Word, UK, New Zealand, Australia, and role-specific applications.",
     publisher: {
       "@type": "Organization",
       name: "ResumeBuilder.pk",
@@ -90,7 +153,7 @@ export default function CoverLetterExamples() {
         <title>Cover Letter Examples for 2026 | ResumeBuilder.pk</title>
         <meta
           name="description"
-          content="Browse professional cover letter examples for 2026, including teacher, accountant, software engineer, customer service, fresh graduate, email cover letter, and more."
+          content="Browse professional cover letter examples for jobs, students, internships, resumes, Word, UK, NZ, Australia, teacher, accountant, software engineer, customer service, and more."
         />
         <link rel="canonical" href="https://www.resumebuilder.pk/cover-letter-examples" />
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
@@ -169,6 +232,40 @@ export default function CoverLetterExamples() {
         </div>
       </section>
 
+      <section className="cle-section cle-intent-section">
+        <div className="cle-section-heading">
+          <p className="cle-eyebrow">Popular Searches</p>
+          <h2>Cover Letter Examples for Every Application Type</h2>
+          <p>
+            These example groups match common searches people use before
+            writing a letter. Start with the situation closest to your
+            application, then customize the wording for the job.
+          </p>
+        </div>
+
+        <div className="cle-intent-grid">
+          {searchIntentExamples.map((example) => {
+            const Icon = example.icon;
+            return (
+              <article className="cle-intent-card" key={example.title}>
+                <img src={example.image} alt={`${example.title} illustration`} />
+                <div className="cle-intent-copy">
+                  <span className="cle-intent-icon">
+                    <Icon aria-hidden="true" />
+                  </span>
+                  <h3>{example.title}</h3>
+                  <p>{example.text}</p>
+                  <Link to={example.link}>
+                    {example.action}
+                    <FiArrowRight aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
       <section className="cle-split-section">
         <div className="cle-advice-panel">
           <p className="cle-eyebrow">How to Use Examples</p>
@@ -210,6 +307,36 @@ export default function CoverLetterExamples() {
             <FiArrowRight aria-hidden="true" />
           </Link>
         </aside>
+      </section>
+
+      <section className="cle-country-section">
+        <div className="cle-country-copy">
+          <p className="cle-eyebrow">Country Examples</p>
+          <h2>UK, New Zealand, and Australia Cover Letter Examples</h2>
+          <p>
+            Country-based searches deserve dedicated articles later because
+            expectations can vary by market. For now, this page gives users a
+            clear starting point and keeps the main cover letter examples hub
+            broad enough to match search demand.
+          </p>
+          <Link to="/cover-letter-builder" className="cle-secondary-btn">
+            Create a country-ready letter
+            <FiArrowRight aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div className="cle-country-grid">
+          {countryExamples.map((example) => (
+            <article className="cle-country-card" key={example.title}>
+              <span>
+                <FiGlobe aria-hidden="true" />
+                {example.note}
+              </span>
+              <h3>{example.title}</h3>
+              <p>{example.text}</p>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section className="cle-link-section">

@@ -131,6 +131,7 @@
 
 .cle-section,
 .cle-split-section,
+.cle-country-section,
 .cle-link-section,
 .cle-final-cta {
   max-width: 1180px;
@@ -165,6 +166,79 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
+}
+
+.cle-intent-section {
+  padding-top: 58px;
+}
+
+.cle-intent-grid {
+  margin-top: 26px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cle-intent-card {
+  min-height: 100%;
+  border: 1px solid #e1e8f2;
+  border-radius: 22px;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.06);
+}
+
+.cle-intent-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  display: block;
+  object-fit: cover;
+  background: #f3f7ff;
+}
+
+.cle-intent-copy {
+  padding: 18px;
+}
+
+.cle-intent-icon {
+  width: 42px;
+  height: 42px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  color: #0b57ff;
+  background: #eaf1ff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cle-intent-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.cle-intent-card h3 {
+  min-height: 52px;
+  margin: 0;
+  color: #071936;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.cle-intent-card p {
+  margin: 10px 0 16px;
+  color: #526078;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.cle-intent-card a {
+  color: #0b57ff;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 900;
 }
 
 .cle-example-card {
@@ -286,6 +360,74 @@
   margin-top: 22px;
 }
 
+.cle-country-section {
+  margin-top: 56px;
+  padding: 34px;
+  border: 1px solid #e1e8f2;
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 90% 12%, rgba(44, 182, 125, 0.1), transparent 24%),
+    linear-gradient(135deg, #ffffff 0%, #f7fbff 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 28px;
+  align-items: center;
+  box-shadow: 0 24px 54px rgba(15, 23, 42, 0.08);
+}
+
+.cle-country-copy h2 {
+  margin: 0;
+  color: #071936;
+  font-family: "Inter", "Poppins", "Segoe UI", Arial, sans-serif;
+  font-size: clamp(30px, 3.5vw, 46px);
+  font-weight: 850;
+  line-height: 1.08;
+  letter-spacing: 0;
+}
+
+.cle-country-copy p {
+  margin: 16px 0 22px;
+  color: #526078;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.cle-country-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.cle-country-card {
+  padding: 20px;
+  border: 1px solid #dfe8f5;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.cle-country-card span {
+  color: #0b57ff;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.cle-country-card h3 {
+  margin: 10px 0 0;
+  color: #071936;
+  font-size: 21px;
+  line-height: 1.2;
+}
+
+.cle-country-card p {
+  margin: 10px 0 0;
+  color: #526078;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
 .cle-topic-grid {
   margin-top: 24px;
   display: grid;
@@ -331,11 +473,13 @@
 @media (max-width: 980px) {
   .cle-hero,
   .cle-split-section,
+  .cle-country-section,
   .cle-final-cta {
     grid-template-columns: 1fr;
   }
 
   .cle-card-grid,
+  .cle-intent-grid,
   .cle-topic-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -349,6 +493,7 @@
   .cle-hero,
   .cle-section,
   .cle-split-section,
+  .cle-country-section,
   .cle-link-section,
   .cle-final-cta {
     padding-left: 18px;
@@ -367,12 +512,14 @@
   .cle-section-heading p:not(.cle-eyebrow),
   .cle-advice-panel > p,
   .cle-builder-panel p,
+  .cle-country-copy p,
   .cle-final-cta p {
     font-size: 16px;
   }
 
   .cle-trust-strip,
   .cle-card-grid,
+  .cle-intent-grid,
   .cle-topic-grid {
     grid-template-columns: 1fr;
   }
@@ -385,6 +532,13 @@
 
   .cle-example-card {
     grid-template-columns: 1fr;
+  }
+
+  .cle-country-section {
+    margin-left: 18px;
+    margin-right: 18px;
+    padding-top: 26px;
+    padding-bottom: 26px;
   }
 
   .cle-final-cta {
