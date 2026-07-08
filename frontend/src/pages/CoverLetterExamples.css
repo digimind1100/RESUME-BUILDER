@@ -16,7 +16,7 @@
 .cle-hero {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 50px 32px 42px;
+  padding: 112px 32px 42px;
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(380px, 1.05fr);
   column-gap: 42px;
@@ -27,7 +27,7 @@
 .cle-hero-tabs {
   grid-column: 1 / -1;
   position: sticky;
-  top: var(--cle-navbar-height);
+  top: calc(var(--cle-navbar-height) + 10px);
   z-index: 50;
   min-height: 54px;
   margin: -78px 0 18px;
@@ -186,7 +186,7 @@
 .cle-section,
 .cle-intent-card,
 .cle-country-card {
-  scroll-margin-top: calc(var(--cle-navbar-height) + 76px);
+  scroll-margin-top: calc(var(--cle-navbar-height) + 86px);
 }
 
 .cle-section-heading {
@@ -564,7 +564,7 @@
 
   .cle-hero-tabs {
     position: sticky;
-    top: var(--cle-navbar-height);
+    top: calc(var(--cle-navbar-height) + 10px);
     margin-top: -70px;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     overflow: visible;
