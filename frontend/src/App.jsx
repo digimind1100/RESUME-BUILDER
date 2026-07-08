@@ -32,6 +32,7 @@ import HomePageCvMaker from "./pages/HomePageCvMaker";
 import HomePageAiResumeBuilder from "./pages/HomePageAiResumeBuilder";
 import HomePageResumeBuilder from "./pages/HomePageResumeBuilder";
 import HomePageCoverLetterBuilder from "./pages/HomePageCoverLetterBuilder";
+import CoverLetterExamples from "./pages/CoverLetterExamples";
 import Pricing from "./components/Pricing";
 import ScrollToTop from "./components/ScrollToTop";
 import TestPagination from "./Template/TestPagination/TestPagination";
@@ -292,6 +293,7 @@ function AppContent() {
         <Route path="/ai-resume-builder" element={<HomePageAiResumeBuilder />} />
         <Route path="/resume-builder" element={<HomePageResumeBuilder />} />
         <Route path="/cover-letter-builder" element={<HomePageCoverLetterBuilder />} />
+        <Route path="/cover-letter-examples" element={<CoverLetterExamples />} />
         {/* Unified builder */}
         <Route
           path="/resume/:templateId?"

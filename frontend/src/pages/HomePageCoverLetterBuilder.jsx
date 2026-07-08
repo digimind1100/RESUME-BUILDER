@@ -100,7 +100,9 @@ function CoverLetterBuilderSEOContent() {
           <Link to="/content-categories/cover-letter/how-to-write-a-cover-letter">
             how to write a cover letter
           </Link>{" "}
-          guide before sending your application.
+          guide before sending your application. If you want inspiration by
+          role, browse our{" "}
+          <Link to="/cover-letter-examples">cover letter examples</Link>.
         </p>
 
         <h2>Cover Letter Generator with Easy Editing</h2>
@@ -148,7 +150,9 @@ function CoverLetterBuilderSEOContent() {
           ResumeBuilder.pk combines a Cover Letter Builder, Resume Builder,
           professional resume templates, easy editing, and PDF download in one
           place. It is designed for job seekers who want polished documents
-          faster without losing control over the final wording.
+          faster without losing control over the final wording. You can review
+          <Link to="/cover-letter-examples"> professional cover letter examples</Link>{" "}
+          first, then return here to create your own version.
         </p>
       </div>
     </section>

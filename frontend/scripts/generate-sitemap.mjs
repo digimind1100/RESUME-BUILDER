@@ -80,6 +80,7 @@ const priorityByPath = new Map([
   ["/ai-resume-builder", "0.9"],
   ["/resume-builder", "0.9"],
   ["/cover-letter-builder", "0.9"],
+  ["/cover-letter-examples", "0.9"],
   ["/cv-maker/templates", "0.9"],
   ["/features", "0.8"],
   ["/cover-letter", "0.8"],
