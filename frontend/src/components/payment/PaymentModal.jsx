@@ -5,6 +5,7 @@ import "./PaymentModal.css";
 
 import easypaisaLogo from "../../assets/payments/easypaisa.png";
 import easypaisaQR from "../../assets/payments/easypaisa-qr.jpeg";
+import jazzcashLogo from "../../assets/payments/jazzcash.png";
 
 import { useAuth } from "../../context/AuthContext";
 
@@ -34,6 +35,11 @@ export default function PaymentModal({ onClose, onSuccess }) {
       name: "EasyPaisa",
       number: "0300-2463822",
       logo: easypaisaLogo,
+    },
+    jazzcash: {
+      name: "JazzCash",
+      number: "0300-2463822",
+      logo: jazzcashLogo,
     },
   };
 
@@ -231,7 +237,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
             </div>
             <div className="payment-benefit-item">
               <span><FiShield aria-hidden="true" /></span>
-              <p>Manual EasyPaisa verification is reviewed by admin support.</p>
+              <p>Manual EasyPaisa and JazzCash verification is reviewed by admin support.</p>
             </div>
             <div className="payment-benefit-item">
               <span><FiClock aria-hidden="true" /></span>
@@ -293,7 +299,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
                 />
                 <img
                   src={PAYMENT_ACCOUNTS[p].logo}
-                  alt={p}
+                  alt={PAYMENT_ACCOUNTS[p].name}
                   style={{ width: 28, height: 28, marginRight: 8 }}
                 />
                 <span>{PAYMENT_ACCOUNTS[p].name}</span>
