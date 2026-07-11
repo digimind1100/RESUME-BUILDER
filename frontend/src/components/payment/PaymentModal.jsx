@@ -27,7 +27,11 @@ export default function PaymentModal({ onClose, onSuccess }) {
   const [showPendingPopup, setShowPendingPopup] = useState(false);
 
   const isPakistanVisitor = countryCode === "PK";
+  const paymentAmount = isPakistanVisitor ? 299 : 2.55;
+  const paymentCurrency = isPakistanVisitor ? "PKR" : "USD";
   const paymentPrice = isPakistanVisitor ? "Rs 299" : "$2.55";
+  const payoneerAccountEmail =
+    import.meta.env.VITE_PAYONEER_ACCOUNT_EMAIL || "Add Payoneer email in VITE_PAYONEER_ACCOUNT_EMAIL";
 
   useEffect(() => {
     const controller = new AbortController();
@@ -59,18 +63,23 @@ export default function PaymentModal({ onClose, onSuccess }) {
   }, []);
 
   useEffect(() => {
-    if (!isPakistanVisitor) {
+    if (!isPakistanVisitor && ["easypaisa", "jazzcash"].includes(method)) {
       setMethod("");
       setTransactionId("");
     }
-  }, [isPakistanVisitor]);
+
+    if (isPakistanVisitor && method === "payoneer") {
+      setMethod("");
+      setTransactionId("");
+    }
+  }, [isPakistanVisitor, method]);
 
   if (!modalRoot) return null;
 
   /* ===============================
      💳 PAYMENT ACCOUNTS
      =============================== */
-  const PAYMENT_ACCOUNTS = {
+  const LOCAL_PAYMENT_ACCOUNTS = {
     easypaisa: {
       name: "EasyPaisa",
       number: "0300-2463822",
@@ -82,6 +91,18 @@ export default function PaymentModal({ onClose, onSuccess }) {
       logo: jazzcashLogo,
     },
   };
+
+  const INTERNATIONAL_PAYMENT_ACCOUNTS = {
+    payoneer: {
+      name: "Payoneer",
+      number: payoneerAccountEmail,
+      detailLabel: "Payoneer Email",
+    },
+  };
+
+  const PAYMENT_ACCOUNTS = isPakistanVisitor
+    ? LOCAL_PAYMENT_ACCOUNTS
+    : INTERNATIONAL_PAYMENT_ACCOUNTS;
 
   /* ===============================
      🚀 PAYFAST – INSTANT PAYMENT
@@ -157,7 +178,8 @@ export default function PaymentModal({ onClose, onSuccess }) {
           },
           body: JSON.stringify({
             method,
-            amount: 299,
+            amount: paymentAmount,
+            currency: paymentCurrency,
             transactionId,
           }),
         }
@@ -283,7 +305,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
             ) : (
               <div className="payment-benefit-item">
                 <span><FiShield aria-hidden="true" /></span>
-                <p>International payments are handled through PayFast.</p>
+                <p>International payments are available through PayFast and Payoneer.</p>
               </div>
             )}
             <div className="payment-benefit-item">
@@ -306,7 +328,9 @@ export default function PaymentModal({ onClose, onSuccess }) {
 
         <div className="payment-price">{paymentPrice}</div>
         <div className="payment-note">
-          Valid for 30 days · Instant access via PayFast
+          {isPakistanVisitor
+            ? "Valid for 30 days · Instant access via PayFast"
+            : "Valid for 30 days · PayFast instant access or Payoneer manual review"}
         </div>
 
         {status === "idle" && (
@@ -319,13 +343,13 @@ export default function PaymentModal({ onClose, onSuccess }) {
           </button>
         )}
 
-        {status === "idle" && isPakistanVisitor && (
+        {status === "idle" && (
           <div style={{ textAlign: "center", margin: "10px 0", color: "#777" }}>
-            — or pay manually —
+            {isPakistanVisitor ? "— or pay manually —" : "— or pay with Payoneer —"}
           </div>
         )}
 
-        {status === "idle" && isPakistanVisitor && (
+        {status === "idle" && (
           <div className="payment-methods">
             {Object.keys(PAYMENT_ACCOUNTS).map((p) => (
               <label
@@ -344,25 +368,35 @@ export default function PaymentModal({ onClose, onSuccess }) {
                   checked={method === p}
                   readOnly
                 />
-                <img
-                  src={PAYMENT_ACCOUNTS[p].logo}
-                  alt={PAYMENT_ACCOUNTS[p].name}
-                  style={{ width: 28, height: 28, marginRight: 8 }}
-                />
+                {PAYMENT_ACCOUNTS[p].logo ? (
+                  <img
+                    src={PAYMENT_ACCOUNTS[p].logo}
+                    alt={PAYMENT_ACCOUNTS[p].name}
+                    style={{ width: 28, height: 28, marginRight: 8 }}
+                  />
+                ) : (
+                  <FiCreditCard
+                    aria-hidden="true"
+                    style={{ width: 24, height: 24, marginRight: 8 }}
+                  />
+                )}
                 <span>{PAYMENT_ACCOUNTS[p].name}</span>
               </label>
             ))}
           </div>
         )}
 
-        {status === "idle" && isPakistanVisitor && selectedAccount && (
+        {status === "idle" && selectedAccount && (
           <div className="payment-instructions">
             <strong>{selectedAccount.name} Payment</strong>
             <p>Send <b>{paymentPrice}</b> to:</p>
             <p>
-              <b>Account:</b> {selectedAccount.number}<br />
+              <b>{selectedAccount.detailLabel || "Account"}:</b> {selectedAccount.number}<br />
               <b></b> {selectedAccount.holder}
             </p>
+            {!isPakistanVisitor && (
+              <p>After payment, enter your Payoneer transaction/reference ID below.</p>
+            )}
           </div>
         )}
 
@@ -387,17 +421,21 @@ export default function PaymentModal({ onClose, onSuccess }) {
 
 
 
-        {status === "idle" && isPakistanVisitor && method && (
+        {status === "idle" && method && (
           <input
             type="text"
             className="promo-input"
-            placeholder="Enter Transaction ID"
+            placeholder={
+              method === "payoneer"
+                ? "Enter Payoneer Transaction / Reference ID"
+                : "Enter Transaction ID"
+            }
             value={transactionId}
             onChange={(e) => setTransactionId(e.target.value)}
           />
         )}
 
-        {status === "idle" && isPakistanVisitor && method && (
+        {status === "idle" && method && (
           <button
             className="unlock-btn"
             disabled={!transactionId || loading}
