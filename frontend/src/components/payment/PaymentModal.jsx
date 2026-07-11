@@ -14,7 +14,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
   const modalRoot = document.getElementById("modal-root");
   const { refreshUser } = useAuth();
 
-  const [countryCode, setCountryCode] = useState("US");
+  const [countryCode, setCountryCode] = useState("PK");
   const [method, setMethod] = useState("");
   const [transactionId, setTransactionId] = useState("");
   const [loading, setLoading] = useState(false);
@@ -27,7 +27,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
   const [showPendingPopup, setShowPendingPopup] = useState(false);
 
   const isPakistanVisitor = countryCode === "PK";
-  const paymentPrice = isPakistanVisitor ? "Rs 299" : "$3";
+  const paymentPrice = isPakistanVisitor ? "Rs 299" : "$2.55";
 
   useEffect(() => {
     const controller = new AbortController();
