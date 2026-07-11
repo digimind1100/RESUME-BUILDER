@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { FiAward, FiCheckCircle, FiClock, FiCreditCard, FiShield, FiZap } from "react-icons/fi";
 import "./PaymentModal.css";
@@ -14,6 +14,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
   const modalRoot = document.getElementById("modal-root");
   const { refreshUser } = useAuth();
 
+  const [countryCode, setCountryCode] = useState("PK");
   const [method, setMethod] = useState("");
   const [transactionId, setTransactionId] = useState("");
   const [loading, setLoading] = useState(false);
@@ -24,6 +25,45 @@ export default function PaymentModal({ onClose, onSuccess }) {
   const [promoLoading, setPromoLoading] = useState(false);
 
   const [showPendingPopup, setShowPendingPopup] = useState(false);
+
+  const isPakistanVisitor = countryCode === "PK";
+  const paymentPrice = isPakistanVisitor ? "Rs 299" : "$3";
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const detectCountry = async () => {
+      try {
+        const res = await fetch("https://ipapi.co/json/", {
+          signal: controller.signal,
+        });
+
+        if (!res.ok) return;
+
+        const data = await res.json();
+        const detectedCountry = data?.country_code || data?.country;
+
+        if (detectedCountry) {
+          setCountryCode(String(detectedCountry).toUpperCase());
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          console.warn("Country detection failed:", error);
+        }
+      }
+    };
+
+    detectCountry();
+
+    return () => controller.abort();
+  }, []);
+
+  useEffect(() => {
+    if (!isPakistanVisitor) {
+      setMethod("");
+      setTransactionId("");
+    }
+  }, [isPakistanVisitor]);
 
   if (!modalRoot) return null;
 
@@ -235,10 +275,17 @@ export default function PaymentModal({ onClose, onSuccess }) {
               <span><FiCheckCircle aria-hidden="true" /></span>
               <p>Unlock editing, templates, and download-ready resume features.</p>
             </div>
-            <div className="payment-benefit-item">
-              <span><FiShield aria-hidden="true" /></span>
-              <p>Manual EasyPaisa and JazzCash verification is reviewed by admin support.</p>
-            </div>
+            {isPakistanVisitor ? (
+              <div className="payment-benefit-item">
+                <span><FiShield aria-hidden="true" /></span>
+                <p>Manual EasyPaisa and JazzCash verification is reviewed by admin support.</p>
+              </div>
+            ) : (
+              <div className="payment-benefit-item">
+                <span><FiShield aria-hidden="true" /></span>
+                <p>International payments are handled through PayFast.</p>
+              </div>
+            )}
             <div className="payment-benefit-item">
               <span><FiClock aria-hidden="true" /></span>
               <p>Premium access remains active for 30 days after approval.</p>
@@ -257,7 +304,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
           One-time payment to unlock full editing
         </p>
 
-        <div className="payment-price">Rs 299</div>
+        <div className="payment-price">{paymentPrice}</div>
         <div className="payment-note">
           Valid for 30 days · Instant access via PayFast
         </div>
@@ -272,13 +319,13 @@ export default function PaymentModal({ onClose, onSuccess }) {
           </button>
         )}
 
-        {status === "idle" && (
+        {status === "idle" && isPakistanVisitor && (
           <div style={{ textAlign: "center", margin: "10px 0", color: "#777" }}>
             — or pay manually —
           </div>
         )}
 
-        {status === "idle" && (
+        {status === "idle" && isPakistanVisitor && (
           <div className="payment-methods">
             {Object.keys(PAYMENT_ACCOUNTS).map((p) => (
               <label
@@ -308,10 +355,10 @@ export default function PaymentModal({ onClose, onSuccess }) {
           </div>
         )}
 
-        {status === "idle" && selectedAccount && (
+        {status === "idle" && isPakistanVisitor && selectedAccount && (
           <div className="payment-instructions">
             <strong>{selectedAccount.name} Payment</strong>
-            <p>Send <b>Rs 299</b> to:</p>
+            <p>Send <b>{paymentPrice}</b> to:</p>
             <p>
               <b>Account:</b> {selectedAccount.number}<br />
               <b></b> {selectedAccount.holder}
@@ -320,7 +367,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
         )}
 
 
-        {method === "easypaisa" && (
+        {isPakistanVisitor && method === "easypaisa" && (
   <div className="qr-payment-box">
     <img
       src={easypaisaQR}
@@ -329,7 +376,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
     />
 
     <p className="qr-payment-text">
-      Scan this QR code and pay <b>Rs 299</b> via EasyPaisa.
+      Scan this QR code and pay <b>{paymentPrice}</b> via EasyPaisa.
     </p>
 
     <p className="qr-payment-note">
@@ -340,7 +387,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
 
 
 
-        {status === "idle" && method && (
+        {status === "idle" && isPakistanVisitor && method && (
           <input
             type="text"
             className="promo-input"
@@ -350,7 +397,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
           />
         )}
 
-        {status === "idle" && method && (
+        {status === "idle" && isPakistanVisitor && method && (
           <button
             className="unlock-btn"
             disabled={!transactionId || loading}
