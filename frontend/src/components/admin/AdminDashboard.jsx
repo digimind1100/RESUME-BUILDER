@@ -1,11 +1,19 @@
 import { useMemo } from "react";
-import { FiCreditCard, FiMessageSquare } from "react-icons/fi";
+import { FiBarChart2, FiCreditCard, FiMessageSquare } from "react-icons/fi";
 import { useLocation, useNavigate } from "react-router-dom";
+import AdminAnalytics from "./AdminAnalytics";
 import AdminPendingPayments from "./AdminPendingPayments";
 import AdminReviews from "./AdminReviews";
 import "./AdminDashboard.css";
 
 const sections = [
+  {
+    id: "analytics",
+    label: "Analytics",
+    description: "Cover letters, users, and resume downloads.",
+    path: "/admin",
+    icon: FiBarChart2,
+  },
   {
     id: "payments",
     label: "Payments",
@@ -28,7 +36,8 @@ export default function AdminDashboard() {
 
   const activeSection = useMemo(() => {
     if (location.pathname.includes("/review")) return "reviews";
-    return "payments";
+    if (location.pathname.includes("/payment")) return "payments";
+    return "analytics";
   }, [location.pathname]);
 
   return (
@@ -66,8 +75,10 @@ export default function AdminDashboard() {
       <section className="admin-dashboard-content">
         {activeSection === "reviews" ? (
           <AdminReviews embedded />
-        ) : (
+        ) : activeSection === "payments" ? (
           <AdminPendingPayments embedded />
+        ) : (
+          <AdminAnalytics />
         )}
       </section>
     </main>

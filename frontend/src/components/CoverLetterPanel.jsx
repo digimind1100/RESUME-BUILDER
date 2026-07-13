@@ -253,6 +253,47 @@ const fullPreviewRef = useRef(null);
     }
   };
 
+  const trackCoverLetterDownload = async (format) => {
+    const token = localStorage.getItem("token");
+    if (!token) return;
+
+    try {
+      await API.post(
+        "/stats/cover-letter/download",
+        { format },
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+    } catch (error) {
+      console.error(
+        "Cover letter download tracking error:",
+        error.response?.data || error.message
+      );
+    }
+  };
+
+  const handleCoverLetterDownload = async (format) => {
+    try {
+      if (format === "pdf") {
+        await downloadCoverLetterPDF({
+          elementRef: fullPreviewRef,
+          fileName: "Cover-Letter.pdf",
+        });
+      } else {
+        await downloadCoverLetterDocx({
+          previewElement: fullPreviewRef.current,
+          contentElement: previewRef.current,
+          fileName: "Cover-Letter.docx",
+        });
+      }
+    } catch (error) {
+      console.error("Cover letter download error:", error);
+      alert("Cover letter download failed. Please try again.");
+      return;
+    }
+
+    await trackCoverLetterDownload(format);
+  };
+
   // ===============================
   // 🔒 GENERATE HANDLER WITH REVIEW + PAYMENT CHECK
   // ===============================
@@ -382,25 +423,14 @@ const fullPreviewRef = useRef(null);
 
             <button
               className="download-btn"
-              onClick={() =>
-                downloadCoverLetterPDF({
-                  elementRef: fullPreviewRef,
-                  fileName: "Cover-Letter.pdf",
-                })
-              }
+              onClick={() => handleCoverLetterDownload("pdf")}
             >
               Download PDF
             </button>
 
             <button
               className="download-btn word-download-btn"
-              onClick={() =>
-                downloadCoverLetterDocx({
-                  previewElement: fullPreviewRef.current,
-                  contentElement: previewRef.current,
-                  fileName: "Cover-Letter.docx",
-                })
-              }
+              onClick={() => handleCoverLetterDownload("word")}
             >
               Download Word Doc
             </button>

@@ -14,7 +14,7 @@ export function downloadCoverLetterPDF({
     jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
   };
 
-  html2pdf()
+  return html2pdf()
     .set(opt)
     .from(elementRef.current)
     .save();

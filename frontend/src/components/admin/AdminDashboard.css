@@ -86,6 +86,102 @@
   padding: 28px;
 }
 
+.admin-analytics-header {
+  align-items: flex-start;
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.admin-analytics-header h2,
+.admin-analytics-section h3 {
+  color: #0f172a;
+  margin: 0;
+}
+
+.admin-analytics-header p {
+  color: #64748b;
+  margin: 6px 0 0;
+}
+
+.admin-analytics-refresh {
+  background: #2563eb;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 10px 16px;
+}
+
+.admin-analytics-refresh:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.admin-analytics-section + .admin-analytics-section {
+  margin-top: 28px;
+}
+
+.admin-analytics-section h3 {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.admin-analytics-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.admin-analytics-card {
+  background: #fff;
+  border: 1px solid #dbe3ef;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  min-width: 0;
+  padding: 20px;
+}
+
+.admin-analytics-card span,
+.admin-analytics-card small {
+  color: #64748b;
+  display: block;
+}
+
+.admin-analytics-card span {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.admin-analytics-card strong {
+  color: #0f172a;
+  display: block;
+  font-size: 30px;
+  line-height: 1.15;
+  margin: 9px 0 6px;
+}
+
+.admin-analytics-card small {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.admin-analytics-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  color: #b91c1c;
+  padding: 14px;
+}
+
+.admin-analytics-note {
+  color: #64748b;
+  font-size: 12px;
+  margin: 18px 0 0;
+}
+
 @media (max-width: 820px) {
   .admin-dashboard {
     display: block;
@@ -102,6 +198,10 @@
   }
 
   .admin-dashboard-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .admin-analytics-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -117,6 +217,18 @@
 
 @media (max-width: 520px) {
   .admin-dashboard-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-analytics-header {
+    display: block;
+  }
+
+  .admin-analytics-refresh {
+    margin-top: 14px;
+  }
+
+  .admin-analytics-grid {
     grid-template-columns: 1fr;
   }
 }
