@@ -7,6 +7,24 @@ import SignupModal from "./auth/SignupModal";
 import { DEV_MODE } from "../config/devMode";
 import { SIMPLE_TEMPLATES, TEMPLATE_META } from "../config/templateCatalog";
 
+const SIMPLE_TEMPLATE_ROUTES = {
+  1: "/teacher-elite",
+  2: "/clean-professional",
+  3: "/creative-bold",
+  4: "/minimal-accent",
+  5: "/elegant-classic",
+  6: "/medical-elites",
+  7: "/engineer-elites",
+  8: "/soft-tech",
+  9: "/data-elite",
+  10: "/engineer-prime",
+  11: "/aviation-pro",
+  12: "/free-basic",
+  13: "/royal-designer",
+  14: "/neoEdge-pro",
+  15: "/florence-classic",
+};
+
 export default function Templates() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -155,10 +173,12 @@ const handleUseTemplate = (route) => {
               <video
                 className="template-video"
                 src="/demo/mockup.mp4"
+                onClick={() => handleUseTemplate("/resume-classic")}
                 autoPlay
                 loop
                 muted
                 playsInline
+                aria-label="Use Classic Resume template"
               />
 
               <div className="template-footer">
@@ -187,10 +207,12 @@ const handleUseTemplate = (route) => {
               <video
                 className="template-video"
                 src="/demo/mockup.mp4"
+                onClick={() => handleUseTemplate("/resume/professional")}
                 autoPlay
                 loop
                 muted
                 playsInline
+                aria-label="Use Clean Professional template"
               />
 
               <div className="template-footer">
@@ -266,32 +288,14 @@ const handleUseTemplate = (route) => {
                   src={`/images/simple-${num}.png`}
                   alt={TEMPLATE_META[num]?.name}
                   className="template-thumbnail"
+                  onClick={() => handleUseTemplate(SIMPLE_TEMPLATE_ROUTES[num])}
                 />
 
                 <h3>{TEMPLATE_META[num]?.name}</h3>
 
                 <button
                   className="template-btn template-btn--outline"
-                  onClick={() => {
-                    const routes = {
-                      1: "/teacher-elite",
-                      2: "/clean-professional",
-                      3: "/creative-bold",
-                      4: "/minimal-accent",
-                      5: "/elegant-classic",
-                      6: "/medical-elites",
-                      7: "/engineer-elites",
-                      8: "/soft-tech",
-                      9: "/data-elite",
-                      10: "/engineer-prime",
-                      11: "/aviation-pro",
-                      12: "/free-basic",
-                      13: "/royal-designer",
-                      14: "/neoEdge-pro",
-                      15: "/florence-classic",
-                    };
-                    handleUseTemplate(routes[num]);
-                  }}
+                  onClick={() => handleUseTemplate(SIMPLE_TEMPLATE_ROUTES[num])}
                 >
                   Use {TEMPLATE_META[num]?.name}
                 </button>
