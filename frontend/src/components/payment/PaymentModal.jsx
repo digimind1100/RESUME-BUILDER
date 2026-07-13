@@ -185,7 +185,15 @@ export default function PaymentModal({ onClose, onSuccess }) {
         }),
       });
 
-      const data = await res.json();
+      const responseText = await res.text();
+      let data = {};
+
+      try {
+        data = responseText ? JSON.parse(responseText) : {};
+      } catch (error) {
+        data = { message: responseText };
+      }
+
       setLemonLoading(false);
 
       const checkoutUrl =
@@ -194,6 +202,11 @@ export default function PaymentModal({ onClose, onSuccess }) {
         data?.data?.attributes?.url;
 
       if (!res.ok || !checkoutUrl) {
+        if (res.status === 404) {
+          alert("Lemon Squeezy checkout is not configured on the backend yet.");
+          return;
+        }
+
         alert(data?.message || "Unable to start Lemon Squeezy payment");
         return;
       }
