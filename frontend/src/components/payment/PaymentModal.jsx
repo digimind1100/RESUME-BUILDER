@@ -14,7 +14,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
   const modalRoot = document.getElementById("modal-root");
   const { refreshUser } = useAuth();
 
-  const [countryCode, setCountryCode] = useState("US");
+  const [countryCode, setCountryCode] = useState("PK");
   const [method, setMethod] = useState("");
   const [transactionId, setTransactionId] = useState("");
   const [loading, setLoading] = useState(false);
@@ -388,18 +388,26 @@ export default function PaymentModal({ onClose, onSuccess }) {
             : "Valid for 30 days · Lemon Squeezy instant access or Payoneer manual review"}
         </div>
 
-        {status === "idle" && (
+        {status === "idle" && isPakistanVisitor && (
           <button
             className="unlock-btn"
             style={{ background: "#1a1a1a", marginBottom: 12 }}
-            disabled={lemonLoading}
-            onClick={isPakistanVisitor ? startPayFastPayment : startLemonSqueezyPayment}
+            onClick={startPayFastPayment}
           >
-            {isPakistanVisitor
-              ? "Pay Instantly with PayFast"
-              : lemonLoading
-                ? "Starting Lemon Squeezy..."
-                : "Pay Instantly with Lemon Squeezy"}
+            Pay Instantly with PayFast
+          </button>
+        )}
+
+        {status === "idle" && !isPakistanVisitor && (
+          <button
+            type="button"
+            className="payment-option payment-option-button lemon-payment-option"
+            disabled={lemonLoading}
+            onClick={startLemonSqueezyPayment}
+          >
+            <FiZap aria-hidden="true" />
+            <span>{lemonLoading ? "Starting Lemon Squeezy..." : "Lemon Squeezy"}</span>
+            <small>Instant secure checkout</small>
           </button>
         )}
 
