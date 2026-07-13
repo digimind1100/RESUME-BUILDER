@@ -18,6 +18,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
   const [method, setMethod] = useState("");
   const [transactionId, setTransactionId] = useState("");
   const [loading, setLoading] = useState(false);
+  const [lemonLoading, setLemonLoading] = useState(false);
   const [status, setStatus] = useState("idle");
 
   const [showPromo, setShowPromo] = useState(false);
@@ -32,6 +33,9 @@ export default function PaymentModal({ onClose, onSuccess }) {
   const paymentPrice = isPakistanVisitor ? "Rs 299" : "$2.55";
   const payoneerAccountEmail =
     import.meta.env.VITE_PAYONEER_ACCOUNT_EMAIL || "Add Payoneer email in VITE_PAYONEER_ACCOUNT_EMAIL";
+  const lemonSqueezyCheckoutEndpoint =
+    import.meta.env.VITE_LEMONSQUEEZY_CHECKOUT_ENDPOINT ||
+    "https://resume-builder-backend-66wy.onrender.com/api/lemonsqueezy/create-checkout";
 
   useEffect(() => {
     const controller = new AbortController();
@@ -149,6 +153,55 @@ export default function PaymentModal({ onClose, onSuccess }) {
       form.submit();
     } catch (err) {
       console.error("PayFast error:", err);
+      alert("Something went wrong. Please try again.");
+    }
+  };
+
+  /* ===============================
+     LEMON SQUEEZY - INSTANT PAYMENT
+     =============================== */
+  const startLemonSqueezyPayment = async () => {
+    if (lemonLoading) return;
+
+    setLemonLoading(true);
+
+    try {
+      const token = localStorage.getItem("token");
+      if (!token) {
+        alert("Please login again");
+        setLemonLoading(false);
+        return;
+      }
+
+      const res = await fetch(lemonSqueezyCheckoutEndpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          amount: paymentAmount,
+          currency: paymentCurrency,
+        }),
+      });
+
+      const data = await res.json();
+      setLemonLoading(false);
+
+      const checkoutUrl =
+        data?.checkoutUrl ||
+        data?.url ||
+        data?.data?.attributes?.url;
+
+      if (!res.ok || !checkoutUrl) {
+        alert(data?.message || "Unable to start Lemon Squeezy payment");
+        return;
+      }
+
+      window.location.href = checkoutUrl;
+    } catch (err) {
+      setLemonLoading(false);
+      console.error("Lemon Squeezy error:", err);
       alert("Something went wrong. Please try again.");
     }
   };
@@ -291,7 +344,9 @@ export default function PaymentModal({ onClose, onSuccess }) {
           <div className="payment-benefit-list">
             <div className="payment-benefit-item">
               <span><FiZap aria-hidden="true" /></span>
-              <p>Instant access through PayFast after successful payment.</p>
+              <p>
+                Instant access through {isPakistanVisitor ? "PayFast" : "Lemon Squeezy"} after successful payment.
+              </p>
             </div>
             <div className="payment-benefit-item">
               <span><FiCheckCircle aria-hidden="true" /></span>
@@ -305,7 +360,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
             ) : (
               <div className="payment-benefit-item">
                 <span><FiShield aria-hidden="true" /></span>
-                <p>International payments are available through PayFast and Payoneer.</p>
+                <p>International payments are available through Lemon Squeezy and Payoneer.</p>
               </div>
             )}
             <div className="payment-benefit-item">
@@ -330,16 +385,21 @@ export default function PaymentModal({ onClose, onSuccess }) {
         <div className="payment-note">
           {isPakistanVisitor
             ? "Valid for 30 days · Instant access via PayFast"
-            : "Valid for 30 days · PayFast instant access or Payoneer manual review"}
+            : "Valid for 30 days · Lemon Squeezy instant access or Payoneer manual review"}
         </div>
 
         {status === "idle" && (
           <button
             className="unlock-btn"
             style={{ background: "#1a1a1a", marginBottom: 12 }}
-            onClick={startPayFastPayment}
+            disabled={lemonLoading}
+            onClick={isPakistanVisitor ? startPayFastPayment : startLemonSqueezyPayment}
           >
-            Pay Instantly with PayFast
+            {isPakistanVisitor
+              ? "Pay Instantly with PayFast"
+              : lemonLoading
+                ? "Starting Lemon Squeezy..."
+                : "Pay Instantly with Lemon Squeezy"}
           </button>
         )}
 
