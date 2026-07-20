@@ -27,6 +27,7 @@ export default function ReviewPopup({ templateId, onClose, onSuccess }) {
   const remainingChars = Math.max(0, MIN_REVIEW_LENGTH - trimmedComment.length);
   const reviewValidation = validateReviewText(trimmedComment);
   const hasMinimumLength = trimmedComment.length >= MIN_REVIEW_LENGTH;
+  const hasProfilePhoto = Boolean(user?.picture);
 
   if (!modalRoot) return null;
 
@@ -140,21 +141,22 @@ export default function ReviewPopup({ templateId, onClose, onSuccess }) {
             <option value="female">Female avatar</option>
           </select>
 
-          {user?.picture && (
-            <div className="review-gate-photo-option">
-              <label className="review-gate-photo">
-                <input
-                  type="checkbox"
-                  checked={showPhoto}
-                  onChange={(event) => setShowPhoto(event.target.checked)}
-                />
-                <span>Show my real photo with my review</span>
-              </label>
-              <p className="review-gate-photo-help">
-                Real photos make reviews look more genuine and help visitors trust the experience.
-              </p>
-            </div>
-          )}
+          <div className="review-gate-photo-option">
+            <label className={hasProfilePhoto ? "review-gate-photo" : "review-gate-photo disabled"}>
+              <input
+                type="checkbox"
+                checked={showPhoto && hasProfilePhoto}
+                disabled={!hasProfilePhoto}
+                onChange={(event) => setShowPhoto(event.target.checked)}
+              />
+              <span>Show my real photo with my review</span>
+            </label>
+            <p className="review-gate-photo-help">
+              {hasProfilePhoto
+                ? "Real photos make reviews look more genuine and help visitors trust the experience."
+                : "No profile photo is available for this account, so an avatar will be shown instead."}
+            </p>
+          </div>
 
           <label className="review-gate-label" htmlFor="review-comment">
             Review
