@@ -90,9 +90,41 @@
   outline: none;
 }
 
+.review-gate-select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fff;
+  color: #111827;
+  font-size: 14px;
+  outline: none;
+}
+
 .review-gate-input:focus {
   border-color: #2563eb;
   box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+.review-gate-select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+.review-gate-photo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  color: #334155;
+  font-size: 13px;
+  text-align: left;
+}
+
+.review-gate-photo input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
 }
 
 .review-gate-help {

@@ -18,6 +18,8 @@ export default function ReviewPopup({ templateId, onClose, onSuccess }) {
   const { isEmailVerified, refreshUser, setUser, user } = useAuth();
 
   const [rating, setRating] = useState(5);
+  const [gender, setGender] = useState("");
+  const [showPhoto, setShowPhoto] = useState(false);
   const [comment, setComment] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -62,6 +64,8 @@ export default function ReviewPopup({ templateId, onClose, onSuccess }) {
           rating,
           comment: trimmedComment,
           templateId,
+          gender,
+          showPhoto: showPhoto && Boolean(user?.picture),
         }),
       });
 
@@ -103,7 +107,7 @@ export default function ReviewPopup({ templateId, onClose, onSuccess }) {
       <div className="review-gate-modal">
         <h2 className="review-gate-title">Unlock Resume Access</h2>
         <p className="review-gate-subtitle">
-          Share one genuine sentence about your experience to continue.
+          Write a precise review of at least {MIN_REVIEW_LENGTH} characters. Helpful, detailed reviews may be displayed on the Home Page after approval.
         </p>
 
         <form onSubmit={handleSubmit}>
@@ -121,6 +125,31 @@ export default function ReviewPopup({ templateId, onClose, onSuccess }) {
               </button>
             ))}
           </div>
+
+          <label className="review-gate-label" htmlFor="review-gender">
+            Avatar
+          </label>
+          <select
+            id="review-gender"
+            className="review-gate-select"
+            value={gender}
+            onChange={(event) => setGender(event.target.value)}
+          >
+            <option value="">Default avatar</option>
+            <option value="male">Male avatar</option>
+            <option value="female">Female avatar</option>
+          </select>
+
+          {user?.picture && (
+            <label className="review-gate-photo">
+              <input
+                type="checkbox"
+                checked={showPhoto}
+                onChange={(event) => setShowPhoto(event.target.checked)}
+              />
+              <span>Show my profile photo with my review</span>
+            </label>
+          )}
 
           <label className="review-gate-label" htmlFor="review-comment">
             Review
