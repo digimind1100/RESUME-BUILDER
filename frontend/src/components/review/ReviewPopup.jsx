@@ -111,7 +111,7 @@ export default function ReviewPopup({ templateId, onClose, onSuccess }) {
           Write a precise review of at least {MIN_REVIEW_LENGTH} characters. Helpful, detailed reviews may be displayed on the Home Page after approval.
         </p>
 
-        <form onSubmit={handleSubmit}>
+        <form className="review-gate-form" onSubmit={handleSubmit}>
           <label className="review-gate-label">Rating</label>
           <div className="review-gate-stars">
             {[1, 2, 3, 4, 5].map((star) => (
@@ -142,11 +142,10 @@ export default function ReviewPopup({ templateId, onClose, onSuccess }) {
           </select>
 
           <div className="review-gate-photo-option">
-            <label className={hasProfilePhoto ? "review-gate-photo" : "review-gate-photo disabled"}>
+            <label className="review-gate-photo">
               <input
                 type="checkbox"
-                checked={showPhoto && hasProfilePhoto}
-                disabled={!hasProfilePhoto}
+                checked={showPhoto}
                 onChange={(event) => setShowPhoto(event.target.checked)}
               />
               <span>Show my real photo with my review</span>
@@ -154,7 +153,7 @@ export default function ReviewPopup({ templateId, onClose, onSuccess }) {
             <p className="review-gate-photo-help">
               {hasProfilePhoto
                 ? "Real photos make reviews look more genuine and help visitors trust the experience."
-                : "No profile photo is available for this account, so an avatar will be shown instead."}
+                : "If a profile photo is saved for your account, it will be shown. Otherwise, an avatar will be used."}
             </p>
           </div>
 
