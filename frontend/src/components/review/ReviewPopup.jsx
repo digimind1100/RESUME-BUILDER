@@ -141,14 +141,19 @@ export default function ReviewPopup({ templateId, onClose, onSuccess }) {
           </select>
 
           {user?.picture && (
-            <label className="review-gate-photo">
-              <input
-                type="checkbox"
-                checked={showPhoto}
-                onChange={(event) => setShowPhoto(event.target.checked)}
-              />
-              <span>Show my profile photo with my review</span>
-            </label>
+            <div className="review-gate-photo-option">
+              <label className="review-gate-photo">
+                <input
+                  type="checkbox"
+                  checked={showPhoto}
+                  onChange={(event) => setShowPhoto(event.target.checked)}
+                />
+                <span>Show my real photo with my review</span>
+              </label>
+              <p className="review-gate-photo-help">
+                Real photos make reviews look more genuine and help visitors trust the experience.
+              </p>
+            </div>
           )}
 
           <label className="review-gate-label" htmlFor="review-comment">

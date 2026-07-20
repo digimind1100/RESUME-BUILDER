@@ -115,16 +115,27 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 10px;
   color: #334155;
   font-size: 13px;
   text-align: left;
+}
+
+.review-gate-photo-option {
+  margin-top: 10px;
 }
 
 .review-gate-photo input {
   width: 16px;
   height: 16px;
   margin: 0;
+}
+
+.review-gate-photo-help {
+  margin: 4px 0 0 24px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: left;
 }
 
 .review-gate-help {
