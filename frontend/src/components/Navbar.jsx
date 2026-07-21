@@ -439,7 +439,7 @@ export default function Navbar() {
           <li><Link to={coverLetterPath} onClick={handleLinkClick}>Cover Letter</Link></li>
           <li><Link to={policiesPath} onClick={handleLinkClick}>Policies</Link></li>
           {/* Pricing is hidden from the navbar. Restore this line to show it again. */}
-          {/* <li><Link to="/pricing" onClick={handleLinkClick}>Pricing</Link></li> */}
+          <li><Link to="/pricing" onClick={handleLinkClick}>Pricing</Link></li>
           <li className={`mega-menu-parent resources-menu-parent ${resourcesMegaMenuOpen ? "mega-menu-open" : ""} ${resourcesMegaMenuSuppressed ? "mega-menu-suppressed" : ""}`}>
             <div className="mega-menu-trigger-wrap">
               <Link to={contentCategoriesPath} className="mega-menu-trigger" onClick={handleLinkClick}>
