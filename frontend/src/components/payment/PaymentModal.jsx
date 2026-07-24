@@ -14,7 +14,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
   const modalRoot = document.getElementById("modal-root");
   const { refreshUser } = useAuth();
 
-  const [countryCode, setCountryCode] = useState("US");
+  const [countryCode, setCountryCode] = useState("PK");
   const [method, setMethod] = useState("");
   const [transactionId, setTransactionId] = useState("");
   const [loading, setLoading] = useState(false);
