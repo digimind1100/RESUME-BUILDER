@@ -4,21 +4,21 @@ export default function HomeSEOContent() {
   return (
     <section className="seo-section">
       <div className="seo-container">
-        <div className="seo-eyebrow">Built for Pakistan's hiring market</div>
+        <div className="seo-eyebrow">Built for Global hiring market</div>
 
         <div className="seo-hero-grid">
           <div className="seo-hero-copy">
             <h2>
-              Why Choose Our Free <span>AI Resume Builder</span> in Pakistan?
+              Why Choose Our Free <span>AI Resume Builder</span>
             </h2>
 
             <p>
               ResumeBuilder.pk is a modern and easy-to-use AI resume builder
-              designed specifically for students and professionals in Pakistan.
+              designed specifically for students and professionals.
               If you are unsure about the right CV structure, you can read our
               detailed guide on{" "}
               <a href="/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026">
-                the best CV format for freshers in Pakistan
+                the best CV format for freshers
               </a>{" "}
               to understand how to structure your resume properly.
             </p>
@@ -28,7 +28,7 @@ export default function HomeSEOContent() {
               suggests relevant skills, work experience descriptions, and
               professional summaries based on your job title. This ensures your
               resume is optimized for Applicant Tracking Systems (ATS) used by
-              many companies in Pakistan.
+              many companies.
             </p>
           </div>
 

@@ -40,3 +40,86 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
+
+### Changes made in SEO
+### HeroSection.jsx
+Before
+   <h1 className="hero-title">
+            Free AI Resume Builder & CV Maker in Pakistan – Create a <span>Professional CV</span> in Minutes
+          </h1>
+
+
+<p className="hero-subtitle">
+            Build a job-winning resume instantly with Pakistan’s AI-powered CV maker.
+            Choose professional templates and download your ATS-friendly resume in minutes.
+          </p>
+
+
+
+After
+
+ <h1 className="hero-title">
+            Free AI Resume Builder & CV Maker – Create a <span>Professional CV</span> in Minutes
+          </h1>
+
+
+<p className="hero-subtitle">
+            Build a job-winning resume instantly with  AI-powered CV maker.
+            Choose professional templates and download your ATS-friendly resume in minutes.
+          </p
+
+### HomeSEOContent.jsx
+Before
+<div className="seo-eyebrow">Built for Pakistan's hiring market</div>
+<div className="seo-hero-copy">
+            <h2>
+              Why Choose Our Free <span>AI Resume Builder</span> in Pakistan?
+            </h2>
+
+
+
+            <p>
+              ResumeBuilder.pk is a modern and easy-to-use AI resume builder
+              designed specifically for students and professionals in Pakistan.
+              If you are unsure about the right CV structure, you can read our
+              detailed guide on{" "}
+              <a href="/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026">
+                the best CV format for freshers in Pakistan
+              </a>{" "}
+              to understand how to structure your resume properly.
+            </p>
+
+            <p>
+              Unlike traditional resume makers, our AI-powered resume builder
+              suggests relevant skills, work experience descriptions, and
+              professional summaries based on your job title. This ensures your
+              resume is optimized for Applicant Tracking Systems (ATS) used by
+              many companies in Pakistan.
+            </p>
+
+After
+<div className="seo-eyebrow">Built for Global hiring market</div>
+            <h2>         
+              Why Choose Our Free <span>AI Resume Builder</span>
+            </h2>
+
+
+            <p>
+              ResumeBuilder.pk is a modern and easy-to-use AI resume builder
+              designed specifically for students and professionals.
+              If you are unsure about the right CV structure, you can read our
+              detailed guide on{" "}
+              <a href="/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026">
+                the best CV format for freshers
+              </a>{" "}
+              to understand how to structure your resume properly.
+            </p>
+
+            <p>
+              Unlike traditional resume makers, our AI-powered resume builder
+              suggests relevant skills, work experience descriptions, and
+              professional summaries based on your job title. This ensures your
+              resume is optimized for Applicant Tracking Systems (ATS) used by
+              many companies.
+            </p>
+

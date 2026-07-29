@@ -23,7 +23,7 @@ export default function HeroSection() {
           </h3>
 
           <p className="hero-subtitle">
-            Build a job-winning resume instantly with Pakistan’s AI-powered CV maker.
+            Build a job-winning resume instantly with our AI-powered CV maker.
             Choose professional templates and download your ATS-friendly resume in minutes.
           </p>
 
