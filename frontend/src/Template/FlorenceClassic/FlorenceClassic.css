@@ -475,6 +475,13 @@ padding-bottom: 28px;
   flex-shrink: 0;
 }
 
+.Github-icon {
+  width: 16px;
+  height: 16px;
+  fill: #0066cc;
+  flex-shrink: 0;
+}
+
 .contact-input {
   flex: 1;
   border: none;
