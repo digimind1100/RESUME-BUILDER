@@ -48,7 +48,8 @@ export default function FlorenceClassic() {
             phone: "+1 123 456 7890",
             email: "yourmail@mail.com",
             location: "New York City",
-            linkedin: "linkedin.com/profile"
+            linkedin: "linkedin.com/profile",
+            github: "github.com/profile",
         },
 
         education: [
