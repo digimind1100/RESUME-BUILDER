@@ -325,6 +325,7 @@ const createLeftColumn = (resumeData) => {
     ["✉", resumeData.contact?.email],
     ["⌖", resumeData.contact?.location, true],
     ["in", resumeData.contact?.linkedin],
+    ["Git", resumeData.contact?.Github],
   ].filter(([, value]) => Boolean(value));
 
   return [
