@@ -241,26 +241,26 @@ const createHeader = (resumeData) => [
 const createProfileImageCell = (imageData) => {
   const children = imageData
     ? [
-        paragraph(
-          new ImageRun({
-            type: imageData.type,
-            data: imageData.data,
-            transformation: {
-              width: 160,
-              height: 160,
-            },
-            altText: {
-              title: "Profile photo",
-              description: "Candidate profile photo",
-              name: "Profile photo",
-            },
-          }),
-          {
-            alignment: AlignmentType.CENTER,
-            before: 120,
-          }
-        ),
-      ]
+      paragraph(
+        new ImageRun({
+          type: imageData.type,
+          data: imageData.data,
+          transformation: {
+            width: 160,
+            height: 160,
+          },
+          altText: {
+            title: "Profile photo",
+            description: "Candidate profile photo",
+            name: "Profile photo",
+          },
+        }),
+        {
+          alignment: AlignmentType.CENTER,
+          before: 120,
+        }
+      ),
+    ]
     : [paragraph(textRun("", { size: 2 }))];
 
   return tableCell(children, {
@@ -340,8 +340,14 @@ const createLeftColumn = (resumeData) => {
                   paragraph(
                     textRun(icon, {
                       font: isLocation ? "Segoe UI Symbol" : "Arial",
-                      size: isLocation ? 24 : icon === "in" ? 18 : 20,
-                      bold: isLocation || icon === "in",
+                      size: isLocation
+                        ? 24
+                        : icon === "in"
+                          ? 18
+                          : icon === "Git"
+                            ? 20
+                            : 21,
+                      bold: isLocation || icon === "in" || icon === "Git",
                       color: COLORS.muted,
                       position: undefined,
                     }),
