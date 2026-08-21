@@ -78,7 +78,7 @@ import HowToWriteCoverLetter from "./content-categories/cover-letter/HowToWriteC
 import CoverLetterCategory from "./content-categories/cover-letter/CoverLetterCategory";
 import CoverLetterArticle, { coverLetterArticles } from "./content-categories/cover-letter/CoverLetterArticle";
 import AtsKeywordsForResumes from "./content-categories/resume-guides/AtsKeywordsForResumes";
-
+import JobSearchLab from "./pages/JobSearchLab";
 const routePrefixes = [
   "/cv-maker",
   "/ai-resume-builder",
