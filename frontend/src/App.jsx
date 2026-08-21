@@ -79,6 +79,7 @@ import CoverLetterCategory from "./content-categories/cover-letter/CoverLetterCa
 import CoverLetterArticle, { coverLetterArticles } from "./content-categories/cover-letter/CoverLetterArticle";
 import AtsKeywordsForResumes from "./content-categories/resume-guides/AtsKeywordsForResumes";
 import JobSearchLab from "./pages/JobSearchLab";
+import JobApiLab from "./pages/JobApiLab";
 const routePrefixes = [
   "/cv-maker",
   "/ai-resume-builder",
@@ -892,6 +893,7 @@ function AppContent() {
         <Route path="/cover-letter-builder/coverletter" element={<CoverLetterPage />} />
         <Route path="/coverletter-generator" element={<CoverLetterPanel />} />
         <Route path="/job-search-lab" element={<JobSearchLab />} />
+        <Route path="/job-api-lab"  element={<JobApiLab />}/>
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
     </>
