@@ -891,6 +891,7 @@ function AppContent() {
         <Route path="/resume-builder/coverletter" element={<CoverLetterPage />} />
         <Route path="/cover-letter-builder/coverletter" element={<CoverLetterPage />} />
         <Route path="/coverletter-generator" element={<CoverLetterPanel />} />
+        <Route path="/job-search-lab" element={<JobSearchLab />} />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
     </>
