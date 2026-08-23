@@ -47,50 +47,52 @@ function JobSearchLab() {
   // --------------------------------------------------
 
   const searchJobs = async (searchPage = 1) => {
-    try {
-      setLoading(true);
-      setError("");
+  try {
+    setLoading(true);
+    setError("");
 
-      const params = new URLSearchParams({
-        query: search.trim() || "React Developer",
-        location:
-          location === "All Locations"
-            ? ""
-            : location,
-        country,
-        page: String(searchPage),
-        results_per_page: "20",
-      });
+    const params = new URLSearchParams({
+      query: search.trim() || "React Developer",
+      location:
+        location === "All Locations"
+          ? ""
+          : location,
+      country,
+      page: String(searchPage),
+      results_per_page: "20",
+    });
 
-      const response = await fetch(
-        `/api/jobs/search?${params.toString()}`
+    const API_URL = import.meta.env.VITE_API_URL;
+
+    const response = await fetch(
+      `${API_URL}/api/jobs/search?${params.toString()}`
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(
+        data.message || "Job search failed."
       );
-
-      const data = await response.json();
-
-      if (!response.ok || !data.success) {
-        throw new Error(
-          data.message || "Job search failed."
-        );
-      }
-
-      setJobs(data.results || []);
-      setTotalCount(data.count || 0);
-      setPage(searchPage);
-    } catch (err) {
-      console.error("Job search error:", err);
-
-      setJobs([]);
-      setTotalCount(0);
-
-      setError(
-        err.message ||
-          "Unable to load jobs. Please try again."
-      );
-    } finally {
-      setLoading(false);
     }
-  };
+
+    setJobs(data.results || []);
+    setTotalCount(data.count || 0);
+    setPage(searchPage);
+  } catch (err) {
+    console.error("Job search error:", err);
+
+    setJobs([]);
+    setTotalCount(0);
+
+    setError(
+      err.message ||
+        "Unable to load jobs. Please try again."
+    );
+  } finally {
+    setLoading(false);
+  }
+};
 
   // --------------------------------------------------
   // INITIAL SEARCH
