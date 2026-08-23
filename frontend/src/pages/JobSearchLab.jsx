@@ -1,277 +1,637 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import "./JobSearchLab.css";
 
-const categories = [
-  "All Categories",
-  "Software Development",
-  "Marketing",
-  "Design",
-  "Data",
-  "Education",
-  "Finance",
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ||
+  import.meta.env.VITE_API_URL ||
+  "https://resume-builder-backend-356910813882.europe-west1.run.app";
+
+const GLOBAL_COUNTRIES = [
+  { code: "us", name: "United States", flag: "🇺🇸" },
+  { code: "gb", name: "United Kingdom", flag: "🇬🇧" },
+  { code: "au", name: "Australia", flag: "🇦🇺" },
+  { code: "ca", name: "Canada", flag: "🇨🇦" },
+  { code: "in", name: "India", flag: "🇮🇳" },
+  { code: "de", name: "Germany", flag: "🇩🇪" },
+  { code: "fr", name: "France", flag: "🇫🇷" },
+  { code: "es", name: "Spain", flag: "🇪🇸" },
+  { code: "it", name: "Italy", flag: "🇮🇹" },
+  { code: "nl", name: "Netherlands", flag: "🇳🇱" },
+  { code: "nz", name: "New Zealand", flag: "🇳🇿" },
+  { code: "sg", name: "Singapore", flag: "🇸🇬" },
+  { code: "za", name: "South Africa", flag: "🇿🇦" },
+  { code: "br", name: "Brazil", flag: "🇧🇷" },
+  { code: "mx", name: "Mexico", flag: "🇲🇽" },
+  { code: "pl", name: "Poland", flag: "🇵🇱" },
+  { code: "at", name: "Austria", flag: "🇦🇹" },
+  { code: "be", name: "Belgium", flag: "🇧🇪" },
+  { code: "ch", name: "Switzerland", flag: "🇨🇭" },
 ];
 
-const locations = [
-  "All Locations",
+const PAKISTAN_LOCATIONS = [
+  "All Pakistan",
   "Karachi",
   "Lahore",
   "Islamabad",
   "Rawalpindi",
+  "Faisalabad",
+  "Multan",
+  "Peshawar",
+  "Quetta",
+  "Hyderabad",
   "Remote",
 ];
 
-function JobSearchLab() {
-  const [search, setSearch] = useState("React Developer");
-  const [location, setLocation] = useState("Karachi");
-  const [country, setCountry] = useState("pk");
+const JOB_TYPES = ["All Types", "Full Time", "Part Time", "Contract"];
 
-  const [category, setCategory] = useState("All Categories");
-  const [jobType, setJobType] = useState("All Types");
+const STORAGE_KEY = "resumebuilder_saved_jobs";
+
+function cleanText(value) {
+  if (value === null || value === undefined) return "";
+
+  return String(value)
+    .replace(/&nbsp;/gi, " ")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/p>/gi, "\n")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/gi, "'")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/\r/g, "")
+    .replace(/[ \t]+/g, " ")
+    .replace(/\n\s*\n+/g, "\n\n")
+    .trim();
+}
+
+function formatSalary(job) {
+  if (!job) return "";
+
+  if (typeof job.salary === "string") {
+    return cleanText(job.salary);
+  }
+
+  if (job.salary && typeof job.salary === "object") {
+    if (job.salary.display) return cleanText(job.salary.display);
+
+    const min =
+      job.salary.min ??
+      job.salary.salary_min ??
+      job.salary_min ??
+      null;
+
+    const max =
+      job.salary.max ??
+      job.salary.salary_max ??
+      job.salary_max ??
+      null;
+
+    if (min || max) {
+      const formatNumber = (number) => {
+        const numeric = Number(number);
+
+        if (Number.isNaN(numeric)) return String(number);
+
+        return numeric.toLocaleString();
+      };
+
+      if (min && max) {
+        return `${formatNumber(min)} - ${formatNumber(max)}`;
+      }
+
+      if (min) {
+        return `From ${formatNumber(min)}`;
+      }
+
+      if (max) {
+        return `Up to ${formatNumber(max)}`;
+      }
+    }
+  }
+
+  const salaryMin = job.salary_min;
+  const salaryMax = job.salary_max;
+
+  if (salaryMin || salaryMax) {
+    const formatNumber = (number) => {
+      const numeric = Number(number);
+
+      if (Number.isNaN(numeric)) return String(number);
+
+      return numeric.toLocaleString();
+    };
+
+    if (salaryMin && salaryMax) {
+      return `${formatNumber(salaryMin)} - ${formatNumber(salaryMax)}`;
+    }
+
+    if (salaryMin) {
+      return `From ${formatNumber(salaryMin)}`;
+    }
+
+    if (salaryMax) {
+      return `Up to ${formatNumber(salaryMax)}`;
+    }
+  }
+
+  return "";
+}
+
+function formatDate(dateValue) {
+  if (!dateValue) return "";
+
+  const date = new Date(dateValue);
+
+  if (Number.isNaN(date.getTime())) {
+    return cleanText(dateValue);
+  }
+
+  return date.toLocaleDateString(undefined, {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+}
+
+function relativeDate(dateValue) {
+  if (!dateValue) return "";
+
+  const date = new Date(dateValue);
+
+  if (Number.isNaN(date.getTime())) {
+    return "";
+  }
+
+  const now = new Date();
+  const diffMs = now.getTime() - date.getTime();
+
+  const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+  if (diffDays < 0) {
+    return formatDate(dateValue);
+  }
+
+  if (diffDays === 0) {
+    return "Today";
+  }
+
+  if (diffDays === 1) {
+    return "1 day ago";
+  }
+
+  if (diffDays < 30) {
+    return `${diffDays} days ago`;
+  }
+
+  return formatDate(dateValue);
+}
+
+function normalizeJob(job, provider, country) {
+  const company =
+    typeof job.company === "string"
+      ? job.company
+      : job.company?.display_name || job.company?.name || "Company not specified";
+
+  const location =
+    typeof job.location === "string"
+      ? job.location
+      : job.location?.display_name ||
+        job.location?.name ||
+        "Location not specified";
+
+  const title = cleanText(job.title || "Untitled Job");
+
+  const description = cleanText(
+    job.description ||
+      job.snippet ||
+      job.content ||
+      "No job description is available."
+  );
+
+  const source =
+    cleanText(job.source || job.source_name || "") ||
+    (provider === "jooble" ? "Jooble" : "Adzuna");
+
+  const sourceUrl =
+    job.source_url ||
+    job.link ||
+    job.redirect_url ||
+    job.url ||
+    "";
+
+  const updatedAt =
+    job.updated_at ||
+    job.updated ||
+    job.created ||
+    job.created_at ||
+    null;
+
+  const jobType =
+    cleanText(
+      job.job_type ||
+        job.type ||
+        job.contract_type ||
+        job.employment_type ||
+        ""
+    ) || "";
+
+  return {
+    id: `${provider}-${job.id || sourceUrl || `${title}-${company}-${location}`}`,
+    provider,
+    country,
+    title,
+    company,
+    location,
+    description,
+    salary: formatSalary(job),
+    jobType,
+    source,
+    sourceUrl,
+    updatedAt,
+    posted: relativeDate(updatedAt),
+    postedFull: formatDate(updatedAt),
+    category: cleanText(
+      job.category?.label ||
+        job.category ||
+        ""
+    ),
+  };
+}
+
+function JobSearchLab() {
+  const [market, setMarket] = useState("pk");
+
+  const [query, setQuery] = useState("React Developer");
+
+  const [location, setLocation] = useState("Karachi");
+
+  const [globalCountry, setGlobalCountry] = useState("us");
 
   const [jobs, setJobs] = useState([]);
 
+  const [selectedJob, setSelectedJob] = useState(null);
+
+  const [savedJobs, setSavedJobs] = useState([]);
+
   const [loading, setLoading] = useState(false);
+
   const [error, setError] = useState("");
 
-  const [totalCount, setTotalCount] = useState(0);
+  const [hasSearched, setHasSearched] = useState(false);
 
   const [page, setPage] = useState(1);
 
-  const [selectedJob, setSelectedJob] = useState(null);
-  const [savedJobs, setSavedJobs] = useState([]);
+  const [totalCount, setTotalCount] = useState(0);
+
+  const [hasMore, setHasMore] = useState(true);
 
   const [showProfile, setShowProfile] = useState(false);
 
-  // --------------------------------------------------
-  // SEARCH JOBS
-  // --------------------------------------------------
+  const [jobType, setJobType] = useState("All Types");
 
-  const searchJobs = async (searchPage = 1) => {
-  try {
+  const [sortBy, setSortBy] = useState("Best Match");
+
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+
+      if (stored) {
+        setSavedJobs(JSON.parse(stored));
+      }
+    } catch (storageError) {
+      console.warn("Unable to load saved jobs:", storageError);
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(savedJobs));
+    } catch (storageError) {
+      console.warn("Unable to save jobs:", storageError);
+    }
+  }, [savedJobs]);
+
+  const selectedCountry = useMemo(
+    () =>
+      GLOBAL_COUNTRIES.find(
+        (country) => country.code === globalCountry
+      ),
+    [globalCountry]
+  );
+
+  const providerName = market === "pk" ? "Jooble" : "Adzuna";
+
+  const marketLabel =
+    market === "pk"
+      ? "Pakistan"
+      : selectedCountry?.name || "Global";
+
+  const searchJobs = async ({
+    requestedPage = 1,
+    append = false,
+  } = {}) => {
     setLoading(true);
     setError("");
 
-    const params = new URLSearchParams({
-      query: search.trim() || "React Developer",
-      location:
-        location === "All Locations"
-          ? ""
-          : location,
-      country,
-      page: String(searchPage),
-      results_per_page: "20",
-    });
+    try {
+      const country = market === "pk" ? "pk" : globalCountry;
 
-    const API_URL = import.meta.env.VITE_API_URL;
+      const searchLocation =
+        market === "pk"
+          ? location === "All Pakistan"
+            ? ""
+            : location
+          : location.trim();
 
-    const response = await fetch(
-      `${API_URL}/api/jobs/search?${params.toString()}`
-    );
+      const params = new URLSearchParams();
 
-    const data = await response.json();
+      params.set("query", query.trim() || "Software Engineer");
+      params.set("location", searchLocation);
+      params.set("country", country);
+      params.set("page", requestedPage);
+      params.set("results_per_page", "20");
 
-    if (!response.ok || !data.success) {
-      throw new Error(
-        data.message || "Job search failed."
+      const url = `${API_BASE_URL}/api/jobs/search?${params.toString()}`;
+
+      console.log("🔎 Job search:", {
+        market,
+        provider: providerName,
+        query: query.trim(),
+        location: searchLocation,
+        country,
+        page: requestedPage,
+      });
+
+      const response = await fetch(url);
+
+      const contentType =
+        response.headers.get("content-type") || "";
+
+      if (!contentType.includes("application/json")) {
+        const text = await response.text();
+
+        console.error(
+          "❌ Job API returned non-JSON response:",
+          text.slice(0, 500)
+        );
+
+        throw new Error(
+          "The job server returned an invalid response. Please try again."
+        );
+      }
+
+      const data = await response.json();
+
+      if (!response.ok || data.success === false) {
+        throw new Error(
+          data.message ||
+            `Job search failed with status ${response.status}.`
+        );
+      }
+
+      const rawResults = Array.isArray(data.results)
+        ? data.results
+        : [];
+
+      const normalizedJobs = rawResults.map((job) =>
+        normalizeJob(
+          job,
+          data.provider || providerName.toLowerCase(),
+          country
+        )
       );
+
+      setJobs((current) =>
+        append ? [...current, ...normalizedJobs] : normalizedJobs
+      );
+
+      setTotalCount(
+        Number(data.count ?? data.totalCount ?? normalizedJobs.length) || 0
+      );
+
+      setPage(requestedPage);
+
+      const currentResultCount = append
+        ? jobs.length + normalizedJobs.length
+        : normalizedJobs.length;
+
+      const total =
+        Number(data.count ?? data.totalCount ?? 0) || 0;
+
+      setHasMore(
+        normalizedJobs.length === 20 &&
+          (total === 0 || currentResultCount < total)
+      );
+
+      setHasSearched(true);
+    } catch (searchError) {
+      console.error("Job search error:", searchError);
+
+      if (!append) {
+        setJobs([]);
+      }
+
+      setError(
+        searchError.message ||
+          "Unable to load jobs. Please try again."
+      );
+    } finally {
+      setLoading(false);
     }
-
-    setJobs(data.results || []);
-    setTotalCount(data.count || 0);
-    setPage(searchPage);
-  } catch (err) {
-    console.error("Job search error:", err);
-
-    setJobs([]);
-    setTotalCount(0);
-
-    setError(
-      err.message ||
-        "Unable to load jobs. Please try again."
-    );
-  } finally {
-    setLoading(false);
-  }
-};
-
-  // --------------------------------------------------
-  // INITIAL SEARCH
-  // --------------------------------------------------
+  };
 
   useEffect(() => {
-    searchJobs(1);
+    searchJobs({
+      requestedPage: 1,
+      append: false,
+    });
+
+    // We intentionally only want the initial load here.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // --------------------------------------------------
-  // SAVE / UNSAVE JOB
-  // --------------------------------------------------
+  const handleSearch = (event) => {
+    if (event) {
+      event.preventDefault();
+    }
 
-  const toggleSave = (jobId) => {
-    setSavedJobs((current) =>
-      current.includes(jobId)
-        ? current.filter((id) => id !== jobId)
-        : [...current, jobId]
-    );
+    setPage(1);
+    setJobs([]);
+    setHasMore(true);
+
+    searchJobs({
+      requestedPage: 1,
+      append: false,
+    });
   };
 
-  // --------------------------------------------------
-  // FORMAT SALARY
-  // --------------------------------------------------
+  const handleMarketChange = (newMarket) => {
+    setMarket(newMarket);
 
-  const formatSalary = (salary) => {
-    if (!salary) {
-      return null;
+    setPage(1);
+    setJobs([]);
+    setError("");
+    setHasMore(true);
+    setHasSearched(false);
+
+    if (newMarket === "pk") {
+      setLocation("Karachi");
+
+      setTimeout(() => {
+        searchJobs({
+          requestedPage: 1,
+          append: false,
+        });
+      }, 0);
+    } else {
+      setLocation("");
     }
-
-    // Jooble salary is currently a string
-    if (typeof salary === "string") {
-      return salary;
-    }
-
-    // Adzuna salary is an object
-    if (typeof salary === "object") {
-      const min = salary.min;
-      const max = salary.max;
-
-      if (min == null && max == null) {
-        return null;
-      }
-
-      if (min != null && max != null) {
-        return `${Number(min).toLocaleString()} - ${Number(
-          max
-        ).toLocaleString()}`;
-      }
-
-      if (min != null) {
-        return `From ${Number(min).toLocaleString()}`;
-      }
-
-      if (max != null) {
-        return `Up to ${Number(max).toLocaleString()}`;
-      }
-    }
-
-    return null;
   };
 
-  // --------------------------------------------------
-  // FORMAT DATE
-  // --------------------------------------------------
+  const handleGlobalCountryChange = (newCountry) => {
+    setGlobalCountry(newCountry);
 
-  const formatDate = (date) => {
-    if (!date) {
-      return null;
-    }
-
-    const parsedDate = new Date(date);
-
-    if (Number.isNaN(parsedDate.getTime())) {
-      return null;
-    }
-
-    const now = new Date();
-
-    const difference =
-      now.getTime() - parsedDate.getTime();
-
-    const days = Math.floor(
-      difference / (1000 * 60 * 60 * 24)
-    );
-
-    if (days <= 0) {
-      return "Today";
-    }
-
-    if (days === 1) {
-      return "1 day ago";
-    }
-
-    if (days < 30) {
-      return `${days} days ago`;
-    }
-
-    return parsedDate.toLocaleDateString();
+    setPage(1);
+    setJobs([]);
+    setError("");
+    setHasMore(true);
+    setHasSearched(false);
   };
 
-  // --------------------------------------------------
-  // GET JOB DATE
-  // --------------------------------------------------
+  const loadMore = () => {
+    if (loading || !hasMore) return;
 
-  const getJobDate = (job) => {
-    return (
-      job.updated_at ||
-      job.created_at ||
-      null
-    );
+    searchJobs({
+      requestedPage: page + 1,
+      append: true,
+    });
   };
 
-  // --------------------------------------------------
-  // FRONTEND CATEGORY FILTER
-  // --------------------------------------------------
+  const toggleSave = (job) => {
+    setSavedJobs((current) => {
+      const exists = current.some(
+        (savedJob) => savedJob.id === job.id
+      );
 
-  const filteredJobs = jobs.filter((job) => {
-    if (
-      category !== "All Categories" &&
-      job.category &&
-      job.category !== category
-    ) {
-      return false;
+      if (exists) {
+        return current.filter(
+          (savedJob) => savedJob.id !== job.id
+        );
+      }
+
+      return [...current, job];
+    });
+  };
+
+  const isSaved = (jobId) =>
+    savedJobs.some((job) => job.id === jobId);
+
+  const sortedJobs = useMemo(() => {
+    const result = [...jobs];
+
+    if (sortBy === "Most Recent") {
+      result.sort((a, b) => {
+        const dateA = a.updatedAt
+          ? new Date(a.updatedAt).getTime()
+          : 0;
+
+        const dateB = b.updatedAt
+          ? new Date(b.updatedAt).getTime()
+          : 0;
+
+        return dateB - dateA;
+      });
     }
 
-    if (
-      jobType !== "All Types" &&
-      job.job_type &&
-      job.job_type !== jobType
-    ) {
-      return false;
+    if (sortBy === "Highest Salary") {
+      result.sort((a, b) => {
+        const getSalaryNumber = (salary) => {
+          if (!salary) return 0;
+
+          const numbers = String(salary)
+            .replace(/,/g, "")
+            .match(/\d+(\.\d+)?/g);
+
+          if (!numbers || numbers.length === 0) return 0;
+
+          return Number(numbers[numbers.length - 1]);
+        };
+
+        return (
+          getSalaryNumber(b.salary) -
+          getSalaryNumber(a.salary)
+        );
+      });
     }
 
-    return true;
-  });
+    return result;
+  }, [jobs, sortBy]);
 
-  // --------------------------------------------------
-  // CLEAR FILTERS
-  // --------------------------------------------------
+  const filteredJobs = useMemo(() => {
+    if (jobType === "All Types") {
+      return sortedJobs;
+    }
+
+    return sortedJobs.filter((job) => {
+      const type = job.jobType.toLowerCase();
+
+      if (jobType === "Full Time") {
+        return (
+          type.includes("full") ||
+          type.includes("full-time") ||
+          type.includes("permanent")
+        );
+      }
+
+      if (jobType === "Part Time") {
+        return type.includes("part");
+      }
+
+      if (jobType === "Contract") {
+        return (
+          type.includes("contract") ||
+          type.includes("temporary")
+        );
+      }
+
+      return true;
+    });
+  }, [sortedJobs, jobType]);
 
   const clearFilters = () => {
-    setSearch("");
-    setLocation("All Locations");
-    setCategory("All Categories");
     setJobType("All Types");
+    setSortBy("Best Match");
   };
 
-  // --------------------------------------------------
-  // RENDER
-  // --------------------------------------------------
+  const handleApply = (job) => {
+    if (!job.sourceUrl) {
+      alert("The application link is not available for this job.");
+      return;
+    }
+
+    window.open(
+      job.sourceUrl,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  };
 
   return (
     <div className="job-lab">
-
-      {/* ==================================================
-          HEADER
-      ================================================== */}
-
+      {/* Header */}
       <header className="job-lab-header">
-
         <div className="job-lab-logo">
-
-          <span className="job-lab-logo-mark">
-            RB
-          </span>
+          <span className="job-lab-logo-mark">RB</span>
 
           <div>
             <strong>ResumeBuilder</strong>
             <span>Job Search</span>
           </div>
-
         </div>
 
         <div className="job-lab-header-right">
-
-          <span className="lab-badge">
-            PRIVATE LAB
-          </span>
+          <span className="lab-badge">PRIVATE LAB</span>
 
           <button
             className="profile-button"
@@ -279,706 +639,618 @@ function JobSearchLab() {
           >
             My Job Profile
           </button>
-
         </div>
-
       </header>
 
-
-      {/* ==================================================
-          HERO
-      ================================================== */}
-
+      {/* Hero */}
       <section className="job-hero">
-
         <div className="job-hero-content">
-
           <span className="hero-label">
             FIND YOUR NEXT OPPORTUNITY
           </span>
 
           <h1>
             Find jobs that match
-            <span> your resume.</span>
+            <span> your career.</span>
           </h1>
 
           <p>
-            Search thousands of opportunities and discover
-            jobs that fit your skills, experience and career
-            goals.
+            Search opportunities in Pakistan or explore jobs
+            from around the world.
           </p>
 
+          {/* Market selector */}
+          <div className="market-selector">
+            <button
+              type="button"
+              className={`market-option ${
+                market === "pk" ? "active" : ""
+              }`}
+              onClick={() => handleMarketChange("pk")}
+            >
+              <span className="market-flag">🇵🇰</span>
 
-          {/* SEARCH BOX */}
-
-          <div className="job-search-box">
-
-            <div className="search-field search-keyword">
-
-              <span className="search-icon">
-                ⌕
+              <span>
+                <strong>Pakistan</strong>
+                <small>Jobs in Pakistan</small>
               </span>
+            </button>
+
+            <button
+              type="button"
+              className={`market-option ${
+                market === "global" ? "active" : ""
+              }`}
+              onClick={() => {
+                setMarket("global");
+                setPage(1);
+                setJobs([]);
+                setError("");
+                setHasMore(true);
+                setHasSearched(false);
+              }}
+            >
+              <span className="market-flag">🌎</span>
+
+              <span>
+                <strong>Global</strong>
+                <small>Jobs worldwide</small>
+              </span>
+            </button>
+          </div>
+
+          {/* Search form */}
+          <form
+            className="job-search-box"
+            onSubmit={handleSearch}
+          >
+            <div className="search-field search-keyword">
+              <span className="search-icon">⌕</span>
 
               <input
                 type="text"
                 placeholder="Job title, skills or company"
-                value={search}
-                onChange={(e) =>
-                  setSearch(e.target.value)
-                }
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") {
-                    searchJobs(1);
-                  }
-                }}
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
               />
-
             </div>
 
+            {market === "pk" ? (
+              <div className="search-field">
+                <span className="search-icon">⌖</span>
 
-            <div className="search-field">
+                <select
+                  value={location}
+                  onChange={(e) =>
+                    setLocation(e.target.value)
+                  }
+                >
+                  {PAKISTAN_LOCATIONS.map((item) => (
+                    <option key={item}>{item}</option>
+                  ))}
+                </select>
+              </div>
+            ) : (
+              <div className="search-field">
+                <span className="search-icon">🌎</span>
 
-              <span className="search-icon">
-                ⌖
-              </span>
-
-              <select
-                value={location}
-                onChange={(e) => {
-                  const newLocation =
-                    e.target.value;
-
-                  setLocation(newLocation);
-                }}
-              >
-
-                {locations.map((item) => (
-                  <option
-                    key={item}
-                    value={item}
-                  >
-                    {item}
-                  </option>
-                ))}
-
-              </select>
-
-            </div>
-
+                <select
+                  value={globalCountry}
+                  onChange={(e) =>
+                    handleGlobalCountryChange(
+                      e.target.value
+                    )
+                  }
+                >
+                  {GLOBAL_COUNTRIES.map((country) => (
+                    <option
+                      key={country.code}
+                      value={country.code}
+                    >
+                      {country.flag} {country.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
 
             <button
               className="search-button"
-              onClick={() => searchJobs(1)}
+              type="submit"
               disabled={loading}
             >
-              {loading
-                ? "Searching..."
-                : "Search Jobs"}
+              {loading ? "Searching..." : "Search Jobs"}
             </button>
+          </form>
 
+          {/* Global location input */}
+          {market === "global" && (
+            <div className="global-location-field">
+              <span>⌖</span>
+
+              <input
+                type="text"
+                placeholder="Optional: city, state or region, e.g. New York"
+                value={location}
+                onChange={(e) =>
+                  setLocation(e.target.value)
+                }
+              />
+
+              <span className="global-location-hint">
+                Leave blank to search across{" "}
+                {selectedCountry?.name || "the selected country"}
+              </span>
+            </div>
+          )}
+
+          <div className="provider-note">
+            Searching {marketLabel} jobs through{" "}
+            <strong>{providerName}</strong>
           </div>
-
         </div>
-
       </section>
 
-
-      {/* ==================================================
-          RESUME CONNECTION
-      ================================================== */}
-
+      {/* Resume connection */}
       <section className="resume-match-banner">
-
-        <div className="resume-match-icon">
-          ✓
-        </div>
+        <div className="resume-match-icon">✓</div>
 
         <div className="resume-match-content">
-
-          <strong>
-            Your resume is ready
-          </strong>
+          <strong>Your resume is ready</strong>
 
           <span>
-            Based on your current resume, we can show
-            you jobs that match your skills and experience.
+            Your ResumeBuilder profile can later be used
+            to match your skills and experience with
+            relevant jobs.
           </span>
-
         </div>
 
-        <button
-          onClick={() => setShowProfile(true)}
-        >
+        <button onClick={() => setShowProfile(true)}>
           View My Job Profile
         </button>
-
       </section>
 
-
-      {/* ==================================================
-          MAIN CONTENT
-      ================================================== */}
-
+      {/* Main content */}
       <main className="job-main">
-
-        {/* RESULTS HEADER */}
-
         <div className="job-results-header">
-
           <div>
-
             <span className="results-label">
-              JOB OPPORTUNITIES
+              {market === "pk"
+                ? "PAKISTAN JOB OPPORTUNITIES"
+                : "GLOBAL JOB OPPORTUNITIES"}
             </span>
 
             <h2>
-              {loading
+              {loading && jobs.length === 0
                 ? "Searching jobs..."
-                : `${totalCount.toLocaleString()} jobs found`}
+                : totalCount > 0
+                ? `${totalCount.toLocaleString()} jobs found`
+                : `${filteredJobs.length} jobs found`}
             </h2>
 
+            <small className="results-provider">
+              Powered by {providerName}
+            </small>
           </div>
 
-
-          <select className="sort-select">
-
-            <option>
-              Best Match
-            </option>
-
-            <option>
-              Most Recent
-            </option>
-
-            <option>
-              Highest Salary
-            </option>
-
+          <select
+            className="sort-select"
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value)}
+          >
+            <option>Best Match</option>
+            <option>Most Recent</option>
+            <option>Highest Salary</option>
           </select>
-
         </div>
 
+        <div className="job-layout">
+          {/* Filters */}
+          <aside className="job-filters">
+            <div className="filter-header">
+              <strong>Filters</strong>
 
-        {/* ERROR */}
+              <button onClick={clearFilters}>
+                Clear
+              </button>
+            </div>
 
-        {error && (
-          <div className="no-results">
+            <div className="filter-group">
+              <label>Market</label>
 
-            <div>!</div>
-
-            <h3>
-              Unable to load jobs
-            </h3>
-
-            <p>
-              {error}
-            </p>
-
-            <button
-              className="primary-button"
-              onClick={() => searchJobs(page)}
-            >
-              Try Again
-            </button>
-
-          </div>
-        )}
-
-
-        {/* JOB LAYOUT */}
-
-        {!error && (
-          <div className="job-layout">
-
-
-            {/* ==================================================
-                FILTERS
-            ================================================== */}
-
-            <aside className="job-filters">
-
-              <div className="filter-header">
-
-                <strong>
-                  Filters
-                </strong>
-
+              <div className="market-filter">
                 <button
-                  onClick={clearFilters}
+                  type="button"
+                  className={
+                    market === "pk" ? "active" : ""
+                  }
+                  onClick={() =>
+                    handleMarketChange("pk")
+                  }
                 >
-                  Clear
+                  🇵🇰 Pakistan
                 </button>
 
+                <button
+                  type="button"
+                  className={
+                    market === "global" ? "active" : ""
+                  }
+                  onClick={() => {
+                    setMarket("global");
+                    setPage(1);
+                    setJobs([]);
+                    setError("");
+                    setHasMore(true);
+                    setHasSearched(false);
+                  }}
+                >
+                  🌎 Global
+                </button>
               </div>
+            </div>
 
-
-              {/* LOCATION */}
-
+            {market === "pk" && (
               <div className="filter-group">
+                <label>Location</label>
 
-                <label>
-                  Location
-                </label>
-
-                {locations
-                  .slice(1)
-                  .map((item) => (
-
+                {PAKISTAN_LOCATIONS.slice(1).map(
+                  (item) => (
                     <label
                       className="check-row"
                       key={item}
                     >
-
                       <input
                         type="checkbox"
-                        checked={
-                          location === item
-                        }
+                        checked={location === item}
                         onChange={() =>
                           setLocation(
                             location === item
-                              ? "All Locations"
+                              ? "All Pakistan"
                               : item
                           )
                         }
                       />
 
-                      <span>
-                        {item}
-                      </span>
-
+                      <span>{item}</span>
                     </label>
-
-                  ))}
-
+                  )
+                )}
               </div>
+            )}
 
-
-              {/* JOB TYPE */}
-
+            {market === "global" && (
               <div className="filter-group">
-
-                <label>
-                  Job Type
-                </label>
-
-                {[
-                  "Full Time",
-                  "Part Time",
-                  "Contract",
-                ].map((item) => (
-
-                  <label
-                    className="check-row"
-                    key={item}
-                  >
-
-                    <input
-                      type="checkbox"
-                      checked={
-                        jobType === item
-                      }
-                      onChange={() =>
-                        setJobType(
-                          jobType === item
-                            ? "All Types"
-                            : item
-                        )
-                      }
-                    />
-
-                    <span>
-                      {item}
-                    </span>
-
-                  </label>
-
-                ))}
-
-              </div>
-
-
-              {/* CATEGORY */}
-
-              <div className="filter-group">
-
-                <label>
-                  Category
-                </label>
+                <label>Country</label>
 
                 <select
                   className="filter-select"
-                  value={category}
+                  value={globalCountry}
                   onChange={(e) =>
-                    setCategory(e.target.value)
+                    handleGlobalCountryChange(
+                      e.target.value
+                    )
                   }
                 >
-
-                  {categories.map((item) => (
+                  {GLOBAL_COUNTRIES.map((country) => (
                     <option
-                      key={item}
-                      value={item}
+                      key={country.code}
+                      value={country.code}
                     >
-                      {item}
+                      {country.flag} {country.name}
                     </option>
                   ))}
-
                 </select>
+              </div>
+            )}
 
+            <div className="filter-group">
+              <label>Job Type</label>
+
+              {JOB_TYPES.slice(1).map((item) => (
+                <label
+                  className="check-row"
+                  key={item}
+                >
+                  <input
+                    type="checkbox"
+                    checked={jobType === item}
+                    onChange={() =>
+                      setJobType(
+                        jobType === item
+                          ? "All Types"
+                          : item
+                      )
+                    }
+                  />
+
+                  <span>{item}</span>
+                </label>
+              ))}
+            </div>
+
+            <div className="profile-card">
+              <div className="profile-card-icon">
+                ✦
               </div>
 
+              <h3>Get better matches</h3>
 
-              {/* PROFILE CARD */}
+              <p>
+                Complete your job profile so ResumeBuilder
+                can eventually recommend opportunities
+                specifically for you.
+              </p>
 
-              <div className="profile-card">
+              <button
+                onClick={() => setShowProfile(true)}
+              >
+                Complete Profile
+              </button>
+            </div>
+          </aside>
 
-                <div className="profile-card-icon">
-                  ✦
+          {/* Job list */}
+          <section className="job-list">
+            {/* Error */}
+            {error && (
+              <div className="job-error">
+                <div className="job-error-icon">
+                  !
                 </div>
 
-                <h3>
-                  Get better matches
-                </h3>
+                <h3>Unable to load jobs</h3>
 
-                <p>
-                  Complete your job profile so we can
-                  recommend opportunities specifically
-                  for you.
-                </p>
+                <p>{error}</p>
 
                 <button
+                  className="primary-button"
                   onClick={() =>
-                    setShowProfile(true)
+                    searchJobs({
+                      requestedPage: 1,
+                      append: false,
+                    })
                   }
                 >
-                  Complete Profile
+                  Try Again
                 </button>
-
               </div>
+            )}
 
-            </aside>
+            {/* Loading skeleton */}
+            {loading && jobs.length === 0 && !error && (
+              <>
+                {[1, 2, 3].map((item) => (
+                  <div
+                    className="job-card job-skeleton"
+                    key={item}
+                  >
+                    <div className="skeleton-line skeleton-title" />
+                    <div className="skeleton-line skeleton-company" />
+                    <div className="skeleton-line skeleton-meta" />
+                    <div className="skeleton-line skeleton-description" />
+                    <div className="skeleton-line skeleton-description short" />
+                  </div>
+                ))}
+              </>
+            )}
 
-
-            {/* ==================================================
-                JOB LIST
-            ================================================== */}
-
-            <section className="job-list">
-
-              {/* LOADING */}
-
-              {loading && (
+            {/* Empty state */}
+            {!loading &&
+              !error &&
+              hasSearched &&
+              filteredJobs.length === 0 && (
                 <div className="no-results">
-
                   <div>⌕</div>
 
-                  <h3>
-                    Finding jobs...
-                  </h3>
+                  <h3>No jobs found</h3>
 
                   <p>
-                    We're searching available job
-                    opportunities for you.
+                    Try changing your search, location,
+                    country or filters.
                   </p>
 
+                  <button
+                    className="secondary-button"
+                    onClick={() => {
+                      setQuery("Software Engineer");
+                      setJobType("All Types");
+                      setLocation(
+                        market === "pk"
+                          ? "Karachi"
+                          : ""
+                      );
+
+                      setTimeout(() => {
+                        searchJobs({
+                          requestedPage: 1,
+                          append: false,
+                        });
+                      }, 0);
+                    }}
+                  >
+                    Try Another Search
+                  </button>
                 </div>
               )}
 
+            {/* Jobs */}
+            {!error &&
+              filteredJobs.map((job) => (
+                <article
+                  className="job-card"
+                  key={job.id}
+                >
+                  <div className="job-card-top">
+                    <div className="company-logo">
+                      {job.company
+                        .charAt(0)
+                        .toUpperCase()}
+                    </div>
 
-              {/* EMPTY */}
+                    <div className="job-title-area">
+                      <button
+                        className="job-title"
+                        onClick={() =>
+                          setSelectedJob(job)
+                        }
+                      >
+                        {job.title}
+                      </button>
 
-              {!loading &&
-                filteredJobs.length === 0 && (
-
-                  <div className="no-results">
-
-                    <div>⌕</div>
-
-                    <h3>
-                      No jobs found
-                    </h3>
-
-                    <p>
-                      Try changing your search or filters.
-                    </p>
-
-                  </div>
-
-                )}
-
-
-              {/* JOB CARDS */}
-
-              {!loading &&
-                filteredJobs.map((job) => {
-
-                  const salary =
-                    formatSalary(job.salary);
-
-                  const posted =
-                    formatDate(
-                      getJobDate(job)
-                    );
-
-                  return (
-
-                    <article
-                      className="job-card"
-                      key={`${job.provider}-${job.id}`}
-                    >
-
-                      {/* JOB TOP */}
-
-                      <div className="job-card-top">
-
-                        <div className="company-logo">
-                          {(job.company ||
-                            "J"
-                          )
-                            .charAt(0)
-                            .toUpperCase()}
-                        </div>
-
-
-                        <div className="job-title-area">
-
-                          <button
-                            className="job-title"
-                            onClick={() =>
-                              setSelectedJob(job)
-                            }
-                          >
-                            {job.title}
-                          </button>
-
-                          <div className="company-name">
-                            {job.company ||
-                              "Company not specified"}
-                          </div>
-
-                        </div>
-
-
-                        {/* SAVE */}
-
-                        <button
-                          className={`save-button ${
-                            savedJobs.includes(
-                              job.id
-                            )
-                              ? "saved"
-                              : ""
-                          }`}
-                          onClick={() =>
-                            toggleSave(job.id)
-                          }
-                          title="Save job"
-                        >
-                          {savedJobs.includes(
-                            job.id
-                          )
-                            ? "♥"
-                            : "♡"}
-                        </button>
-
+                      <div className="company-name">
+                        {job.company}
                       </div>
-
-
-                      {/* META */}
-
-                      <div className="job-meta">
-
-                        {job.location && (
-                          <span>
-                            ⌖ {job.location}
-                          </span>
-                        )}
-
-                        {job.job_type && (
-                          <span>
-                            ◷ {job.job_type}
-                          </span>
-                        )}
-
-                        {job.category && (
-                          <span>
-                            ▣ {job.category}
-                          </span>
-                        )}
-
-                      </div>
-
-
-                      {/* SALARY */}
-
-                      {salary && (
-                        <div className="job-salary">
-                          {salary}
-                        </div>
-                      )}
-
-
-                      {/* DESCRIPTION */}
-
-                      <div className="job-description">
-
-                        {job.description ||
-                          "No job description available."}
-
-                      </div>
-
-
-                      {/* BOTTOM */}
-
-                      <div className="job-card-bottom">
-
-                        <div className="job-source">
-
-                          <strong>
-                            Source
-                          </strong>
-
-                          <small>
-                            {job.source ||
-                              job.provider}
-                          </small>
-
-                        </div>
-
-
-                        <div className="job-actions">
-
-                          <button
-                            className="secondary-button"
-                            onClick={() =>
-                              setSelectedJob(job)
-                            }
-                          >
-                            View Job
-                          </button>
-
-
-                          <button
-                            className="primary-button"
-                            onClick={() =>
-                              setSelectedJob(job)
-                            }
-                          >
-                            Improve My Resume
-                          </button>
-
-                        </div>
-
-                      </div>
-
-
-                      {/* FOOTER */}
-
-                      <div className="job-footer">
-
-                        <div className="skills">
-
-                          {job.category && (
-                            <span>
-                              {job.category}
-                            </span>
-                          )}
-
-                          {job.job_type && (
-                            <span>
-                              {job.job_type}
-                            </span>
-                          )}
-
-                          <span>
-                            {job.provider ===
-                            "adzuna"
-                              ? "Adzuna"
-                              : "Jooble"}
-                          </span>
-
-                        </div>
-
-
-                        {posted && (
-                          <span className="posted">
-                            {posted}
-                          </span>
-                        )}
-
-                      </div>
-
-                    </article>
-
-                  );
-                })}
-
-
-              {/* PAGINATION */}
-
-              {!loading &&
-                filteredJobs.length > 0 && (
-
-                  <div className="job-pagination">
+                    </div>
 
                     <button
-                      className="secondary-button"
-                      disabled={page <= 1}
+                      className={`save-button ${
+                        isSaved(job.id)
+                          ? "saved"
+                          : ""
+                      }`}
                       onClick={() =>
-                        searchJobs(page - 1)
+                        toggleSave(job)
+                      }
+                      title={
+                        isSaved(job.id)
+                          ? "Remove saved job"
+                          : "Save job"
                       }
                     >
-                      Previous
+                      {isSaved(job.id)
+                        ? "♥"
+                        : "♡"}
                     </button>
+                  </div>
 
+                  <div className="job-meta">
                     <span>
-                      Page {page}
+                      ⌖ {job.location}
                     </span>
 
-                    <button
-                      className="secondary-button"
-                      disabled={
-                        jobs.length < 20
-                      }
-                      onClick={() =>
-                        searchJobs(page + 1)
-                      }
-                    >
-                      Next
-                    </button>
+                    {job.jobType && (
+                      <span>
+                        ◷ {job.jobType}
+                      </span>
+                    )}
 
+                    {job.posted && (
+                      <span>
+                        ◷ {job.posted}
+                      </span>
+                    )}
                   </div>
 
-                )}
+                  {job.salary && (
+                    <div className="job-salary">
+                      {job.salary}
+                    </div>
+                  )}
 
-            </section>
+                  <div className="job-description-preview">
+                    {job.description.length > 300
+                      ? `${job.description.slice(
+                          0,
+                          300
+                        )}...`
+                      : job.description}
+                  </div>
 
-          </div>
-        )}
+                  <div className="job-card-bottom">
+                    <div className="job-source">
+                      <strong>
+                        Source
+                      </strong>
 
+                      <small>
+                        {job.source}
+                      </small>
+                    </div>
+
+                    <div className="job-actions">
+                      <button
+                        className="secondary-button"
+                        onClick={() =>
+                          setSelectedJob(job)
+                        }
+                      >
+                        View Job
+                      </button>
+
+                      <button
+                        className="primary-button"
+                        onClick={() =>
+                          handleApply(job)
+                        }
+                        disabled={!job.sourceUrl}
+                      >
+                        View / Apply
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="job-footer">
+                    <div className="job-provider">
+                      <span>
+                        {job.provider ===
+                        "jooble"
+                          ? "Jooble"
+                          : "Adzuna"}
+                      </span>
+
+                      {job.postedFull && (
+                        <span>
+                          Posted{" "}
+                          {job.postedFull}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              ))}
+
+            {/* Load More */}
+            {!error &&
+              filteredJobs.length > 0 &&
+              hasMore && (
+                <div className="load-more-container">
+                  <button
+                    className="secondary-button load-more-button"
+                    onClick={loadMore}
+                    disabled={loading}
+                  >
+                    {loading
+                      ? "Loading..."
+                      : "Load More Jobs"}
+                  </button>
+                </div>
+              )}
+
+            {!error &&
+              filteredJobs.length > 0 &&
+              !hasMore && (
+                <div className="end-results">
+                  You've reached the end of the
+                  available results.
+                </div>
+              )}
+          </section>
+        </div>
       </main>
 
-
-      {/* ==================================================
-          JOB MODAL
-      ================================================== */}
-
+      {/* Job Details Modal */}
       {selectedJob && (
-
         <div
           className="modal-overlay"
-          onClick={() =>
-            setSelectedJob(null)
-          }
+          onClick={() => setSelectedJob(null)}
         >
-
           <div
             className="job-modal"
             onClick={(e) =>
               e.stopPropagation()
             }
           >
-
             <button
               className="modal-close"
               onClick={() =>
@@ -988,17 +1260,11 @@ function JobSearchLab() {
               ×
             </button>
 
-
             <div className="modal-company-logo">
-
-              {(selectedJob.company ||
-                "J"
-              )
+              {selectedJob.company
                 .charAt(0)
                 .toUpperCase()}
-
             </div>
-
 
             {selectedJob.category && (
               <span className="modal-label">
@@ -1006,172 +1272,99 @@ function JobSearchLab() {
               </span>
             )}
 
+            <h2>{selectedJob.title}</h2>
 
-            <h2>
-              {selectedJob.title}
-            </h2>
-
-
-            <h3>
-              {selectedJob.company ||
-                "Company not specified"}
-            </h3>
-
+            <h3>{selectedJob.company}</h3>
 
             <div className="modal-meta">
+              <span>
+                ⌖ {selectedJob.location}
+              </span>
 
-              {selectedJob.location && (
+              {selectedJob.jobType && (
                 <span>
-                  ⌖ {selectedJob.location}
+                  ◷ {selectedJob.jobType}
                 </span>
               )}
 
-              {selectedJob.job_type && (
+              {selectedJob.postedFull && (
                 <span>
-                  ◷ {selectedJob.job_type}
+                  ◷ {selectedJob.postedFull}
                 </span>
               )}
-
             </div>
 
+            <div className="modal-source">
+              <span>Job source</span>
 
-            {/* SALARY */}
+              <strong>
+                {selectedJob.source}
+              </strong>
+            </div>
 
-            {formatSalary(
-              selectedJob.salary
-            ) && (
-
+            {selectedJob.salary && (
               <div className="modal-section">
-
-                <h4>
-                  Salary
-                </h4>
+                <h4>Salary</h4>
 
                 <p>
-                  {formatSalary(
-                    selectedJob.salary
-                  )}
+                  {selectedJob.salary}
                 </p>
-
               </div>
-
             )}
 
-
-            {/* DESCRIPTION */}
-
             <div className="modal-section">
+              <h4>About this job</h4>
 
-              <h4>
-                About this job
-              </h4>
-
-              <p>
-                {selectedJob.description ||
-                  "No job description available."}
+              <p className="job-description-full">
+                {selectedJob.description}
               </p>
-
             </div>
-
-
-            {/* SOURCE */}
-
-            <div className="modal-section">
-
-              <h4>
-                Job Source
-              </h4>
-
-              <p>
-                {selectedJob.source ||
-                  selectedJob.provider}
-              </p>
-
-            </div>
-
-
-            {/* ACTIONS */}
 
             <div className="modal-actions">
-
               <button
                 className="secondary-button"
                 onClick={() =>
-                  toggleSave(
-                    selectedJob.id
-                  )
+                  toggleSave(selectedJob)
                 }
               >
-                {savedJobs.includes(
-                  selectedJob.id
-                )
-                  ? "Saved"
-                  : "Save Job"}
+                {isSaved(selectedJob.id)
+                  ? "♥ Saved"
+                  : "♡ Save Job"}
               </button>
-
 
               <button
                 className="primary-button large"
-                onClick={() => {
-
-                  if (
-                    selectedJob.source_url
-                  ) {
-                    window.open(
-                      selectedJob.source_url,
-                      "_blank",
-                      "noopener,noreferrer"
-                    );
-                  }
-
-                }}
+                onClick={() =>
+                  handleApply(selectedJob)
+                }
+                disabled={!selectedJob.sourceUrl}
               >
                 View / Apply
               </button>
-
             </div>
 
-
-            {/* PROVIDER ATTRIBUTION */}
-
-            {selectedJob.provider ===
-              "adzuna" && (
-
-              <div className="job-attribution">
-
-                Jobs by Adzuna
-
-              </div>
-
-            )}
-
+            <p className="modal-apply-note">
+              You will be redirected to the original
+              job listing to continue the application.
+            </p>
           </div>
-
         </div>
-
       )}
 
-
-      {/* ==================================================
-          PROFILE MODAL
-      ================================================== */}
-
+      {/* Profile Modal */}
       {showProfile && (
-
         <div
           className="modal-overlay"
           onClick={() =>
             setShowProfile(false)
           }
         >
-
           <div
             className="profile-modal"
             onClick={(e) =>
               e.stopPropagation()
             }
           >
-
             <button
               className="modal-close"
               onClick={() =>
@@ -1181,94 +1374,63 @@ function JobSearchLab() {
               ×
             </button>
 
-
             <span className="modal-label">
               YOUR JOB PROFILE
             </span>
-
 
             <h2>
               Find jobs made for you
             </h2>
 
-
             <p>
-              This is where your ResumeBuilder
-              profile will eventually connect directly
-              with the job matching system.
+              Your ResumeBuilder profile will
+              eventually connect directly with our
+              job matching system.
             </p>
 
-
             <div className="profile-preview">
-
               <div>
-                <span>
-                  Target Role
-                </span>
-
+                <span>Target Role</span>
                 <strong>
                   Full Stack Developer
                 </strong>
               </div>
 
-
               <div>
-                <span>
-                  Experience
-                </span>
-
-                <strong>
-                  3 Years
-                </strong>
+                <span>Experience</span>
+                <strong>3 Years</strong>
               </div>
 
-
               <div>
-                <span>
-                  Location
-                </span>
-
+                <span>Location</span>
                 <strong>
                   Karachi / Remote
                 </strong>
               </div>
 
-
               <div>
-                <span>
-                  Skills
-                </span>
-
+                <span>Skills</span>
                 <strong>
                   React, Node.js, MongoDB
                 </strong>
               </div>
-
             </div>
 
-
             <div className="profile-coming">
-
-              <span>
-                ✦
-              </span>
+              <span>✦</span>
 
               <div>
-
                 <strong>
                   Coming in the next stage
                 </strong>
 
                 <p>
-                  Your actual ResumeBuilder resume
-                  will automatically be analyzed and
+                  Your actual ResumeBuilder
+                  resume will be analyzed and
                   matched against available jobs.
                 </p>
-
               </div>
-
             </div>
-
 
             <button
               className="primary-button full"
@@ -1278,13 +1440,9 @@ function JobSearchLab() {
             >
               Continue
             </button>
-
           </div>
-
         </div>
-
       )}
-
     </div>
   );
 }
