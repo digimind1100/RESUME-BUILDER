@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import "./JobSearchLab.css";
+import { Link } from "react-router-dom";
 
 const categories = [
   "All Categories",
@@ -47,52 +48,52 @@ function JobSearchLab() {
   // --------------------------------------------------
 
   const searchJobs = async (searchPage = 1) => {
-  try {
-    setLoading(true);
-    setError("");
+    try {
+      setLoading(true);
+      setError("");
 
-    const params = new URLSearchParams({
-      query: search.trim() || "React Developer",
-      location:
-        location === "All Locations"
-          ? ""
-          : location,
-      country,
-      page: String(searchPage),
-      results_per_page: "20",
-    });
+      const params = new URLSearchParams({
+        query: search.trim() || "React Developer",
+        location:
+          location === "All Locations"
+            ? ""
+            : location,
+        country,
+        page: String(searchPage),
+        results_per_page: "20",
+      });
 
-    const API_URL = import.meta.env.VITE_API_URL;
+      const API_URL = import.meta.env.VITE_API_URL;
 
-    const response = await fetch(
-      `${API_URL}/api/jobs/search?${params.toString()}`
-    );
-
-    const data = await response.json();
-
-    if (!response.ok || !data.success) {
-      throw new Error(
-        data.message || "Job search failed."
+      const response = await fetch(
+        `${API_URL}/api/jobs/search?${params.toString()}`
       );
-    }
 
-    setJobs(data.results || []);
-    setTotalCount(data.count || 0);
-    setPage(searchPage);
-  } catch (err) {
-    console.error("Job search error:", err);
+      const data = await response.json();
 
-    setJobs([]);
-    setTotalCount(0);
+      if (!response.ok || !data.success) {
+        throw new Error(
+          data.message || "Job search failed."
+        );
+      }
 
-    setError(
-      err.message ||
+      setJobs(data.results || []);
+      setTotalCount(data.count || 0);
+      setPage(searchPage);
+    } catch (err) {
+      console.error("Job search error:", err);
+
+      setJobs([]);
+      setTotalCount(0);
+
+      setError(
+        err.message ||
         "Unable to load jobs. Please try again."
-    );
-  } finally {
-    setLoading(false);
-  }
-};
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
 
   // --------------------------------------------------
   // INITIAL SEARCH
@@ -279,6 +280,10 @@ function JobSearchLab() {
           >
             My Job Profile
           </button>
+
+          <Link to="/employers/post-job" className="post-job-button">
+            Post a Job
+          </Link>
 
         </div>
 
@@ -762,13 +767,12 @@ function JobSearchLab() {
                         {/* SAVE */}
 
                         <button
-                          className={`save-button ${
-                            savedJobs.includes(
-                              job.id
-                            )
+                          className={`save-button ${savedJobs.includes(
+                            job.id
+                          )
                               ? "saved"
                               : ""
-                          }`}
+                            }`}
                           onClick={() =>
                             toggleSave(job.id)
                           }
@@ -892,7 +896,7 @@ function JobSearchLab() {
 
                           <span>
                             {job.provider ===
-                            "adzuna"
+                              "adzuna"
                               ? "Adzuna"
                               : "Jooble"}
                           </span>
@@ -1041,21 +1045,21 @@ function JobSearchLab() {
               selectedJob.salary
             ) && (
 
-              <div className="modal-section">
+                <div className="modal-section">
 
-                <h4>
-                  Salary
-                </h4>
+                  <h4>
+                    Salary
+                  </h4>
 
-                <p>
-                  {formatSalary(
-                    selectedJob.salary
-                  )}
-                </p>
+                  <p>
+                    {formatSalary(
+                      selectedJob.salary
+                    )}
+                  </p>
 
-              </div>
+                </div>
 
-            )}
+              )}
 
 
             {/* DESCRIPTION */}
@@ -1137,13 +1141,13 @@ function JobSearchLab() {
             {selectedJob.provider ===
               "adzuna" && (
 
-              <div className="job-attribution">
+                <div className="job-attribution">
 
-                Jobs by Adzuna
+                  Jobs by Adzuna
 
-              </div>
+                </div>
 
-            )}
+              )}
 
           </div>
 

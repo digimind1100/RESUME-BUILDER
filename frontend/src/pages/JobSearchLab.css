@@ -56,6 +56,35 @@
   gap: 18px;
 }
 
+/* Post Job Button */
+.post-job-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: #111827;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid #111827;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.post-job-button:hover {
+  background: #ffffff;
+  color: #111827;
+  border-color: #111827;
+  transform: translateY(-1px);
+}
+
+.post-job-button:active {
+  transform: translateY(0);
+}
+
+
 .lab-badge {
   background: #fff7df;
   color: #9a6b00;
