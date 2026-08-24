@@ -1,0 +1,348 @@
+import React, { useState } from "react";
+import "./JobPost.css";
+
+const categories = [
+  "Software Development", "Design", "Marketing", "Sales",
+  "Finance & Accounting", "Education", "Healthcare", "Engineering",
+  "Customer Service", "Human Resources", "Operations", "Other",
+];
+
+const jobTypes = ["Full Time", "Part Time", "Contract", "Internship", "Temporary"];
+const workModes = ["On-site", "Hybrid", "Remote"];
+const experienceLevels = [
+  "Fresh / Entry Level", "1-2 Years", "2-4 Years", "4-7 Years", "7+ Years",
+];
+
+function JobPost() {
+  const [form, setForm] = useState({
+    companyName: "", companyEmail: "", companyWebsite: "",
+    jobTitle: "", category: "", jobType: "", workMode: "", location: "",
+    experience: "", salaryMin: "", salaryMax: "", skills: "",
+    description: "", responsibilities: "", qualifications: "",
+    applicationMethod: "email", applicationEmail: "", applicationUrl: "",
+    expiryDays: "30",
+  });
+  const [logoName, setLogoName] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm((current) => ({ ...current, [name]: value }));
+  };
+
+  const handleLogoChange = (e) => {
+    const file = e.target.files?.[0];
+    if (file) setLogoName(file.name);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSubmitted(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  return (
+    <div className="job-post-page">
+      <header className="job-post-header">
+        <div className="job-post-header-inner">
+          <a href="/" className="job-post-brand">
+            <span className="job-post-brand-mark">RB</span>
+            <span className="job-post-brand-text">
+              <strong>ResumeBuilder</strong>
+              <small>Pakistan</small>
+            </span>
+          </a>
+          <div className="job-post-header-actions">
+            <span className="employer-label">EMPLOYER</span>
+            <a href="/job-search-lab" className="view-jobs-link">Find Jobs</a>
+          </div>
+        </div>
+      </header>
+
+      <main className="job-post-main">
+        <section className="job-post-hero">
+          <div>
+            <span className="job-post-eyebrow">EMPLOYER JOB POSTING</span>
+            <h1>Find the right people for your team.</h1>
+            <p>
+              Post your vacancy on ResumeBuilder.pk and connect with job
+              seekers across Pakistan.
+            </p>
+          </div>
+          <div className="hero-stat">
+            <span>01</span>
+            <strong>Simple posting</strong>
+            <small>Submit your job details for review.</small>
+          </div>
+        </section>
+
+        {submitted && (
+          <div className="job-post-notice" role="status">
+            <div className="notice-icon">✓</div>
+            <div>
+              <strong>Your job posting is ready for submission.</strong>
+              <p>
+                This is the frontend preview. Backend submission and employer
+                moderation will be connected in the next step.
+              </p>
+            </div>
+            <button type="button" onClick={() => setSubmitted(false)}>Dismiss</button>
+          </div>
+        )}
+
+        <form className="job-post-form" onSubmit={handleSubmit}>
+          <div className="job-post-grid">
+            <div className="job-post-main-column">
+              <section className="form-card">
+                <div className="form-card-heading">
+                  <div className="section-number">01</div>
+                  <div>
+                    <span>COMPANY INFORMATION</span>
+                    <h2>Tell us about your company</h2>
+                  </div>
+                </div>
+
+                <div className="field-grid">
+                  <div className="field field-full">
+                    <label htmlFor="companyName">Company Name <span>*</span></label>
+                    <input id="companyName" name="companyName" value={form.companyName}
+                      onChange={handleChange} placeholder="e.g. ABC Technologies" required />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="companyEmail">Company Email <span>*</span></label>
+                    <input id="companyEmail" name="companyEmail" type="email"
+                      value={form.companyEmail} onChange={handleChange}
+                      placeholder="hr@company.com" required />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="companyWebsite">Company Website</label>
+                    <input id="companyWebsite" name="companyWebsite" type="url"
+                      value={form.companyWebsite} onChange={handleChange}
+                      placeholder="https://company.com" />
+                  </div>
+                </div>
+
+                <div className="logo-upload">
+                  <div className="logo-upload-icon">+</div>
+                  <div>
+                    <strong>Company Logo</strong>
+                    <p>Optional. Upload your company logo to make the listing more recognizable.</p>
+                    {logoName && <small>Selected: {logoName}</small>}
+                  </div>
+                  <label className="upload-button">
+                    Choose File
+                    <input type="file" accept="image/png,image/jpeg,image/webp"
+                      onChange={handleLogoChange} />
+                  </label>
+                </div>
+              </section>
+
+              <section className="form-card">
+                <div className="form-card-heading">
+                  <div className="section-number">02</div>
+                  <div>
+                    <span>JOB INFORMATION</span>
+                    <h2>Describe the position</h2>
+                  </div>
+                </div>
+
+                <div className="field-grid">
+                  <div className="field field-full">
+                    <label htmlFor="jobTitle">Job Title <span>*</span></label>
+                    <input id="jobTitle" name="jobTitle" value={form.jobTitle}
+                      onChange={handleChange} placeholder="e.g. Senior React Developer" required />
+                  </div>
+
+                  <div className="field">
+                    <label htmlFor="category">Job Category <span>*</span></label>
+                    <select id="category" name="category" value={form.category}
+                      onChange={handleChange} required>
+                      <option value="">Select category</option>
+                      {categories.map((item) => <option key={item}>{item}</option>)}
+                    </select>
+                  </div>
+
+                  <div className="field">
+                    <label htmlFor="jobType">Job Type <span>*</span></label>
+                    <select id="jobType" name="jobType" value={form.jobType}
+                      onChange={handleChange} required>
+                      <option value="">Select job type</option>
+                      {jobTypes.map((item) => <option key={item}>{item}</option>)}
+                    </select>
+                  </div>
+
+                  <div className="field">
+                    <label htmlFor="workMode">Work Mode <span>*</span></label>
+                    <select id="workMode" name="workMode" value={form.workMode}
+                      onChange={handleChange} required>
+                      <option value="">Select work mode</option>
+                      {workModes.map((item) => <option key={item}>{item}</option>)}
+                    </select>
+                  </div>
+
+                  <div className="field">
+                    <label htmlFor="location">Location <span>*</span></label>
+                    <input id="location" name="location" value={form.location}
+                      onChange={handleChange} placeholder="e.g. Karachi, Pakistan" required />
+                  </div>
+
+                  <div className="field">
+                    <label htmlFor="experience">Experience Required <span>*</span></label>
+                    <select id="experience" name="experience" value={form.experience}
+                      onChange={handleChange} required>
+                      <option value="">Select experience</option>
+                      {experienceLevels.map((item) => <option key={item}>{item}</option>)}
+                    </select>
+                  </div>
+
+                  <div className="field field-full">
+                    <label>Salary Range</label>
+                    <div className="salary-row">
+                      <div className="input-with-prefix">
+                        <span>Rs.</span>
+                        <input name="salaryMin" type="number" min="0"
+                          value={form.salaryMin} onChange={handleChange} placeholder="Minimum" />
+                      </div>
+                      <span className="salary-separator">to</span>
+                      <div className="input-with-prefix">
+                        <span>Rs.</span>
+                        <input name="salaryMax" type="number" min="0"
+                          value={form.salaryMax} onChange={handleChange} placeholder="Maximum" />
+                      </div>
+                    </div>
+                    <small className="field-help">Leave blank if the salary is negotiable or not disclosed.</small>
+                  </div>
+
+                  <div className="field field-full">
+                    <label htmlFor="skills">Required Skills <span>*</span></label>
+                    <input id="skills" name="skills" value={form.skills}
+                      onChange={handleChange} placeholder="React, JavaScript, Node.js, MongoDB" required />
+                    <small className="field-help">Separate skills with commas.</small>
+                  </div>
+                </div>
+              </section>
+
+              <section className="form-card">
+                <div className="form-card-heading">
+                  <div className="section-number">03</div>
+                  <div>
+                    <span>JOB DESCRIPTION</span>
+                    <h2>Give candidates the details</h2>
+                  </div>
+                </div>
+
+                <div className="field-stack">
+                  <div className="field">
+                    <label htmlFor="description">Job Description <span>*</span></label>
+                    <textarea id="description" name="description" value={form.description}
+                      onChange={handleChange}
+                      placeholder="Describe the role, your team, and what the successful candidate will work on."
+                      rows="7" required />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="responsibilities">Responsibilities</label>
+                    <textarea id="responsibilities" name="responsibilities"
+                      value={form.responsibilities} onChange={handleChange}
+                      placeholder={"• Build and maintain web applications\n• Collaborate with the product team\n• Write clean, maintainable code"}
+                      rows="6" />
+                    <small className="field-help">You can use one responsibility per line.</small>
+                  </div>
+                  <div className="field">
+                    <label htmlFor="qualifications">Qualifications & Requirements</label>
+                    <textarea id="qualifications" name="qualifications"
+                      value={form.qualifications} onChange={handleChange}
+                      placeholder={"• Bachelor's degree or equivalent experience\n• Strong communication skills\n• Relevant professional experience"}
+                      rows="6" />
+                  </div>
+                </div>
+              </section>
+
+              <section className="form-card">
+                <div className="form-card-heading">
+                  <div className="section-number">04</div>
+                  <div>
+                    <span>APPLICATION</span>
+                    <h2>How should candidates apply?</h2>
+                  </div>
+                </div>
+
+                <div className="application-options">
+                  <label className={`application-option ${form.applicationMethod === "email" ? "active" : ""}`}>
+                    <input type="radio" name="applicationMethod" value="email"
+                      checked={form.applicationMethod === "email"} onChange={handleChange} />
+                    <span className="radio-mark" />
+                    <span><strong>Apply by Email</strong><small>Receive applications directly by email.</small></span>
+                  </label>
+                  <label className={`application-option ${form.applicationMethod === "url" ? "active" : ""}`}>
+                    <input type="radio" name="applicationMethod" value="url"
+                      checked={form.applicationMethod === "url"} onChange={handleChange} />
+                    <span className="radio-mark" />
+                    <span><strong>External Application URL</strong><small>Send candidates to your own application page.</small></span>
+                  </label>
+                </div>
+
+                {form.applicationMethod === "email" ? (
+                  <div className="field">
+                    <label htmlFor="applicationEmail">Application Email <span>*</span></label>
+                    <input id="applicationEmail" name="applicationEmail" type="email"
+                      value={form.applicationEmail} onChange={handleChange}
+                      placeholder="careers@company.com" required />
+                  </div>
+                ) : (
+                  <div className="field">
+                    <label htmlFor="applicationUrl">Application URL <span>*</span></label>
+                    <input id="applicationUrl" name="applicationUrl" type="url"
+                      value={form.applicationUrl} onChange={handleChange}
+                      placeholder="https://company.com/careers/react-developer" required />
+                  </div>
+                )}
+              </section>
+            </div>
+
+            <aside className="job-post-sidebar">
+              <div className="publish-card">
+                <span className="sidebar-eyebrow">READY TO POST?</span>
+                <h3>Review & submit</h3>
+                <p>Your job will be reviewed before it becomes visible to job seekers.</p>
+
+                <div className="review-list">
+                  <div><span>✓</span><p>Reach candidates in Pakistan</p></div>
+                  <div><span>✓</span><p>Professional job listing</p></div>
+                  <div><span>✓</span><p>Manual moderation</p></div>
+                </div>
+
+                <div className="field sidebar-expiry">
+                  <label htmlFor="expiryDays">Listing Duration</label>
+                  <select id="expiryDays" name="expiryDays" value={form.expiryDays} onChange={handleChange}>
+                    <option value="15">15 days</option>
+                    <option value="30">30 days</option>
+                    <option value="45">45 days</option>
+                    <option value="60">60 days</option>
+                  </select>
+                </div>
+
+                <button className="submit-job-button" type="submit">
+                  Submit Job for Review <span>→</span>
+                </button>
+                <p className="submit-note">
+                  By submitting, you confirm that the information provided is accurate
+                  and that you are authorized to post this vacancy.
+                </p>
+              </div>
+
+              <div className="help-card">
+                <div className="help-icon">?</div>
+                <div>
+                  <strong>Need help?</strong>
+                  <p>Make your job title clear and include the most important skills candidates need.</p>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </form>
+      </main>
+    </div>
+  );
+}
+
+export default JobPost;
