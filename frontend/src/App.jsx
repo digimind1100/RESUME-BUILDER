@@ -895,7 +895,7 @@ function AppContent() {
         <Route path="/coverletter-generator" element={<CoverLetterPanel />} />
         <Route path="/job-search-lab" element={<JobSearchLab />} />
         <Route path="/job-api-lab"  element={<JobApiLab />}/>
-        <Route path="/post-job" element={<JobPost />}/>
+        <Route path="/employers/post-job" element={<JobPost />}/>
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
     </>
