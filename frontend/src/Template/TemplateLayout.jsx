@@ -9,6 +9,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { hasReviewAccess } from "../utils/reviewAccess";
 import API from "../api/authApi";
 import { NON_AI_TEMPLATE_GALLERY } from "../config/templateCatalog";
+import { downloadResumeDocx } from "./resumeDocx";
 
 const TEMPLATE_PICKER_SCROLL_KEY = "templatePickerScrollPosition";
 
@@ -24,6 +25,7 @@ const TemplateLayout = ({
   children,
   onPreview,
   handleSaveResume,
+  resumeData,
   saveButtonLabel = "Save Resume in Database",
   checkPaymentStatus,
    onReset,
@@ -43,6 +45,7 @@ const TemplateLayout = ({
   const { isAuthenticated, user } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  const canDownloadWordDocx = Boolean(onDownloadWordDocx || resumeData);
 
   const handleReset = () => {
     localStorage.removeItem("FlorenceClassic");
@@ -89,7 +92,11 @@ const TemplateLayout = ({
     }
 
     if (format === "word") {
-      await onDownloadWordDocx();
+      if (onDownloadWordDocx) {
+        await onDownloadWordDocx();
+      } else {
+        await downloadResumeDocx(resumeData, { templateId });
+      }
     } else {
       await onDownloadPDF();
     }
@@ -294,7 +301,7 @@ const TemplateLayout = ({
           Download PDF
         </button>
 
-        {onDownloadWordDocx && (
+        {canDownloadWordDocx && (
           <button className="toolbar-download-btn" onClick={() => handleDownload("word")}>
             {wordDownloadButtonLabel}
           </button>

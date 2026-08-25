@@ -443,6 +443,7 @@ pdf.addImage(
     <TemplateLayout
       templateId="CreativeBold"
       handleSaveResume={handleSaveResume}
+      resumeData={resumeData}
       checkPaymentStatus={checkPaymentStatus}
       onReset={handleResetCreativeBold}
       onDownloadPDF={handleDownloadPDF}
