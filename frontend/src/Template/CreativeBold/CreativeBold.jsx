@@ -9,6 +9,7 @@ import html2pdf from "html2pdf.js";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
 import { savePdfAndUploadCopy } from "../../services/resumePdfCopyService";
+import { downloadCreativeBoldDocx } from "./creativeBoldDocx";
 
 const CreativeBold = () => {
   const STORAGE_KEY = "creativeBold_resumeData";
@@ -436,6 +437,14 @@ pdf.addImage(
   // PDF download block code end
 
 
+  const handleDownloadWordDocx = async () => {
+    try {
+      await downloadCreativeBoldDocx(resumeData);
+    } catch (error) {
+      console.error("CreativeBold Word DOCX download error:", error);
+      alert("Could not generate Word document right now.");
+    }
+  };
 
 
 
@@ -447,6 +456,7 @@ pdf.addImage(
       checkPaymentStatus={checkPaymentStatus}
       onReset={handleResetCreativeBold}
       onDownloadPDF={handleDownloadPDF}
+      onDownloadWordDocx={handleDownloadWordDocx}
     >
 
       <div className="cb-wrapper">
