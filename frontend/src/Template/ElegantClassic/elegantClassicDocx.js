@@ -58,7 +58,7 @@ const drawExperience = (context, experience, x, y, width) => {
     context.fillStyle = C.ink; font(context, 13, 600); context.fillText(clean(entry.title), x, y);
     context.fillStyle = C.body; font(context, 12); const date = clean(entry.dates); context.textAlign = "right"; context.fillText(date, x + width, y); context.textAlign = "left";
     y += 18; context.fillText(clean(entry.company), x, y); y += 18;
-    items(entry.bullets).forEach((bullet) => { context.fillText("•", x + 2, y); y = drawLines(context, bullet, x + 16, y, width - 16, 18, 3) + 3; }); y += 7;
+    items(entry.bullets).forEach((bullet) => { context.fillText("•", x + 2, y); y = drawLines(context, bullet, x + 16, y, width - 16, 36, 3) + 3; }); y += 7;
   });
   return y;
 };
