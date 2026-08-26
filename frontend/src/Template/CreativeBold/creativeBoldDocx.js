@@ -517,7 +517,60 @@ const createExperienceCardImage = async (job) => {
   } : null;
 };
 
-const createRightColumn = (resumeData, railImage, experienceImages) => {
+const createProfileCardImage = async (summary) => {
+  const logicalWidth = 500;
+  const canvas = document.createElement("canvas");
+  const context = canvas.getContext("2d");
+  context.font = "13px 'Segoe UI', Arial, sans-serif";
+  const lines = wrapCanvasText(context, summary, logicalWidth - 30);
+  const logicalHeight = Math.max(150, 40 + lines.length * 22);
+  canvas.width = logicalWidth * 2;
+  canvas.height = logicalHeight * 2;
+  context.scale(2, 2);
+  context.beginPath(); context.roundRect(0, 0, logicalWidth, logicalHeight, 6);
+  context.fillStyle = "#fbfbfb"; context.fill();
+  context.save(); context.beginPath(); context.roundRect(0, 0, logicalWidth, logicalHeight, 6); context.clip();
+  context.fillStyle = "#b22222"; context.fillRect(0, 0, 4, logicalHeight); context.restore();
+  context.fillStyle = "#333333"; context.font = "13px 'Segoe UI', Arial, sans-serif";
+  lines.forEach((line, index) => context.fillText(line, 15, 30 + index * 22));
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+  return blob ? { data: await blob.arrayBuffer(), width: 455, height: Math.round((logicalHeight / logicalWidth) * 455) } : null;
+};
+
+const createEducationCardImage = async (education) => {
+  const logicalWidth = 500;
+  const logicalHeight = education.description ? 150 : 125;
+  const canvas = document.createElement("canvas");
+  canvas.width = logicalWidth * 2; canvas.height = logicalHeight * 2;
+  const context = canvas.getContext("2d"); context.scale(2, 2);
+  context.beginPath(); context.roundRect(0, 0, logicalWidth, logicalHeight, 6);
+  context.fillStyle = "#fbfbfb"; context.fill();
+  context.save(); context.beginPath(); context.roundRect(0, 0, logicalWidth, logicalHeight, 6); context.clip();
+  context.fillStyle = "#b22222"; context.fillRect(0, 0, 4, logicalHeight); context.restore();
+  context.fillStyle = "#727171"; context.font = "800 16px 'Segoe UI', Arial, sans-serif";
+  context.fillText(safeText(education.institute || education.school || education.university), 15, 24);
+  context.fillStyle = "#333333"; context.font = "12px 'Segoe UI', Arial, sans-serif";
+  context.fillText(safeText(education.degree), 15, 50);
+  context.fillStyle = "#b22222"; context.font = "700 12px 'Segoe UI', Arial, sans-serif";
+  context.fillText(safeText(education.duration), 15, 74);
+  context.fillStyle = "#777777"; context.font = "12px 'Segoe UI', Arial, sans-serif";
+  context.fillText(safeText(education.location), 15, 98);
+  if (education.description) {
+    context.fillStyle = "#333333"; context.font = "13px 'Segoe UI', Arial, sans-serif";
+    const lines = wrapCanvasText(context, education.description, logicalWidth - 30);
+    lines.slice(0, 2).forEach((line, index) => context.fillText(line, 124 + index * 19));
+  }
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+  return blob ? { data: await blob.arrayBuffer(), width: 455, height: Math.round((logicalHeight / logicalWidth) * 455) } : null;
+};
+
+const cardImageParagraph = (card) => paragraph(new ImageRun({
+  data: card.data,
+  type: "png",
+  transformation: { width: card.width, height: card.height },
+}), { after: 0 });
+
+const createRightColumn = (resumeData, railImage, experienceImages, profileImage, educationImages) => {
   const children = [
     paragraph(textRun(safeText(resumeData.fullName).toUpperCase(), {
       size: 50,
@@ -530,8 +583,8 @@ const createRightColumn = (resumeData, railImage, experienceImages) => {
       line: 330,
     }),
     sectionTitle("PROFILE SUMMARY"),
-    createSummaryBox(resumeData.summary),
-    paragraph([], { after: 280 }),
+    ...(profileImage ? [cardImageParagraph(profileImage)] : [createSummaryBox(resumeData.summary)]),
+    paragraph([], { after: 180 }),
     sectionTitle("WORK EXPERIENCE"),
   ];
 
@@ -554,9 +607,9 @@ const createRightColumn = (resumeData, railImage, experienceImages) => {
 
   (Array.isArray(resumeData.education) ? resumeData.education : [])
     .filter(Boolean)
-    .forEach((education) => {
-      children.push(createEducationCard(education, railImage));
-      children.push(paragraph([], { after: 100 }));
+    .forEach((education, index) => {
+      const card = educationImages[index];
+      children.push(card ? cardImageParagraph(card) : createEducationCard(education, railImage));
     });
 
   return children;
@@ -584,11 +637,13 @@ export const downloadCreativeBoldDocx = async (resumeData) => {
     return blob ? await blob.arrayBuffer() : null;
   };
 
-  const [profileImage, qrImage, railImage, experienceImages] = await Promise.all([
+  const [profileImage, qrImage, railImage, experienceImages, profileCardImage, educationImages] = await Promise.all([
     fetchImageData(resumeData.profileImage, { circular: true }),
     createQrImage(resumeData),
     createRailImage(),
     Promise.all((Array.isArray(resumeData.experience) ? resumeData.experience : []).filter(Boolean).map(createExperienceCardImage)),
+    createProfileCardImage(resumeData.summary),
+    Promise.all((Array.isArray(resumeData.education) ? resumeData.education : []).filter(Boolean).map(createEducationCardImage)),
   ]);
 
   const doc = new Document({
@@ -641,7 +696,7 @@ export const downloadCreativeBoldDocx = async (resumeData) => {
                     right: 340,
                   },
                 }),
-                tableCell(createRightColumn(resumeData, railImage, experienceImages), {
+                tableCell(createRightColumn(resumeData, railImage, experienceImages, profileCardImage, educationImages), {
                   width: 67,
                   shading: { fill: COLORS.rightBg },
                   margins: {
