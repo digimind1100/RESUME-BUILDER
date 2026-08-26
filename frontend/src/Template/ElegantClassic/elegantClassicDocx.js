@@ -45,7 +45,7 @@ const drawSidebar = (context, data) => {
     context.fillStyle = C.body; font(context, 12); y = drawLines(context, value, x + 28, y, width - 28, 17, 2) + 5;
   });
   y += 8; y = sectionTitle(context, "SKILLS", x, y, true); context.fillStyle = C.body; font(context, 12);
-  items(data.skills).forEach((skill) => { context.fillStyle = C.gold; context.fillText("•", x, y); context.fillStyle = C.body; y = drawLines(context, skill, x + 12, y, width - 12, 17, 2) + 4; });
+  items(data.skills).forEach((skill) => { context.fillStyle = C.gold; context.fillText("•", x, y); context.fillStyle = C.body; y = drawLines(context, skill, x + 12, y, width - 12, 34, 2) + 4; });
   y += 8; y = sectionTitle(context, "EDUCATION", x, y, true);
   items(data.sidebarEducation).forEach((entry) => {
     context.fillStyle = C.ink; font(context, 12, 600); y = drawLines(context, entry.degree, x, y, width, 17, 2) + 3;
