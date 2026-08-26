@@ -8,9 +8,9 @@ const none = Object.fromEntries(["top", "bottom", "left", "right", "insideHorizo
 const clean = (value) => String(value || "").replace(/\r/g, "").trim();
 const items = (value) => Array.isArray(value) ? value.filter(Boolean) : [];
 const text = (value, options = {}) => new TextRun({ text: clean(value), font: "Segoe UI", size: options.size || 19, bold: Boolean(options.bold), color: options.color || C.body, allCaps: Boolean(options.allCaps), characterSpacing: options.spacing });
-const p = (children, options = {}) => new Paragraph({ children: Array.isArray(children) ? children : [children], alignment: options.alignment, bullet: options.bullet, spacing: { before: options.before || 0, after: options.after ?? 70, line: options.line || 240 } });
-const title = (value, side = false) => p(text(value, { bold: true, size: side ? 17 : 20, color: side ? C.blue : C.navy, allCaps: true, spacing: 38 }), { before: side ? 90 : 110, after: 65 });
-const bullet = (value, side = false) => p(text(value, { size: 18, color: side ? "E5E7EB" : C.body }), { bullet: { level: 0 }, after: 45, line: 225 });
+const p = (children, options = {}) => new Paragraph({ children: Array.isArray(children) ? children : [children], alignment: options.alignment, bullet: options.bullet, spacing: { before: options.before || 0, after: options.after ?? 80, line: options.line || 260 } });
+const title = (value, side = false) => p(text(value, { bold: true, size: side ? 17 : 20, color: side ? C.blue : C.navy, allCaps: true, spacing: 38 }), { before: side ? 115 : 145, after: side ? 75 : 85 });
+const bullet = (value, side = false) => p(text(value, { size: 18, color: side ? "E5E7EB" : C.body }), { bullet: { level: 0 }, after: 60, line: 255 });
 
 const loadBytes = async (source) => {
   if (!source) return null;
@@ -41,7 +41,7 @@ const circlePortrait = async (source) => {
 
 const image = (bytes, width, height) => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 0, after: 0 }, children: bytes ? [new ImageRun({ data: bytes, type: "png", transformation: { width, height } })] : [] });
 const sideSection = (heading, values) => [title(heading, true), ...items(values).map((value) => bullet(value, true))];
-const compactSection = (heading, values) => [title(heading), ...items(values).map((value) => p(text(value, { size: 18 }), { after: 50, line: 225 }))];
+const compactSection = (heading, values) => [title(heading), ...items(values).map((value) => p(text(value, { size: 18 }), { after: 60, line: 250 }))];
 
 const experience = (job) => [
   new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, borders: none, rows: [new TableRow({ children: [
@@ -81,7 +81,7 @@ export const downloadTeacherEliteDocx = async (data = {}) => {
       new TableCell({ borders: none, margins: { top: 0, bottom: 0, left: 180, right: 0 }, children: [...compactSection("SUBJECTS TAUGHT", data.subjects), ...compactSection("SCHOOL PROJECTS & ACTIVITIES", data.projects), ...compactSection("EXTRA ACTIVITIES", data.activities)] }),
     ] })] }),
   ];
-  const body = new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, columnWidths: [2700, 6400], borders: none, rows: [new TableRow({ height: { value: 13600, rule: "atLeast" }, children: [
+  const body = new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, columnWidths: [2700, 6400], borders: none, rows: [new TableRow({ children: [
     new TableCell({ width: { size: 2700, type: WidthType.DXA }, shading: { type: ShadingType.CLEAR, fill: C.dark, color: "auto" }, verticalAlign: VerticalAlign.TOP, borders: none, margins: { top: 260, bottom: 300, left: 260, right: 220 }, children: sidebar.length ? sidebar : [p(text(""))] }),
     new TableCell({ width: { size: 6400, type: WidthType.DXA }, verticalAlign: VerticalAlign.TOP, borders: none, margins: { top: 260, bottom: 300, left: 420, right: 380 }, children: main }),
   ] })] });
