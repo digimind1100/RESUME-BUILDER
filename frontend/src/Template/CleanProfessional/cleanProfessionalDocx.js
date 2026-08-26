@@ -11,6 +11,7 @@ const list = (value) => Array.isArray(value) ? value.filter(Boolean) : [];
 const run = (value, options = {}) => new TextRun({ text: clean(value), font: "Segoe UI", size: options.size || 18, bold: Boolean(options.bold), color: options.color || C.text, allCaps: Boolean(options.allCaps), characterSpacing: options.spacing });
 const para = (children, options = {}) => new Paragraph({ children: Array.isArray(children) ? children : [children], alignment: options.alignment, bullet: options.bullet, spacing: { before: options.before || 0, after: options.after ?? 75, line: options.line || 270 } });
 const bullet = (value) => para(run(value, { size: 18 }), { bullet: { level: 0 }, after: 65, line: 285 });
+const jobBullet = (value) => para(run(value, { size: 18 }), { bullet: { level: 0 }, after: 90, line: 330 });
 
 const sectionHeading = (value, narrow = false) => new Table({
   width: { size: narrow ? 62 : 100, type: WidthType.PERCENTAGE },
@@ -68,7 +69,7 @@ const jobBlock = (job) => [
     new TableCell({ borders: noBorders, children: [para(run(job.title, { bold: true, size: 20, color: C.dark }), { after: 20 }), para(run(job.company, { size: 18, color: C.muted }), { after: 35 })] }),
     new TableCell({ borders: noBorders, verticalAlign: VerticalAlign.TOP, children: [para(run(job.dates, { size: 18, color: C.text }), { alignment: AlignmentType.RIGHT, after: 20 })] }),
   ] })] }),
-  ...list(job.bullets).map(bullet), para(run(""), { after: 70 }),
+  ...list(job.bullets).map(jobBullet), para(run(""), { after: 100 }),
 ];
 
 const save = (blob, fileName) => { const url = URL.createObjectURL(blob); const anchor = document.createElement("a"); anchor.href = url; anchor.download = fileName; document.body.appendChild(anchor); anchor.click(); anchor.remove(); URL.revokeObjectURL(url); };
