@@ -49,7 +49,7 @@ const drawSidebar = (context, data) => {
   y += 8; y = sectionTitle(context, "EDUCATION", x, y, true);
   items(data.sidebarEducation).forEach((entry) => {
     context.fillStyle = C.ink; font(context, 12, 600); y = drawLines(context, entry.degree, x, y, width, 34, 2) + 3;
-    context.fillStyle = C.body; font(context, 11); clean(entry.meta).split("\n").filter(Boolean).forEach((line) => { y = drawLines(context, line, x, y, width, 30, 2); }); y += 10;
+    context.fillStyle = C.body; font(context, 11); clean(entry.meta).split("\n").filter(Boolean).forEach((line) => { y = drawLines(context, line, x, y, width, 60, 2); }); y += 10;
   });
 };
 
