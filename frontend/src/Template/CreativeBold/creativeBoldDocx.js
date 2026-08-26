@@ -558,7 +558,7 @@ const createEducationCardImage = async (education) => {
   if (education.description) {
     context.fillStyle = "#333333"; context.font = "13px 'Segoe UI', Arial, sans-serif";
     const lines = wrapCanvasText(context, education.description, logicalWidth - 30);
-    lines.slice(0, 2).forEach((line, index) => context.fillText(line, 124 + index * 19));
+    lines.slice(0, 2).forEach((line, index) => context.fillText(line, 15, 124 + index * 19));
   }
   const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
   return blob ? { data: await blob.arrayBuffer(), width: 455, height: Math.round((logicalHeight / logicalWidth) * 455) } : null;
