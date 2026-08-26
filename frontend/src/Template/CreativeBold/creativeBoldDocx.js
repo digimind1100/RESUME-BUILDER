@@ -342,7 +342,7 @@ const createCard = (children, railImage) =>
           paragraph(railImage ? new ImageRun({
             data: railImage,
             type: "png",
-            transformation: { width: 4, height: 92 },
+            transformation: { width: 6, height: 92 },
           }) : textRun("", { size: 2 }), { alignment: AlignmentType.CENTER, after: 0 }),
         ], {
           width: 2,
@@ -352,8 +352,8 @@ const createCard = (children, railImage) =>
           width: 98,
           shading: { fill: COLORS.cardBg },
           margins: {
-            top: 80,
-            bottom: 70,
+            top: 45,
+            bottom: 35,
             left: 170,
             right: 170,
           },
@@ -479,7 +479,6 @@ const createRightColumn = (resumeData, railImage) => {
     .filter(Boolean)
     .forEach((job) => {
       children.push(createExperienceCard(job, railImage));
-      children.push(paragraph([], { after: 85 }));
     });
 
   children.push(sectionTitle("EDUCATION"));
@@ -497,13 +496,19 @@ const createRightColumn = (resumeData, railImage) => {
 export const downloadCreativeBoldDocx = async (resumeData) => {
   const createRailImage = async () => {
     const canvas = document.createElement("canvas");
-    canvas.width = 16;
+    canvas.width = 20;
     canvas.height = 368;
     const context = canvas.getContext("2d");
-    context.fillStyle = `#${COLORS.deepRed}`;
+    context.strokeStyle = `#${COLORS.deepRed}`;
+    context.lineWidth = 8;
+    context.lineCap = "round";
+    context.lineJoin = "round";
     context.beginPath();
-    context.roundRect(0, 0, 16, 368, 8);
-    context.fill();
+    context.moveTo(16, 4);
+    context.quadraticCurveTo(4, 4, 4, 18);
+    context.lineTo(4, 350);
+    context.quadraticCurveTo(4, 364, 16, 364);
+    context.stroke();
     const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
     return blob ? await blob.arrayBuffer() : null;
   };
