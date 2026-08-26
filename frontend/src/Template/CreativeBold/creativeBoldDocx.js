@@ -334,13 +334,19 @@ const createLeftColumn = (resumeData, profileImage, qrImage) => {
   return children;
 };
 
-const createCard = (children) =>
+const createCard = (children, railImage) =>
   layoutTable([
     new TableRow({
       children: [
-        tableCell([paragraph(textRun("", { size: 2 }))], {
+        tableCell([
+          paragraph(railImage ? new ImageRun({
+            data: railImage,
+            type: "png",
+            transformation: { width: 4, height: 92 },
+          }) : textRun("", { size: 2 }), { alignment: AlignmentType.CENTER, after: 0 }),
+        ], {
           width: 2,
-          shading: { fill: COLORS.deepRed },
+          shading: { fill: COLORS.cardBg },
         }),
         tableCell(children, {
           width: 98,
@@ -356,7 +362,7 @@ const createCard = (children) =>
     }),
   ]);
 
-const createExperienceCard = (job) => {
+const createExperienceCard = (job, railImage) => {
   const children = [
     paragraph(textRun(job.title, {
       size: 24,
@@ -399,10 +405,10 @@ const createExperienceCard = (job) => {
     }));
   }
 
-  return createCard(children);
+  return createCard(children, railImage);
 };
 
-const createEducationCard = (education) => {
+const createEducationCard = (education, railImage) => {
   const children = [
     paragraph(textRun(education.institute || education.school || education.university, {
       size: 24,
@@ -435,10 +441,23 @@ const createEducationCard = (education) => {
     }));
   }
 
-  return createCard(children);
+  return createCard(children, railImage);
 };
 
-const createRightColumn = (resumeData) => {
+const createSummaryBox = (summary) => layoutTable([new TableRow({ children: [tableCell([
+  paragraph(textRun(summary, { size: 20 }), { after: 0, line: 440 }),
+], {
+  shading: { fill: COLORS.cardBg },
+  borders: {
+    top: { style: BorderStyle.SINGLE, size: 4, color: COLORS.line },
+    bottom: { style: BorderStyle.SINGLE, size: 4, color: COLORS.line },
+    left: { style: BorderStyle.SINGLE, size: 4, color: COLORS.line },
+    right: { style: BorderStyle.SINGLE, size: 4, color: COLORS.line },
+  },
+  margins: { top: 190, bottom: 190, left: 210, right: 210 },
+})] })]);
+
+const createRightColumn = (resumeData, railImage) => {
   const children = [
     paragraph(textRun(safeText(resumeData.fullName).toUpperCase(), {
       size: 50,
@@ -451,18 +470,16 @@ const createRightColumn = (resumeData) => {
       line: 330,
     }),
     sectionTitle("PROFILE SUMMARY"),
-    paragraph(textRun(resumeData.summary, { size: 20 }), {
-      after: 260,
-      line: 380,
-    }),
+    createSummaryBox(resumeData.summary),
+    paragraph([], { after: 280 }),
     sectionTitle("WORK EXPERIENCE"),
   ];
 
   (Array.isArray(resumeData.experience) ? resumeData.experience : [])
     .filter(Boolean)
     .forEach((job) => {
-      children.push(createExperienceCard(job));
-      children.push(paragraph([], { after: 100 }));
+      children.push(createExperienceCard(job, railImage));
+      children.push(paragraph([], { after: 85 }));
     });
 
   children.push(sectionTitle("EDUCATION"));
@@ -470,7 +487,7 @@ const createRightColumn = (resumeData) => {
   (Array.isArray(resumeData.education) ? resumeData.education : [])
     .filter(Boolean)
     .forEach((education) => {
-      children.push(createEducationCard(education));
+      children.push(createEducationCard(education, railImage));
       children.push(paragraph([], { after: 100 }));
     });
 
@@ -478,9 +495,23 @@ const createRightColumn = (resumeData) => {
 };
 
 export const downloadCreativeBoldDocx = async (resumeData) => {
-  const [profileImage, qrImage] = await Promise.all([
+  const createRailImage = async () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 16;
+    canvas.height = 368;
+    const context = canvas.getContext("2d");
+    context.fillStyle = `#${COLORS.deepRed}`;
+    context.beginPath();
+    context.roundRect(0, 0, 16, 368, 8);
+    context.fill();
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+    return blob ? await blob.arrayBuffer() : null;
+  };
+
+  const [profileImage, qrImage, railImage] = await Promise.all([
     fetchImageData(resumeData.profileImage, { circular: true }),
     createQrImage(resumeData),
+    createRailImage(),
   ]);
 
   const doc = new Document({
@@ -533,7 +564,7 @@ export const downloadCreativeBoldDocx = async (resumeData) => {
                     right: 340,
                   },
                 }),
-                tableCell(createRightColumn(resumeData), {
+                tableCell(createRightColumn(resumeData, railImage), {
                   width: 67,
                   shading: { fill: COLORS.rightBg },
                   margins: {
