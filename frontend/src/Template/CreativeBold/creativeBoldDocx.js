@@ -457,7 +457,67 @@ const createSummaryBox = (summary) => layoutTable([new TableRow({ children: [tab
   margins: { top: 300, bottom: 300, left: 260, right: 260 },
 })] })]);
 
-const createRightColumn = (resumeData, railImage) => {
+const wrapCanvasText = (context, value, maxWidth) => {
+  const words = safeText(value).split(/\s+/).filter(Boolean);
+  const lines = [];
+  let line = "";
+  words.forEach((word) => {
+    const candidate = line ? `${line} ${word}` : word;
+    if (line && context.measureText(candidate).width > maxWidth) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = candidate;
+    }
+  });
+  if (line) lines.push(line);
+  return lines.length ? lines : [""];
+};
+
+const createExperienceCardImage = async (job) => {
+  const logicalWidth = 500;
+  const measuringCanvas = document.createElement("canvas");
+  const measuringContext = measuringCanvas.getContext("2d");
+  measuringContext.font = "13px 'Segoe UI', Arial, sans-serif";
+  const descriptionLines = wrapCanvasText(measuringContext, job.description, logicalWidth - 30);
+  const logicalHeight = Math.max(105, 84 + Math.max(0, descriptionLines.length - 1) * 20);
+  const canvas = document.createElement("canvas");
+  canvas.width = logicalWidth * 2;
+  canvas.height = logicalHeight * 2;
+  const context = canvas.getContext("2d");
+  context.scale(2, 2);
+
+  context.beginPath();
+  context.roundRect(0, 0, logicalWidth, logicalHeight, 6);
+  context.fillStyle = "#fbfbfb";
+  context.fill();
+  context.save();
+  context.beginPath();
+  context.roundRect(0, 0, logicalWidth, logicalHeight, 6);
+  context.clip();
+  context.fillStyle = "#b22222";
+  context.fillRect(0, 0, 4, logicalHeight);
+  context.restore();
+
+  context.fillStyle = "#727171";
+  context.font = "800 16px 'Segoe UI', Arial, sans-serif";
+  context.fillText(safeText(job.title), 15, 24);
+  context.fillStyle = "#b22222";
+  context.font = "700 12px 'Segoe UI', Arial, sans-serif";
+  context.fillText(safeText(job.duration), 15, 54);
+  context.fillStyle = "#333333";
+  context.font = "13px 'Segoe UI', Arial, sans-serif";
+  descriptionLines.forEach((line, index) => context.fillText(line, 15, 82 + index * 20));
+
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+  return blob ? {
+    data: await blob.arrayBuffer(),
+    width: 455,
+    height: Math.round((logicalHeight / logicalWidth) * 455),
+  } : null;
+};
+
+const createRightColumn = (resumeData, railImage, experienceImages) => {
   const children = [
     paragraph(textRun(safeText(resumeData.fullName).toUpperCase(), {
       size: 50,
@@ -477,8 +537,17 @@ const createRightColumn = (resumeData, railImage) => {
 
   (Array.isArray(resumeData.experience) ? resumeData.experience : [])
     .filter(Boolean)
-    .forEach((job) => {
-      children.push(createExperienceCard(job, railImage));
+    .forEach((job, index) => {
+      const card = experienceImages[index];
+      if (card) {
+        children.push(paragraph(new ImageRun({
+          data: card.data,
+          type: "png",
+          transformation: { width: card.width, height: card.height },
+        }), { after: 0 }));
+      } else {
+        children.push(createExperienceCard(job, railImage));
+      }
     });
 
   children.push(sectionTitle("EDUCATION"));
@@ -515,10 +584,11 @@ export const downloadCreativeBoldDocx = async (resumeData) => {
     return blob ? await blob.arrayBuffer() : null;
   };
 
-  const [profileImage, qrImage, railImage] = await Promise.all([
+  const [profileImage, qrImage, railImage, experienceImages] = await Promise.all([
     fetchImageData(resumeData.profileImage, { circular: true }),
     createQrImage(resumeData),
     createRailImage(),
+    Promise.all((Array.isArray(resumeData.experience) ? resumeData.experience : []).filter(Boolean).map(createExperienceCardImage)),
   ]);
 
   const doc = new Document({
@@ -571,7 +641,7 @@ export const downloadCreativeBoldDocx = async (resumeData) => {
                     right: 340,
                   },
                 }),
-                tableCell(createRightColumn(resumeData, railImage), {
+                tableCell(createRightColumn(resumeData, railImage, experienceImages), {
                   width: 67,
                   shading: { fill: COLORS.rightBg },
                   margins: {
