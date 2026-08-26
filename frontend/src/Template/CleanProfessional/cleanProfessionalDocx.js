@@ -31,18 +31,18 @@ const headerBanner = async (data, source) => {
     const context = canvas.getContext("2d"); context.scale(2, 2);
     context.fillStyle = `#${C.white}`; context.fillRect(0, 0, 794, 250);
     context.fillStyle = `#${C.blue}`; context.fillRect(0, 197, 794, 4);
-    context.fillStyle = `#${C.white}`; context.beginPath(); context.arc(130, 125, 105, 0, Math.PI * 2); context.fill();
+    context.fillStyle = `#${C.white}`; context.beginPath(); context.arc(145, 125, 105, 0, Math.PI * 2); context.fill();
     if (bitmap) {
-      context.save(); context.beginPath(); context.arc(130, 125, 100, 0, Math.PI * 2); context.clip();
+      context.save(); context.beginPath(); context.arc(145, 125, 100, 0, Math.PI * 2); context.clip();
       const scale = Math.max(200 / bitmap.width, 200 / bitmap.height);
       const width = bitmap.width * scale; const height = bitmap.height * scale;
-      context.drawImage(bitmap, 130 - width / 2, 125 - height / 2, width, height); context.restore(); bitmap.close();
-      context.beginPath(); context.arc(130, 125, 102, 0, Math.PI * 2); context.lineWidth = 5; context.strokeStyle = `#${C.white}`; context.stroke();
+      context.drawImage(bitmap, 145 - width / 2, 125 - height / 2, width, height); context.restore(); bitmap.close();
+      context.beginPath(); context.arc(145, 125, 102, 0, Math.PI * 2); context.lineWidth = 5; context.strokeStyle = `#${C.white}`; context.stroke();
     }
     context.fillStyle = "#0F2D52"; context.font = "800 35px 'Segoe UI', Arial, sans-serif";
-    context.fillText(clean(data.fullName || "ANTHONY ROBERTS").toUpperCase(), 290, 118);
+    context.fillText(clean(data.fullName || "ANTHONY ROBERTS").toUpperCase(), 320, 118);
     context.fillStyle = "#4D5563"; context.font = "16px 'Segoe UI', Arial, sans-serif";
-    context.fillText(clean(data.jobTitle || "Senior Project Manager"), 290, 148);
+    context.fillText(clean(data.jobTitle || "Senior Project Manager"), 320, 148);
     const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
     return blob ? new Uint8Array(await blob.arrayBuffer()) : null;
   } catch (error) { console.warn("CleanProfessional header could not be created:", error); return null; }
@@ -96,8 +96,8 @@ export const downloadCleanProfessionalDocx = async (data = {}) => {
     ] })] })]),
   ];
   const body = new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, columnWidths: [3100, 6000], borders: noBorders, rows: [new TableRow({ children: [
-    new TableCell({ width: { size: 3100, type: WidthType.DXA }, borders: { ...noBorders, right: { style: BorderStyle.SINGLE, size: 5, color: "E2E5F0" } }, margins: { top: 300, bottom: 200, left: 320, right: 300 }, verticalAlign: VerticalAlign.TOP, children: sidebar }),
-    new TableCell({ width: { size: 6000, type: WidthType.DXA }, borders: noBorders, margins: { top: 300, bottom: 200, left: 440, right: 420 }, verticalAlign: VerticalAlign.TOP, children: main }),
+    new TableCell({ width: { size: 3100, type: WidthType.DXA }, borders: { ...noBorders, right: { style: BorderStyle.SINGLE, size: 5, color: "E2E5F0" } }, margins: { top: 300, bottom: 200, left: 420, right: 420 }, verticalAlign: VerticalAlign.TOP, children: sidebar }),
+    new TableCell({ width: { size: 6000, type: WidthType.DXA }, borders: noBorders, margins: { top: 300, bottom: 200, left: 600, right: 600 }, verticalAlign: VerticalAlign.TOP, children: main }),
   ] })] });
   const tail = new Paragraph({ children: [new TextRun({ text: "", size: 2 })], spacing: { before: 0, after: 0, line: 1, lineRule: "exact" } });
   const doc = new Document({ styles: { default: { document: { run: { font: "Segoe UI", size: 18 } } } }, sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 0, right: 0, bottom: 0, left: 0, header: 0, footer: 0, gutter: 0 } } }, children: [header, body, tail] }] });
