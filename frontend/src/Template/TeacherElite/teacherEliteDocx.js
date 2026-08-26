@@ -134,10 +134,10 @@ export const downloadTeacherEliteDocx = async (data = {}) => {
   const header = image(banner, 794, 180);
 
   const sidebar = [
-    ...(qr ? [image(qr, 96, 96), p(text(""), { after: 80 })] : []),
+    ...(qr ? [image(qr, 106, 106), p(text(""), { after: 80 })] : []),
     ...sideSection("CORE TEACHING SKILLS", data.skills), ...sideSection("CERTIFICATIONS", data.certifications),
     ...sideSection("LANGUAGES", data.languages), ...sideSection("ACHIEVEMENTS", data.achievements),
-    ...(qr ? [p(text(""), { after: 80 }), image(qr, 96, 96)] : []),
+    ...(qr ? [p(text(""), { after: 80 }), image(qr, 106, 106)] : []),
   ];
   const main = [
     title("PROFESSIONAL SUMMARY"), p(text(data.summary, { size: 19 }), { after: 130, line: 360 }),
