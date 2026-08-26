@@ -7,10 +7,10 @@ const C = { navy: "0F172A", dark: "111827", blue: "93C5FD", pale: "BFDBFE", soft
 const none = Object.fromEntries(["top", "bottom", "left", "right", "insideHorizontal", "insideVertical"].map((key) => [key, { style: BorderStyle.NONE, size: 0, color: C.white }]));
 const clean = (value) => String(value || "").replace(/\r/g, "").trim();
 const items = (value) => Array.isArray(value) ? value.filter(Boolean) : [];
-const text = (value, options = {}) => new TextRun({ text: clean(value), font: "Arial", size: options.size || 18, bold: Boolean(options.bold), color: options.color || C.body, allCaps: Boolean(options.allCaps), characterSpacing: options.spacing });
+const text = (value, options = {}) => new TextRun({ text: clean(value), font: "Segoe UI", size: options.size || 19, bold: Boolean(options.bold), color: options.color || C.body, allCaps: Boolean(options.allCaps), characterSpacing: options.spacing });
 const p = (children, options = {}) => new Paragraph({ children: Array.isArray(children) ? children : [children], alignment: options.alignment, bullet: options.bullet, spacing: { before: options.before || 0, after: options.after ?? 70, line: options.line || 240 } });
-const title = (value, side = false) => p(text(value, { bold: true, size: side ? 17 : 19, color: side ? C.blue : C.navy, allCaps: true, spacing: 38 }), { before: side ? 90 : 110, after: 65 });
-const bullet = (value, side = false) => p(text(value, { size: side ? 16 : 17, color: side ? "E5E7EB" : C.body }), { bullet: { level: 0 }, after: 45, line: 220 });
+const title = (value, side = false) => p(text(value, { bold: true, size: side ? 17 : 20, color: side ? C.blue : C.navy, allCaps: true, spacing: 38 }), { before: side ? 90 : 110, after: 65 });
+const bullet = (value, side = false) => p(text(value, { size: 18, color: side ? "E5E7EB" : C.body }), { bullet: { level: 0 }, after: 45, line: 225 });
 
 const loadBytes = async (source) => {
   if (!source) return null;
@@ -41,14 +41,14 @@ const circlePortrait = async (source) => {
 
 const image = (bytes, width, height) => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 0, after: 0 }, children: bytes ? [new ImageRun({ data: bytes, type: "png", transformation: { width, height } })] : [] });
 const sideSection = (heading, values) => [title(heading, true), ...items(values).map((value) => bullet(value, true))];
-const compactSection = (heading, values) => [title(heading), ...items(values).map((value) => p(text(value, { size: 16 }), { after: 45 }))];
+const compactSection = (heading, values) => [title(heading), ...items(values).map((value) => p(text(value, { size: 18 }), { after: 50, line: 225 }))];
 
 const experience = (job) => [
   new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, borders: none, rows: [new TableRow({ children: [
-    new TableCell({ width: { size: 70, type: WidthType.PERCENTAGE }, borders: none, children: [p(text(job.title, { bold: true, size: 18, color: C.navy }), { after: 20 })] }),
-    new TableCell({ width: { size: 30, type: WidthType.PERCENTAGE }, borders: none, children: [p(text(job.dates, { size: 16, color: C.muted }), { alignment: AlignmentType.RIGHT, after: 20 })] }),
+    new TableCell({ width: { size: 70, type: WidthType.PERCENTAGE }, borders: none, children: [p(text(job.title, { bold: true, size: 20, color: C.navy }), { after: 20 })] }),
+    new TableCell({ width: { size: 30, type: WidthType.PERCENTAGE }, borders: none, children: [p(text(job.dates, { size: 18, color: C.muted }), { alignment: AlignmentType.RIGHT, after: 20 })] }),
   ] })] }),
-  p(text(job.school, { size: 16, color: C.muted }), { after: 35 }),
+  p(text(job.school, { size: 18, color: C.muted }), { after: 35 }),
   ...items(job.bullets).map((value) => bullet(value)), p(text(""), { after: 40 }),
 ];
 
@@ -58,11 +58,11 @@ export const downloadTeacherEliteDocx = async (data = {}) => {
   const contact = data.contact || {};
   const portrait = await circlePortrait(data.profileImage || "/images/minimalaccentprofileimage.png");
   const qr = await loadBytes(data.qrImage);
-  const header = new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, columnWidths: [6500, 2600], borders: none, rows: [new TableRow({ height: { value: 2050, rule: "atLeast" }, children: [
+  const header = new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, columnWidths: [6500, 2600], borders: none, rows: [new TableRow({ height: { value: 2700, rule: "atLeast" }, children: [
     new TableCell({ width: { size: 6500, type: WidthType.DXA }, shading: { type: ShadingType.CLEAR, fill: C.pale, color: "auto" }, verticalAlign: VerticalAlign.CENTER, borders: none, margins: { top: 260, bottom: 220, left: 460, right: 180 }, children: [
-      p(text(data.fullName || "EMMA ROBERTS", { bold: true, size: 34, color: C.navy, spacing: 55 }), { after: 55 }),
-      p(text(data.jobTitle || "HIGH SCHOOL TEACHER", { size: 18, color: C.body, allCaps: true, spacing: 90 }), { after: 100 }),
-      p(text(contact.phone, { size: 17 }), { after: 20 }), p(text(contact.email, { size: 17 }), { after: 20 }), p(text(contact.location, { size: 17 }), { after: 0 }),
+      p(text(data.fullName || "EMMA ROBERTS", { bold: true, size: 44, color: C.navy, spacing: 55 }), { after: 55 }),
+      p(text(data.jobTitle || "HIGH SCHOOL TEACHER", { size: 20, color: C.body, allCaps: true, spacing: 90 }), { after: 100 }),
+      p(text(contact.phone, { size: 19 }), { after: 20 }), p(text(contact.email, { size: 19 }), { after: 20 }), p(text(contact.location, { size: 19 }), { after: 0 }),
     ] }),
     new TableCell({ width: { size: 2600, type: WidthType.DXA }, shading: { type: ShadingType.CLEAR, fill: C.soft, color: "auto" }, verticalAlign: VerticalAlign.CENTER, borders: none, margins: { top: 150, bottom: 150, left: 120, right: 220 }, children: [image(portrait, 126, 126)] }),
   ] })] });
@@ -74,18 +74,18 @@ export const downloadTeacherEliteDocx = async (data = {}) => {
     ...(qr ? [p(text(""), { after: 80 }), image(qr, 82, 82)] : []),
   ];
   const main = [
-    title("PROFESSIONAL SUMMARY"), p(text(data.summary, { size: 17 }), { after: 100, line: 260 }),
+    title("PROFESSIONAL SUMMARY"), p(text(data.summary, { size: 19 }), { after: 100, line: 250 }),
     title("TEACHING EXPERIENCE"), ...items(data.experience).flatMap(experience),
     new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, columnWidths: [3000, 3000], borders: none, rows: [new TableRow({ children: [
       new TableCell({ borders: none, margins: { top: 0, bottom: 0, left: 0, right: 180 }, children: [...compactSection("EDUCATION", data.education), ...compactSection("WORKSHOPS & TRAININGS", data.trainings)] }),
       new TableCell({ borders: none, margins: { top: 0, bottom: 0, left: 180, right: 0 }, children: [...compactSection("SUBJECTS TAUGHT", data.subjects), ...compactSection("SCHOOL PROJECTS & ACTIVITIES", data.projects), ...compactSection("EXTRA ACTIVITIES", data.activities)] }),
     ] })] }),
   ];
-  const body = new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, columnWidths: [2700, 6400], borders: none, rows: [new TableRow({ children: [
+  const body = new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, columnWidths: [2700, 6400], borders: none, rows: [new TableRow({ height: { value: 13600, rule: "atLeast" }, children: [
     new TableCell({ width: { size: 2700, type: WidthType.DXA }, shading: { type: ShadingType.CLEAR, fill: C.dark, color: "auto" }, verticalAlign: VerticalAlign.TOP, borders: none, margins: { top: 260, bottom: 300, left: 260, right: 220 }, children: sidebar.length ? sidebar : [p(text(""))] }),
     new TableCell({ width: { size: 6400, type: WidthType.DXA }, verticalAlign: VerticalAlign.TOP, borders: none, margins: { top: 260, bottom: 300, left: 420, right: 380 }, children: main }),
   ] })] });
-  const doc = new Document({ styles: { default: { document: { run: { font: "Arial", size: 18 } } } }, sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 0, right: 0, bottom: 0, left: 0 } } }, children: [header, body] }] });
+  const doc = new Document({ styles: { default: { document: { run: { font: "Segoe UI", size: 19 } } } }, sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 0, right: 0, bottom: 0, left: 0 } } }, children: [header, body] }] });
   const blob = await Packer.toBlob(doc);
   const stem = clean(data.fullName || "TeacherElite").replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "");
   save(blob, `${stem || "TeacherElite"}-Resume.docx`);
