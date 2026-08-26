@@ -21,7 +21,7 @@ const heading = (label, sidebar = false) => [
 
 const pageBackdrop = async () => {
   const canvas = document.createElement("canvas"); canvas.width = 1588; canvas.height = 2246;
-  const context = canvas.getContext("2d"); context.scale(2, 2); context.fillStyle = `#${C.white}`; context.fillRect(0, 0, 794, 1123); context.fillStyle = `#${C.navy}`; context.fillRect(0, 0, 794, 112);
+  const context = canvas.getContext("2d"); context.scale(2, 2); context.fillStyle = `#${C.white}`; context.fillRect(0, 0, 794, 1123); context.fillStyle = `#${C.navy}`; context.fillRect(0, 0, 794, 146);
   return new Promise((resolve) => canvas.toBlob(async (blob) => resolve(blob ? new Uint8Array(await blob.arrayBuffer()) : null), "image/png"));
 };
 
@@ -46,8 +46,8 @@ const save = (blob, filename) => { const url = URL.createObjectURL(blob); const 
 export const downloadElegantClassicDocx = async (data = {}) => {
   const backdrop = await pageBackdrop();
   const background = new Paragraph({ children: backdrop ? [new ImageRun({ data: backdrop, type: "png", transformation: { width: 794, height: 1123 }, floating: { horizontalPosition: { relative: HorizontalPositionRelativeFrom.PAGE, offset: 0 }, verticalPosition: { relative: VerticalPositionRelativeFrom.PAGE, offset: 0 }, behindDocument: true, allowOverlap: true } })] : [], spacing: { before: 0, after: 0, line: 1, lineRule: "exact" } });
-  const header = new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, columnWidths: [3350, 8556], borders: noBorders, rows: [new TableRow({ height: { value: 1770, rule: "exact" }, children: [
-    new TableCell({ width: { size: 28, type: WidthType.PERCENTAGE }, borders: noBorders, shading: { type: ShadingType.CLEAR, fill: C.navy }, verticalAlign: VerticalAlign.CENTER, margins: { top: 150, bottom: 100, left: 600, right: 600 }, children: [
+  const header = new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, columnWidths: [3350, 8556], borders: noBorders, rows: [new TableRow({ height: { value: 2300, rule: "exact" }, children: [
+    new TableCell({ width: { size: 28, type: WidthType.PERCENTAGE }, borders: noBorders, shading: { type: ShadingType.CLEAR, fill: C.navy }, verticalAlign: VerticalAlign.CENTER, margins: { top: 0, bottom: 0, left: 600, right: 600 }, children: [
       p(text(data.fullName, { bold: true, size: 42, color: C.white, allCaps: true, spacing: 145 }), { alignment: AlignmentType.CENTER, after: 90, line: 300 }),
       p(text(data.jobTitle, { size: 18, color: C.gold, allCaps: true, spacing: 125 }), { alignment: AlignmentType.CENTER, line: 240 }),
     ] }),
