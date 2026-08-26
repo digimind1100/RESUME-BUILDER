@@ -83,9 +83,9 @@ export const downloadCleanProfessionalDocx = async (data = {}) => {
   ] });
   const contact = data.contact || {};
   const sidebar = [
-    sectionHeading("PROFILE SUMMARY", true), para(run(data.summary, { size: 18 }), { before: 100, after: 210, line: 315 }),
-    sectionHeading("EDUCATION", true), para(run(""), { after: 80 }), ...list(data.sidebarEducation).flatMap(educationEntry),
-    sectionHeading("SKILLS", true), para(run(""), { after: 70 }), ...list(data.skills).map(bullet),
+    sectionHeading("PROFILE SUMMARY", true), para(run(data.summary, { size: 18 }), { before: 120, after: 230, line: 380 }),
+    para(run(""), { before: 140, after: 0, line: 1 }), sectionHeading("EDUCATION", true), para(run(""), { after: 100 }), ...list(data.sidebarEducation).flatMap(educationEntry),
+    para(run(""), { before: 160, after: 0, line: 1 }), sectionHeading("SKILLS", true), para(run(""), { after: 90 }), ...list(data.skills).map(bullet),
   ];
   const main = [
     contactRow("PHONE", contact.phone), contactRow("EMAIL", contact.email), contactRow("CITY", contact.location), contactRow("IN", contact.linkedin),
@@ -97,8 +97,8 @@ export const downloadCleanProfessionalDocx = async (data = {}) => {
     ] })] })]),
   ];
   const body = new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, columnWidths: [3100, 6000], borders: noBorders, rows: [new TableRow({ children: [
-    new TableCell({ width: { size: 3100, type: WidthType.DXA }, borders: { ...noBorders, right: { style: BorderStyle.SINGLE, size: 5, color: "E2E5F0" } }, margins: { top: 300, bottom: 200, left: 420, right: 420 }, verticalAlign: VerticalAlign.TOP, children: sidebar }),
-    new TableCell({ width: { size: 6000, type: WidthType.DXA }, borders: noBorders, margins: { top: 300, bottom: 200, left: 600, right: 600 }, verticalAlign: VerticalAlign.TOP, children: main }),
+    new TableCell({ width: { size: 3100, type: WidthType.DXA }, borders: { ...noBorders, right: { style: BorderStyle.SINGLE, size: 5, color: "E2E5F0" } }, margins: { top: 400, bottom: 260, left: 520, right: 520 }, verticalAlign: VerticalAlign.TOP, children: sidebar }),
+    new TableCell({ width: { size: 6000, type: WidthType.DXA }, borders: noBorders, margins: { top: 400, bottom: 260, left: 720, right: 720 }, verticalAlign: VerticalAlign.TOP, children: main }),
   ] })] });
   const tail = new Paragraph({ children: [new TextRun({ text: "", size: 2 })], spacing: { before: 0, after: 0, line: 1, lineRule: "exact" } });
   const doc = new Document({ styles: { default: { document: { run: { font: "Segoe UI", size: 18 } } } }, sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 0, right: 0, bottom: 0, left: 0, header: 0, footer: 0, gutter: 0 } } }, children: [header, body, tail] }] });
