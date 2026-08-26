@@ -123,8 +123,8 @@ const leftHeading = (label) =>
     color: COLORS.white,
     characterSpacing: 35,
   }), {
-    before: 360,
-    after: 180,
+    before: 460,
+    after: 230,
   });
 
 const listLine = (value, color = COLORS.body) =>
@@ -333,7 +333,7 @@ const createLeftColumn = (resumeData, profileImage, qrImage) => {
     .filter(Boolean)
     .forEach((skill) => children.push(listLine(skill, COLORS.white)));
 
-  children.push(paragraph([], { before: 220, after: 0, line: 1 }));
+  children.push(paragraph([], { before: 360, after: 0, line: 1 }));
 
   return children;
 };
