@@ -1,5 +1,5 @@
 import {
-  AlignmentType, BorderStyle, Document, Footer, ImageRun, Packer, Paragraph, ShadingType,
+  AlignmentType, BorderStyle, Document, ImageRun, Packer, Paragraph, ShadingType,
   Table, TableCell, TableRow, TextRun, VerticalAlign, WidthType,
 } from "docx";
 
@@ -123,14 +123,7 @@ export const downloadTeacherEliteDocx = async (data = {}) => {
     children: [new TextRun({ text: "", font: "Segoe UI", size: 2 })],
     spacing: { before: 0, after: 0, line: 1, lineRule: "exact" },
   });
-  const bottomEdge = new Footer({ children: [
-    new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, columnWidths: [2700, 6400], borders: none, rows: [new TableRow({ height: { value: 240, rule: "exact" }, children: [
-      new TableCell({ width: { size: 2700, type: WidthType.DXA }, shading: { type: ShadingType.CLEAR, fill: C.dark, color: "auto" }, borders: none, margins: { top: 0, bottom: 0, left: 0, right: 0 }, children: [p(text(""), { after: 0, line: 1 })] }),
-      new TableCell({ width: { size: 6400, type: WidthType.DXA }, shading: { type: ShadingType.CLEAR, fill: C.white, color: "auto" }, borders: none, margins: { top: 0, bottom: 0, left: 0, right: 0 }, children: [p(text(""), { after: 0, line: 1 })] }),
-    ] })] }),
-    pageTail,
-  ] });
-  const doc = new Document({ styles: { default: { document: { run: { font: "Segoe UI", size: 19 } } } }, sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 0, right: 0, bottom: 0, left: 0, footer: 0 } } }, footers: { default: bottomEdge }, children: [header, body, pageTail] }] });
+  const doc = new Document({ styles: { default: { document: { run: { font: "Segoe UI", size: 19 } } } }, sections: [{ properties: { page: { size: { width: 11906, height: 16600 }, margin: { top: 0, right: 0, bottom: 0, left: 0 } } }, children: [header, body, pageTail] }] });
   const blob = await Packer.toBlob(doc);
   const stem = clean(data.fullName || "TeacherElite").replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "");
   save(blob, `${stem || "TeacherElite"}-Resume.docx`);
