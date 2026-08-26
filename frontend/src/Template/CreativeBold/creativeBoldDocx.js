@@ -84,6 +84,7 @@ const tableCell = (children, options = {}) =>
     },
     borders: options.borders || noBorders,
     shading: options.shading,
+    wordWrap: options.wordWrap,
     verticalAlign: options.verticalAlign || VerticalAlign.TOP,
   });
 
@@ -102,6 +103,7 @@ const sectionTitle = (label, color = COLORS.deepRed) =>
     color,
     characterSpacing: 35,
   }), {
+    alignment: AlignmentType.CENTER,
     after: 120,
     border: {
       bottom: {
@@ -294,10 +296,10 @@ const createLeftColumn = (resumeData, profileImage, qrImage) => {
   [titleFirst, titleRest].filter(Boolean).forEach((line) => {
     children.push(
       paragraph(textRun(line.toUpperCase(), {
-        size: 42,
+        size: 38,
         bold: true,
         color: COLORS.white,
-        characterSpacing: 70,
+        characterSpacing: 50,
       }), {
         alignment: AlignmentType.CENTER,
         after: 30,
@@ -450,8 +452,8 @@ const createRightColumn = (resumeData) => {
     }),
     sectionTitle("PROFILE SUMMARY"),
     paragraph(textRun(resumeData.summary, { size: 20 }), {
-      after: 210,
-      line: 300,
+      after: 260,
+      line: 380,
     }),
     sectionTitle("WORK EXPERIENCE"),
   ];
@@ -521,8 +523,9 @@ export const downloadCreativeBoldDocx = async (resumeData) => {
             new TableRow({
               children: [
                 tableCell(createLeftColumn(resumeData, profileImage, qrImage), {
-                  width: 32,
+                  width: 33,
                   shading: { fill: COLORS.red },
+                  wordWrap: false,
                   margins: {
                     top: 520,
                     bottom: 520,
@@ -531,7 +534,7 @@ export const downloadCreativeBoldDocx = async (resumeData) => {
                   },
                 }),
                 tableCell(createRightColumn(resumeData), {
-                  width: 68,
+                  width: 67,
                   shading: { fill: COLORS.rightBg },
                   margins: {
                     top: 620,
