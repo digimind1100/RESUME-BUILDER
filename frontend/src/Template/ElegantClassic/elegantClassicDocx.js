@@ -1,76 +1,92 @@
 import {
-  AlignmentType, BorderStyle, Document, HorizontalPositionRelativeFrom, ImageRun,
-  Packer, Paragraph, ShadingType, Table, TableCell, TableRow, TextRun,
-  VerticalAlign, VerticalPositionRelativeFrom, WidthType,
+  Document, HorizontalPositionRelativeFrom, ImageRun, Packer, Paragraph,
+  VerticalPositionRelativeFrom,
 } from "docx";
 
-const C = { navy: "1F2C3B", gold: "D1B57A", ink: "111827", body: "4B5563", rule: "E5E7EB", white: "FFFFFF" };
-const FONT = "Aptos";
+const C = { navy: "#1f2c3b", gold: "#d1b57a", ink: "#111827", body: "#4b5563", rule: "#e5e7eb", white: "#ffffff" };
 const clean = (value) => String(value ?? "").replace(/\r/g, "").trim();
 const items = (value) => Array.isArray(value) ? value.filter(Boolean) : [];
-const noBorders = Object.fromEntries(["top", "bottom", "left", "right", "insideHorizontal", "insideVertical"].map((side) => [side, { style: BorderStyle.NONE, size: 0, color: C.white }]));
-const text = (value, options = {}) => new TextRun({ text: clean(value), font: FONT, size: options.size ?? 18, bold: Boolean(options.bold), color: options.color ?? C.body, allCaps: Boolean(options.allCaps), characterSpacing: options.spacing });
-const p = (children, options = {}) => new Paragraph({ children: Array.isArray(children) ? children : [children], alignment: options.alignment, bullet: options.bullet, keepNext: options.keepNext, keepLines: options.keepLines, spacing: { before: options.before ?? 0, after: options.after ?? 0, line: options.line ?? 240, lineRule: options.lineRule }, indent: options.indent });
-const blank = (after = 0) => p(text("", { size: 2 }), { after, line: 20 });
 
-const heading = (label, sidebar = false) => [
-  p(text(label, { bold: true, size: sidebar ? 16 : 19, color: sidebar ? C.body : C.navy, allCaps: true, spacing: sidebar ? 42 : 55 }), { before: sidebar ? 150 : 100, after: 55, keepNext: true }),
-  new Table({ width: { size: sidebar ? 100 : 24, type: WidthType.PERCENTAGE }, borders: noBorders, rows: [new TableRow({ height: { value: 28, rule: "exact" }, children: [new TableCell({ borders: noBorders, shading: { type: ShadingType.CLEAR, fill: sidebar ? C.rule : C.gold }, children: [blank()] })] })] }),
-  blank(sidebar ? 70 : 90),
-];
+const font = (context, size, weight = 400) => { context.font = `${weight} ${size}px "Segoe UI", Arial, sans-serif`; };
+const spacedWidth = (context, value, spacing) => context.measureText(value).width + Math.max(0, value.length - 1) * spacing;
+const spacedText = (context, value, centerX, y, spacing) => {
+  const label = clean(value).toUpperCase(); let x = centerX - spacedWidth(context, label, spacing) / 2;
+  [...label].forEach((character) => { context.fillText(character, x, y); x += context.measureText(character).width + spacing; });
+};
+const wrap = (context, value, width) => {
+  const words = clean(value).split(/\s+/).filter(Boolean); const lines = []; let line = "";
+  words.forEach((word) => { const next = line ? `${line} ${word}` : word; if (line && context.measureText(next).width > width) { lines.push(line); line = word; } else line = next; });
+  if (line) lines.push(line); return lines;
+};
+const drawLines = (context, value, x, y, width, lineHeight, maxLines = 99) => {
+  const lines = wrap(context, value, width).slice(0, maxLines); lines.forEach((line, index) => context.fillText(line, x, y + index * lineHeight));
+  return y + lines.length * lineHeight;
+};
+const sectionTitle = (context, label, x, y, sidebar = false) => {
+  context.fillStyle = sidebar ? C.body : C.navy; font(context, sidebar ? 11 : 13, 700);
+  const title = clean(label).toUpperCase(); let cursor = x;
+  [...title].forEach((character) => { context.fillText(character, cursor, y); cursor += context.measureText(character).width + (sidebar ? 1.8 : 2.1); });
+  context.fillStyle = sidebar ? C.rule : C.gold; context.fillRect(x, y + 8, sidebar ? 182 : 70, sidebar ? 1 : 2);
+  return y + (sidebar ? 27 : 30);
+};
 
-const pageBackdrop = async () => {
+const drawHeader = (context, data) => {
+  context.fillStyle = C.navy; context.fillRect(0, 0, 794, 110); context.textBaseline = "alphabetic";
+  context.fillStyle = C.white; font(context, 28, 700); spacedText(context, data.fullName, 397, 48, 5);
+  context.fillStyle = C.gold; font(context, 12, 400); spacedText(context, data.jobTitle, 397, 77, 3);
+};
+
+const drawSidebar = (context, data) => {
+  const x = 40; const width = 182; let y = 158; const contact = data.contact || {};
+  y = sectionTitle(context, "CONTACT", x, y, true); font(context, 12); context.fillStyle = C.body;
+  [["@", contact.email], ["Ph", contact.phone], ["Loc", contact.location], ["in", contact.linkedin]].filter(([, value]) => clean(value)).forEach(([icon, value]) => {
+    context.strokeStyle = C.gold; context.lineWidth = 1; context.beginPath(); context.arc(x + 10, y - 4, 10, 0, Math.PI * 2); context.stroke();
+    context.fillStyle = C.gold; font(context, 8, 600); context.textAlign = "center"; context.fillText(icon, x + 10, y - 1); context.textAlign = "left";
+    context.fillStyle = C.body; font(context, 12); y = drawLines(context, value, x + 28, y, width - 28, 17, 2) + 5;
+  });
+  y += 8; y = sectionTitle(context, "SKILLS", x, y, true); context.fillStyle = C.body; font(context, 12);
+  items(data.skills).forEach((skill) => { context.fillStyle = C.gold; context.fillText("•", x, y); context.fillStyle = C.body; y = drawLines(context, skill, x + 12, y, width - 12, 17, 2) + 4; });
+  y += 8; y = sectionTitle(context, "EDUCATION", x, y, true);
+  items(data.sidebarEducation).forEach((entry) => {
+    context.fillStyle = C.ink; font(context, 12, 600); y = drawLines(context, entry.degree, x, y, width, 17, 2) + 3;
+    context.fillStyle = C.body; font(context, 11); clean(entry.meta).split("\n").filter(Boolean).forEach((line) => { y = drawLines(context, line, x, y, width, 15, 2); }); y += 10;
+  });
+};
+
+const drawExperience = (context, experience, x, y, width) => {
+  items(experience).forEach((entry) => {
+    context.fillStyle = C.ink; font(context, 13, 600); context.fillText(clean(entry.title), x, y);
+    context.fillStyle = C.body; font(context, 12); const date = clean(entry.dates); context.textAlign = "right"; context.fillText(date, x + width, y); context.textAlign = "left";
+    y += 18; context.fillText(clean(entry.company), x, y); y += 18;
+    items(entry.bullets).forEach((bullet) => { context.fillText("•", x + 2, y); y = drawLines(context, bullet, x + 16, y, width - 16, 18, 3) + 3; }); y += 7;
+  });
+  return y;
+};
+
+const drawMain = (context, data) => {
+  const x = 286; const width = 468; let y = 158;
+  y = sectionTitle(context, "SUMMARY", x, y); context.fillStyle = C.body; font(context, 13); y = drawLines(context, data.summary, x, y, width, 21, 6) + 18;
+  y = sectionTitle(context, "CORE COMPETENCIES", x, y); context.fillStyle = C.body; font(context, 13);
+  clean(data.competencies).replace(/â€¢/g, "•").split("\n").filter(Boolean).forEach((line) => { y = drawLines(context, line, x, y, width, 20, 3); }); y += 17;
+  y = sectionTitle(context, "PROFESSIONAL EXPERIENCE", x, y); y = drawExperience(context, data.experience, x, y, width) + 6;
+  y = sectionTitle(context, "EDUCATION", x, y); items(data.education).forEach((entry) => {
+    context.fillStyle = C.ink; font(context, 13, 600); y = drawLines(context, entry.degree, x, y, width, 18, 2) + 2;
+    context.fillStyle = C.body; font(context, 12); y = drawLines(context, entry.meta, x, y, width, 17, 2) + 7;
+  });
+};
+
+const renderResume = async (data) => {
   const canvas = document.createElement("canvas"); canvas.width = 1588; canvas.height = 2246;
-  const context = canvas.getContext("2d"); context.scale(2, 2); context.fillStyle = `#${C.white}`; context.fillRect(0, 0, 794, 1123); context.fillStyle = `#${C.navy}`; context.fillRect(0, 0, 794, 110);
+  const context = canvas.getContext("2d"); context.scale(2, 2); context.fillStyle = C.white; context.fillRect(0, 0, 794, 1123);
+  drawHeader(context, data); context.strokeStyle = C.rule; context.lineWidth = 1; context.beginPath(); context.moveTo(254, 138); context.lineTo(254, 1091); context.stroke();
+  drawSidebar(context, data); drawMain(context, data);
   return new Promise((resolve) => canvas.toBlob(async (blob) => resolve(blob ? new Uint8Array(await blob.arrayBuffer()) : null), "image/png"));
 };
 
-const sideEducation = (education) => items(education).flatMap((entry) => [
-  p(text(entry.degree, { bold: true, size: 17, color: C.ink }), { after: 35, keepNext: true }),
-  ...clean(entry.meta).split("\n").filter(Boolean).map((line) => p(text(line, { size: 17 }), { after: 30, line: 264 })),
-  blank(120),
-]);
-
-const job = (entry) => [
-  new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, columnWidths: [4400, 1700], borders: noBorders, rows: [new TableRow({ children: [
-    new TableCell({ width: { size: 72, type: WidthType.PERCENTAGE }, borders: noBorders, margins: { top: 0, bottom: 0, left: 0, right: 70 }, children: [p(text(entry.title, { bold: true, size: 18, color: C.ink }), { after: 25, keepNext: true }), p(text(entry.company, { size: 16 }), { keepNext: true })] }),
-    new TableCell({ width: { size: 28, type: WidthType.PERCENTAGE }, borders: noBorders, verticalAlign: VerticalAlign.TOP, children: [p(text(entry.dates, { size: 16 }), { alignment: AlignmentType.RIGHT })] }),
-  ] })] }),
-  ...items(entry.bullets).map((bullet) => p(text(bullet, { size: 18 }), { bullet: { level: 0 }, after: 60, line: 372, indent: { left: 270, hanging: 150 } })),
-  blank(90),
-];
-
-const mainEducation = (education) => items(education).flatMap((entry) => [p(text(entry.degree, { bold: true, size: 17, color: C.ink }), { after: 25, keepNext: true }), p(text(entry.meta, { size: 16 }), { after: 60, line: 220 })]);
 const save = (blob, filename) => { const url = URL.createObjectURL(blob); const anchor = document.createElement("a"); anchor.href = url; anchor.download = filename; document.body.appendChild(anchor); anchor.click(); anchor.remove(); URL.revokeObjectURL(url); };
 
 export const downloadElegantClassicDocx = async (data = {}) => {
-  const backdrop = await pageBackdrop();
-  const background = new Paragraph({ children: backdrop ? [new ImageRun({ data: backdrop, type: "png", transformation: { width: 794, height: 1123 }, floating: { horizontalPosition: { relative: HorizontalPositionRelativeFrom.PAGE, offset: 0 }, verticalPosition: { relative: VerticalPositionRelativeFrom.PAGE, offset: 0 }, behindDocument: true, allowOverlap: true } })] : [], spacing: { before: 0, after: 0, line: 1, lineRule: "exact" } });
-  const header = new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, borders: noBorders, rows: [new TableRow({ height: { value: 1650, rule: "exact" }, children: [
-    new TableCell({ width: { size: 100, type: WidthType.PERCENTAGE }, borders: noBorders, shading: { type: ShadingType.CLEAR, fill: C.navy }, verticalAlign: VerticalAlign.CENTER, margins: { top: 0, bottom: 0, left: 600, right: 600 }, children: [
-      p(text(data.fullName, { bold: true, size: 42, color: C.white, allCaps: true, spacing: 145 }), { alignment: AlignmentType.CENTER, after: 90, line: 300 }),
-      p(text(data.jobTitle, { size: 18, color: C.gold, allCaps: true, spacing: 125 }), { alignment: AlignmentType.CENTER, line: 240 }),
-    ] }),
-  ] })] });
-  const contact = data.contact || {};
-  const sidebar = [
-    ...heading("CONTACT", true),
-    ...[["@", contact.email], ["Ph", contact.phone], ["Loc", contact.location], ["in", contact.linkedin]].filter(([, value]) => clean(value)).map(([icon, value]) => p([text(icon, { bold: true, size: 15, color: C.gold }), text(`   ${value}`, { size: 18 })], { after: 120, line: 288 })),
-    ...heading("SKILLS", true),
-    ...items(data.skills).map((skill) => p([text("•  ", { size: 18, color: C.gold }), text(skill, { size: 18 })], { after: 60, line: 288 })),
-    ...heading("EDUCATION", true), ...sideEducation(data.sidebarEducation),
-  ];
-  const main = [
-    ...heading("SUMMARY"), p(text(data.summary, { size: 20 }), { after: 330, line: 384 }),
-    ...heading("CORE COMPETENCIES"),
-    ...clean(data.competencies).split("\n").filter(Boolean).map((line) => p(text(line.replace(/â€¢|•/g, "•"), { size: 20 }), { after: 36, line: 384 })), blank(180),
-    ...heading("PROFESSIONAL EXPERIENCE"), ...items(data.experience).flatMap(job),
-    ...heading("EDUCATION"), ...mainEducation(data.education),
-  ];
-  const body = new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, columnWidths: [3350, 8556], borders: noBorders, rows: [new TableRow({ children: [
-    new TableCell({ width: { size: 28, type: WidthType.PERCENTAGE }, borders: { ...noBorders, right: { style: BorderStyle.SINGLE, size: 5, color: C.rule } }, verticalAlign: VerticalAlign.TOP, margins: { top: 420, bottom: 480, left: 600, right: 480 }, children: sidebar }),
-    new TableCell({ width: { size: 72, type: WidthType.PERCENTAGE }, borders: noBorders, verticalAlign: VerticalAlign.TOP, margins: { top: 420, bottom: 480, left: 480, right: 600 }, children: main }),
-  ] })] });
-  const doc = new Document({ styles: { default: { document: { run: { font: FONT, size: 18, color: C.body } } } }, sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 0, right: 0, bottom: 0, left: 0, header: 0, footer: 0, gutter: 0 } } }, children: [background, header, body] }] });
+  const image = await renderResume(data); const page = new Paragraph({ children: image ? [new ImageRun({ data: image, type: "png", transformation: { width: 794, height: 1123 }, floating: { horizontalPosition: { relative: HorizontalPositionRelativeFrom.PAGE, offset: 0 }, verticalPosition: { relative: VerticalPositionRelativeFrom.PAGE, offset: 0 }, allowOverlap: true, behindDocument: false } })] : [], spacing: { before: 0, after: 0, line: 1, lineRule: "exact" } });
+  const doc = new Document({ sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 0, right: 0, bottom: 0, left: 0, header: 0, footer: 0, gutter: 0 } } }, children: [page] }] });
   const blob = await Packer.toBlob(doc); const filename = clean(data.fullName || "ElegantClassic").replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, ""); save(blob, `${filename || "ElegantClassic"}-Resume.docx`);
 };
