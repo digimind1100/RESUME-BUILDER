@@ -18,25 +18,65 @@ const loadBytes = async (source) => {
   catch (error) { console.warn("TeacherElite image could not be loaded:", error); return null; }
 };
 
-// Rasterizing the crop makes the portrait remain circular in Word and LibreOffice.
-const circlePortrait = async (source) => {
+const spacedText = (context, value, x, y, spacing) => {
+  let cursor = x;
+  for (const character of clean(value)) {
+    context.fillText(character, cursor, y);
+    cursor += context.measureText(character).width + spacing;
+  }
+};
+
+// The decorative React header uses gradients and overlapping circles that Word
+// tables cannot reproduce. A high-resolution banner preserves that design exactly.
+const headerBanner = async (data, source) => {
   try {
     const response = await fetch(source);
-    if (!response.ok) return null;
-    const bitmap = await createImageBitmap(await response.blob());
-    const size = 360;
+    const bitmap = response.ok ? await createImageBitmap(await response.blob()) : null;
     const canvas = document.createElement("canvas");
-    canvas.width = size; canvas.height = size;
+    canvas.width = 1588;
+    canvas.height = 360;
     const context = canvas.getContext("2d");
-    context.beginPath(); context.arc(180, 180, 165, 0, Math.PI * 2); context.fillStyle = `#${C.soft}`; context.fill();
-    context.save(); context.beginPath(); context.arc(180, 180, 153, 0, Math.PI * 2); context.clip();
-    const scale = Math.max(306 / bitmap.width, 306 / bitmap.height);
-    const width = bitmap.width * scale; const height = bitmap.height * scale;
-    context.drawImage(bitmap, (size - width) / 2, (size - height) / 2, width, height); context.restore();
-    context.beginPath(); context.arc(180, 180, 154, 0, Math.PI * 2); context.lineWidth = 18; context.strokeStyle = `#${C.white}`; context.stroke(); bitmap.close();
+    context.scale(2, 2);
+
+    const gradient = context.createLinearGradient(0, 0, 794, 0);
+    gradient.addColorStop(0, "#dbeafe");
+    gradient.addColorStop(0.52, "#bfdbfe");
+    gradient.addColorStop(1, "#93c5fd");
+    context.fillStyle = gradient;
+    context.fillRect(0, 0, 794, 180);
+
+    context.fillStyle = "rgba(219, 234, 254, 0.88)";
+    context.beginPath(); context.arc(710, 116, 108, 0, Math.PI * 2); context.fill();
+    context.fillStyle = "rgba(191, 219, 254, 0.92)";
+    context.beginPath(); context.arc(695, 104, 68, 0, Math.PI * 2); context.fill();
+
+    if (bitmap) {
+      context.save();
+      context.beginPath(); context.arc(695, 99, 51, 0, Math.PI * 2); context.clip();
+      const scale = Math.max(102 / bitmap.width, 102 / bitmap.height);
+      const width = bitmap.width * scale; const height = bitmap.height * scale;
+      context.drawImage(bitmap, 695 - width / 2, 99 - height / 2, width, height);
+      context.restore();
+      context.beginPath(); context.arc(695, 99, 54, 0, Math.PI * 2);
+      context.lineWidth = 5; context.strokeStyle = `#${C.white}`; context.stroke();
+      bitmap.close();
+    }
+
+    const contact = data.contact || {};
+    context.fillStyle = `#${C.navy}`;
+    context.font = "700 30px Georgia, 'Times New Roman', serif";
+    context.fillText(clean(data.fullName || "EMMA ROBERTS"), 42, 58);
+    context.font = "13px Georgia, 'Times New Roman', serif";
+    spacedText(context, data.jobTitle || "HIGH SCHOOL TEACHER", 42, 82, 2.5);
+    context.font = "13px Georgia, 'Times New Roman', serif";
+    context.fillStyle = `#${C.body}`;
+    context.fillText(clean(contact.phone), 42, 108);
+    context.fillText(clean(contact.email), 42, 128);
+    context.fillText(clean(contact.location), 42, 148);
+
     const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
     return blob ? new Uint8Array(await blob.arrayBuffer()) : null;
-  } catch (error) { console.warn("TeacherElite circular portrait could not be created:", error); return loadBytes(source); }
+  } catch (error) { console.warn("TeacherElite header banner could not be created:", error); return null; }
 };
 
 const roundedQr = async (source) => {
@@ -89,17 +129,9 @@ const experience = (job) => [
 const save = (blob, fileName) => { const url = URL.createObjectURL(blob); const anchor = document.createElement("a"); anchor.href = url; anchor.download = fileName; document.body.appendChild(anchor); anchor.click(); anchor.remove(); URL.revokeObjectURL(url); };
 
 export const downloadTeacherEliteDocx = async (data = {}) => {
-  const contact = data.contact || {};
-  const portrait = await circlePortrait(data.profileImage || "/images/minimalaccentprofileimage.png");
+  const banner = await headerBanner(data, data.profileImage || "/images/minimalaccentprofileimage.png");
   const qr = await roundedQr(data.qrImage);
-  const header = new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, columnWidths: [6500, 2600], borders: none, rows: [new TableRow({ height: { value: 2700, rule: "atLeast" }, children: [
-    new TableCell({ width: { size: 6500, type: WidthType.DXA }, shading: { type: ShadingType.CLEAR, fill: C.pale, color: "auto" }, verticalAlign: VerticalAlign.CENTER, borders: none, margins: { top: 260, bottom: 220, left: 460, right: 180 }, children: [
-      p(text(data.fullName || "EMMA ROBERTS", { bold: true, size: 44, color: C.navy, spacing: 55 }), { after: 55 }),
-      p(text(data.jobTitle || "HIGH SCHOOL TEACHER", { size: 20, color: C.body, allCaps: true, spacing: 90 }), { after: 100 }),
-      p(text(contact.phone, { size: 19 }), { after: 20 }), p(text(contact.email, { size: 19 }), { after: 20 }), p(text(contact.location, { size: 19 }), { after: 0 }),
-    ] }),
-    new TableCell({ width: { size: 2600, type: WidthType.DXA }, shading: { type: ShadingType.CLEAR, fill: C.soft, color: "auto" }, verticalAlign: VerticalAlign.CENTER, borders: none, margins: { top: 150, bottom: 150, left: 120, right: 220 }, children: [image(portrait, 126, 126)] }),
-  ] })] });
+  const header = image(banner, 794, 180);
 
   const sidebar = [
     ...(qr ? [image(qr, 96, 96), p(text(""), { after: 80 })] : []),
