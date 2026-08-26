@@ -317,8 +317,8 @@ const createLeftColumn = (resumeData, profileImage, qrImage) => {
 
   children.push(
     paragraph([], {
-      before: 180,
-      after: 380,
+      before: 300,
+      after: 500,
       border: {
         bottom: {
           style: BorderStyle.SINGLE,
