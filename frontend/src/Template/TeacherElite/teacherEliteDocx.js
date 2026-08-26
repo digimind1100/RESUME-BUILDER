@@ -1,6 +1,7 @@
 import {
-  AlignmentType, BorderStyle, Document, ImageRun, Packer, Paragraph, ShadingType,
-  Table, TableCell, TableRow, TextRun, VerticalAlign, WidthType,
+  AlignmentType, BorderStyle, Document, HorizontalPositionRelativeFrom, ImageRun,
+  Packer, Paragraph, ShadingType, Table, TableCell, TableRow, TextRun,
+  VerticalAlign, VerticalPositionRelativeFrom, WidthType,
 } from "docx";
 
 const C = { navy: "0F172A", dark: "111827", blue: "93C5FD", pale: "BFDBFE", soft: "DBEAFE", body: "374151", muted: "6B7280", white: "FFFFFF" };
@@ -79,6 +80,20 @@ const headerBanner = async (data, source) => {
   } catch (error) { console.warn("TeacherElite header banner could not be created:", error); return null; }
 };
 
+const pageBackdrop = async () => {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1588;
+  canvas.height = 2246;
+  const context = canvas.getContext("2d");
+  context.scale(2, 2);
+  context.fillStyle = `#${C.white}`;
+  context.fillRect(0, 0, 794, 1123);
+  context.fillStyle = `#${C.dark}`;
+  context.fillRect(0, 180, 236, 943);
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+  return blob ? new Uint8Array(await blob.arrayBuffer()) : null;
+};
+
 const roundedQr = async (source) => {
   if (!source) return null;
   try {
@@ -130,8 +145,26 @@ const save = (blob, fileName) => { const url = URL.createObjectURL(blob); const 
 
 export const downloadTeacherEliteDocx = async (data = {}) => {
   const banner = await headerBanner(data, data.profileImage || "/images/minimalaccentprofileimage.png");
+  const backdrop = await pageBackdrop();
   const qr = await roundedQr(data.qrImage);
-  const header = image(banner, 794, 180);
+  const header = new Paragraph({
+    alignment: AlignmentType.CENTER,
+    spacing: { before: 0, after: 0 },
+    children: [
+      ...(backdrop ? [new ImageRun({
+        data: backdrop,
+        type: "png",
+        transformation: { width: 794, height: 1123 },
+        floating: {
+          horizontalPosition: { relative: HorizontalPositionRelativeFrom.PAGE, offset: 0 },
+          verticalPosition: { relative: VerticalPositionRelativeFrom.PAGE, offset: 0 },
+          behindDocument: true,
+          allowOverlap: true,
+        },
+      })] : []),
+      ...(banner ? [new ImageRun({ data: banner, type: "png", transformation: { width: 794, height: 180 } })] : []),
+    ],
+  });
 
   const sidebar = [
     ...(qr ? [image(qr, 106, 106), p(text(""), { after: 80 })] : []),
@@ -147,7 +180,7 @@ export const downloadTeacherEliteDocx = async (data = {}) => {
       new TableCell({ borders: none, margins: { top: 0, bottom: 0, left: 180, right: 0 }, children: [...compactSection("SUBJECTS TAUGHT", data.subjects), ...compactSection("SCHOOL PROJECTS & ACTIVITIES", data.projects), ...compactSection("EXTRA ACTIVITIES", data.activities)] }),
     ] })] }),
   ];
-  const body = new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, columnWidths: [2700, 6400], borders: none, rows: [new TableRow({ height: { value: 13600, rule: "atLeast" }, children: [
+  const body = new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, columnWidths: [2700, 6400], borders: none, rows: [new TableRow({ children: [
     new TableCell({ width: { size: 2700, type: WidthType.DXA }, shading: { type: ShadingType.CLEAR, fill: C.dark, color: "auto" }, verticalAlign: VerticalAlign.TOP, borders: none, margins: { top: 260, bottom: 300, left: 260, right: 220 }, children: sidebar.length ? sidebar : [p(text(""))] }),
     new TableCell({ width: { size: 6400, type: WidthType.DXA }, verticalAlign: VerticalAlign.TOP, borders: none, margins: { top: 260, bottom: 300, left: 420, right: 380 }, children: main }),
   ] })] });
