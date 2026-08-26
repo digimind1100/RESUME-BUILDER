@@ -10,6 +10,7 @@ import { hasReviewAccess } from "../utils/reviewAccess";
 import API from "../api/authApi";
 import { NON_AI_TEMPLATE_GALLERY } from "../config/templateCatalog";
 import { downloadResumeDocx } from "./resumeDocx";
+import { downloadTemplateDocx } from "./templateDocxRegistry";
 
 const TEMPLATE_PICKER_SCROLL_KEY = "templatePickerScrollPosition";
 
@@ -95,7 +96,12 @@ const TemplateLayout = ({
       if (onDownloadWordDocx) {
         await onDownloadWordDocx();
       } else {
-        await downloadResumeDocx(resumeData, { templateId });
+        const templateDownload = downloadTemplateDocx(templateId, resumeData);
+        if (templateDownload) {
+          await templateDownload;
+        } else {
+          await downloadResumeDocx(resumeData, { templateId });
+        }
       }
     } else {
       await onDownloadPDF();
