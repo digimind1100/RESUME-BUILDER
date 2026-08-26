@@ -39,6 +39,40 @@ const circlePortrait = async (source) => {
   } catch (error) { console.warn("TeacherElite circular portrait could not be created:", error); return loadBytes(source); }
 };
 
+const roundedQr = async (source) => {
+  if (!source) return null;
+  try {
+    const response = await fetch(source);
+    if (!response.ok) return null;
+    const bitmap = await createImageBitmap(await response.blob());
+    const size = 360;
+    const inset = 24;
+    const radius = 34;
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const context = canvas.getContext("2d");
+
+    context.beginPath();
+    context.roundRect(0, 0, size, size, radius);
+    context.fillStyle = `#${C.white}`;
+    context.fill();
+    context.save();
+    context.beginPath();
+    context.roundRect(inset, inset, size - inset * 2, size - inset * 2, 18);
+    context.clip();
+    context.drawImage(bitmap, inset, inset, size - inset * 2, size - inset * 2);
+    context.restore();
+    bitmap.close();
+
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+    return blob ? new Uint8Array(await blob.arrayBuffer()) : null;
+  } catch (error) {
+    console.warn("TeacherElite rounded QR code could not be created:", error);
+    return loadBytes(source);
+  }
+};
+
 const image = (bytes, width, height) => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 0, after: 0 }, children: bytes ? [new ImageRun({ data: bytes, type: "png", transformation: { width, height } })] : [] });
 const sideSection = (heading, values) => [title(heading, true), ...items(values).map((value) => bullet(value, true))];
 const compactSection = (heading, values) => [title(heading), ...items(values).map((value) => p(text(value, { size: 18 }), { after: 60, line: 250 }))];
@@ -57,7 +91,7 @@ const save = (blob, fileName) => { const url = URL.createObjectURL(blob); const 
 export const downloadTeacherEliteDocx = async (data = {}) => {
   const contact = data.contact || {};
   const portrait = await circlePortrait(data.profileImage || "/images/minimalaccentprofileimage.png");
-  const qr = await loadBytes(data.qrImage);
+  const qr = await roundedQr(data.qrImage);
   const header = new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, columnWidths: [6500, 2600], borders: none, rows: [new TableRow({ height: { value: 2700, rule: "atLeast" }, children: [
     new TableCell({ width: { size: 6500, type: WidthType.DXA }, shading: { type: ShadingType.CLEAR, fill: C.pale, color: "auto" }, verticalAlign: VerticalAlign.CENTER, borders: none, margins: { top: 260, bottom: 220, left: 460, right: 180 }, children: [
       p(text(data.fullName || "EMMA ROBERTS", { bold: true, size: 44, color: C.navy, spacing: 55 }), { after: 55 }),
@@ -68,10 +102,10 @@ export const downloadTeacherEliteDocx = async (data = {}) => {
   ] })] });
 
   const sidebar = [
-    ...(qr ? [image(qr, 82, 82), p(text(""), { after: 80 })] : []),
+    ...(qr ? [image(qr, 96, 96), p(text(""), { after: 80 })] : []),
     ...sideSection("CORE TEACHING SKILLS", data.skills), ...sideSection("CERTIFICATIONS", data.certifications),
     ...sideSection("LANGUAGES", data.languages), ...sideSection("ACHIEVEMENTS", data.achievements),
-    ...(qr ? [p(text(""), { after: 80 }), image(qr, 82, 82)] : []),
+    ...(qr ? [p(text(""), { after: 80 }), image(qr, 96, 96)] : []),
   ];
   const main = [
     title("PROFESSIONAL SUMMARY"), p(text(data.summary, { size: 19 }), { after: 130, line: 360 }),
