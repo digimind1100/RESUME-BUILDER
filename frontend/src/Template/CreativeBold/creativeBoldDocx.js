@@ -342,7 +342,7 @@ const createCard = (children, railImage) =>
           paragraph(railImage ? new ImageRun({
             data: railImage,
             type: "png",
-            transformation: { width: 6, height: 92 },
+            transformation: { width: 12, height: 92 },
           }) : textRun("", { size: 2 }), { alignment: AlignmentType.CENTER, after: 0 }),
         ], {
           width: 2,
@@ -447,14 +447,14 @@ const createEducationCard = (education, railImage) => {
 const createSummaryBox = (summary) => layoutTable([new TableRow({ children: [tableCell([
   paragraph(textRun(summary, { size: 20 }), { after: 0, line: 440 }),
 ], {
-  shading: { fill: COLORS.cardBg },
+  shading: { fill: "FFF8F8" },
   borders: {
     top: { style: BorderStyle.SINGLE, size: 4, color: COLORS.line },
     bottom: { style: BorderStyle.SINGLE, size: 4, color: COLORS.line },
-    left: { style: BorderStyle.SINGLE, size: 4, color: COLORS.line },
+    left: { style: BorderStyle.SINGLE, size: 14, color: COLORS.deepRed },
     right: { style: BorderStyle.SINGLE, size: 4, color: COLORS.line },
   },
-  margins: { top: 190, bottom: 190, left: 210, right: 210 },
+  margins: { top: 300, bottom: 300, left: 260, right: 260 },
 })] })]);
 
 const createRightColumn = (resumeData, railImage) => {
@@ -496,7 +496,7 @@ const createRightColumn = (resumeData, railImage) => {
 export const downloadCreativeBoldDocx = async (resumeData) => {
   const createRailImage = async () => {
     const canvas = document.createElement("canvas");
-    canvas.width = 20;
+    canvas.width = 48;
     canvas.height = 368;
     const context = canvas.getContext("2d");
     context.strokeStyle = `#${COLORS.deepRed}`;
@@ -504,10 +504,12 @@ export const downloadCreativeBoldDocx = async (resumeData) => {
     context.lineCap = "round";
     context.lineJoin = "round";
     context.beginPath();
-    context.moveTo(16, 4);
+    context.moveTo(44, 4);
+    context.lineTo(18, 4);
     context.quadraticCurveTo(4, 4, 4, 18);
     context.lineTo(4, 350);
-    context.quadraticCurveTo(4, 364, 16, 364);
+    context.quadraticCurveTo(4, 364, 18, 364);
+    context.lineTo(44, 364);
     context.stroke();
     const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
     return blob ? await blob.arrayBuffer() : null;
