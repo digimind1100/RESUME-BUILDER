@@ -74,7 +74,7 @@ export const downloadTeacherEliteDocx = async (data = {}) => {
     ...(qr ? [p(text(""), { after: 80 }), image(qr, 82, 82)] : []),
   ];
   const main = [
-    title("PROFESSIONAL SUMMARY"), p(text(data.summary, { size: 19 }), { after: 100, line: 250 }),
+    title("PROFESSIONAL SUMMARY"), p(text(data.summary, { size: 19 }), { after: 130, line: 360 }),
     title("TEACHING EXPERIENCE"), ...items(data.experience).flatMap(experience),
     new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, columnWidths: [3000, 3000], borders: none, rows: [new TableRow({ children: [
       new TableCell({ borders: none, margins: { top: 0, bottom: 0, left: 0, right: 180 }, children: [...compactSection("EDUCATION", data.education), ...compactSection("WORKSHOPS & TRAININGS", data.trainings)] }),
