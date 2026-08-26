@@ -48,8 +48,8 @@ const drawSidebar = (context, data) => {
   items(data.skills).forEach((skill) => { context.fillStyle = C.gold; context.fillText("•", x, y); context.fillStyle = C.body; y = drawLines(context, skill, x + 12, y, width - 12, 34, 2) + 4; });
   y += 8; y = sectionTitle(context, "EDUCATION", x, y, true);
   items(data.sidebarEducation).forEach((entry) => {
-    context.fillStyle = C.ink; font(context, 12, 600); y = drawLines(context, entry.degree, x, y, width, 17, 2) + 3;
-    context.fillStyle = C.body; font(context, 11); clean(entry.meta).split("\n").filter(Boolean).forEach((line) => { y = drawLines(context, line, x, y, width, 15, 2); }); y += 10;
+    context.fillStyle = C.ink; font(context, 12, 600); y = drawLines(context, entry.degree, x, y, width, 34, 2) + 3;
+    context.fillStyle = C.body; font(context, 11); clean(entry.meta).split("\n").filter(Boolean).forEach((line) => { y = drawLines(context, line, x, y, width, 30, 2); }); y += 10;
   });
 };
 
@@ -70,8 +70,8 @@ const drawMain = (context, data) => {
   clean(data.competencies).replace(/â€¢/g, "•").split("\n").filter(Boolean).forEach((line) => { y = drawLines(context, line, x, y, width, 20, 3); }); y += 17;
   y = sectionTitle(context, "PROFESSIONAL EXPERIENCE", x, y); y = drawExperience(context, data.experience, x, y, width) + 6;
   y = sectionTitle(context, "EDUCATION", x, y); items(data.education).forEach((entry) => {
-    context.fillStyle = C.ink; font(context, 13, 600); y = drawLines(context, entry.degree, x, y, width, 18, 2) + 2;
-    context.fillStyle = C.body; font(context, 12); y = drawLines(context, entry.meta, x, y, width, 17, 2) + 7;
+    context.fillStyle = C.ink; font(context, 13, 600); y = drawLines(context, entry.degree, x, y, width, 36, 2) + 2;
+    context.fillStyle = C.body; font(context, 12); y = drawLines(context, entry.meta, x, y, width, 34, 2) + 7;
   });
 };
 
