@@ -3,6 +3,7 @@ import {
   AlignmentType,
   BorderStyle,
   Document,
+  HorizontalPositionRelativeFrom,
   ImageRun,
   Packer,
   PageOrientation,
@@ -12,6 +13,7 @@ import {
   TableRow,
   TextRun,
   VerticalAlign,
+  VerticalPositionRelativeFrom,
   WidthType,
 } from "docx";
 
@@ -408,6 +410,20 @@ const createExperienceCard = (job, railImage) => {
   return createCard(children, railImage);
 };
 
+const createPageBackdrop = async () => {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1588;
+  canvas.height = 2246;
+  const context = canvas.getContext("2d");
+  context.scale(2, 2);
+  context.fillStyle = `#${COLORS.rightBg}`;
+  context.fillRect(0, 0, 794, 1123);
+  context.fillStyle = `#${COLORS.red}`;
+  context.fillRect(0, 0, 262, 1123);
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+  return blob ? await blob.arrayBuffer() : null;
+};
+
 const createEducationCard = (education, railImage) => {
   const children = [
     paragraph(textRun(education.institute || education.school || education.university, {
@@ -637,13 +653,14 @@ export const downloadCreativeBoldDocx = async (resumeData) => {
     return blob ? await blob.arrayBuffer() : null;
   };
 
-  const [profileImage, qrImage, railImage, experienceImages, profileCardImage, educationImages] = await Promise.all([
+  const [profileImage, qrImage, railImage, experienceImages, profileCardImage, educationImages, pageBackdrop] = await Promise.all([
     fetchImageData(resumeData.profileImage, { circular: true }),
     createQrImage(resumeData),
     createRailImage(),
     Promise.all((Array.isArray(resumeData.experience) ? resumeData.experience : []).filter(Boolean).map(createExperienceCardImage)),
     createProfileCardImage(resumeData.summary),
     Promise.all((Array.isArray(resumeData.education) ? resumeData.education : []).filter(Boolean).map(createEducationCardImage)),
+    createPageBackdrop(),
   ]);
 
   const doc = new Document({
@@ -682,6 +699,20 @@ export const downloadCreativeBoldDocx = async (resumeData) => {
           },
         },
         children: [
+          new Paragraph({
+            children: pageBackdrop ? [new ImageRun({
+              data: pageBackdrop,
+              type: "png",
+              transformation: { width: 794, height: 1123 },
+              floating: {
+                horizontalPosition: { relative: HorizontalPositionRelativeFrom.PAGE, offset: 0 },
+                verticalPosition: { relative: VerticalPositionRelativeFrom.PAGE, offset: 0 },
+                behindDocument: true,
+                allowOverlap: true,
+              },
+            })] : [],
+            spacing: { before: 0, after: 0, line: 1, lineRule: "exact" },
+          }),
           layoutTable([
             new TableRow({
               children: [
