@@ -129,8 +129,8 @@ const leftHeading = (label) =>
 
 const listLine = (value, color = COLORS.body) =>
   paragraph(textRun(`- ${value}`, { color, size: 20 }), {
-    after: 65,
-    line: 290,
+    after: 100,
+    line: 360,
     indent: {
       left: 120,
       hanging: 120,
@@ -317,7 +317,7 @@ const createLeftColumn = (resumeData, profileImage, qrImage) => {
 
   children.push(
     paragraph([], {
-      after: 190,
+      after: 280,
       border: {
         bottom: {
           style: BorderStyle.SINGLE,
