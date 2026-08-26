@@ -147,7 +147,7 @@ export const downloadTeacherEliteDocx = async (data = {}) => {
       new TableCell({ borders: none, margins: { top: 0, bottom: 0, left: 180, right: 0 }, children: [...compactSection("SUBJECTS TAUGHT", data.subjects), ...compactSection("SCHOOL PROJECTS & ACTIVITIES", data.projects), ...compactSection("EXTRA ACTIVITIES", data.activities)] }),
     ] })] }),
   ];
-  const body = new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, columnWidths: [2700, 6400], borders: none, rows: [new TableRow({ height: { value: 12700, rule: "atLeast" }, children: [
+  const body = new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, columnWidths: [2700, 6400], borders: none, rows: [new TableRow({ height: { value: 14000, rule: "atLeast" }, children: [
     new TableCell({ width: { size: 2700, type: WidthType.DXA }, shading: { type: ShadingType.CLEAR, fill: C.dark, color: "auto" }, verticalAlign: VerticalAlign.TOP, borders: none, margins: { top: 260, bottom: 300, left: 260, right: 220 }, children: sidebar.length ? sidebar : [p(text(""))] }),
     new TableCell({ width: { size: 6400, type: WidthType.DXA }, verticalAlign: VerticalAlign.TOP, borders: none, margins: { top: 260, bottom: 300, left: 420, right: 380 }, children: main }),
   ] })] });
@@ -155,7 +155,7 @@ export const downloadTeacherEliteDocx = async (data = {}) => {
     children: [new TextRun({ text: "", font: "Segoe UI", size: 2 })],
     spacing: { before: 0, after: 0, line: 1, lineRule: "exact" },
   });
-  const doc = new Document({ styles: { default: { document: { run: { font: "Segoe UI", size: 19 } } } }, sections: [{ properties: { page: { size: { width: 11906, height: 16600 }, margin: { top: 0, right: 0, bottom: 0, left: 0 } } }, children: [header, body, pageTail] }] });
+  const doc = new Document({ styles: { default: { document: { run: { font: "Segoe UI", size: 19 } } } }, sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 0, right: 0, bottom: 0, left: 0 } } }, children: [header, body, pageTail] }] });
   const blob = await Packer.toBlob(doc);
   const stem = clean(data.fullName || "TeacherElite").replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "");
   save(blob, `${stem || "TeacherElite"}-Resume.docx`);
