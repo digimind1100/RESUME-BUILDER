@@ -42,7 +42,7 @@ const drawSidebar = (context, data) => {
   [["@", contact.email], ["Ph", contact.phone], ["Loc", contact.location], ["in", contact.linkedin]].filter(([, value]) => clean(value)).forEach(([icon, value]) => {
     context.strokeStyle = C.gold; context.lineWidth = 1; context.beginPath(); context.arc(x + 10, y - 4, 10, 0, Math.PI * 2); context.stroke();
     context.fillStyle = C.gold; font(context, 8, 600); context.textAlign = "center"; context.fillText(icon, x + 10, y - 1); context.textAlign = "left";
-    context.fillStyle = C.body; font(context, 12); y = drawLines(context, value, x + 28, y, width - 28, 17, 2) + 5;
+    context.fillStyle = C.body; font(context, 12); y = drawLines(context, value, x + 28, y, width - 28, 26, 2) + 5;
   });
   y += 8; y = sectionTitle(context, "SKILLS", x, y, true); context.fillStyle = C.body; font(context, 12);
   items(data.skills).forEach((skill) => { context.fillStyle = C.gold; context.fillText("•", x, y); context.fillStyle = C.body; y = drawLines(context, skill, x + 12, y, width - 12, 34, 2) + 4; });
