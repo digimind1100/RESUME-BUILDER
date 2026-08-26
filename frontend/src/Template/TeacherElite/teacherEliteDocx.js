@@ -115,7 +115,7 @@ export const downloadTeacherEliteDocx = async (data = {}) => {
       new TableCell({ borders: none, margins: { top: 0, bottom: 0, left: 180, right: 0 }, children: [...compactSection("SUBJECTS TAUGHT", data.subjects), ...compactSection("SCHOOL PROJECTS & ACTIVITIES", data.projects), ...compactSection("EXTRA ACTIVITIES", data.activities)] }),
     ] })] }),
   ];
-  const body = new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, columnWidths: [2700, 6400], borders: none, rows: [new TableRow({ height: { value: 12900, rule: "atLeast" }, children: [
+  const body = new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, columnWidths: [2700, 6400], borders: none, rows: [new TableRow({ height: { value: 12700, rule: "atLeast" }, children: [
     new TableCell({ width: { size: 2700, type: WidthType.DXA }, shading: { type: ShadingType.CLEAR, fill: C.dark, color: "auto" }, verticalAlign: VerticalAlign.TOP, borders: none, margins: { top: 260, bottom: 300, left: 260, right: 220 }, children: sidebar.length ? sidebar : [p(text(""))] }),
     new TableCell({ width: { size: 6400, type: WidthType.DXA }, verticalAlign: VerticalAlign.TOP, borders: none, margins: { top: 260, bottom: 300, left: 420, right: 380 }, children: main }),
   ] })] });
