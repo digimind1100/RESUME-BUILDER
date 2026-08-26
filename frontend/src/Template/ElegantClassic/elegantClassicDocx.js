@@ -21,7 +21,7 @@ const heading = (label, sidebar = false) => [
 
 const pageBackdrop = async () => {
   const canvas = document.createElement("canvas"); canvas.width = 1588; canvas.height = 2246;
-  const context = canvas.getContext("2d"); context.scale(2, 2); context.fillStyle = `#${C.white}`; context.fillRect(0, 0, 794, 1123); context.fillStyle = `#${C.navy}`; context.fillRect(0, 0, 794, 146);
+  const context = canvas.getContext("2d"); context.scale(2, 2); context.fillStyle = `#${C.white}`; context.fillRect(0, 0, 794, 1123); context.fillStyle = `#${C.navy}`; context.fillRect(0, 0, 794, 110);
   return new Promise((resolve) => canvas.toBlob(async (blob) => resolve(blob ? new Uint8Array(await blob.arrayBuffer()) : null), "image/png"));
 };
 
@@ -36,7 +36,7 @@ const job = (entry) => [
     new TableCell({ width: { size: 72, type: WidthType.PERCENTAGE }, borders: noBorders, margins: { top: 0, bottom: 0, left: 0, right: 70 }, children: [p(text(entry.title, { bold: true, size: 18, color: C.ink }), { after: 25, keepNext: true }), p(text(entry.company, { size: 16 }), { keepNext: true })] }),
     new TableCell({ width: { size: 28, type: WidthType.PERCENTAGE }, borders: noBorders, verticalAlign: VerticalAlign.TOP, children: [p(text(entry.dates, { size: 16 }), { alignment: AlignmentType.RIGHT })] }),
   ] })] }),
-  ...items(entry.bullets).map((bullet) => p(text(bullet, { size: 18 }), { bullet: { level: 0 }, after: 60, line: 372, indent: { left: 270, hanging: 150 }, keepLines: true })),
+  ...items(entry.bullets).map((bullet) => p(text(bullet, { size: 18 }), { bullet: { level: 0 }, after: 60, line: 372, indent: { left: 270, hanging: 150 } })),
   blank(90),
 ];
 
@@ -46,7 +46,7 @@ const save = (blob, filename) => { const url = URL.createObjectURL(blob); const 
 export const downloadElegantClassicDocx = async (data = {}) => {
   const backdrop = await pageBackdrop();
   const background = new Paragraph({ children: backdrop ? [new ImageRun({ data: backdrop, type: "png", transformation: { width: 794, height: 1123 }, floating: { horizontalPosition: { relative: HorizontalPositionRelativeFrom.PAGE, offset: 0 }, verticalPosition: { relative: VerticalPositionRelativeFrom.PAGE, offset: 0 }, behindDocument: true, allowOverlap: true } })] : [], spacing: { before: 0, after: 0, line: 1, lineRule: "exact" } });
-  const header = new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, borders: noBorders, rows: [new TableRow({ height: { value: 2300, rule: "exact" }, children: [
+  const header = new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, borders: noBorders, rows: [new TableRow({ height: { value: 1650, rule: "exact" }, children: [
     new TableCell({ width: { size: 100, type: WidthType.PERCENTAGE }, borders: noBorders, shading: { type: ShadingType.CLEAR, fill: C.navy }, verticalAlign: VerticalAlign.CENTER, margins: { top: 0, bottom: 0, left: 600, right: 600 }, children: [
       p(text(data.fullName, { bold: true, size: 42, color: C.white, allCaps: true, spacing: 145 }), { alignment: AlignmentType.CENTER, after: 90, line: 300 }),
       p(text(data.jobTitle, { size: 18, color: C.gold, allCaps: true, spacing: 125 }), { alignment: AlignmentType.CENTER, line: 240 }),
@@ -61,7 +61,7 @@ export const downloadElegantClassicDocx = async (data = {}) => {
     ...heading("EDUCATION", true), ...sideEducation(data.sidebarEducation),
   ];
   const main = [
-    ...heading("SUMMARY"), p(text(data.summary, { size: 20 }), { after: 330, line: 384, keepLines: true }),
+    ...heading("SUMMARY"), p(text(data.summary, { size: 20 }), { after: 330, line: 384 }),
     ...heading("CORE COMPETENCIES"),
     ...clean(data.competencies).split("\n").filter(Boolean).map((line) => p(text(line.replace(/â€¢|•/g, "•"), { size: 20 }), { after: 36, line: 384 })), blank(180),
     ...heading("PROFESSIONAL EXPERIENCE"), ...items(data.experience).flatMap(job),
