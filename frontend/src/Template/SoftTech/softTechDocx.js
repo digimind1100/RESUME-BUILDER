@@ -24,12 +24,13 @@ const coverImage = (context, bitmap, x, y, size) => {
 };
 const heading = (context, label, x, y, color = C.ink) => { context.fillStyle = color; font(context, 12, 700); tracked(context, label, x, y, 2.25); return y + 26; };
 const qrCard = async (context, source, y) => {
-  const x = 18; const width = 197; const height = 54; context.fillStyle = C.deepBlue; rounded(context, x, y, width, height, 4); context.fill(); const bitmap = source ? await loadBitmap(source) : null;
-  if (bitmap) { const size = 46; context.save(); rounded(context, x + (width - size) / 2, y + 4, size, size, 3); context.clip(); context.drawImage(bitmap, x + (width - size) / 2, y + 4, size, size); context.restore(); bitmap.close(); }
+  const x = 18; const width = 197; const bitmap = source ? await loadBitmap(source) : null; const height = bitmap ? 197 : 54; context.fillStyle = C.deepBlue; rounded(context, x, y, width, height, 4); context.fill();
+  if (bitmap) { const inset = 5; context.fillStyle = C.white; context.fillRect(x + inset, y + inset, width - inset * 2, height - inset * 2); context.drawImage(bitmap, x + inset, y + inset, width - inset * 2, height - inset * 2); bitmap.close(); }
   else { context.fillStyle = "#eef2f7"; font(context, 12); context.textAlign = "center"; context.fillText("QR CODE", x + width / 2, y + 34); context.textAlign = "left"; }
+  return y + height;
 };
 const drawSidebar = async (context, data) => {
-  const x = 18; const textWidth = 197; await qrCard(context, data.qrDataUrl, 22); let y = 102;
+  const x = 18; const textWidth = 197; const topQrBottom = await qrCard(context, data.qrDataUrl, 22); let y = topQrBottom + 26;
   y = heading(context, "CONTACT", x, y, C.white); context.fillStyle = C.white; font(context, 12);
   [data.contact?.phone, data.contact?.email, data.contact?.location, data.contact?.website].filter(Boolean).forEach((value) => { y = drawLines(context, value, x, y, textWidth, 18, 2) + 8; });
   y += 12; y = heading(context, "SKILLS", x, y, C.white); font(context, 12);
@@ -37,7 +38,7 @@ const drawSidebar = async (context, data) => {
   y += 10; y = heading(context, "TECH STACK", x, y, C.white); font(context, 12);
   list(data.techStack).forEach((value) => { context.fillStyle = C.square; context.fillRect(x + 4, y - 7, 5, 5); context.fillStyle = C.white; y = drawLines(context, value, x + 15, y, textWidth - 15, 18, 2) + 7; });
   y += 10; y = heading(context, "CERTIFICATIONS", x, y, C.white); context.fillStyle = C.white; font(context, 12);
-  clean(data.certifications).split("\n").filter(Boolean).forEach((value) => { y = drawLines(context, value, x, y, textWidth, 18, 2) + 1; }); await qrCard(context, data.qrDataUrl, 1036);
+  clean(data.certifications).split("\n").filter(Boolean).forEach((value) => { y = drawLines(context, value, x, y, textWidth, 18, 2) + 1; }); await qrCard(context, data.qrDataUrl, data.qrDataUrl ? 868 : 1036);
 };
 const drawJob = (context, job, x, y, width) => {
   context.fillStyle = C.ink; font(context, 13, 700); context.fillText(clean(job.title), x, y); context.fillStyle = C.body; font(context, 12); context.textAlign = "right"; context.fillText(clean(job.dates), x + width, y); context.textAlign = "left";
