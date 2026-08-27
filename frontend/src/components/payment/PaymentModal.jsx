@@ -32,6 +32,9 @@ export default function PaymentModal({ onClose, onSuccess }) {
   const [showPendingPopup, setShowPendingPopup] = useState(false);
 
   const isPakistanVisitor = countryCode === "PK";
+  // Temporary Easypaisa merchant-account test amount. Restore to 299 after testing.
+  const easypaisaPaymentAmount = 10;
+  const easypaisaPaymentPrice = "Rs 10";
   const paymentAmount = isPakistanVisitor ? 299 : 2.55;
   const paymentCurrency = isPakistanVisitor ? "PKR" : "USD";
   const paymentPrice = isPakistanVisitor ? "Rs 299" : "$2.55";
@@ -185,7 +188,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
         },
         body: JSON.stringify({
           mobileAccountNo,
-          amount: paymentAmount,
+          amount: easypaisaPaymentAmount,
           currency: paymentCurrency,
         }),
       });
@@ -467,10 +470,16 @@ export default function PaymentModal({ onClose, onSuccess }) {
           One-time payment to unlock full editing
         </p>
 
-        <div className="payment-price">{paymentPrice}</div>
+        <div className="payment-price">
+          {isPakistanVisitor && method !== "jazzcash"
+            ? easypaisaPaymentPrice
+            : paymentPrice}
+        </div>
         <div className="payment-note">
           {isPakistanVisitor
-            ? "Valid for 30 days - Instant access via Easypaisa"
+            ? method === "jazzcash"
+              ? "Valid for 30 days - Manual JazzCash verification"
+              : "Easypaisa merchant test amount - Instant access after confirmation"
             : "Valid for 30 days - Lemon Squeezy instant access or Payoneer manual review"}
         </div>
 
@@ -493,7 +502,9 @@ export default function PaymentModal({ onClose, onSuccess }) {
               disabled={easypaisaLoading || !easypaisaMobile.trim()}
               onClick={startEasyPaisaPayment}
             >
-              {easypaisaLoading ? "Waiting for Easypaisa approval..." : "Pay with Easypaisa App"}
+              {easypaisaLoading
+                ? "Waiting for Easypaisa approval..."
+                : `Pay ${easypaisaPaymentPrice} with Easypaisa App`}
             </button>
             {easypaisaStatusMessage && (
               <p className="instant-payment-status">{easypaisaStatusMessage}</p>
