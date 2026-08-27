@@ -26,17 +26,18 @@ const sideHeading = (context, label, x, y) => { context.fillStyle = C.white; set
 const mainHeading = (context, label, x, y) => { context.fillStyle = C.ink; setFont(context, 13, 700); spacedText(context, label, x, y, 2.25); return y + 27; };
 
 const drawQrCard = async (context, source) => {
-  const x = 24; const y = 206; const width = 174; const height = 64; context.fillStyle = C.card; roundRect(context, x, y, width, height, 4); context.fill();
   const bitmap = source ? await loadBitmap(source) : null;
-  if (bitmap) { drawCoverImage(context, bitmap, x + 6, y + 6, width - 12, height - 12, 0); bitmap.close(); }
+  const x = 24; const y = 206; const width = 174; const height = bitmap ? 174 : 64; context.fillStyle = C.card; roundRect(context, x, y, width, height, 4); context.fill();
+  if (bitmap) { drawCoverImage(context, bitmap, x + 6, y + 6, width - 12, width - 12, 0); bitmap.close(); }
   else { context.fillStyle = "#e5e7eb"; setFont(context, 12); context.textAlign = "center"; context.fillText("QR CODE", x + width / 2, y + 38); context.textAlign = "left"; }
+  return y + height + 8;
 };
 
 const drawSidebar = async (context, data) => {
-  const photo = await loadBitmap(data.profileImage || "/images/engineereliteprofileimage.png"); drawCoverImage(context, photo, 31, 28, 160, 160, 4); if (photo) photo.close(); await drawQrCard(context, data.qrDataUrl);
-  context.fillStyle = C.card; roundRect(context, 24, 278, 174, 42, 4); context.fill(); context.fillStyle = C.muted; setFont(context, 9); spacedText(context, "ENGINEER ID", 34, 295, 1.6);
-  context.fillStyle = C.white; setFont(context, 12, 600); spacedText(context, data.info?.engineerId || "ENG-XXXX-XXX", 34, 311, 0.75);
-  const x = 24; const width = 174; let y = 351; y = sideHeading(context, "SKILLS", x, y); setFont(context, 12); context.fillStyle = C.white;
+  const photo = await loadBitmap(data.profileImage || "/images/engineereliteprofileimage.png"); drawCoverImage(context, photo, 31, 28, 160, 160, 4); if (photo) photo.close(); const engineerIdY = await drawQrCard(context, data.qrDataUrl);
+  context.fillStyle = C.card; roundRect(context, 24, engineerIdY, 174, 42, 4); context.fill(); context.fillStyle = C.muted; setFont(context, 9); spacedText(context, "ENGINEER ID", 34, engineerIdY + 17, 1.6);
+  context.fillStyle = C.white; setFont(context, 12, 600); spacedText(context, data.info?.engineerId || "ENG-XXXX-XXX", 34, engineerIdY + 33, 0.75);
+  const x = 24; const width = 174; let y = engineerIdY + 73; y = sideHeading(context, "SKILLS", x, y); setFont(context, 12); context.fillStyle = C.white;
   items(data.skills).forEach((value) => { context.fillStyle = C.square; context.fillRect(x + 3, y - 8, 6, 6); context.fillStyle = C.white; y = drawLines(context, value, x + 16, y, width - 16, 19, 2) + 6; });
   y += 7; y = sideHeading(context, "TOOLS", x, y); setFont(context, 12); items(data.tools).forEach((value) => { context.fillStyle = C.square; context.fillRect(x + 3, y - 8, 6, 6); context.fillStyle = C.white; y = drawLines(context, value, x + 16, y, width - 16, 19, 2) + 6; });
   y += 7; y = sideHeading(context, "CERTIFICATIONS", x, y); context.fillStyle = C.white; setFont(context, 12); clean(data.certifications).split("\n").filter(Boolean).forEach((line) => { y = drawLines(context, line, x, y, width, 19, 2) + 2; });
