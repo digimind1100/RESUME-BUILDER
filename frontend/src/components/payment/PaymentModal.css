@@ -297,6 +297,22 @@
   font-size: 14px;
 }
 
+.instant-payment-box {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  margin-bottom: 12px;
+  border: 1px solid #dbeafe;
+  border-radius: 8px;
+  background: #f8fbff;
+  text-align: left;
+}
+
+.instant-payment-box strong {
+  color: #0f172a;
+  font-size: 14px;
+}
+
 .pending-popup-overlay {
   position: fixed;
   inset: 0;

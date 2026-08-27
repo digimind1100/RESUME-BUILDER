@@ -1,9 +1,8 @@
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:3001";
+import { apiUrl } from "./apiBase";
 
 export async function markPaid(token) {
   try {
-    const res = await fetch(`${API_BASE_URL}/api/payments/mark-paid`, {
+    const res = await fetch(apiUrl("payments/mark-paid"), {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

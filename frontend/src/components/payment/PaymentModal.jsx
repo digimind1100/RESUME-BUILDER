@@ -8,6 +8,7 @@ import easypaisaQR from "../../assets/payments/easypaisa-qr.jpeg";
 import jazzcashLogo from "../../assets/payments/jazzcash.png";
 
 import { useAuth } from "../../context/AuthContext";
+import { apiUrl } from "../../api/apiBase";
 
 
 export default function PaymentModal({ onClose, onSuccess }) {
@@ -17,6 +18,8 @@ export default function PaymentModal({ onClose, onSuccess }) {
   const [countryCode, setCountryCode] = useState("PK");
   const [method, setMethod] = useState("");
   const [transactionId, setTransactionId] = useState("");
+  const [easypaisaMobile, setEasypaisaMobile] = useState("");
+  const [easypaisaLoading, setEasypaisaLoading] = useState(false);
   const [loading, setLoading] = useState(false);
   const [lemonLoading, setLemonLoading] = useState(false);
   const [status, setStatus] = useState("idle");
@@ -35,7 +38,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
     import.meta.env.VITE_PAYONEER_ACCOUNT_EMAIL || "Add Payoneer email in VITE_PAYONEER_ACCOUNT_EMAIL";
   const lemonSqueezyCheckoutEndpoint =
     import.meta.env.VITE_LEMONSQUEEZY_CHECKOUT_ENDPOINT ||
-    "https://resume-builder-backend-66wy.onrender.com/api/lemonsqueezy/create-checkout";
+    apiUrl("lemonsqueezy/create-checkout");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -109,50 +112,109 @@ export default function PaymentModal({ onClose, onSuccess }) {
     : INTERNATIONAL_PAYMENT_ACCOUNTS;
 
   /* ===============================
-     🚀 PAYFAST – INSTANT PAYMENT
+     EASYPAISA - INSTANT PAYMENT
      =============================== */
-  const startPayFastPayment = async () => {
+  const pollPremiumAccess = async (attempts = 8) => {
+    const token = localStorage.getItem("token");
+    if (!token) return false;
+
+    for (let attempt = 0; attempt < attempts; attempt += 1) {
+      if (attempt > 0) {
+        await new Promise((resolve) => setTimeout(resolve, 3000));
+      }
+
+      await refreshUser();
+
+      try {
+        const res = await fetch(apiUrl("payments/check"), {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        const data = await res.json();
+
+        if (data?.isPaid === true || data?.canAccessPremium === true) {
+          return true;
+        }
+      } catch (error) {
+        console.warn("Payment status polling failed:", error);
+      }
+    }
+
+    return false;
+  };
+
+  const startEasyPaisaPayment = async () => {
+    if (easypaisaLoading) return;
+
+    const mobileAccountNo = easypaisaMobile.trim();
+
+    if (!/^03\d{9}$/.test(mobileAccountNo)) {
+      alert("Enter a valid Easypaisa mobile number, e.g. 03XXXXXXXXX");
+      return;
+    }
+
+    setEasypaisaLoading(true);
+
     try {
       const token = localStorage.getItem("token");
       if (!token) {
         alert("Please login again");
+        setEasypaisaLoading(false);
         return;
       }
 
-      const res = await fetch(
-        "https://resume-builder-backend-66wy.onrender.com/api/payfast/create-payment",
-        
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
-
-      const data = await res.json();
-      if (!res.ok || !data.success) {
-        alert("Unable to start PayFast payment");
-        return;
-      }
-
-      const form = document.createElement("form");
-      form.method = "POST";
-      form.action = data.paymentUrl;
-
-      Object.entries(data.paymentData).forEach(([key, value]) => {
-        const input = document.createElement("input");
-        input.type = "hidden";
-        input.name = key;
-        input.value = value;
-        form.appendChild(input);
+      const res = await fetch(apiUrl("easypaisa/create-payment"), {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          mobileAccountNo,
+          amount: paymentAmount,
+          currency: paymentCurrency,
+        }),
       });
 
-      document.body.appendChild(form);
-      form.submit();
+      const responseText = await res.text();
+      let data = {};
+
+      try {
+        data = responseText ? JSON.parse(responseText) : {};
+      } catch (error) {
+        data = { message: responseText };
+      }
+
+      if (!res.ok || data?.success === false) {
+        if (res.status === 404) {
+          alert("Easypaisa instant payment is not configured on the backend yet.");
+        } else {
+          alert(data?.message || "Unable to start Easypaisa payment");
+        }
+        setEasypaisaLoading(false);
+        return;
+      }
+
+      setStatus("pending");
+
+      const unlocked = await pollPremiumAccess();
+      setEasypaisaLoading(false);
+
+      if (unlocked) {
+        if (typeof onSuccess === "function") {
+          onSuccess();
+        }
+        onClose();
+        return;
+      }
+
+      setShowPendingPopup(true);
     } catch (err) {
-      console.error("PayFast error:", err);
+      setEasypaisaLoading(false);
+      console.error("Easypaisa error:", err);
       alert("Something went wrong. Please try again.");
     }
   };
@@ -233,23 +295,19 @@ export default function PaymentModal({ onClose, onSuccess }) {
     try {
       const token = localStorage.getItem("token");
 
-      const res = await fetch(
-        "https://resume-builder-backend-66wy.onrender.com/api/payments/submit",
-        
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify({
-            method,
-            amount: paymentAmount,
-            currency: paymentCurrency,
-            transactionId,
-          }),
-        }
-      );
+      const res = await fetch(apiUrl("payments/submit"), {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          method,
+          amount: paymentAmount,
+          currency: paymentCurrency,
+          transactionId,
+        }),
+      });
 
       const data = await res.json();
       setLoading(false);
@@ -289,17 +347,14 @@ export default function PaymentModal({ onClose, onSuccess }) {
       }
       console.log("Redeeming promo:", promoCode);
 
-      const res = await fetch(
-        "https://resume-builder-backend-66wy.onrender.com/api/promo/redeem",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify({ code: promoCode }),
-        }
-      );
+      const res = await fetch(apiUrl("promo/redeem"), {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ code: promoCode }),
+      });
 
       const data = await res.json();
       setPromoLoading(false);
@@ -358,7 +413,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
             <div className="payment-benefit-item">
               <span><FiZap aria-hidden="true" /></span>
               <p>
-                Instant access through {isPakistanVisitor ? "PayFast" : "Lemon Squeezy"} after successful payment.
+                Instant access through {isPakistanVisitor ? "Easypaisa" : "Lemon Squeezy"} after successful payment.
               </p>
             </div>
             <div className="payment-benefit-item">
@@ -397,18 +452,29 @@ export default function PaymentModal({ onClose, onSuccess }) {
         <div className="payment-price">{paymentPrice}</div>
         <div className="payment-note">
           {isPakistanVisitor
-            ? "Valid for 30 days · Instant access via PayFast"
-            : "Valid for 30 days · Lemon Squeezy instant access or Payoneer manual review"}
+            ? "Valid for 30 days - Instant access via Easypaisa"
+            : "Valid for 30 days - Lemon Squeezy instant access or Payoneer manual review"}
         </div>
 
         {status === "idle" && isPakistanVisitor && (
-          <button
-            className="unlock-btn"
-            style={{ background: "#1a1a1a", marginBottom: 12 }}
-            onClick={startPayFastPayment}
-          >
-            Pay Instantly with PayFast
-          </button>
+          <div className="instant-payment-box">
+            <strong>EasyPaisa Instant Payment</strong>
+            <input
+              type="tel"
+              className="promo-input"
+              placeholder="Easypaisa mobile number, e.g. 03XXXXXXXXX"
+              value={easypaisaMobile}
+              onChange={(e) => setEasypaisaMobile(e.target.value)}
+              inputMode="numeric"
+            />
+            <button
+              className="unlock-btn"
+              disabled={easypaisaLoading || !easypaisaMobile.trim()}
+              onClick={startEasyPaisaPayment}
+            >
+              {easypaisaLoading ? "Waiting for Easypaisa..." : "Pay Instantly with Easypaisa"}
+            </button>
+          </div>
         )}
 
         {status === "idle" && !isPakistanVisitor && (

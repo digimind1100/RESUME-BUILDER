@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-
-const API_BASE = "https://resume-builder-backend-66wy.onrender.com";
+import { apiUrl } from "../api/apiBase";
 
 export default function useResumeTemplate(templateId, defaultData) {
   const STORAGE_KEY = `${templateId}_resumeData`;
@@ -80,7 +79,7 @@ export default function useResumeTemplate(templateId, defaultData) {
         return;
       }
 
-      const response = await fetch(`${API_BASE}/api/resume/save`, {
+      const response = await fetch(apiUrl("resume/save"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -115,7 +114,7 @@ export default function useResumeTemplate(templateId, defaultData) {
         return;
       }
 
-      const response = await fetch(`${API_BASE}/api/resume/load?templateId=${templateId}`, {
+      const response = await fetch(apiUrl(`resume/load?templateId=${encodeURIComponent(templateId)}`), {
         method: "GET",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -143,7 +142,7 @@ export default function useResumeTemplate(templateId, defaultData) {
 
       if (!token) return false;
 
-      const response = await fetch(`${API_BASE}/api/payments/check`, {
+      const response = await fetch(apiUrl("payments/check"), {
         method: "GET",
         headers: {
           Authorization: `Bearer ${token}`,

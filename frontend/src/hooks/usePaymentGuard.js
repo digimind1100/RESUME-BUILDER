@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
+import { apiUrl } from "../api/apiBase";
 
 
 export default function usePaymentGuard(templateName = "") {
@@ -59,17 +60,14 @@ export default function usePaymentGuard(templateName = "") {
     console.log("🔥 handlePaymentSuccess CALLED");
 
     try {
-      const res = await fetch(
-        "http://localhost:3001/api/payments/submit",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify({ plan: "lifetime" }),
-        }
-      );
+      const res = await fetch(apiUrl("payments/submit"), {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ plan: "lifetime" }),
+      });
 
       const data = await res.json();
       console.log("✅ mark-paid response:", data);
