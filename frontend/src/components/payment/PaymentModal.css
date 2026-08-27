@@ -313,6 +313,35 @@
   font-size: 14px;
 }
 
+.instant-payment-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.instant-payment-heading img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.instant-payment-status {
+  margin: 0;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.payment-success small {
+  display: block;
+  margin-top: 6px;
+  color: #166534;
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
 .pending-popup-overlay {
   position: fixed;
   inset: 0;

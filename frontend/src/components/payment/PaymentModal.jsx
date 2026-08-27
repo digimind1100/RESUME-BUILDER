@@ -4,7 +4,6 @@ import { FiAward, FiCheckCircle, FiClock, FiCreditCard, FiShield, FiZap } from "
 import "./PaymentModal.css";
 
 import easypaisaLogo from "../../assets/payments/easypaisa.png";
-import easypaisaQR from "../../assets/payments/easypaisa-qr.jpeg";
 import jazzcashLogo from "../../assets/payments/jazzcash.png";
 
 import { useAuth } from "../../context/AuthContext";
@@ -20,6 +19,8 @@ export default function PaymentModal({ onClose, onSuccess }) {
   const [transactionId, setTransactionId] = useState("");
   const [easypaisaMobile, setEasypaisaMobile] = useState("");
   const [easypaisaLoading, setEasypaisaLoading] = useState(false);
+  const [easypaisaStatusMessage, setEasypaisaStatusMessage] = useState("");
+  const [instantPaymentDetails, setInstantPaymentDetails] = useState(null);
   const [loading, setLoading] = useState(false);
   const [lemonLoading, setLemonLoading] = useState(false);
   const [status, setStatus] = useState("idle");
@@ -107,14 +108,14 @@ export default function PaymentModal({ onClose, onSuccess }) {
     },
   };
 
-  const PAYMENT_ACCOUNTS = isPakistanVisitor
-    ? LOCAL_PAYMENT_ACCOUNTS
+  const MANUAL_PAYMENT_ACCOUNTS = isPakistanVisitor
+    ? { jazzcash: LOCAL_PAYMENT_ACCOUNTS.jazzcash }
     : INTERNATIONAL_PAYMENT_ACCOUNTS;
 
   /* ===============================
      EASYPAISA - INSTANT PAYMENT
      =============================== */
-  const pollPremiumAccess = async (attempts = 8) => {
+  const pollPremiumAccess = async (attempts = 20) => {
     const token = localStorage.getItem("token");
     if (!token) return false;
 
@@ -123,6 +124,11 @@ export default function PaymentModal({ onClose, onSuccess }) {
         await new Promise((resolve) => setTimeout(resolve, 3000));
       }
 
+      setEasypaisaStatusMessage(
+        attempt === 0
+          ? "Payment request sent. Approve it in your Easypaisa app."
+          : "Checking Easypaisa payment status..."
+      );
       await refreshUser();
 
       try {
@@ -143,6 +149,9 @@ export default function PaymentModal({ onClose, onSuccess }) {
       }
     }
 
+    setEasypaisaStatusMessage(
+      "Payment is still pending. We will unlock premium when Easypaisa confirms it."
+    );
     return false;
   };
 
@@ -157,6 +166,8 @@ export default function PaymentModal({ onClose, onSuccess }) {
     }
 
     setEasypaisaLoading(true);
+    setEasypaisaStatusMessage("");
+    setInstantPaymentDetails(null);
 
     try {
       const token = localStorage.getItem("token");
@@ -199,11 +210,17 @@ export default function PaymentModal({ onClose, onSuccess }) {
       }
 
       setStatus("pending");
+      setInstantPaymentDetails({
+        orderId: data?.orderId,
+        transactionId: data?.transactionId,
+      });
 
       const unlocked = await pollPremiumAccess();
       setEasypaisaLoading(false);
+      setEasypaisaStatusMessage("");
 
       if (unlocked) {
+        await refreshUser();
         if (typeof onSuccess === "function") {
           onSuccess();
         }
@@ -214,6 +231,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
       setShowPendingPopup(true);
     } catch (err) {
       setEasypaisaLoading(false);
+      setEasypaisaStatusMessage("");
       console.error("Easypaisa error:", err);
       alert("Something went wrong. Please try again.");
     }
@@ -378,7 +396,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
 
   };
 
-  const selectedAccount = method ? PAYMENT_ACCOUNTS[method] : null;
+  const selectedAccount = method ? MANUAL_PAYMENT_ACCOUNTS[method] : null;
 
   const handleMethodToggle = (paymentMethod) => {
     if (loading) return;
@@ -413,7 +431,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
             <div className="payment-benefit-item">
               <span><FiZap aria-hidden="true" /></span>
               <p>
-                Instant access through {isPakistanVisitor ? "Easypaisa" : "Lemon Squeezy"} after successful payment.
+                Instant access through {isPakistanVisitor ? "Easypaisa app approval" : "Lemon Squeezy"} after successful payment.
               </p>
             </div>
             <div className="payment-benefit-item">
@@ -423,7 +441,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
             {isPakistanVisitor ? (
               <div className="payment-benefit-item">
                 <span><FiShield aria-hidden="true" /></span>
-                <p>Manual EasyPaisa and JazzCash verification is reviewed by admin support.</p>
+                <p>JazzCash manual verification remains available as an admin-reviewed fallback.</p>
               </div>
             ) : (
               <div className="payment-benefit-item">
@@ -433,7 +451,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
             )}
             <div className="payment-benefit-item">
               <span><FiClock aria-hidden="true" /></span>
-              <p>Premium access remains active for 30 days after approval.</p>
+              <p>Premium access remains active for 30 days after successful payment.</p>
             </div>
           </div>
 
@@ -458,7 +476,10 @@ export default function PaymentModal({ onClose, onSuccess }) {
 
         {status === "idle" && isPakistanVisitor && (
           <div className="instant-payment-box">
-            <strong>EasyPaisa Instant Payment</strong>
+            <div className="instant-payment-heading">
+              <img src={easypaisaLogo} alt="Easypaisa" />
+              <strong>Easypaisa App Payment</strong>
+            </div>
             <input
               type="tel"
               className="promo-input"
@@ -472,8 +493,11 @@ export default function PaymentModal({ onClose, onSuccess }) {
               disabled={easypaisaLoading || !easypaisaMobile.trim()}
               onClick={startEasyPaisaPayment}
             >
-              {easypaisaLoading ? "Waiting for Easypaisa..." : "Pay Instantly with Easypaisa"}
+              {easypaisaLoading ? "Waiting for Easypaisa approval..." : "Pay with Easypaisa App"}
             </button>
+            {easypaisaStatusMessage && (
+              <p className="instant-payment-status">{easypaisaStatusMessage}</p>
+            )}
           </div>
         )}
 
@@ -492,13 +516,13 @@ export default function PaymentModal({ onClose, onSuccess }) {
 
         {status === "idle" && (
           <div style={{ textAlign: "center", margin: "10px 0", color: "#777" }}>
-            {isPakistanVisitor ? "— or pay manually —" : "— or pay with Payoneer —"}
+            {isPakistanVisitor ? "or use manual JazzCash verification" : "or pay with Payoneer"}
           </div>
         )}
 
         {status === "idle" && (
           <div className="payment-methods">
-            {Object.keys(PAYMENT_ACCOUNTS).map((p) => (
+            {Object.keys(MANUAL_PAYMENT_ACCOUNTS).map((p) => (
               <label
                 key={p}
                 className={`payment-option ${method === p ? "active" : ""}`}
@@ -515,10 +539,10 @@ export default function PaymentModal({ onClose, onSuccess }) {
                   checked={method === p}
                   readOnly
                 />
-                {PAYMENT_ACCOUNTS[p].logo ? (
+                {MANUAL_PAYMENT_ACCOUNTS[p].logo ? (
                   <img
-                    src={PAYMENT_ACCOUNTS[p].logo}
-                    alt={PAYMENT_ACCOUNTS[p].name}
+                    src={MANUAL_PAYMENT_ACCOUNTS[p].logo}
+                    alt={MANUAL_PAYMENT_ACCOUNTS[p].name}
                     style={{ width: 28, height: 28, marginRight: 8 }}
                   />
                 ) : (
@@ -527,7 +551,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
                     style={{ width: 24, height: 24, marginRight: 8 }}
                   />
                 )}
-                <span>{PAYMENT_ACCOUNTS[p].name}</span>
+                <span>{MANUAL_PAYMENT_ACCOUNTS[p].name}</span>
               </label>
             ))}
           </div>
@@ -541,31 +565,11 @@ export default function PaymentModal({ onClose, onSuccess }) {
               <b>{selectedAccount.detailLabel || "Account"}:</b> {selectedAccount.number}<br />
               <b></b> {selectedAccount.holder}
             </p>
-            {!isPakistanVisitor && (
-              <p>After payment, enter your Payoneer transaction/reference ID below.</p>
-            )}
+            <p>
+              After payment, enter your {isPakistanVisitor ? "JazzCash" : "Payoneer"} transaction/reference ID below.
+            </p>
           </div>
         )}
-
-
-        {isPakistanVisitor && method === "easypaisa" && (
-  <div className="qr-payment-box">
-    <img
-      src={easypaisaQR}
-      alt="EasyPaisa QR Code"
-      className="payment-qr-img"
-    />
-
-    <p className="qr-payment-text">
-      Scan this QR code and pay <b>{paymentPrice}</b> via EasyPaisa.
-    </p>
-
-    <p className="qr-payment-note">
-      After payment, enter your Transaction ID below for verification.
-    </p>
-  </div>
-)}
-
 
 
         {status === "idle" && method && (
@@ -594,7 +598,12 @@ export default function PaymentModal({ onClose, onSuccess }) {
 
         {status === "pending" && (
           <div className="payment-success">
-            ⏳ Payment submitted. Verification in progress.
+            {instantPaymentDetails
+              ? "Easypaisa payment is being confirmed automatically."
+              : "Payment submitted. Manual verification is in progress."}
+            {instantPaymentDetails?.orderId && (
+              <small>Order ID: {instantPaymentDetails.orderId}</small>
+            )}
           </div>
         )}
 
@@ -611,12 +620,25 @@ export default function PaymentModal({ onClose, onSuccess }) {
           <div className="pending-popup-overlay">
             <div className="pending-popup">
               <h3>⏳ Payment Submitted</h3>
-              <p>
-                Your payment has been received and is pending admin approval.
-              </p>
-              <p>
-                Approval usually takes <b>5–30 minutes</b>.
-              </p>
+              {instantPaymentDetails ? (
+                <>
+                  <p>
+                    Your Easypaisa payment is pending automatic confirmation.
+                  </p>
+                  <p>
+                    Premium unlocks as soon as Easypaisa confirms the transaction.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p>
+                    Your manual payment has been received and is pending admin approval.
+                  </p>
+                  <p>
+                    Approval usually takes <b>5-30 minutes</b>.
+                  </p>
+                </>
+              )}
 
               <button
                 className="unlock-btn"

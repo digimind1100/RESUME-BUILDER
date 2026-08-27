@@ -1,4 +1,4 @@
-const DEFAULT_API_BASE = "https://resume-builder-backend-66wy.onrender.com/api";
+const DEFAULT_API_BASE = "https://resume-builder-backend-356910813882.europe-west1.run.app/api";
 
 export const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL ||
