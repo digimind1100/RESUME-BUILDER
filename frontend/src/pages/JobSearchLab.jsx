@@ -23,8 +23,8 @@ const locations = [
 ];
 
 function JobSearchLab() {
-  const [search, setSearch] = useState("React Developer");
-  const [location, setLocation] = useState("Karachi");
+  const [search, setSearch] = useState("");
+  const [location, setLocation] = useState("All Locations");
   const [country, setCountry] = useState("pk");
 
   const [category, setCategory] = useState("All Categories");
@@ -54,11 +54,8 @@ function JobSearchLab() {
       setError("");
 
       const params = new URLSearchParams({
-        query: search.trim() || "React Developer",
-        location:
-          location === "All Locations"
-            ? ""
-            : location,
+        query: search.trim(),
+        location: location === "All Locations" ? "" : location,
         country,
         page: String(searchPage),
         results_per_page: "20",
@@ -76,7 +73,7 @@ function JobSearchLab() {
         );
       }
 
-      setJobs(data.results || []);
+      setJobs((data.results || []).map(normalizeJob));
       setTotalCount(data.count || 0);
       setPage(searchPage);
     } catch (err) {
@@ -93,6 +90,28 @@ function JobSearchLab() {
       setLoading(false);
     }
   };
+
+  const normalizeJob = (job) => ({
+    ...job,
+    id: job.id || job._id,
+    provider: job.provider || "resume-builder",
+    source: job.source || "ResumeBuilder.pk",
+    source_url: job.source_url || job.applicationUrl || "",
+    title: job.title || job.jobTitle || "Untitled job",
+    company: job.company || job.companyName || "Company not specified",
+    job_type: job.job_type || job.jobType || "",
+    created_at: job.created_at || job.createdAt,
+    updated_at: job.updated_at || job.updatedAt,
+    salary:
+      job.salary ||
+      (job.salaryMin != null || job.salaryMax != null
+        ? {
+            min: job.salaryMin,
+            max: job.salaryMax,
+            currency: job.salaryCurrency || "PKR",
+          }
+        : null),
+  });
 
   // --------------------------------------------------
   // INITIAL SEARCH
@@ -138,17 +157,23 @@ function JobSearchLab() {
       }
 
       if (min != null && max != null) {
-        return `${Number(min).toLocaleString()} - ${Number(
+        const range = `${Number(min).toLocaleString()} - ${Number(
           max
         ).toLocaleString()}`;
+
+        return salary.currency ? `${salary.currency} ${range}` : range;
       }
 
       if (min != null) {
-        return `From ${Number(min).toLocaleString()}`;
+        return `From ${salary.currency ? `${salary.currency} ` : ""}${Number(
+          min
+        ).toLocaleString()}`;
       }
 
       if (max != null) {
-        return `Up to ${Number(max).toLocaleString()}`;
+        return `Up to ${salary.currency ? `${salary.currency} ` : ""}${Number(
+          max
+        ).toLocaleString()}`;
       }
     }
 
@@ -897,7 +922,9 @@ function JobSearchLab() {
                             {job.provider ===
                               "adzuna"
                               ? "Adzuna"
-                              : "Jooble"}
+                              : job.provider === "jooble"
+                                ? "Jooble"
+                                : "ResumeBuilder.pk"}
                           </span>
 
                         </div>
