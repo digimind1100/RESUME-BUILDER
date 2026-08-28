@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import "./JobSearchLab.css";
 import { Link } from "react-router-dom";
+import { apiUrl } from "../api/apiBase";
 
 const categories = [
   "All Categories",
@@ -63,10 +64,8 @@ function JobSearchLab() {
         results_per_page: "20",
       });
 
-      const API_URL = import.meta.env.VITE_API_URL;
-
       const response = await fetch(
-        `${API_URL}/api/jobs/search?${params.toString()}`
+        apiUrl(`jobs/search?${params.toString()}`)
       );
 
       const data = await response.json();

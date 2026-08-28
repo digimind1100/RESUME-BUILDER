@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import "./JobPost.css";
+import { apiUrl } from "../api/apiBase";
 
 const categories = [
   "Software Development",
@@ -33,10 +34,6 @@ const experienceLevels = [
   "4-7 Years",
   "7+ Years",
 ];
-
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL ||
-  "https://resume-builder-backend-356910813882.europe-west1.run.app";
 
 function JobPost() {
   const [form, setForm] = useState({
@@ -311,7 +308,7 @@ function JobPost() {
       */
 
       const response = await fetch(
-        `${API_BASE_URL}/api/employer/jobs`,
+        apiUrl("employer/jobs"),
         {
           method: "POST",
 

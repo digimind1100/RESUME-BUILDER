@@ -1,7 +1,8 @@
 import { useMemo } from "react";
-import { FiBarChart2, FiCreditCard, FiMessageSquare } from "react-icons/fi";
+import { FiBarChart2, FiBriefcase, FiCreditCard, FiMessageSquare } from "react-icons/fi";
 import { useLocation, useNavigate } from "react-router-dom";
 import AdminAnalytics from "./AdminAnalytics";
+import AdminJobs from "./AdminJobs";
 import AdminPendingPayments from "./AdminPendingPayments";
 import AdminReviews from "./AdminReviews";
 import "./AdminDashboard.css";
@@ -28,6 +29,13 @@ const sections = [
     path: "/admin/reviews",
     icon: FiMessageSquare,
   },
+  {
+    id: "jobs",
+    label: "Jobs",
+    description: "Approve or reject employer job posts.",
+    path: "/admin/jobs",
+    icon: FiBriefcase,
+  },
 ];
 
 export default function AdminDashboard() {
@@ -37,6 +45,7 @@ export default function AdminDashboard() {
   const activeSection = useMemo(() => {
     if (location.pathname.includes("/review")) return "reviews";
     if (location.pathname.includes("/payment")) return "payments";
+    if (location.pathname.includes("/jobs")) return "jobs";
     return "analytics";
   }, [location.pathname]);
 
@@ -77,6 +86,8 @@ export default function AdminDashboard() {
           <AdminReviews embedded />
         ) : activeSection === "payments" ? (
           <AdminPendingPayments embedded />
+        ) : activeSection === "jobs" ? (
+          <AdminJobs embedded />
         ) : (
           <AdminAnalytics />
         )}

@@ -290,6 +290,14 @@ function AppContent() {
             </AdminGuard>
           }
         />
+        <Route
+          path="/admin/jobs"
+          element={
+            <AdminGuard>
+              <AdminDashboard />
+            </AdminGuard>
+          }
+        />
         <Route path="/" element={<HomePage />} />
         <Route path="/cv-maker" element={<HomePageCvMaker />} />
         <Route path="/ai-resume-builder" element={<HomePageAiResumeBuilder />} />
