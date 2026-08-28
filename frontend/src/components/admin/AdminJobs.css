@@ -150,6 +150,59 @@
   gap: 8px;
 }
 
+.admin-hiring-toggle {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.admin-hiring-toggle button {
+  background: #f8fafc;
+  border: 1px solid #dbe3ef;
+  border-radius: 8px;
+  color: #64748b;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 750;
+  padding: 7px 10px;
+  white-space: nowrap;
+}
+
+.admin-hiring-toggle button.active {
+  background: #ecfdf5;
+  border-color: #86efac;
+  color: #047857;
+}
+
+.admin-hiring-toggle button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.admin-job-hiring-panel {
+  align-items: center;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 12px;
+}
+
+.admin-job-hiring-panel > span {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.admin-job-hiring-panel > strong {
+  color: #0f172a;
+  font-size: 12px;
+  margin-left: auto;
+}
+
 .admin-job-btn {
   border: 0;
   border-radius: 8px;
@@ -345,6 +398,10 @@
     justify-content: flex-end;
   }
 
+  .admin-hiring-toggle {
+    justify-content: flex-end;
+  }
+
   .admin-job-detail-grid {
     grid-template-columns: 1fr;
   }
@@ -361,5 +418,14 @@
 
   .admin-job-modal-actions {
     flex-direction: column;
+  }
+
+  .admin-job-hiring-panel {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .admin-job-hiring-panel > strong {
+    margin-left: 0;
   }
 }

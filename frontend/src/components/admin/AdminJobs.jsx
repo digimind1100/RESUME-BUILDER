@@ -3,6 +3,10 @@ import { apiUrl } from "../../api/apiBase";
 import "./AdminJobs.css";
 
 const statusOptions = ["pending", "approved", "rejected"];
+const hiringStatusOptions = [
+  { value: "not_hired_yet", label: "Not Hired Yet" },
+  { value: "hired", label: "Hired" },
+];
 
 function getJobId(job) {
   return job._id || job.id;
@@ -44,6 +48,18 @@ function formatSalary(job) {
   }
   if (min != null) return `From ${currency} ${Number(min).toLocaleString()}`;
   return `Up to ${currency} ${Number(max).toLocaleString()}`;
+}
+
+function getHiringStatus(job) {
+  if (job.hiringStatus === "hired" || job.hiring_status === "hired" || job.isHired === true) {
+    return "hired";
+  }
+
+  return "not_hired_yet";
+}
+
+function getHiringStatusLabel(status) {
+  return status === "hired" ? "Hired" : "Not Hired Yet";
 }
 
 export default function AdminJobs({ embedded = false }) {
@@ -138,6 +154,51 @@ export default function AdminJobs({ embedded = false }) {
     }
   }
 
+  async function updateHiringStatus(job, hiringStatus) {
+    const id = getJobId(job);
+    if (!id || updatingId === id) return;
+
+    try {
+      setUpdatingId(id);
+
+      const response = await fetch(apiUrl(`admin/jobs/${id}/hiring-status`), {
+        method: "PATCH",
+        headers: getAuthHeaders(),
+        body: JSON.stringify({ hiringStatus }),
+      });
+
+      let data = {};
+      try {
+        data = await response.json();
+      } catch {
+        throw new Error("The server returned an invalid response.");
+      }
+
+      if (!response.ok || data.success === false) {
+        throw new Error(data.message || "Unable to update hiring status.");
+      }
+
+      const updatedJob = data.job || data.updatedJob || {
+        ...job,
+        hiringStatus,
+        isHired: hiringStatus === "hired",
+      };
+
+      setJobs((current) =>
+        current.map((item) => (getJobId(item) === id ? { ...item, ...updatedJob } : item))
+      );
+
+      if (selectedJobId === id) {
+        setSelectedJob((current) => (current ? { ...current, ...updatedJob } : current));
+      }
+    } catch (err) {
+      console.error("Hiring status update failed", err);
+      alert(err.message || "Hiring status update failed");
+    } finally {
+      setUpdatingId(null);
+    }
+  }
+
   return (
     <div className={`admin-jobs-page ${embedded ? "embedded" : ""}`}>
       <div className="admin-jobs-header">
@@ -178,6 +239,7 @@ export default function AdminJobs({ embedded = false }) {
               <th>Location</th>
               <th>Type</th>
               <th>Status</th>
+              <th>Hiring</th>
               <th>Submitted</th>
               <th>Action</th>
             </tr>
@@ -186,7 +248,7 @@ export default function AdminJobs({ embedded = false }) {
           <tbody>
             {loading && (
               <tr>
-                <td colSpan="7" className="admin-jobs-empty">
+                <td colSpan="8" className="admin-jobs-empty">
                   Loading jobs...
                 </td>
               </tr>
@@ -194,7 +256,7 @@ export default function AdminJobs({ embedded = false }) {
 
             {!loading && jobs.length === 0 && (
               <tr>
-                <td colSpan="7" className="admin-jobs-empty">
+                <td colSpan="8" className="admin-jobs-empty">
                   {error || `No ${statusFilter} jobs`}
                 </td>
               </tr>
@@ -203,6 +265,7 @@ export default function AdminJobs({ embedded = false }) {
             {!loading &&
               jobs.map((job) => {
                 const id = getJobId(job);
+                const hiringStatus = getHiringStatus(job);
 
                 return (
                   <tr key={id}>
@@ -220,6 +283,21 @@ export default function AdminJobs({ embedded = false }) {
                       <span className={`admin-job-status ${job.status || statusFilter}`}>
                         {job.status || statusFilter}
                       </span>
+                    </td>
+                    <td data-label="Hiring">
+                      <div className="admin-hiring-toggle">
+                        {hiringStatusOptions.map((option) => (
+                          <button
+                            key={option.value}
+                            type="button"
+                            className={hiringStatus === option.value ? "active" : ""}
+                            disabled={updatingId === id || statusFilter !== "approved"}
+                            onClick={() => updateHiringStatus(job, option.value)}
+                          >
+                            {option.label}
+                          </button>
+                        ))}
+                      </div>
                     </td>
                     <td data-label="Submitted">{formatDate(job.createdAt)}</td>
                     <td data-label="Action">
@@ -277,6 +355,28 @@ export default function AdminJobs({ embedded = false }) {
             <span className={`admin-job-status ${selectedJobFresh.status || statusFilter}`}>
               {selectedJobFresh.status || statusFilter}
             </span>
+
+            <div className="admin-job-hiring-panel">
+              <span>Hiring Status</span>
+              <div className="admin-hiring-toggle">
+                {hiringStatusOptions.map((option) => {
+                  const hiringStatus = getHiringStatus(selectedJobFresh);
+
+                  return (
+                    <button
+                      key={option.value}
+                      type="button"
+                      className={hiringStatus === option.value ? "active" : ""}
+                      disabled={updatingId === selectedJobId || statusFilter !== "approved"}
+                      onClick={() => updateHiringStatus(selectedJobFresh, option.value)}
+                    >
+                      {option.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <strong>{getHiringStatusLabel(getHiringStatus(selectedJobFresh))}</strong>
+            </div>
 
             <h3>{selectedJobFresh.jobTitle || "Untitled job"}</h3>
             <p className="admin-job-company">

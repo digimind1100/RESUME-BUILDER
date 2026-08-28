@@ -22,6 +22,12 @@ const locations = [
   "Remote",
 ];
 
+const hiringStatuses = [
+  { id: "active", label: "Active" },
+  { id: "not_hired_yet", label: "Not Hired Yet" },
+  { id: "hired", label: "Hired" },
+];
+
 function JobSearchLab() {
   const [search, setSearch] = useState("");
   const [location, setLocation] = useState("All Locations");
@@ -91,27 +97,45 @@ function JobSearchLab() {
     }
   };
 
-  const normalizeJob = (job) => ({
-    ...job,
-    id: job.id || job._id,
-    provider: job.provider || "resume-builder",
-    source: job.source || "ResumeBuilder.pk",
-    source_url: job.source_url || job.applicationUrl || "",
-    title: job.title || job.jobTitle || "Untitled job",
-    company: job.company || job.companyName || "Company not specified",
-    job_type: job.job_type || job.jobType || "",
-    created_at: job.created_at || job.createdAt,
-    updated_at: job.updated_at || job.updatedAt,
-    salary:
-      job.salary ||
-      (job.salaryMin != null || job.salaryMax != null
-        ? {
-            min: job.salaryMin,
-            max: job.salaryMax,
-            currency: job.salaryCurrency || "PKR",
-          }
-        : null),
-  });
+  const normalizeJob = (job) => {
+    const isHired =
+      job.hiringStatus === "hired" ||
+      job.hiring_status === "hired" ||
+      job.isHired === true;
+
+    return {
+      ...job,
+      id: job.id || job._id,
+      provider: job.provider || "resume-builder",
+      source: job.source || "ResumeBuilder.pk",
+      source_url: job.source_url || job.applicationUrl || "",
+      title: job.title || job.jobTitle || "Untitled job",
+      company: job.company || job.companyName || "Company not specified",
+      job_type: job.job_type || job.jobType || "",
+      created_at: job.created_at || job.createdAt,
+      updated_at: job.updated_at || job.updatedAt,
+      hiringStatus: isHired ? "hired" : "not_hired_yet",
+      salary:
+        job.salary ||
+        (job.salaryMin != null || job.salaryMax != null
+          ? {
+              min: job.salaryMin,
+              max: job.salaryMax,
+              currency: job.salaryCurrency || "PKR",
+            }
+          : null),
+    };
+  };
+
+  const getHiringStatusClass = (job, status) => {
+    const isHired = job.hiringStatus === "hired";
+    const isActive =
+      isHired
+        ? status === "hired"
+        : status === "active" || status === "not_hired_yet";
+
+    return isActive ? "active" : "inactive";
+  };
 
   // --------------------------------------------------
   // INITIAL SEARCH
@@ -929,6 +953,17 @@ function JobSearchLab() {
 
                         </div>
 
+                        <div className="job-hiring-statuses" aria-label="Hiring status">
+                          {hiringStatuses.map((status) => (
+                            <span
+                              key={status.id}
+                              className={`job-hiring-status ${status.id} ${getHiringStatusClass(job, status.id)}`}
+                            >
+                              {status.label}
+                            </span>
+                          ))}
+                        </div>
+
 
                         {posted && (
                           <span className="posted">
@@ -1062,6 +1097,17 @@ function JobSearchLab() {
                 </span>
               )}
 
+            </div>
+
+            <div className="job-hiring-statuses modal-hiring-statuses" aria-label="Hiring status">
+              {hiringStatuses.map((status) => (
+                <span
+                  key={status.id}
+                  className={`job-hiring-status ${status.id} ${getHiringStatusClass(selectedJob, status.id)}`}
+                >
+                  {status.label}
+                </span>
+              ))}
             </div>
 
 
