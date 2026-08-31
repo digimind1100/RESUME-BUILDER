@@ -328,7 +328,13 @@ const TemplateLayout = ({
             </div>
 
             <div className="template-picker-list">
-              {templatePickerItems.map((template) => (
+              {templatePickerItems.map((template) => {
+                const pickerName =
+                  template.id === "BankJobCleanNoPhoto"
+                    ? "Bank Job Clean"
+                    : template.name;
+
+                return (
                 <button
                   key={template.id}
                   type="button"
@@ -346,13 +352,19 @@ const TemplateLayout = ({
                     </span>
                   )}
                   <span className="template-picker-copy">
-                    <span className="template-picker-name">{template.name}</span>
+                    <span className="template-picker-name">{pickerName}</span>
                     {template.id === "BankJob" && (
                       <span className="template-picker-page-badge">2 Page CV</span>
                     )}
+                    {template.id === "BankJobCleanNoPhoto" && (
+                      <span className="template-picker-page-badge template-picker-page-badge--no-photo">
+                        No profile Image required
+                      </span>
+                    )}
                   </span>
                 </button>
-              ))}
+                );
+              })}
             </div>
           </aside>
 
