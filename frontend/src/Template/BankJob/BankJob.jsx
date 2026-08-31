@@ -148,42 +148,21 @@ const contactFields = [
 const cleanQrValue = (value) => String(value || "").replace(/\s+/g, " ").trim();
 
 const buildBankJobQrText = (data) => {
-  const education = (data.education || [])
-    .slice(0, 2)
-    .map((item) =>
-      [cleanQrValue(item.degree), cleanQrValue(item.institute), cleanQrValue(item.year)]
-        .filter(Boolean)
-        .join(" - ")
-    )
-    .filter(Boolean)
-    .join("; ");
+  const fields = [
+    ["N", data.fullName],
+    ["NOTE", data.jobTitle],
+    ["TEL", data.contact?.phone],
+    ["EMAIL", data.contact?.email],
+    ["ADR", data.contact?.location],
+    ["URL", data.contact?.linkedin],
+  ];
 
-  const experience = (data.experience || [])
-    .slice(0, 2)
-    .map((item) =>
-      [cleanQrValue(item.title), cleanQrValue(item.company), cleanQrValue(item.dates)]
-        .filter(Boolean)
-        .join(" - ")
-    )
-    .filter(Boolean)
-    .join("; ");
-
-  const skills = (data.skills || []).slice(0, 6).map(cleanQrValue).filter(Boolean).join(", ");
-
-  return [
-    "Bank Job CV",
-    `Name: ${cleanQrValue(data.fullName)}`,
-    `Title: ${cleanQrValue(data.jobTitle)}`,
-    `Phone: ${cleanQrValue(data.contact?.phone)}`,
-    `Email: ${cleanQrValue(data.contact?.email)}`,
-    `Location: ${cleanQrValue(data.contact?.location)}`,
-    `LinkedIn: ${cleanQrValue(data.contact?.linkedin)}`,
-    education ? `Education: ${education}` : "",
-    skills ? `Skills: ${skills}` : "",
-    experience ? `Experience: ${experience}` : "",
-  ]
-    .filter(Boolean)
-    .join("\n");
+  return `MECARD:${fields
+    .map(([label, value]) => {
+      const text = cleanQrValue(value);
+      return text ? `${label}:${text.replace(/[;:]/g, " ")};` : "";
+    })
+    .join("")};`;
 };
 
 const Field = ({ className, value, onChange, ...props }) => (
@@ -304,11 +283,11 @@ export default function BankJob() {
     const qrText = buildBankJobQrText(qrData);
 
     QRCode.toDataURL(qrText, {
-      errorCorrectionLevel: "H",
-      margin: 1,
-      width: 280,
+      errorCorrectionLevel: "M",
+      margin: 3,
+      width: 420,
       color: {
-        dark: "#061d43",
+        dark: "#000000",
         light: "#ffffff",
       },
     })

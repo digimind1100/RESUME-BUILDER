@@ -183,13 +183,13 @@
 
 .bj-qr {
   position: absolute;
-  right: 22px;
-  bottom: 18px;
-  width: 66px;
-  height: 66px;
+  right: 18px;
+  bottom: 16px;
+  width: 76px;
+  height: 76px;
   object-fit: contain;
   background: #ffffff;
-  padding: 3px;
+  padding: 4px;
   border: 3px solid #e0a53e;
 }
 
