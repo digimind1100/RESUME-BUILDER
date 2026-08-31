@@ -51,6 +51,8 @@ const defaultData = {
         "Assist walk-in customers with account services, inquiries, debit card support, and product details.",
         "Prepare account opening files with KYC, verification, and compliance requirements.",
         "Coordinate with operations staff to resolve requests within branch service standards.",
+        "Guide customers on digital banking, cheque books, statements, and routine branch procedures.",
+        "Maintain service follow-up records and escalate priority issues to the branch operations manager.",
       ],
     },
     {
@@ -61,6 +63,8 @@ const defaultData = {
         "Processed deposits, withdrawals, transfers, and bill payments with daily accuracy.",
         "Balanced cash drawer, maintained records, and reported exceptions to operations.",
         "Followed policies for transaction reporting, verification, and secure cash movement.",
+        "Verified customer identity and transaction details before releasing cash or updating records.",
+        "Supported end-of-day reconciliation by organizing vouchers, receipts, and cash summaries.",
       ],
     },
     {
@@ -70,6 +74,9 @@ const defaultData = {
       bullets: [
         "Supported branch teams with filing, customer guidance, and documentation review.",
         "Learned customer onboarding, cheque handling, and service desk coordination.",
+        "Assisted with account forms, photocopy checks, and customer information updates.",
+        "Observed teller operations, branch compliance routines, and customer complaint handling.",
+        "Prepared simple reports and arranged documents for supervisor review.",
       ],
     },
   ],
