@@ -19,3 +19,16 @@
 .pm-header {
   height: 127px;
 }
+
+/* Short, consistently spaced dividers for every left-column heading. */
+.pm-body aside h2 {
+  margin-bottom: 0;
+}
+
+.pm-body aside h2::after {
+  content: "";
+  display: block;
+  width: 30%;
+  border-top: 1px solid #9da0a3;
+  margin: 12px 0;
+}
