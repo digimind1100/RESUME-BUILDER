@@ -185,10 +185,11 @@
   position: absolute;
   right: 22px;
   bottom: 18px;
-  width: 58px;
-  height: 58px;
+  width: 66px;
+  height: 66px;
   object-fit: contain;
   background: #ffffff;
+  padding: 3px;
   border: 3px solid #e0a53e;
 }
 

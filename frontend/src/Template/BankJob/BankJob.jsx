@@ -6,6 +6,7 @@ import useProfileImage from "../../hooks/useProfileImage";
 import useResumeTemplate from "../../hooks/useResumeTemplate";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
+import QRCode from "qrcode";
 import { savePdfAndUploadCopy } from "../../services/resumePdfCopyService";
 
 const defaultData = {
@@ -144,6 +145,47 @@ const contactFields = [
   ["linkedin", "LinkedIn"],
 ];
 
+const cleanQrValue = (value) => String(value || "").replace(/\s+/g, " ").trim();
+
+const buildBankJobQrText = (data) => {
+  const education = (data.education || [])
+    .slice(0, 2)
+    .map((item) =>
+      [cleanQrValue(item.degree), cleanQrValue(item.institute), cleanQrValue(item.year)]
+        .filter(Boolean)
+        .join(" - ")
+    )
+    .filter(Boolean)
+    .join("; ");
+
+  const experience = (data.experience || [])
+    .slice(0, 2)
+    .map((item) =>
+      [cleanQrValue(item.title), cleanQrValue(item.company), cleanQrValue(item.dates)]
+        .filter(Boolean)
+        .join(" - ")
+    )
+    .filter(Boolean)
+    .join("; ");
+
+  const skills = (data.skills || []).slice(0, 6).map(cleanQrValue).filter(Boolean).join(", ");
+
+  return [
+    "Bank Job CV",
+    `Name: ${cleanQrValue(data.fullName)}`,
+    `Title: ${cleanQrValue(data.jobTitle)}`,
+    `Phone: ${cleanQrValue(data.contact?.phone)}`,
+    `Email: ${cleanQrValue(data.contact?.email)}`,
+    `Location: ${cleanQrValue(data.contact?.location)}`,
+    `LinkedIn: ${cleanQrValue(data.contact?.linkedin)}`,
+    education ? `Education: ${education}` : "",
+    skills ? `Skills: ${skills}` : "",
+    experience ? `Experience: ${experience}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+};
+
 const Field = ({ className, value, onChange, ...props }) => (
   <input
     className={className}
@@ -214,6 +256,15 @@ export default function BankJob() {
       : defaultData.achievements,
   };
 
+  const qrPayloadKey = JSON.stringify({
+    fullName: bankData.fullName,
+    jobTitle: bankData.jobTitle,
+    contact: bankData.contact,
+    education: bankData.education,
+    skills: bankData.skills,
+    experience: bankData.experience,
+  });
+
   useEffect(() => {
     if (!isAuthenticated) return;
 
@@ -246,6 +297,41 @@ export default function BankJob() {
 
     return () => clearInterval(interval);
   }, []);
+
+  useEffect(() => {
+    let isCurrent = true;
+    const qrData = JSON.parse(qrPayloadKey);
+    const qrText = buildBankJobQrText(qrData);
+
+    QRCode.toDataURL(qrText, {
+      errorCorrectionLevel: "H",
+      margin: 1,
+      width: 280,
+      color: {
+        dark: "#061d43",
+        light: "#ffffff",
+      },
+    })
+      .then((qrDataUrl) => {
+        if (!isCurrent) return;
+
+        setResumeData((current) =>
+          current.qrDataUrl === qrDataUrl
+            ? current
+            : {
+                ...current,
+                qrDataUrl,
+              }
+        );
+      })
+      .catch((error) => {
+        console.error("BankJob QR generation error:", error);
+      });
+
+    return () => {
+      isCurrent = false;
+    };
+  }, [qrPayloadKey, setResumeData]);
 
   const handleResetBankJob = () => {
     localStorage.removeItem("BankJob_resumeData");
