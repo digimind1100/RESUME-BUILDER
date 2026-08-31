@@ -361,15 +361,11 @@ export default function BankJobClean() {
                 />
               </div>
 
-              <div className="bjc-bank-mark" aria-hidden="true">
-                <span className="bjc-bank-roof" />
-                <span className="bjc-bank-columns">
-                  <i />
-                  <i />
-                  <i />
-                </span>
-                <span className="bjc-bank-base" />
-              </div>
+              <img
+                src="/images/bank-job-logo.svg"
+                alt="Bank"
+                className="bjc-bank-logo"
+              />
             </header>
 
             <section className="bjc-about">
