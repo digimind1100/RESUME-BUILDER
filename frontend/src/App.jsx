@@ -19,6 +19,7 @@ import EngineerPrime from "./Template/EngineerPrime/EngineerPrime";
 import DataElite from "./Template/DataElite/DataElite";
 import AviationPro from "./Template/AviationPro/AviationPro";
 import BankJob from "./Template/BankJob/BankJob";
+import BankJobClean from "./Template/BankJobClean/BankJobClean";
 import TeacherElite from "./Template/TeacherElite/TeacherElite";
 import BuilderGuard from "./components/guards/BuilderGuard";
 import { Toaster } from "react-hot-toast";
@@ -896,6 +897,7 @@ function AppContent() {
         <Route path="/engineer-prime" element={<EngineerPrime />} />
         <Route path="/aviation-pro" element={<AviationPro />} />
         <Route path="/bank-job" element={<BankJob />} />
+        <Route path="/bank-job-clean" element={<BankJobClean />} />
         <Route path="/teacher-elite" element={<TeacherElite />} />
         <Route path="/coverletter" element={<CoverLetterPage />} />
         <Route path="/cv-maker/coverletter" element={<CoverLetterPage />} />

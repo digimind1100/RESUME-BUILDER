@@ -1,6 +1,6 @@
 export const HIDDEN_PRODUCTION_TEMPLATES = new Set([12, 13, 14]);
 
-export const SIMPLE_TEMPLATES = Array.from({ length: 16 }, (_, i) => i + 1).filter(
+export const SIMPLE_TEMPLATES = Array.from({ length: 17 }, (_, i) => i + 1).filter(
   (templateId) => !HIDDEN_PRODUCTION_TEMPLATES.has(templateId)
 );
 
@@ -21,6 +21,7 @@ export const TEMPLATE_META = {
   14: { name: "NeoEdge Pro", category: "NeoEdge Pro" },
   15: { name: "Florence Classic", category: "FlorenceClassic" },
   16: { name: "Bank Job", category: "Banking" },
+  17: { name: "Bank Job Clean", category: "Banking" },
 };
 
 export const TEMPLATE_ROUTES = {
@@ -40,6 +41,7 @@ export const TEMPLATE_ROUTES = {
   14: "/neoEdge-pro",
   15: "/florence-classic",
   16: "/bank-job",
+  17: "/bank-job-clean",
 };
 
 export const TEMPLATE_IDS = {
@@ -59,6 +61,7 @@ export const TEMPLATE_IDS = {
   14: "NeoEdgePro",
   15: "FlorenceClassic",
   16: "BankJob",
+  17: "BankJobClean",
 };
 
 export const NON_AI_TEMPLATE_GALLERY = SIMPLE_TEMPLATES.map((templateNumber) => ({
