@@ -360,6 +360,16 @@ export default function BankJobClean() {
                   onChange={(value) => handleChange("jobTitle", value)}
                 />
               </div>
+
+              <div className="bjc-bank-mark" aria-hidden="true">
+                <span className="bjc-bank-roof" />
+                <span className="bjc-bank-columns">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span className="bjc-bank-base" />
+              </div>
             </header>
 
             <section className="bjc-about">

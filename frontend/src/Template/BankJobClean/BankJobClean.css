@@ -64,9 +64,9 @@
   z-index: 1;
   height: 170px;
   display: grid;
-  grid-template-columns: 120px 1fr;
+  grid-template-columns: 120px 1fr 96px;
   align-items: center;
-  gap: 36px;
+  gap: 30px;
   padding: 54px 60px 24px;
 }
 
@@ -114,6 +114,90 @@
   line-height: 1.2;
   text-transform: uppercase;
   letter-spacing: 4px;
+}
+
+.bjc-bank-mark {
+  width: 82px;
+  height: 76px;
+  justify-self: end;
+  align-self: center;
+  position: relative;
+  display: grid;
+  grid-template-rows: 24px 34px 10px;
+  gap: 4px;
+  padding: 8px 9px;
+  border: 1px solid rgba(47, 47, 47, 0.16);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.68), rgba(225, 193, 59, 0.1)),
+    rgba(255, 255, 255, 0.34);
+  box-shadow: 0 14px 30px rgba(47, 47, 47, 0.1);
+}
+
+.bjc-bank-mark::before {
+  content: "$";
+  position: absolute;
+  top: -13px;
+  right: -9px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #2f2f2f;
+  color: #e1c13b;
+  border: 2px solid #f4f4f5;
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.bjc-bank-roof {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.bjc-bank-roof::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 0;
+  border-left: 30px solid transparent;
+  border-right: 30px solid transparent;
+  border-bottom: 20px solid #2f2f2f;
+}
+
+.bjc-bank-roof::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: -5px;
+  height: 5px;
+  background: #e1c13b;
+}
+
+.bjc-bank-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  padding: 0 7px;
+}
+
+.bjc-bank-columns i {
+  display: block;
+  height: 34px;
+  background: linear-gradient(90deg, #2f2f2f 0 30%, #454545 30% 70%, #2f2f2f 70% 100%);
+}
+
+.bjc-bank-base {
+  display: block;
+  width: 100%;
+  height: 10px;
+  border-top: 4px solid #2f2f2f;
+  border-bottom: 4px solid #2f2f2f;
+  background: #e1c13b;
 }
 
 .bjc-about {
