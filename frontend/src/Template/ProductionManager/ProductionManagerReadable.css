@@ -9,3 +9,13 @@
   height: 34px;
   min-height: 34px;
 }
+
+/* Match the header's lower divider above it, with balanced vertical spacing. */
+.pm-topline {
+  height: 38px;
+  border-bottom: 1px solid #2b2d2f;
+}
+
+.pm-header {
+  height: 127px;
+}
