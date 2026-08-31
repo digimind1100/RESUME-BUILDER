@@ -584,6 +584,23 @@
   pointer-events: none;
 }
 
+.template-new-badge {
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  z-index: 2;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: #202326;
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.2);
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+
 .reference-doc-section {
   margin-top: 46px;
   padding: 34px;

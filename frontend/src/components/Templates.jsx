@@ -288,6 +288,9 @@ const handleUseTemplate = (route) => {
                 {template.id === "BankJob" && (
                   <div className="template-page-badge">2 Page CV</div>
                 )}
+                {template.id === "ProductionManager" && (
+                  <div className="template-new-badge">NEW</div>
+                )}
                 <img
                   src={template.thumbnail}
                   alt={template.name}
