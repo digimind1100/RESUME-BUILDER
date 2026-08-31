@@ -345,7 +345,12 @@ const TemplateLayout = ({
                       REF
                     </span>
                   )}
-                  <span>{template.name}</span>
+                  <span className="template-picker-copy">
+                    <span className="template-picker-name">{template.name}</span>
+                    {template.id === "BankJob" && (
+                      <span className="template-picker-page-badge">2 Page CV</span>
+                    )}
+                  </span>
                 </button>
               ))}
             </div>
