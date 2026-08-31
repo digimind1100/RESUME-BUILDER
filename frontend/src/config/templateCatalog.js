@@ -66,10 +66,7 @@ export const NON_AI_TEMPLATE_GALLERY = SIMPLE_TEMPLATES.map((templateNumber) => 
   name: TEMPLATE_META[templateNumber]?.name,
   category: TEMPLATE_META[templateNumber]?.category,
   route: TEMPLATE_ROUTES[templateNumber],
-  thumbnail:
-    templateNumber === 16
-      ? "/images/bank-job-cv-format-pakistan-guide.png"
-      : `/images/simple-${templateNumber}.png`,
+  thumbnail: `/images/simple-${templateNumber}.png`,
 }));
 
 export const PREMIUM_TEMPLATE_COUNT = 2;
