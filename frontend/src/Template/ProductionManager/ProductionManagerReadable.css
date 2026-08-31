@@ -32,3 +32,19 @@
   border-top: 1px solid #9da0a3;
   margin: 12px 0;
 }
+
+.pm-contact {
+  gap: 8px;
+}
+
+.pm-contact label {
+  grid-template-columns: 20px 1fr;
+}
+
+.pm-contact b {
+  font-size: 12px;
+}
+
+.pm-contact input {
+  font-size: 11px;
+}
