@@ -1,6 +1,6 @@
 export const HIDDEN_PRODUCTION_TEMPLATES = new Set([12, 13, 14]);
 
-export const SIMPLE_TEMPLATES = Array.from({ length: 18 }, (_, i) => i + 1).filter(
+export const SIMPLE_TEMPLATES = Array.from({ length: 19 }, (_, i) => i + 1).filter(
   (templateId) => !HIDDEN_PRODUCTION_TEMPLATES.has(templateId)
 );
 
@@ -23,6 +23,7 @@ export const TEMPLATE_META = {
   16: { name: "Bank Job", category: "Banking" },
   17: { name: "Bank Job Clean", category: "Banking" },
   18: { name: "Bank Job Clean (Without Profile Image)", category: "Banking" },
+  19: { name: "Production Manager", category: "Management" },
 };
 
 export const TEMPLATE_ROUTES = {
@@ -44,6 +45,7 @@ export const TEMPLATE_ROUTES = {
   16: "/bank-job",
   17: "/bank-job-clean",
   18: "/bank-job-clean-without-profile-image",
+  19: "/production-manager",
 };
 
 export const TEMPLATE_IDS = {
@@ -65,6 +67,7 @@ export const TEMPLATE_IDS = {
   16: "BankJob",
   17: "BankJobClean",
   18: "BankJobCleanNoPhoto",
+  19: "ProductionManager",
 };
 
 export const NON_AI_TEMPLATE_GALLERY = SIMPLE_TEMPLATES.map((templateNumber) => ({
@@ -72,7 +75,7 @@ export const NON_AI_TEMPLATE_GALLERY = SIMPLE_TEMPLATES.map((templateNumber) => 
   name: TEMPLATE_META[templateNumber]?.name,
   category: TEMPLATE_META[templateNumber]?.category,
   route: TEMPLATE_ROUTES[templateNumber],
-  thumbnail: `/images/simple-${templateNumber}.png`,
+  thumbnail: templateNumber === 19 ? "/images/simple-19.svg" : `/images/simple-${templateNumber}.png`,
 }));
 
 export const PREMIUM_TEMPLATE_COUNT = 2;

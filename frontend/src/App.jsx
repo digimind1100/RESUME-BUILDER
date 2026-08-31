@@ -21,6 +21,7 @@ import AviationPro from "./Template/AviationPro/AviationPro";
 import BankJob from "./Template/BankJob/BankJob";
 import BankJobClean from "./Template/BankJobClean/BankJobClean";
 import BankJobCleanNoPhoto from "./Template/BankJobCleanNoPhoto/BankJobCleanNoPhoto";
+import ProductionManager from "./Template/ProductionManager/ProductionManager";
 import TeacherElite from "./Template/TeacherElite/TeacherElite";
 import BuilderGuard from "./components/guards/BuilderGuard";
 import { Toaster } from "react-hot-toast";
@@ -900,6 +901,7 @@ function AppContent() {
         <Route path="/bank-job" element={<BankJob />} />
         <Route path="/bank-job-clean" element={<BankJobClean />} />
         <Route path="/bank-job-clean-without-profile-image" element={<BankJobCleanNoPhoto />} />
+        <Route path="/production-manager" element={<ProductionManager />} />
         <Route path="/teacher-elite" element={<TeacherElite />} />
         <Route path="/coverletter" element={<CoverLetterPage />} />
         <Route path="/cv-maker/coverletter" element={<CoverLetterPage />} />
