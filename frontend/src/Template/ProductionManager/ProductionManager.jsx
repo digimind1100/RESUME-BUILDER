@@ -50,11 +50,46 @@ export default function ProductionManager() {
     setResumeData({ ...resumeData, experience: list });
   };
   const reset = () => { localStorage.removeItem("ProductionManager_resumeData"); setResumeData(defaultData); };
+  const replaceFieldsForPdf = (original, clone) => {
+    const originalFields = original.querySelectorAll("input,textarea");
+    clone.querySelectorAll("input,textarea").forEach((field, index) => {
+      const source = originalFields[index];
+      const computed = window.getComputedStyle(source);
+      const text = document.createElement("div");
+      text.className = field.className;
+      text.textContent = field.value || "";
+      Object.assign(text.style, {
+        boxSizing: "border-box",
+        display: computed.display,
+        width: computed.width,
+        height: computed.height,
+        minHeight: computed.minHeight,
+        margin: computed.margin,
+        padding: computed.padding,
+        border: "none",
+        background: "transparent",
+        color: computed.color,
+        fontFamily: computed.fontFamily,
+        fontSize: computed.fontSize,
+        fontStyle: computed.fontStyle,
+        fontWeight: computed.fontWeight,
+        letterSpacing: computed.letterSpacing,
+        lineHeight: computed.lineHeight,
+        textAlign: computed.textAlign,
+        textTransform: computed.textTransform,
+        whiteSpace: field.tagName === "TEXTAREA" ? "pre-wrap" : "normal",
+        overflowWrap: "break-word",
+        overflow: "hidden",
+      });
+      field.replaceWith(text);
+    });
+  };
   const download = async () => {
     if (busy.current) return; busy.current = true; let host;
     try {
-      const clone = document.querySelector(".pm-a4").cloneNode(true);
-      clone.querySelectorAll("input,textarea").forEach((el) => { const div = document.createElement("div"); div.className = el.className; div.textContent = el.value; el.replaceWith(div); });
+      const original = document.querySelector(".pm-a4");
+      const clone = original.cloneNode(true);
+      replaceFieldsForPdf(original, clone);
       host = document.createElement("div"); Object.assign(host.style, { position: "fixed", left: "-99999px", top: "0", width: "794px", height: "1122px" });
       Object.assign(clone.style, { width: "794px", minWidth: "794px", height: "1122px", minHeight: "1122px", transform: "none", margin: "0", boxShadow: "none" }); host.appendChild(clone); document.body.appendChild(host);
       const canvas = await html2canvas(clone, { scale: 2, useCORS: true, backgroundColor: "#f1f2f3", width: 794, height: 1122 });
