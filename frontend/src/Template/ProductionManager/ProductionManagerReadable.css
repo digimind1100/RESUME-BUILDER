@@ -1,0 +1,8 @@
+/* Paragraph copy only: headings, labels, dates, and contact details stay unchanged. */
+.pm-profile {
+  font-size: 11px;
+}
+
+.pm-job textarea {
+  font-size: 10.5px;
+}

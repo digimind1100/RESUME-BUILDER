@@ -6,6 +6,7 @@ import useResumeTemplate from "../../hooks/useResumeTemplate";
 import { useAuth } from "../../context/AuthContext";
 import { savePdfAndUploadCopy } from "../../services/resumePdfCopyService";
 import "./ProductionManager.css";
+import "./ProductionManagerReadable.css";
 
 const defaultData = {
   fullName: "MIKE RICHERD",
