@@ -5,25 +5,10 @@ import Footer from "./Footer";
 import { useAuth } from "../context/AuthContext";
 import SignupModal from "./auth/SignupModal";
 import { DEV_MODE } from "../config/devMode";
-import { SIMPLE_TEMPLATES, TEMPLATE_META } from "../config/templateCatalog";
-
-const SIMPLE_TEMPLATE_ROUTES = {
-  1: "/teacher-elite",
-  2: "/clean-professional",
-  3: "/creative-bold",
-  4: "/minimal-accent",
-  5: "/elegant-classic",
-  6: "/medical-elites",
-  7: "/engineer-elites",
-  8: "/soft-tech",
-  9: "/data-elite",
-  10: "/engineer-prime",
-  11: "/aviation-pro",
-  12: "/free-basic",
-  13: "/royal-designer",
-  14: "/neoEdge-pro",
-  15: "/florence-classic",
-};
+import {
+  NON_AI_TEMPLATE_GALLERY,
+  TEMPLATE_META,
+} from "../config/templateCatalog";
 
 export default function Templates() {
   const navigate = useNavigate();
@@ -276,31 +261,50 @@ const handleUseTemplate = (route) => {
           <h2 className="section-title">Simple Templates</h2>
 
           <div className="template-list">
-            {SIMPLE_TEMPLATES.map((num) => (
+            {NON_AI_TEMPLATE_GALLERY.map((template) => {
+              const num = Number(
+                Object.keys(TEMPLATE_META).find(
+                  (key) => TEMPLATE_META[key]?.name === template.name
+                )
+              );
+
+              return (
               <article
-                key={num}
+                key={template.id}
                 className={`template-card ${num === 12 ? "free-template-card" : ""}`}
+                onClick={() => handleUseTemplate(template.route)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    handleUseTemplate(template.route);
+                  }
+                }}
               >
                 {num === 12 && (
                   <div className="free-badge">FREE</div>
                 )}
                 <img
-                  src={`/images/simple-${num}.png`}
-                  alt={TEMPLATE_META[num]?.name}
+                  src={template.thumbnail}
+                  alt={template.name}
                   className="template-thumbnail"
-                  onClick={() => handleUseTemplate(SIMPLE_TEMPLATE_ROUTES[num])}
                 />
 
-                <h3>{TEMPLATE_META[num]?.name}</h3>
+                <h3>{template.name}</h3>
 
                 <button
                   className="template-btn template-btn--outline"
-                  onClick={() => handleUseTemplate(SIMPLE_TEMPLATE_ROUTES[num])}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    handleUseTemplate(template.route);
+                  }}
                 >
-                  Use {TEMPLATE_META[num]?.name}
+                  Use {template.name}
                 </button>
               </article>
-            ))}
+              );
+            })}
           </div>
         </section>
 
