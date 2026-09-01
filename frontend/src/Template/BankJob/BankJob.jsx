@@ -147,22 +147,27 @@ const contactFields = [
 
 const cleanQrValue = (value) => String(value || "").replace(/\s+/g, " ").trim();
 
-const buildBankJobQrText = (data) => {
-  const fields = [
-    ["N", data.fullName],
-    ["NOTE", data.jobTitle],
-    ["TEL", data.contact?.phone],
-    ["EMAIL", data.contact?.email],
-    ["ADR", data.contact?.location],
-    ["URL", data.contact?.linkedin],
-  ];
+const normalizeLinkedInUrl = (value) => {
+  const text = cleanQrValue(value);
 
-  return `MECARD:${fields
-    .map(([label, value]) => {
-      const text = cleanQrValue(value);
-      return text ? `${label}:${text.replace(/[;:]/g, " ")};` : "";
-    })
-    .join("")};`;
+  if (!text) return "";
+  if (/^https?:\/\//i.test(text)) return text;
+
+  return `https://${text}`;
+};
+
+const buildBankJobQrText = (data) => {
+  const linkedin = normalizeLinkedInUrl(data.contact?.linkedin);
+
+  return [
+    `Name: ${cleanQrValue(data.fullName)}`,
+    `Phone: ${cleanQrValue(data.contact?.phone)}`,
+    `Email: ${cleanQrValue(data.contact?.email)}`,
+    `Location: ${cleanQrValue(data.contact?.location)}`,
+    linkedin ? `LinkedIn: ${linkedin}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
 };
 
 const Field = ({ className, value, onChange, ...props }) => (
@@ -237,11 +242,12 @@ export default function BankJob() {
 
   const qrPayloadKey = JSON.stringify({
     fullName: bankData.fullName,
-    jobTitle: bankData.jobTitle,
-    contact: bankData.contact,
-    education: bankData.education,
-    skills: bankData.skills,
-    experience: bankData.experience,
+    contact: {
+      phone: bankData.contact?.phone,
+      email: bankData.contact?.email,
+      location: bankData.contact?.location,
+      linkedin: bankData.contact?.linkedin,
+    },
   });
 
   useEffect(() => {
@@ -283,9 +289,9 @@ export default function BankJob() {
     const qrText = buildBankJobQrText(qrData);
 
     QRCode.toDataURL(qrText, {
-      errorCorrectionLevel: "M",
-      margin: 3,
-      width: 420,
+      errorCorrectionLevel: "L",
+      margin: 4,
+      width: 500,
       color: {
         dark: "#000000",
         light: "#ffffff",
