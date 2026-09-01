@@ -20,17 +20,17 @@
   height: 127px;
 }
 
-/* Short, consistently spaced dividers for every left-column heading. */
-.pm-body aside h2 {
+/* Short dividers between complete left-column content blocks. */
+.pm-body aside section {
   margin-bottom: 0;
 }
 
-.pm-body aside h2::after {
+.pm-body aside section:not(:last-child)::after {
   content: "";
   display: block;
   width: 30%;
   border-top: 1px solid #9da0a3;
-  margin: 12px 0;
+  margin: 24px 0;
 }
 
 .pm-contact {
