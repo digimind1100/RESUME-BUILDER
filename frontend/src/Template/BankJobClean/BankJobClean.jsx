@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import TemplateLayout from "../TemplateLayout";
+import BankJobLogo from "../BankJobLogo";
 import "./BankJobClean.css";
 import { useAuth } from "../../context/AuthContext";
 import useProfileImage from "../../hooks/useProfileImage";
@@ -368,11 +369,7 @@ export default function BankJobClean() {
                 />
               </div>
 
-              <img
-                src="/images/bank-job-logo.svg"
-                alt="Bank"
-                className="bjc-bank-logo"
-              />
+              <BankJobLogo className="bjc-bank-logo" />
             </header>
 
             <section className="bjc-about">

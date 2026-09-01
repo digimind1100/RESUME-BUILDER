@@ -101,6 +101,7 @@
   right: 62px;
   width: 54px;
   height: 54px;
+  display: block;
   object-fit: contain;
   background: #ffffff;
 }
