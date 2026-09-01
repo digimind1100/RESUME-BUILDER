@@ -124,7 +124,7 @@
   height: 54px;
   display: block;
   object-fit: contain;
-  background: #ffffff;
+  background: transparent;
 }
 
 .bjc-about {

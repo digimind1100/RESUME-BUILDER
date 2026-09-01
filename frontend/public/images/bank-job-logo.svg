@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" role="img" aria-labelledby="title">
   <title id="title">Bank icon</title>
-  <rect width="360" height="360" fill="#ffffff"/>
+  <rect width="360" height="360" fill="#f4f4f5"/>
   <path d="M38 105 180 2l142 103h-45L180 35 83 105z" fill="#1f6fb0"/>
   <path d="M180 2 322 105h-45L180 35z" fill="#2a3f89"/>
   <rect x="161" y="58" width="38" height="10" fill="#19afd6"/>
