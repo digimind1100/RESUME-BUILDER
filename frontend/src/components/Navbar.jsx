@@ -77,9 +77,7 @@ export default function Navbar() {
 
   console.log("NAVBAR USER:", user);
 
-  /* ⏳ Avoid render while auth is initializing */
-  if (initializing) return null;
-
+  /* Keep navigation visible while authentication initializes. */
   /* ✅ SAFE INITIALS */
   function safeInitials(name) {
     if (!name || typeof name !== "string") return "?";
@@ -521,7 +519,11 @@ export default function Navbar() {
 
           {/* MOBILE AUTH */}
           <li className="mobile-auth">
-            {!isAuthenticated ? (
+            {initializing ? (
+              <button className="mobile-signin-btn" type="button" disabled>
+                Checking session...
+              </button>
+            ) : !isAuthenticated ? (
               <button
                 className="mobile-signin-btn"
                 onClick={() => {
@@ -587,7 +589,9 @@ export default function Navbar() {
         {!menuOpen && (
           <div className="avatar-wrapper">
             <div
-              className={`avatar-circle ${!isAuthenticated ? "guest" : ""}`}
+              className={`avatar-circle ${!isAuthenticated ? "guest" : ""} ${initializing ? "initializing" : ""}`}
+              aria-busy={initializing}
+              aria-label={initializing ? "Checking account session" : "Account menu"}
               style={{
                 backgroundColor: "#111",
                 color: "#fff",
@@ -598,6 +602,7 @@ export default function Navbar() {
                 fontSize: "14px",
               }}
               onClick={() => {
+                if (initializing) return;
                 if (!isAuthenticated) setShowSignup(true);
                 else setShowMenu(p => !p);
               }}
