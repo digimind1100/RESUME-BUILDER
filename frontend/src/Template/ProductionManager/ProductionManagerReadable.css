@@ -34,7 +34,7 @@
 }
 
 .pm-contact {
-  gap: 8px;
+  gap: 4px;
 }
 
 .pm-contact label {
@@ -43,8 +43,10 @@
 
 .pm-contact b {
   font-size: 12px;
+  line-height: 1;
 }
 
 .pm-contact input {
   font-size: 11px;
+  line-height: 1.1;
 }
