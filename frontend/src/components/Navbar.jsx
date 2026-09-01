@@ -235,7 +235,7 @@ export default function Navbar() {
         <div className="navbar-logo">
   <Link to={homePath} className="logo-link" onClick={handleHomeClick}>
     <img
-      src="/logo.png"
+      src="/logo.svg"
       alt="ResumeBuilder.pk Logo"
       className="navbar-logo-img"
     />

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 928 189" role="img" aria-labelledby="logo-title logo-description">
+  <title id="logo-title">ResumeBuilder.pk</title>
+  <desc id="logo-description">ResumeBuilder.pk, AI Powered Resume Builder</desc>
+  <defs>
+    <linearGradient id="document-blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0878dc"/>
+      <stop offset="1" stop-color="#0067be"/>
+    </linearGradient>
+    <linearGradient id="badge-green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16b852"/>
+      <stop offset="1" stop-color="#07933e"/>
+    </linearGradient>
+  </defs>
+
+  <g aria-hidden="true">
+    <path fill="url(#document-blue)" d="M14 48h35a7 7 0 0 0 7-7V6h92a9 9 0 0 1 9 9v96h-49a8 8 0 0 0-8 8v53H21a9 9 0 0 1-9-9V50c0-1 1-2 2-2Z"/>
+    <path fill="#0878dc" d="M13 41 48 7v30a4 4 0 0 1-4 4H13Z"/>
+    <circle cx="103" cy="40" r="18" fill="#fff"/>
+    <path fill="#fff" d="M66 89c0-14 11-24 24-24h25c13 0 24 10 24 24v2H66v-2Z"/>
+    <rect x="30" y="105" width="60" height="9" rx="4.5" fill="#fff"/>
+    <rect x="30" y="126" width="52" height="8" rx="4" fill="#fff"/>
+    <rect x="30" y="147" width="43" height="8" rx="4" fill="#fff"/>
+    <rect x="100" y="110" width="78" height="62" rx="10" fill="url(#badge-green)" stroke="#fff" stroke-width="3"/>
+    <text x="113" y="159" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="47" font-weight="800">AI</text>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="700" aria-hidden="true">
+    <text x="185" y="119" fill="#0878dc" font-size="91" letter-spacing="-4">Resume</text>
+    <text x="528" y="119" fill="#0da34a" font-size="91" letter-spacing="-4">Builder</text>
+    <text x="818" y="119" fill="#707577" font-size="73" letter-spacing="-3">.pk</text>
+  </g>
+
+  <g fill="#74797b" font-family="Arial, Helvetica, sans-serif" aria-hidden="true">
+    <rect x="200" y="163" width="50" height="2" rx="1"/>
+    <text x="266" y="179" font-size="38" letter-spacing="-1">AI Powered Resume Builder</text>
+    <rect x="741" y="163" width="51" height="2" rx="1"/>
+  </g>
+</svg>
