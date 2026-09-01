@@ -107,6 +107,25 @@ const Area = ({ className, value, onChange, ...props }) => (
   />
 );
 
+const waitForImagesToLoad = async (element) => {
+  const images = [...element.querySelectorAll("img")];
+
+  await Promise.all(
+    images.map(
+      (image) =>
+        new Promise((resolve) => {
+          if (image.complete && image.naturalWidth > 0) {
+            resolve();
+            return;
+          }
+
+          image.onload = resolve;
+          image.onerror = resolve;
+        })
+    )
+  );
+};
+
 export default function BankJobCleanNoPhoto() {
   const pdfGeneratingRef = useRef(false);
 
@@ -267,6 +286,7 @@ export default function BankJobCleanNoPhoto() {
       wrapper.appendChild(element);
       document.body.appendChild(wrapper);
 
+      await waitForImagesToLoad(element);
       await new Promise((resolve) => setTimeout(resolve, 250));
 
       const canvas = await html2canvas(element, {
