@@ -116,7 +116,7 @@ export default function Navbar() {
     clearMegaMenuTimers();
     megaMenuOpenTimer.current = window.setTimeout(() => {
       openMegaMenu(menu);
-    }, 1000);
+    }, 700);
   };
 
   const scheduleMegaMenuClose = () => {
