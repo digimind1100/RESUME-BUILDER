@@ -607,14 +607,6 @@ export default function BankJob() {
                   </div>
                 </div>
 
-                <div className="bj-skyline" aria-hidden="true">
-                  <span />
-                  <span />
-                  <span />
-                  <span />
-                  <span />
-                </div>
-
                 <img src={bankData.qrDataUrl} alt="QR code" className="bj-qr" />
               </header>
 
