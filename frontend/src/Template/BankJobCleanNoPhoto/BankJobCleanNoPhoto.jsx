@@ -249,7 +249,7 @@ export default function BankJobCleanNoPhoto() {
       wrapper.style.width = "794px";
       wrapper.style.height = "1122px";
       wrapper.style.background = "#ffffff";
-      wrapper.style.opacity = "0";
+      wrapper.style.opacity = "1";
       wrapper.style.pointerEvents = "none";
       wrapper.style.zIndex = "-1";
 
