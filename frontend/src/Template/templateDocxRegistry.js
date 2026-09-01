@@ -8,6 +8,7 @@ import { downloadSoftTechDocx } from "./SoftTech/softTechDocx";
 import { downloadDataEliteDocx } from "./DataElite/dataEliteDocx";
 import { downloadEngineerPrimeDocx } from "./EngineerPrime/engineerPrimeDocx";
 import { downloadAviationProDocx } from "./AviationPro/aviationProDocx";
+import { downloadBankJobDocx } from "./BankJob/bankJobDocx";
 
 const downloaders = {
   TeacherElite: downloadTeacherEliteDocx,
@@ -20,6 +21,7 @@ const downloaders = {
   DataElite: downloadDataEliteDocx,
   EngineerPrime: downloadEngineerPrimeDocx,
   AviationPro: downloadAviationProDocx,
+  BankJob: downloadBankJobDocx,
 };
 
 export const downloadTemplateDocx = (templateId, resumeData) => {
