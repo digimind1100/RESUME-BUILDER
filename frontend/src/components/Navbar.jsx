@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import "./Navbar.css";
 import SignupModal from "./auth/SignupModal";
@@ -72,6 +72,8 @@ export default function Navbar() {
   const [resourcesMegaMenuOpen, setResourcesMegaMenuOpen] = useState(false);
   const [resourcesMegaMenuSuppressed, setResourcesMegaMenuSuppressed] = useState(false);
   const [showSignup, setShowSignup] = useState(false);
+  const megaMenuOpenTimer = useRef(null);
+  const megaMenuCloseTimer = useRef(null);
 
   const { user, isAuthenticated, logout, initializing } = useAuth();
 
@@ -95,6 +97,37 @@ export default function Navbar() {
     user?.fullName || user?.email || ""
   );
 
+  const clearMegaMenuTimers = () => {
+    window.clearTimeout(megaMenuOpenTimer.current);
+    window.clearTimeout(megaMenuCloseTimer.current);
+  };
+
+  useEffect(() => () => clearMegaMenuTimers(), []);
+
+  const openMegaMenu = (menu) => {
+    setResumeMegaMenuOpen(menu === "resume");
+    setTemplatesMegaMenuOpen(menu === "templates");
+    setResourcesMegaMenuOpen(menu === "resources");
+  };
+
+  const scheduleMegaMenuOpen = (menu) => {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+    clearMegaMenuTimers();
+    megaMenuOpenTimer.current = window.setTimeout(() => {
+      openMegaMenu(menu);
+    }, 1000);
+  };
+
+  const scheduleMegaMenuClose = () => {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+    clearMegaMenuTimers();
+    megaMenuCloseTimer.current = window.setTimeout(() => {
+      openMegaMenu(null);
+    }, 200);
+  };
+
   const suppressMegaMenus = () => {
     setResumeMegaMenuSuppressed(true);
     setTemplatesMegaMenuSuppressed(true);
@@ -105,6 +138,7 @@ export default function Navbar() {
   };
 
   const handleLinkClick = (event) => {
+    clearMegaMenuTimers();
     event?.currentTarget?.blur?.();
     setMenuOpen(false);
     setResumeMegaMenuOpen(false);
@@ -210,7 +244,11 @@ export default function Navbar() {
 
         {/* NAV LINKS */}
         <ul className={`navbar-links ${menuOpen ? "open" : ""}`}>
-          <li className={`mega-menu-parent ${resumeMegaMenuOpen ? "mega-menu-open" : ""} ${resumeMegaMenuSuppressed ? "mega-menu-suppressed" : ""}`}>
+          <li
+            className={`mega-menu-parent ${resumeMegaMenuOpen ? "mega-menu-open" : ""} ${resumeMegaMenuSuppressed ? "mega-menu-suppressed" : ""}`}
+            onMouseEnter={() => scheduleMegaMenuOpen("resume")}
+            onMouseLeave={scheduleMegaMenuClose}
+          >
             <div className="mega-menu-trigger-wrap">
               <Link to={homePath} className="mega-menu-trigger" onClick={handleHomeClick}>
                 Resume Builder
@@ -221,6 +259,7 @@ export default function Navbar() {
                 aria-label={resumeMegaMenuOpen ? "Close Resume Builder menu" : "Open Resume Builder menu"}
                 aria-expanded={resumeMegaMenuOpen}
                 onClick={() => {
+                  clearMegaMenuTimers();
                   setResumeMegaMenuSuppressed(false);
                   setTemplatesMegaMenuOpen(false);
                   setResourcesMegaMenuOpen(false);
@@ -325,7 +364,11 @@ export default function Navbar() {
               </div>
             </div>
           </li>
-          <li className={`mega-menu-parent templates-menu-parent ${templatesMegaMenuOpen ? "mega-menu-open" : ""} ${templatesMegaMenuSuppressed ? "mega-menu-suppressed" : ""}`}>
+          <li
+            className={`mega-menu-parent templates-menu-parent ${templatesMegaMenuOpen ? "mega-menu-open" : ""} ${templatesMegaMenuSuppressed ? "mega-menu-suppressed" : ""}`}
+            onMouseEnter={() => scheduleMegaMenuOpen("templates")}
+            onMouseLeave={scheduleMegaMenuClose}
+          >
             <div className="mega-menu-trigger-wrap">
               <Link to={templatesPath} className="mega-menu-trigger" onClick={handleLinkClick}>
                 Templates
@@ -336,6 +379,7 @@ export default function Navbar() {
                 aria-label={templatesMegaMenuOpen ? "Close Templates menu" : "Open Templates menu"}
                 aria-expanded={templatesMegaMenuOpen}
                 onClick={() => {
+                  clearMegaMenuTimers();
                   setTemplatesMegaMenuSuppressed(false);
                   setResumeMegaMenuOpen(false);
                   setResourcesMegaMenuOpen(false);
@@ -438,7 +482,11 @@ export default function Navbar() {
           <li><Link to={policiesPath} onClick={handleLinkClick}>Policies</Link></li>
           {/* Pricing is hidden from the navbar. Restore this line to show it again. */}
           <li><Link to="/pricing" onClick={handleLinkClick}>Pricing</Link></li>
-          <li className={`mega-menu-parent resources-menu-parent ${resourcesMegaMenuOpen ? "mega-menu-open" : ""} ${resourcesMegaMenuSuppressed ? "mega-menu-suppressed" : ""}`}>
+          <li
+            className={`mega-menu-parent resources-menu-parent ${resourcesMegaMenuOpen ? "mega-menu-open" : ""} ${resourcesMegaMenuSuppressed ? "mega-menu-suppressed" : ""}`}
+            onMouseEnter={() => scheduleMegaMenuOpen("resources")}
+            onMouseLeave={scheduleMegaMenuClose}
+          >
             <div className="mega-menu-trigger-wrap">
               <Link to={contentCategoriesPath} className="mega-menu-trigger" onClick={handleLinkClick}>
                 Resources
@@ -449,6 +497,7 @@ export default function Navbar() {
                 aria-label={resourcesMegaMenuOpen ? "Close Resources menu" : "Open Resources menu"}
                 aria-expanded={resourcesMegaMenuOpen}
                 onClick={() => {
+                  clearMegaMenuTimers();
                   setResourcesMegaMenuSuppressed(false);
                   setResumeMegaMenuOpen(false);
                   setTemplatesMegaMenuOpen(false);

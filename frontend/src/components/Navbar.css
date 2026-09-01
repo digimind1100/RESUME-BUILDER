@@ -108,8 +108,6 @@ body {
   transition: transform 0.22s ease;
 }
 
-.mega-menu-parent:hover .mega-menu-arrow,
-.mega-menu-parent:focus-within .mega-menu-arrow,
 .mega-menu-parent.mega-menu-open .mega-menu-arrow {
   transform: rotate(180deg);
 }
@@ -153,8 +151,7 @@ body {
   transform: translateX(-50%);
 }
 
-.mega-menu-parent:hover .resume-mega-menu,
-.mega-menu-parent:focus-within .resume-mega-menu {
+.mega-menu-parent.mega-menu-open .resume-mega-menu {
   opacity: 1;
   visibility: visible;
   transform: translate(-50%, 0) scale(1);
@@ -427,8 +424,7 @@ body {
   transform: translateX(-50%);
 }
 
-.templates-menu-parent:hover .templates-mega-menu,
-.templates-menu-parent:focus-within .templates-mega-menu {
+.templates-menu-parent.mega-menu-open .templates-mega-menu {
   opacity: 1;
   visibility: visible;
   transform: translate(-50%, 0) scale(1);
@@ -615,8 +611,7 @@ body {
   transform: translateX(-50%);
 }
 
-.resources-menu-parent:hover .resources-mega-menu,
-.resources-menu-parent:focus-within .resources-mega-menu {
+.resources-menu-parent.mega-menu-open .resources-mega-menu {
   opacity: 1;
   visibility: visible;
   transform: translate(-50%, 0) scale(1);
