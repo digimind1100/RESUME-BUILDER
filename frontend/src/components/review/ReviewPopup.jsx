@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useAuth } from "../../context/AuthContext";
 import { grantReviewAccess } from "../../utils/reviewAccess";
@@ -12,14 +12,18 @@ const API_BASE =
 const reviewEndpoint = API_BASE.endsWith("/api")
   ? `${API_BASE}/reviews`
   : `${API_BASE}/api/reviews`;
+const MAX_REVIEW_PHOTO_SIZE = 700 * 1024;
 
 export default function ReviewPopup({ templateId, onClose, onSuccess }) {
   const modalRoot = document.getElementById("modal-root");
   const { isEmailVerified, refreshUser, setUser, user } = useAuth();
+  const photoInputRef = useRef(null);
 
   const [rating, setRating] = useState(5);
   const [gender, setGender] = useState("");
   const [showPhoto, setShowPhoto] = useState(false);
+  const [selectedPhoto, setSelectedPhoto] = useState("");
+  const [photoError, setPhotoError] = useState("");
   const [comment, setComment] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -27,7 +31,7 @@ export default function ReviewPopup({ templateId, onClose, onSuccess }) {
   const remainingChars = Math.max(0, MIN_REVIEW_LENGTH - trimmedComment.length);
   const reviewValidation = validateReviewText(trimmedComment);
   const hasMinimumLength = trimmedComment.length >= MIN_REVIEW_LENGTH;
-  const hasProfilePhoto = Boolean(user?.picture);
+  const displayPhoto = selectedPhoto || user?.picture || "";
 
   if (!modalRoot) return null;
 
@@ -66,7 +70,8 @@ export default function ReviewPopup({ templateId, onClose, onSuccess }) {
           comment: trimmedComment,
           templateId,
           gender,
-          showPhoto: showPhoto && Boolean(user?.picture),
+          showPhoto: showPhoto && Boolean(displayPhoto),
+          photoUrl: selectedPhoto,
         }),
       });
 
@@ -101,6 +106,51 @@ export default function ReviewPopup({ templateId, onClose, onSuccess }) {
     } finally {
       setLoading(false);
     }
+  };
+
+  const openPhotoPicker = () => {
+    photoInputRef.current?.click();
+  };
+
+  const handlePhotoToggle = (event) => {
+    const checked = event.target.checked;
+    setShowPhoto(checked);
+    setPhotoError("");
+
+    if (checked) {
+      openPhotoPicker();
+    }
+  };
+
+  const handlePhotoChange = (event) => {
+    const file = event.target.files?.[0];
+    setPhotoError("");
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      setPhotoError("Please choose a JPG, PNG, or WebP image.");
+      event.target.value = "";
+      return;
+    }
+
+    if (file.size > MAX_REVIEW_PHOTO_SIZE) {
+      setPhotoError("Please choose an image under 700 KB.");
+      event.target.value = "";
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        setSelectedPhoto(reader.result);
+        setShowPhoto(true);
+      }
+    };
+    reader.onerror = () => {
+      setPhotoError("Could not read this image. Please choose another one.");
+    };
+    reader.readAsDataURL(file);
   };
 
   return createPortal(
@@ -146,15 +196,37 @@ export default function ReviewPopup({ templateId, onClose, onSuccess }) {
               <input
                 type="checkbox"
                 checked={showPhoto}
-                onChange={(event) => setShowPhoto(event.target.checked)}
+                onChange={handlePhotoToggle}
               />
               <span>Show my real photo with my review</span>
             </label>
             <p className="review-gate-photo-help">
-              {hasProfilePhoto
+              {displayPhoto
                 ? "Real photos make reviews look more genuine and help visitors trust the experience."
-                : "If a profile photo is saved for your account, it will be shown. Otherwise, an avatar will be used."}
+                : "Check this option to choose a photo. If no photo is selected, an avatar will be used."}
             </p>
+            <input
+              ref={photoInputRef}
+              className="review-gate-photo-input"
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              onChange={handlePhotoChange}
+            />
+            {showPhoto && (
+              <div className="review-gate-photo-actions">
+                {displayPhoto && (
+                  <img className="review-gate-photo-preview" src={displayPhoto} alt="" />
+                )}
+                <button
+                  type="button"
+                  className="review-gate-photo-button"
+                  onClick={openPhotoPicker}
+                >
+                  {displayPhoto ? "Change Photo" : "Choose Photo"}
+                </button>
+              </div>
+            )}
+            {photoError && <div className="review-gate-photo-error">{photoError}</div>}
           </div>
 
           <label className="review-gate-label" htmlFor="review-comment">

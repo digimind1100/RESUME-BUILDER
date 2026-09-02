@@ -144,6 +144,51 @@
   text-align: left;
 }
 
+.review-gate-photo-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.review-gate-photo-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 0 24px;
+}
+
+.review-gate-photo-preview {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #dbeafe;
+}
+
+.review-gate-photo-button {
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  background: #fff;
+  color: #1d4ed8;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 12px;
+}
+
+.review-gate-photo-button:hover {
+  background: #eff6ff;
+}
+
+.review-gate-photo-error {
+  margin: 8px 0 0 24px;
+  color: #b91c1c;
+  font-size: 12px;
+  text-align: left;
+}
+
 .review-gate-help {
   margin-top: 6px;
   color: #64748b;
