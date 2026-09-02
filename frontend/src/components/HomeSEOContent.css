@@ -149,17 +149,18 @@
 
 .seo-card--accent {
   background:
-    linear-gradient(145deg, rgba(23, 99, 159, 0.96), rgba(20, 74, 115, 0.96));
-  color: #ffffff;
+    linear-gradient(145deg, #f8fbff 0%, #eaf3fb 100%);
+  border-color: rgba(23, 99, 159, 0.2);
+  color: #111827;
 }
 
-.seo-card--accent h2,
-.seo-card--accent p {
-  color: #ffffff;
+.seo-card--accent h2 {
+  color: #0f172a;
 }
 
 .seo-card--accent p {
-  opacity: 0.86;
+  color: #475569;
+  opacity: 1;
 }
 
 .seo-card-icon {
@@ -177,8 +178,8 @@
 }
 
 .seo-card--accent .seo-card-icon {
-  background: rgba(255, 255, 255, 0.14);
-  color: #ffffff;
+  background: rgba(23, 99, 159, 0.12);
+  color: #17639f;
 }
 
 .seo-premium-band {
@@ -186,14 +187,13 @@
   padding: clamp(32px, 5vw, 54px);
   border-radius: 8px;
   background:
-    linear-gradient(115deg, rgba(16, 32, 51, 0.94), rgba(23, 99, 159, 0.88)),
-    #17639f;
-  box-shadow: 0 32px 70px rgba(16, 32, 51, 0.18);
+    linear-gradient(115deg, #ffffff 0%, #edf5fb 100%);
+  border: 1px solid rgba(23, 99, 159, 0.16);
+  box-shadow: 0 24px 60px rgba(16, 32, 51, 0.1);
 }
 
-.seo-premium-band h2,
-.seo-premium-band p {
-  color: #ffffff;
+.seo-premium-band h2 {
+  color: #0f172a;
 }
 
 .seo-premium-band div {
@@ -201,7 +201,8 @@
 }
 
 .seo-premium-band p {
-  opacity: 0.86;
+  color: #475569;
+  opacity: 1;
 }
 
 .seo-final-note {
