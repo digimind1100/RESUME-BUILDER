@@ -954,6 +954,17 @@
   text-decoration: none;
 }
 
+.fresh-template-links {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.fresh-template-links a {
+  white-space: nowrap;
+}
+
 .fresh-post-nav {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1324,6 +1335,10 @@
 
   .fresh-inline-cta span {
     margin: 0 auto;
+  }
+
+  .fresh-template-links {
+    width: 100%;
   }
 
   .fresh-newsletter {

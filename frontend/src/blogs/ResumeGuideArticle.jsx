@@ -66,8 +66,14 @@ const templateLinks = [
   },
   {
     match: "Bank Job CV",
-    path: "/florence-classic",
-    label: "Use Bank Job CV Template",
+    options: [
+      { path: "/bank-job", label: "Use Bank Job Template" },
+      { path: "/bank-job-clean", label: "Use Bank Job Clean Template" },
+      {
+        path: "/bank-job-clean-without-profile-image",
+        label: "Use Bank Job Clean No-Photo Template",
+      },
+    ],
   },
   {
     match: "Customer Service",
@@ -265,6 +271,7 @@ export default function ResumeGuideArticle({ article }) {
     path: "/templates",
     label: "Create Resume Now",
   });
+  const templateButtons = templateLink.options || [templateLink];
   const profile = findByTitle(articleProfiles, article.title, {
     category: "Resume Examples",
     heroImage: "/images/resume-examples-library.png",
@@ -342,7 +349,11 @@ export default function ResumeGuideArticle({ article }) {
                   Use ResumeBuilder.pk to create a professional ATS-friendly resume with ready-made
                   templates.
                 </p>
-                <Link to={templateLink.path}>{templateLink.label}</Link>
+                <div className="fresh-template-links">
+                  {templateButtons.map((button) => (
+                    <Link key={button.path} to={button.path}>{button.label}</Link>
+                  ))}
+                </div>
               </div>
 
               <section id="example" className="fresh-section">
@@ -523,7 +534,11 @@ export default function ResumeGuideArticle({ article }) {
                     Use ResumeBuilder.pk to create a professional resume with clean sections and
                     ATS-friendly formatting.
                   </p>
-                  <Link to={templateLink.path}>{templateLink.label}</Link>
+                  <div className="fresh-template-links">
+                    {templateButtons.map((button) => (
+                      <Link key={button.path} to={button.path}>{button.label}</Link>
+                    ))}
+                  </div>
                 </div>
               </section>
 
