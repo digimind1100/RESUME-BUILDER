@@ -91,7 +91,7 @@ const templateLinks = [
   },
   {
     match: "Production Manager Resume Example",
-    path: "/clean-professional",
+    path: "/production-manager",
     label: "Use Production Manager Template",
   },
 ];
