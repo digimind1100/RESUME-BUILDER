@@ -33,8 +33,8 @@ export default function PaymentModal({ onClose, onSuccess }) {
 
   const isPakistanVisitor = countryCode === "PK";
   // Temporary Easypaisa merchant-account test amount. Restore to 299 after testing.
-  const easypaisaPaymentAmount = 10;
-  const easypaisaPaymentPrice = "Rs 10";
+  const easypaisaPaymentAmount = 25;
+  const easypaisaPaymentPrice = "Rs 25";
   const paymentAmount = isPakistanVisitor ? 299 : 2.55;
   const paymentCurrency = isPakistanVisitor ? "PKR" : "USD";
   const paymentPrice = isPakistanVisitor ? "Rs 299" : "$2.55";
