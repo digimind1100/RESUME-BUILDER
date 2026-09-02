@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 928 189" role="img" aria-labelledby="logo-title logo-description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 928 181" role="img" aria-labelledby="logo-title logo-description" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
   <title id="logo-title">ResumeBuilder.pk</title>
   <desc id="logo-description">ResumeBuilder.pk, AI Powered Resume Builder</desc>
   <defs>
@@ -30,9 +30,9 @@
     <text x="818" y="119" fill="#707577" font-size="73" letter-spacing="-3">.pk</text>
   </g>
 
-  <g fill="#74797b" font-family="Arial, Helvetica, sans-serif" aria-hidden="true">
-    <rect x="200" y="163" width="50" height="2" rx="1"/>
-    <text x="266" y="179" font-size="38" letter-spacing="-1">AI Powered Resume Builder</text>
-    <rect x="741" y="163" width="51" height="2" rx="1"/>
+  <g fill="#686e70" font-family="Arial, Helvetica, sans-serif" aria-hidden="true">
+    <rect x="196" y="158" width="56" height="4" rx="2"/>
+    <text x="266" y="176" font-size="40" font-weight="600" letter-spacing="-1">AI Powered Resume Builder</text>
+    <rect x="741" y="158" width="56" height="4" rx="2"/>
   </g>
 </svg>
