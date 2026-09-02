@@ -41,6 +41,9 @@ const Footer = () => {
         {/* ---- Social + Contact ---- */}
         <div className="footer-section">
           <h3 className="footer-title">Connect</h3>
+          <p className="footer-social-message">
+            Follow us for the latest resume templates and job opportunities, and be among the first to discover new designs and fresh openings.
+          </p>
           <div className="footer-social">
             
             <a
@@ -53,17 +56,42 @@ const Footer = () => {
   <i className="fab fa-facebook-f"></i>
 </a>
             
-            <a href="#"><i className="fab fa-twitter"></i></a>
             <a
-  href="https://www.linkedin.com/in/haider-zaidi-4118293b2/"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="footer-social-link"
-  aria-label="Founder LinkedIn Profile"
->
-  <i className="fab fa-linkedin"></i>
-</a>
-            <a href="#"><i className="fab fa-instagram"></i></a>
+              href="https://x.com/ResumeBuilderPK"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-social-link"
+              aria-label="ResumeBuilder on X"
+            >
+              <i className="fab fa-x-twitter"></i>
+            </a>
+            <a
+              href="https://www.linkedin.com/company/resumebuilderpk/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-social-link"
+              aria-label="ResumeBuilder on LinkedIn"
+            >
+              <i className="fab fa-linkedin-in"></i>
+            </a>
+            <a
+              href="https://www.instagram.com/resumebuilderpk/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-social-link"
+              aria-label="ResumeBuilder on Instagram"
+            >
+              <i className="fab fa-instagram"></i>
+            </a>
+            <a
+              href="https://www.youtube.com/@ResumeBuilderPro"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-social-link"
+              aria-label="ResumeBuilder on YouTube"
+            >
+              <i className="fab fa-youtube"></i>
+            </a>
           </div>
           <p className="footer-contact">
             <a href="mailto:support@resumebuilder.com">support@resumebuilder.com</a>
