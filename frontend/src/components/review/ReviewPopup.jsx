@@ -156,6 +156,14 @@ export default function ReviewPopup({ templateId, onClose, onSuccess }) {
   return createPortal(
     <div className="review-gate-overlay">
       <div className="review-gate-modal">
+        <button
+          type="button"
+          className="review-gate-close"
+          onClick={onClose}
+          aria-label="Close review popup"
+        >
+          &times;
+        </button>
         <h2 className="review-gate-title">Unlock Resume Access</h2>
         <p className="review-gate-subtitle">
           Write a precise review of at least {MIN_REVIEW_LENGTH} characters. Helpful, detailed reviews may be displayed on the Home Page after approval.
