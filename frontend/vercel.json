@@ -1,5 +1,115 @@
 {
+  "redirects": [
+    {
+      "source": "/blog/accountant-resume-example-2026",
+      "destination": "/content-categories/resume-examples/accountant-resume-example-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ats-keywords-for-resumes",
+      "destination": "/content-categories/resume-guides/ats-keywords-for-resumes",
+      "permanent": true
+    },
+    {
+      "source": "/blog/bank-job-cv-format-in-pakistan-2026",
+      "destination": "/content-categories/resume-examples/bank-job-cv-format-in-pakistan-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/best-cv-format-for-freshers-in-pakistan-2026",
+      "destination": "/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/data-entry-operator-resume-example-2026",
+      "destination": "/content-categories/resume-examples/data-entry-operator-resume-example-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/graphic-designer-resume-example-2026",
+      "destination": "/content-categories/resume-examples/graphic-designer-resume-example-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-make-ats-friendly-resume-in-pakistan-2026",
+      "destination": "/content-categories/resume-guides/how-to-make-ats-friendly-resume-in-pakistan-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-write-a-cover-letter",
+      "destination": "/content-categories/cover-letter/how-to-write-a-cover-letter",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-write-a-professional-summary",
+      "destination": "/content-categories/resume-guides/how-to-write-a-professional-summary",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-write-work-experience-on-a-resume",
+      "destination": "/content-categories/resume-guides/how-to-write-work-experience-on-a-resume",
+      "permanent": true
+    },
+    {
+      "source": "/blog/hr-manager-resume-example-2026",
+      "destination": "/content-categories/resume-examples/hr-manager-resume-example-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/one-page-vs-two-page-resume",
+      "destination": "/content-categories/resume-guides/one-page-vs-two-page-resume",
+      "permanent": true
+    },
+    {
+      "source": "/cover-letter-builder/blog/one-page-vs-two-page-resume",
+      "destination": "/content-categories/resume-guides/one-page-vs-two-page-resume",
+      "permanent": true
+    },
+    {
+      "source": "/blog/production-manager-resume-example-2026",
+      "destination": "/content-categories/resume-examples/production-manager-resume-example-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/resume-mistakes-to-avoid",
+      "destination": "/content-categories/resume-guides/resume-mistakes-to-avoid",
+      "permanent": true
+    },
+    {
+      "source": "/blog/resume-vs-cv-difference-in-pakistan-2026",
+      "destination": "/content-categories/resume-guides/resume-vs-cv-difference-in-pakistan-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sales-executive-resume-example-2026",
+      "destination": "/content-categories/resume-examples/sales-executive-resume-example-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/software-engineer-resume-example-2026",
+      "destination": "/content-categories/resume-examples/software-engineer-resume-example-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/teacher-resume-example-2026",
+      "destination": "/content-categories/resume-examples/teacher-resume-example-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/textile-merchandiser-resume-example-2026",
+      "destination": "/content-categories/resume-examples/textile-merchandiser-resume-example-2026",
+      "permanent": true
+    },
+    {
+      "source": "/cover-letter-builder/blog",
+      "destination": "/blog",
+      "permanent": true
+    }
+  ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/" }
+    {
+      "source": "/(.*)",
+      "destination": "/"
+    }
   ]
 }
