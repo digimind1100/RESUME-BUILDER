@@ -550,6 +550,7 @@ export default function BestSkillsForResume2026() {
             <div>
               <h2>Popular Links</h2>
               <Link to="/content-categories/resume-guides">Resume Guides</Link>
+              <Link to="/resume-builder">Resume Builder</Link>
               <Link to="/cv-maker">CV Maker</Link>
               <Link to="/cover-letter">Cover Letter Generator</Link>
               <Link to="/blog">Blog</Link>
