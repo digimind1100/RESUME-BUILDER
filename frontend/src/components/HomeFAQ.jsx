@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "./HomeFAQ.css";
 
-const faqs = [
+const defaultFaqs = [
   {
     question: "Is ResumeBuilder.pk really free to use?",
     answer:
@@ -29,7 +29,7 @@ const faqs = [
   },
 ];
 
-export default function HomeFAQ() {
+export default function HomeFAQ({ faqs = defaultFaqs }) {
   const [activeIndex, setActiveIndex] = useState(null);
 
   const toggleFAQ = (index) => {

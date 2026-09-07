@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { cvMakerSeo } from "../src/config/cvMakerSeo.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -50,7 +51,16 @@ const routes = readSitemapRoutes();
 for (const route of routes) {
   const outputPath = getOutputPath(route);
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-  fs.writeFileSync(outputPath, withCanonical(templateHtml, getCanonical(route)));
+  let html = withCanonical(templateHtml, getCanonical(route));
+  if (route === "/cv-maker") {
+    html = html
+      .replace(/<title>[\s\S]*?<\/title>/i, `<title>${cvMakerSeo.title}</title>`)
+      .replace(/(<meta\s+[^>]*name="description"\s+content=")[^"]*/i, `$1${cvMakerSeo.description}`)
+      .replace(/(<meta\s+property="og:title"\s+content=")[^"]*/i, `$1${cvMakerSeo.title}`)
+      .replace(/(<meta\s+property="og:description"\s+content=")[^"]*/i, `$1${cvMakerSeo.description}`)
+      .replace(/(<meta\s+property="og:url"\s+content=")[^"]*/i, `$1${cvMakerSeo.url}`);
+  }
+  fs.writeFileSync(outputPath, html);
 }
 
 console.log(`Prerendered ${routes.length} raw HTML pages with canonical tags.`);

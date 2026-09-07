@@ -11,7 +11,7 @@ const templateImages = Array.from({ length: 11 }, (_, index) => ({
   title: `Simple Template ${index + 1}`,
 }));
 
-export default function TemplateShowcase() {
+export default function TemplateShowcase({ templatesPath = "/templates" }) {
   const containerRef = useRef(null);
   const navigate = useNavigate();
   const { isAuthenticated } = useAuth();
@@ -194,7 +194,7 @@ function handleTemplateClick(templateId) {
               <button
                 type="button"
                 className="simple-templates-main-btn"
-                onClick={() => navigate("/templates")}
+                onClick={() => navigate(templatesPath)}
               >
                 Visit Templates Page
               </button>

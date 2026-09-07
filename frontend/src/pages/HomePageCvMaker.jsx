@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
+import { cvMakerSeo } from "../config/cvMakerSeo";
 import "../components/Home.css";
 import "../components/HeroSection.css";
 import "../components/HomeSEOContent.css";
@@ -13,23 +13,49 @@ import HomeFAQ from "../components/HomeFAQ";
 import CounterBlock from "../components/CounterBlock";
 import Footer from "../components/Footer";
 
+const cvMakerFaqs = [
+  {
+    "question": "What is a CV maker?",
+    "answer": "A CV maker is an online tool for organizing your qualifications, skills, and experience into a document for job applications. ResumeBuilder.pk provides templates, editable details, and PDF export."
+  },
+  {
+    "question": "How do I create a CV online?",
+    "answer": "Choose a CV template, enter your contact details, and add relevant education, experience, and skills. Tailor the content to the vacancy, review the layout and spelling, then download and check your PDF before applying."
+  },
+  {
+    "question": "Can students create a CV with no work experience?",
+    "answer": "Yes. Students and fresh graduates can focus on education, skills, projects, internships, volunteering, certifications, and achievements. Explain your contribution to each activity without inventing paid work experience."
+  },
+  {
+    "question": "What should a professional CV include?",
+    "answer": "Include current contact details, a focused profile, relevant work experience, education, and skills. Add projects or certifications when they support the application, and follow any specific requirements in the job advert."
+  },
+  {
+    "question": "What format should I download my CV in?",
+    "answer": "ResumeBuilder.pk supports PDF download to preserve your layout. Follow the employer's file requirements and open the downloaded document to check its content and page breaks before submitting it."
+  },
+  {
+    "question": "How can I make my CV ATS-friendly?",
+    "answer": "Use clear headings, a straightforward layout, and relevant job-description terms that accurately reflect your experience. Check that exported text can be selected and copied, and review any fields populated by the application portal. Image-based PDFs may not be readable by every system; no template guarantees screening success."
+  }
+];
+
 function CvMakerHero() {
   return (
     <section className="hero-container">
       <div className="hero-content">
         <div className="hero-text">
           <h1 className="hero-title">
-            Free CV Maker Online - Create <span>Professional CVs</span> in Minutes
+            CV Maker Online - Create a <span>Professional CV</span>
           </h1>
 
-          <h3 className="hero-titleh3">
-            Online CV Builder with Professional CV Templates
-          </h3>
+          <h2 className="hero-titleh3">
+            Create Your CV Online with Professional Templates
+          </h2>
 
           <p className="hero-subtitle">
-            Build a professional CV online with ResumeBuilder.pk. Choose modern
-            CV templates, edit your details easily, and download a polished PDF
-            CV ready for job applications.
+            Create a professional CV online with modern templates, simple editing,
+            and a clear structure designed for job applications in Pakistan and abroad.
           </p>
 
           <Link to="/cv-maker/templates" className="hero-btn">
@@ -60,86 +86,139 @@ function CvMakerSEOContent() {
   return (
     <section className="seo-section">
       <div className="seo-container">
-        <h2>Free CV Maker Online for Job Seekers</h2>
-
+        <h2>Create a Professional CV Online</h2>
         <p>
-          ResumeBuilder.pk gives job seekers a simple Free CV Maker built for
-          fast, professional applications. Our CV Maker Online helps you add
-          education, experience, skills, projects, and contact details without
-          fighting with formatting. You can start from{" "}
-          <Link to="/cv-maker/templates">Professional CV Templates</Link> and create a
-          polished CV that is ready for recruiters.
+          Our CV maker helps you turn your education, experience, and skills into
+          a clear document for your next application. Start with a template, add
+          your details in the editor, and review how your information fits
+          together. You can focus on what an employer needs to know rather than
+          arranging every heading and margin yourself.
         </p>
-
         <p>
-          Whether you call it a CV Maker, CV Creator, Online CV Builder, or
-          Resume Builder, the goal is the same: create a clear document that
-          presents your strengths and supports a smooth Resume Download PDF
-          workflow.
+          A professional CV should explain what you can contribute to a specific
+          role. Before you begin, keep the job description, your employment dates,
+          qualifications, and examples of your work nearby. Choose the details
+          that match the vacancy and leave out information that does not help
+          explain your suitability. Accurate, relevant content matters more than
+          filling every available space.
         </p>
-
-        <h2>Create a Professional CV Without Design Skills</h2>
-
+        <h2>Why Use Our Online CV Maker?</h2>
         <p>
-          You do not need graphic design experience to build a professional CV.
-          Our CV Creator keeps the layout clean while you focus on writing strong
-          content. If you are a fresher, read our guide on{" "}
-          <Link to="/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026">
-            the best CV format for freshers in Pakistan
-          </Link>{" "}
-          before choosing your template.
+          An online CV maker brings the layout and editing steps into one place.
+          ResumeBuilder.pk offers templates with sections for presenting your
+          background, editable details, and PDF export. A consistent starting
+          layout helps you spend more time describing your work clearly and less
+          time adjusting a document from scratch.
         </p>
-
         <p>
-          The editor is designed for students, fresh graduates, experienced
-          professionals, and career switchers who want a quick CV Maker Online
-          Free experience with modern formatting.
+          Use the editor to prepare a focused version for each application. Read
+          your summary and experience from the employer's perspective: do they
+          explain the skills requested in the advert? Replace vague statements
+          with examples you can discuss in an interview. If you need help deciding
+          what to write, browse our <Link to="/content-categories/resume-guides">resume guides</Link>
+          {" "}for practical advice on structure and content.
         </p>
-
-        <h2>CV Maker with Professional CV Templates</h2>
-
+        <h2>Choose Professional CV Templates</h2>
         <p>
-          Choose from Professional CV Templates that are structured for
-          readability, ATS-friendly formatting, and real job applications. A
-          strong template helps recruiters scan your career summary, skills, work
-          experience, and education quickly.
+          Browse our <Link to="/cv-maker/templates">professional CV templates</Link>
+          {" "}and choose a layout that suits the information you need to present.
+          A graduate may need more space for education and projects, while an
+          experienced applicant may want work history to take priority. Look for
+          readable type, distinct section headings, and enough space for concise
+          descriptions without crowding the page.
         </p>
-
         <p>
-          For better screening results, pair your Online CV Builder workflow with
-          our guide on{" "}
-          <Link to="/content-categories/resume-guides/how-to-make-ats-friendly-resume-in-pakistan-2026">
-            how to make an ATS-friendly resume in Pakistan
-          </Link>
-          .
+          Choose a restrained design for formal applications and check any format
+          instructions in the vacancy. A template provides the structure; your
+          examples give it substance. Our <Link to="/content-categories/resume-examples">resume examples</Link>
+          {" "}can help you think about relevant responsibilities and achievements.
+          Use them as a reference for writing your own content, rather than copying
+          experience or qualifications that are not yours.
         </p>
-
-        <h2>Download Your CV as PDF</h2>
-
+        <h2>Create an ATS-Friendly CV</h2>
         <p>
-          After editing your details, use Resume Download PDF to save a polished
-          file for job portals, email applications, LinkedIn messages, and
-          walk-in interviews. PDF keeps your CV layout consistent when recruiters
-          open it on different devices.
+          A clear, structured layout can make your CV easier for recruiters and
+          applicant tracking systems to process. Use familiar headings such as
+          Work Experience, Education, and Skills. Include relevant terms from the
+          job description where they accurately describe your background, and
+          write them in context instead of repeating a list of keywords.
         </p>
-
         <p>
-          Before sending your CV, review the essentials in our{" "}
-          <Link to="/content-categories/resume-guides/resume-checklist-before-applying">
-            resume checklist before applying
-          </Link>{" "}
-          so your document is complete, accurate, and ready to submit.
+          Compatibility also depends on the exported file and the employer's
+          system. Check whether text in your PDF can be selected and copied;
+          image-based exports may not be readable by every system. Follow the
+          employer's requested file format and review any fields populated after
+          upload. Read our <Link to="/content-categories/resume-guides/how-to-make-ats-friendly-resume-in-pakistan-2026">ATS-friendly CV guide</Link>
+          {" "}for further checks. No template can guarantee that an application will
+          pass screening or lead to an interview.
         </p>
-
-        <h2>Who Can Use Our Online CV Maker?</h2>
-
+        <h2>CV Maker for Students and Fresh Graduates</h2>
         <p>
-          Our Free CV Maker is useful for university students, freshers,
-          teachers, software engineers, accountants, designers, customer service
-          representatives, managers, and professionals applying for local or
-          international jobs. ResumeBuilder.pk works as both a Resume Builder and
-          CV Maker Online, helping you create applications faster with less
-          stress.
+          You can create a CV with little or no paid work experience. Begin with
+          your education, relevant skills, and projects that demonstrate what you
+          have learned. Internships, volunteering, certifications, and academic
+          achievements can also provide useful evidence. For a project, explain
+          the goal, your contribution, and the tools or methods you used.
+        </p>
+        <p>
+          A CV for students should make your current strengths easy to find.
+          For example, a group assignment may demonstrate research, teamwork,
+          or presentation skills when you describe your actual contribution.
+          Keep your profile specific to the opportunity and avoid inventing job
+          experience to fill a section. Our guide to the <Link to="/content-categories/resume-guides/best-cv-format-for-freshers-in-pakistan-2026">CV format for freshers</Link>
+          {" "}explains how to organize an early-career application.
+        </p>
+        <h2>CV Maker for Professionals</h2>
+        <p>
+          For experienced applicants, prioritize recent and relevant work. Give
+          each role a clear job title, employer, and dates, then describe your
+          contribution with concise examples. Include measurable results when
+          you have accurate figures, or explain the scope of your responsibilities
+          when numbers are not available. Avoid repeating the same duties under
+          every position.
+        </p>
+        <p>
+          Tailor the emphasis to your next role. A banking or accounting
+          application might highlight reporting accuracy and client service;
+          technology, education, or management roles may call for different
+          examples. If you are changing careers, connect transferable skills to
+          the new position. Keep older experience brief when it adds little to
+          the application, and explain specialist terms that an unfamiliar reader
+          might not understand.
+        </p>
+        <h2>Create a CV for Pakistan and International Jobs</h2>
+        <p>
+          For Pakistani job applications, make your contact details, qualifications,
+          and relevant experience easy for local employers to locate. Use a
+          professional email address and check your phone number carefully.
+          Match the language and level of detail to the vacancy, whether you are
+          applying as a fresh graduate or an established professional.
+        </p>
+        <p>
+          International applications may have different expectations for length,
+          photographs, and personal details. Read the advert and employer's
+          instructions before deciding what to include. Explain unfamiliar
+          qualifications or responsibilities in plain language where useful.
+          If a role requests a particular application form or document format,
+          follow that requirement rather than assuming the same CV suits every
+          employer or country.
+        </p>
+        <h2>How to Create Your CV Online</h2>
+        <p>
+          First, choose a template that fits your experience. Next, enter your
+          contact details and add your education, skills, and relevant work or
+          projects. Write a short profile that connects your background to the
+          role. Review the layout as you edit, keeping dates consistent and
+          checking that descriptions fit comfortably within their sections.
+        </p>
+        <p>
+          Once your CV is ready, download it as a PDF so the layout stays
+          consistent when you email it or upload it to a job portal that accepts
+          PDFs. Open the downloaded file to check page breaks, spelling, and
+          contact details. Use our <Link to="/content-categories/resume-guides/resume-checklist-before-applying">checklist before applying</Link>
+          {" "}for a final review, then give the file a clear name containing your
+          name and the role. Ready to begin? <Link to="/cv-maker/templates">Build your CV</Link>
+          {" "}with a template that suits your next application.
         </p>
       </div>
     </section>
@@ -147,33 +226,13 @@ function CvMakerSEOContent() {
 }
 
 export default function HomePageCvMaker() {
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 2000);
-    return () => clearTimeout(timer);
-  }, []);
-
-  if (loading) {
-    return (
-      <div className="preloader-overlay">
-        <div className="preloader-container">
-          <div className="spinner"></div>
-          <div className="preloader-text">Loading CV Maker...</div>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <>
       <Helmet>
-        <title>
-          Free CV Maker Online | Create Professional CVs with ResumeBuilder.pk
-        </title>
+        <title>{cvMakerSeo.title}</title>
         <meta
           name="description"
-          content="Use our free CV Maker online to create professional CVs with modern templates, easy editing, ATS-friendly formatting, and instant PDF download."
+          content={cvMakerSeo.description}
         />
       </Helmet>
 
@@ -183,10 +242,9 @@ export default function HomePageCvMaker() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: "Free CV Maker Online",
-            url: "https://www.resumebuilder.pk/cv-maker",
-            description:
-              "Create professional CVs online with modern templates, ATS-friendly formatting, and PDF download.",
+            name: cvMakerSeo.name,
+            url: cvMakerSeo.url,
+            description: cvMakerSeo.description,
             publisher: {
               "@type": "Organization",
               name: "ResumeBuilder.pk",
@@ -199,12 +257,12 @@ export default function HomePageCvMaker() {
       <main className="home-page">
         <CvMakerHero />
         <CvMakerSEOContent />
-        <FeaturesHowTestimonials />
-        <TemplateShowcase />
+        <FeaturesHowTestimonials cvMaker />
+        <TemplateShowcase templatesPath="/cv-maker/templates" />
         <AiTutorialVideo />
         <FeaturesCoverLetter />
         <HomeReviews />
-        <HomeFAQ />
+        <HomeFAQ faqs={cvMakerFaqs} />
         <CounterBlock />
         <Footer />
       </main>
