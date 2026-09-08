@@ -11,7 +11,7 @@
 
 .template-layout .toolbar {
   position: fixed;
-  top: 75px;
+  top: calc(75px - var(--template-toolbar-scroll-offset, 0px));
   right: var(--template-toolbar-right);
   z-index: 99998;
   width: min(var(--template-toolbar-width), calc(100% - 36px));
@@ -159,7 +159,7 @@
 
 .template-picker-heading {
   position: fixed;
-  top: 75px;
+  top: calc(75px - var(--template-toolbar-scroll-offset, 0px));
   left: 18px;
   z-index: 99998;
   width: calc(100% - var(--template-toolbar-width) - var(--template-toolbar-right) - 36px);
@@ -318,7 +318,7 @@
 
 @media (max-width: 768px) {
   .template-layout .toolbar {
-    top: 69px;
+    top: calc(69px - var(--template-toolbar-scroll-offset, 0px));
     right: auto;
     left: 50%;
     transform: translateX(-50%);
@@ -391,7 +391,7 @@
 
   .template-picker-heading {
     position: sticky;
-    top: 132px;
+    top: calc(132px - var(--template-toolbar-scroll-offset, 0px));
     left: auto;
     z-index: 3;
     width: calc(100% - 24px);
@@ -472,7 +472,7 @@
 
 @media (max-width: 900px) and (orientation: landscape) {
   .template-layout .toolbar {
-    top: 56px;
+    top: calc(56px - var(--template-toolbar-scroll-offset, 0px));
   }
 
   .template-workspace {
@@ -507,7 +507,7 @@
 
   .template-picker-heading {
     position: sticky;
-    top: 122px;
+    top: calc(122px - var(--template-toolbar-scroll-offset, 0px));
     left: auto;
     z-index: 3;
     width: calc(100% - 24px);

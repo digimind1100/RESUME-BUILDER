@@ -42,6 +42,51 @@ const TemplateLayout = ({
 
   const resumeRef = React.useRef(null);
   const templatePickerRef = useRef(null);
+  const layoutRef = useRef(null);
+  const previewStageRef = useRef(null);
+
+  useEffect(() => {
+    const layout = layoutRef.current;
+    const preview = previewStageRef.current;
+    if (!layout || !preview) return;
+
+    let frame = 0;
+    let releaseAt = 0;
+
+    const updateToolbar = () => {
+      frame = 0;
+      // After 30%, move both bars one pixel per pixel of page scroll.
+      // Keeping their reserved space avoids a jump at the release point.
+      const offset = Math.max(0, window.scrollY - releaseAt);
+      layout.style.setProperty("--template-toolbar-scroll-offset", `${offset}px`);
+    };
+
+    const measure = () => {
+      // Use the resume's scroll range, excluding the mobile template gallery.
+      const previewBottom = preview.getBoundingClientRect().bottom + window.scrollY;
+      releaseAt = Math.max(0, previewBottom - window.innerHeight) * 0.3;
+      updateToolbar();
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateToolbar);
+    };
+
+    const observer = new ResizeObserver(measure);
+    observer.observe(preview);
+    observer.observe(layout);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", measure);
+    measure();
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", measure);
+      window.cancelAnimationFrame(frame);
+      layout.style.removeProperty("--template-toolbar-scroll-offset");
+    };
+  }, [templateId]);
   
   const { isAuthenticated, user } = useAuth();
   const navigate = useNavigate();
@@ -283,7 +328,7 @@ const TemplateLayout = ({
     : "";
 
   return (
-    <div className={`template-layout template-layout--browser ${layoutTemplateClass}`}>
+    <div ref={layoutRef} className={`template-layout template-layout--browser ${layoutTemplateClass}`}>
       {/* Top Bar */}
       <div className="toolbar no-pdf">
 
@@ -368,7 +413,7 @@ const TemplateLayout = ({
             </div>
           </aside>
 
-          <main className="template-preview-stage">
+          <main ref={previewStageRef} className="template-preview-stage">
             {children}
           </main>
         </div>
