@@ -197,14 +197,16 @@
   gap: 12px;
 }
 
-.signup-form input {
+.signup-form input,
+.signup-form select {
   padding: 10px 12px;
   border: 1px solid #ccc;
   border-radius: 6px;
   font-size: 14px;
 }
 
-.signup-form input:focus {
+.signup-form input:focus,
+.signup-form select:focus {
   outline: none;
   border-color: #2563eb;
 }

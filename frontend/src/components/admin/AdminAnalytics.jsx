@@ -1,9 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
+import { API_BASE_URL } from "../../api/apiBase";
 
-const API_BASE =
-  import.meta.env.VITE_API_BASE_URL ||
-  import.meta.env.VITE_API_URL ||
-  "https://resume-builder-backend-66wy.onrender.com/api";
+const API_BASE = API_BASE_URL;
 
 const analyticsEndpoint = API_BASE.endsWith("/api")
   ? `${API_BASE}/admin/analytics`
@@ -127,6 +125,24 @@ export default function AdminAnalytics() {
           <MetricCard label="Resume Downloaders" value={formatNumber(users.downloadedResume)} detail={`${formatNumber(users.resumeDownloads)} total resume PDF downloads`} />
           <MetricCard label="Download Conversion" value={`${Number(users.resumeDownloaderPercentage || 0).toFixed(1)}%`} detail="Signed-up users who downloaded a resume" />
         </div>
+      </section>
+
+      <section className="admin-analytics-section">
+        <h3>Users by Country</h3>
+        <p>Registered non-admin users. Users without country information appear as Unknown.</p>
+        {users.byCountry?.length ? (
+          <table className="admin-country-table">
+            <thead><tr><th scope="col">Country</th><th scope="col">Users</th></tr></thead>
+            <tbody>
+              {users.byCountry.map(({ countryCode, country, count }) => (
+                <tr key={countryCode || "unknown"}>
+                  <td>{country || "Unknown"}{countryCode ? ` (${countryCode})` : ""}</td>
+                  <td>{formatNumber(count)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : <p>{loading ? "Loading country counts..." : "No country counts available yet."}</p>}
       </section>
 
       <p className="admin-analytics-note">

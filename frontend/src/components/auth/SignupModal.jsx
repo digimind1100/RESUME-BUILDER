@@ -3,6 +3,7 @@ import { FaEnvelope } from "react-icons/fa";
 import { FiAward, FiCheckCircle, FiDownloadCloud, FiEdit3, FiStar } from "react-icons/fi";
 import { useAuth } from "../../context/AuthContext";
 import "./SignupModal.css";
+import { COUNTRIES } from "../../config/countries";
 
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID;
 const GOOGLE_SCRIPT_SRC = "https://accounts.google.com/gsi/client";
@@ -87,6 +88,7 @@ export default function SignupModal({ onClose, onSuccess, initialMode = "signup"
 
 
   const [fullName, setFullName] = useState("");
+  const [countryCode, setCountryCode] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [verificationCode, setVerificationCode] = useState("");
@@ -110,6 +112,7 @@ export default function SignupModal({ onClose, onSuccess, initialMode = "signup"
       const result = await googleAuth({
         credential: response.credential,
         mode,
+        countryCode: countryCode || undefined,
       });
 
       if (result?.ok) {
@@ -130,7 +133,7 @@ export default function SignupModal({ onClose, onSuccess, initialMode = "signup"
     } finally {
       setGoogleLoading(false);
     }
-  }, [finishAuth, googleAuth, googleLoading, mode, sendVerificationCode]);
+  }, [finishAuth, googleAuth, googleLoading, mode, sendVerificationCode, countryCode]);
 
   useEffect(() => {
     if (mode === "verify" || !googleButtonRef.current || !GOOGLE_CLIENT_ID) {
@@ -238,6 +241,7 @@ export default function SignupModal({ onClose, onSuccess, initialMode = "signup"
       mode === "signup"
         ? {
           fullName: fullName.trim(),
+          countryCode: countryCode || undefined,
           email: email.trim(),
           password: password.trim(),
         }
@@ -354,6 +358,15 @@ export default function SignupModal({ onClose, onSuccess, initialMode = "signup"
           {notice && <p className="signup-notice">{notice}</p>}
 
           <form onSubmit={handleSubmit} className="signup-form">
+            {mode === "signup" && (
+              <>
+                <label htmlFor="signup-country">Country (optional)</label>
+                <select id="signup-country" value={countryCode} onChange={event => setCountryCode(event.target.value)} disabled={loading || googleLoading}>
+                  <option value="">Select your country</option>
+                  {COUNTRIES.map(({ code, name }) => <option key={code} value={code}>{name}</option>)}
+                </select>
+              </>
+            )}
             {mode === "signup" && !showEmailSignup ? (
               <button
                 type="button"

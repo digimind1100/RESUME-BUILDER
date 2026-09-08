@@ -176,6 +176,24 @@
   padding: 14px;
 }
 
+.admin-country-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+.admin-country-table th,
+.admin-country-table td {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.admin-country-table th:last-child,
+.admin-country-table td:last-child {
+  text-align: right;
+}
+
 .admin-analytics-note {
   color: #64748b;
   font-size: 12px;
