@@ -129,7 +129,7 @@ export default function AdminAnalytics() {
 
       <section className="admin-analytics-section">
         <h3>Users by Country</h3>
-        <p>Registered non-admin users. Users without country information appear as Unknown.</p>
+        <p>Approximate countries of registered non-admin users, detected at signup or login. Users without country information appear as Unknown.</p>
         {users.byCountry?.length ? (
           <table className="admin-country-table">
             <thead><tr><th scope="col">Country</th><th scope="col">Users</th></tr></thead>
