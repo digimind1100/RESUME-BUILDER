@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { FiAward, FiCheckCircle, FiClock, FiCreditCard, FiShield, FiZap } from "react-icons/fi";
+import { FiAward, FiCheckCircle, FiClock, FiCreditCard, FiShield, FiTag, FiZap } from "react-icons/fi";
 import "./PaymentModal.css";
 
 import easypaisaLogo from "../../assets/payments/easypaisa.png";
@@ -32,9 +32,10 @@ export default function PaymentModal({ onClose, onSuccess }) {
   const [showPendingPopup, setShowPendingPopup] = useState(false);
 
   const isPakistanVisitor = countryCode === "PK";
-  // Temporary Easypaisa merchant-account test amount. Restore to 299 after testing.
-  const easypaisaPaymentAmount = 25;
-  const easypaisaPaymentPrice = "Rs 25";
+  const originalPaymentPrice = "Rs 598";
+  const discountLabel = "50% OFF";
+  const easypaisaPaymentAmount = 299;
+  const easypaisaPaymentPrice = "Rs 299";
   const paymentAmount = isPakistanVisitor ? 299 : 2.55;
   const paymentCurrency = isPakistanVisitor ? "PKR" : "USD";
   const paymentPrice = isPakistanVisitor ? "Rs 299" : "$2.55";
@@ -470,16 +471,30 @@ export default function PaymentModal({ onClose, onSuccess }) {
           One-time payment to unlock full editing
         </p>
 
-        <div className="payment-price">
-          {isPakistanVisitor && method !== "jazzcash"
-            ? easypaisaPaymentPrice
-            : paymentPrice}
-        </div>
+        {isPakistanVisitor ? (
+          <div className="payment-price-card" aria-label="50 percent discounted price">
+            <div className="payment-offer-row">
+              <span className="payment-original-price">{originalPaymentPrice}</span>
+              <span className="payment-discount-badge">
+                <FiTag aria-hidden="true" />
+                {discountLabel}
+              </span>
+            </div>
+            <div className="payment-sale-row">
+              <span className="payment-sale-price">
+                {method !== "jazzcash" ? easypaisaPaymentPrice : paymentPrice}
+              </span>
+              <span className="payment-price-caption">one-time payment</span>
+            </div>
+          </div>
+        ) : (
+          <div className="payment-price">{paymentPrice}</div>
+        )}
         <div className="payment-note">
           {isPakistanVisitor
             ? method === "jazzcash"
               ? "Valid for 30 days - Manual JazzCash verification"
-              : "Easypaisa merchant test amount - Instant access after confirmation"
+              : "Valid for 30 days - Instant access after Easypaisa confirmation"
             : "Valid for 30 days - Lemon Squeezy instant access or Payoneer manual review"}
         </div>
 

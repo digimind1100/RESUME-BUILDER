@@ -54,6 +54,67 @@
   margin-bottom: 22px;
 }
 
+.payment-price-card {
+  margin: 18px 0 10px;
+  padding: 16px;
+  border: 1px solid #dbeafe;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.08);
+}
+
+.payment-offer-row,
+.payment-sale-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.payment-offer-row {
+  margin-bottom: 8px;
+}
+
+.payment-original-price {
+  color: #94a3b8;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  text-decoration-color: #ef4444;
+}
+
+.payment-discount-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.payment-discount-badge svg {
+  width: 13px;
+  height: 13px;
+}
+
+.payment-sale-price {
+  color: #17639f;
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.payment-price-caption {
+  color: #475569;
+  font-size: 13px;
+  font-weight: 700;
+}
+
 /* ===== METHODS ===== */
 .payment-methods {
   display: grid;
@@ -192,6 +253,14 @@
 
   .payment-price {
     font-size: 30px;
+  }
+
+  .payment-price-card {
+    padding: 14px 12px;
+  }
+
+  .payment-sale-price {
+    font-size: 36px;
   }
 }
 
