@@ -75,6 +75,12 @@
   transform: translateY(-3px);
 }
 
+.footer-x-icon {
+  display: block;
+  width: 1em;
+  height: 1em;
+}
+
 .footer-contact a {
   color: #cfcfcf;
   text-decoration: none;
