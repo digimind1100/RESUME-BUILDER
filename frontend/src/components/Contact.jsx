@@ -1,9 +1,6 @@
 import React, { useState } from "react";
+import { apiUrl } from "../api/apiBase";
 import "./Contact.css";
-
-const API_BASE =
-  import.meta.env.VITE_API_BASE_URL ||
-  "https://resume-builder-backend-66wy.onrender.com/api";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -24,10 +21,11 @@ export default function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (loading) return;
     setLoading(true);
 
     try {
-      const response = await fetch(`${API_BASE}/contact`, {
+      const response = await fetch(apiUrl("contact"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -35,7 +33,7 @@ export default function Contact() {
         body: JSON.stringify(formData),
       });
 
-      const data = await response.json();
+      const data = await response.json().catch(() => null);
 
       if (response.ok) {
         alert("✅ Message sent successfully!");
@@ -46,13 +44,16 @@ export default function Contact() {
           message: "",
         });
       } else {
-        alert(data.error || "❌ Failed to send message.");
+        alert(
+          data?.error || data?.message ||
+          `Failed to send message (HTTP ${response.status}). Please try again later.`
+        );
       }
-    } catch (error) {
-      alert("❌ Server error. Please try again later.");
+    } catch {
+      alert("Unable to reach the contact service. Please try again later or email contact@resumebuilder.pk.");
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
   };
 
   return (
