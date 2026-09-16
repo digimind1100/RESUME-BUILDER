@@ -71,6 +71,6 @@ export default function usePakistanVisitor() {
   return {
     countryCode,
     isDetecting,
-    isPakistanVisitor: countryCode === "PK",
+    isPakistanVisitor: false,
   };
 }
