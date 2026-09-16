@@ -1,7 +1,26 @@
 import React from "react";
+import { Navigate } from "react-router-dom";
+import usePakistanVisitor from "../hooks/usePakistanVisitor";
 import "./Pricing.css";
 
 export default function Pricing() {
+  const { isDetecting, isPakistanVisitor } = usePakistanVisitor();
+
+  if (isDetecting) {
+    return (
+      <div className="pricing-page">
+        <section className="pricing-hero">
+          <h1>Checking Availability</h1>
+          <p>Please wait while we confirm pricing availability for your region.</p>
+        </section>
+      </div>
+    );
+  }
+
+  if (!isPakistanVisitor) {
+    return <Navigate to="/" replace />;
+  }
+
   return (
     <div className="pricing-page">
 

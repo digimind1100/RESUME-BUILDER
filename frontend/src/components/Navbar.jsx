@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import "./Navbar.css";
 import SignupModal from "./auth/SignupModal";
 import { useAuth } from "../context/AuthContext";
+import usePakistanVisitor from "../hooks/usePakistanVisitor";
 import {
   FiAward,
   FiBookOpen,
@@ -75,6 +76,7 @@ export default function Navbar() {
   const megaMenuCloseTimer = useRef(null);
 
   const { user, isAuthenticated, logout, initializing } = useAuth();
+  const { isPakistanVisitor } = usePakistanVisitor();
 
   console.log("NAVBAR USER:", user);
 
@@ -454,11 +456,13 @@ export default function Navbar() {
                   <strong>Free Editing Access</strong>
                   <p>Edit templates freely and adjust your content before finalizing your resume.</p>
                 </button>
-                <Link to="/pricing" className="templates-mega-card" onClick={handleLinkClick}>
-                  <span><FiDollarSign aria-hidden="true" /></span>
-                  <strong>Competitive Prices</strong>
-                  <p>Get premium resume support with market competitive pricing.</p>
-                </Link>
+                {isPakistanVisitor && (
+                  <Link to="/pricing" className="templates-mega-card" onClick={handleLinkClick}>
+                    <span><FiDollarSign aria-hidden="true" /></span>
+                    <strong>Competitive Prices</strong>
+                    <p>Get premium resume support with market competitive pricing.</p>
+                  </Link>
+                )}
                 <Link to={featuresPath} className="templates-mega-card" onClick={handleLinkClick}>
                   <span><FiTarget aria-hidden="true" /></span>
                   <strong>Search Suitable Jobs</strong>
@@ -479,8 +483,7 @@ export default function Navbar() {
           </li>
           <li><Link to={coverLetterPath} onClick={handleLinkClick}>Cover Letter</Link></li>
           <li><Link to={policiesPath} onClick={handleLinkClick}>Policies</Link></li>
-          {/* Pricing is hidden from the navbar. Restore this line to show it again. */}
-          <li><Link to="/pricing" onClick={handleLinkClick}>Pricing</Link></li>
+          {isPakistanVisitor && <li><Link to="/pricing" onClick={handleLinkClick}>Pricing</Link></li>}
           <li
             className={`mega-menu-parent resources-menu-parent ${resourcesMegaMenuOpen ? "mega-menu-open" : ""} ${resourcesMegaMenuSuppressed ? "mega-menu-suppressed" : ""}`}
             onMouseEnter={() => scheduleMegaMenuOpen("resources")}

@@ -1,31 +1,10 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { apiUrl } from "../api/apiBase";
+import usePakistanVisitor from "../hooks/usePakistanVisitor";
 import "./Contact.css";
 
-const getCountryCodeFromGeoData = (data) => {
-  const detectedCountry =
-    data?.country_code ||
-    data?.countryCode ||
-    data?.country;
-
-  if (detectedCountry) {
-    return String(detectedCountry).toUpperCase();
-  }
-
-  if (
-    data?.country_name === "Pakistan" ||
-    data?.countryName === "Pakistan" ||
-    data?.timezone === "Asia/Karachi" ||
-    data?.currency === "PKR"
-  ) {
-    return "PK";
-  }
-
-  return "";
-};
-
 export default function Contact() {
-  const [countryCode, setCountryCode] = useState("");
+  const { isPakistanVisitor } = usePakistanVisitor();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -34,43 +13,6 @@ export default function Contact() {
   });
 
   const [loading, setLoading] = useState(false);
-  const isPakistanVisitor = countryCode === "PK";
-
-  useEffect(() => {
-    const controller = new AbortController();
-    const geoEndpoints = [
-      "https://ipapi.co/json/",
-      "https://ipwho.is/",
-    ];
-
-    const detectCountry = async () => {
-      for (const endpoint of geoEndpoints) {
-        try {
-          const response = await fetch(endpoint, {
-            signal: controller.signal,
-          });
-
-          if (!response.ok) continue;
-
-          const data = await response.json();
-          const detectedCountry = getCountryCodeFromGeoData(data);
-
-          if (detectedCountry) {
-            setCountryCode(detectedCountry);
-            return;
-          }
-        } catch (error) {
-          if (error.name === "AbortError") return;
-
-          console.warn("Country detection failed:", error);
-        }
-      }
-    };
-
-    detectCountry();
-
-    return () => controller.abort();
-  }, []);
 
   const handleChange = (e) => {
     setFormData({
