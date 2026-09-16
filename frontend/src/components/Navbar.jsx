@@ -61,7 +61,6 @@ export default function Navbar() {
   const careerAdvicePath = "/content-categories/career-advice";
   const internationalCareerPath = "/content-categories/international-career";
   const coverLetterGuidesPath = "/content-categories/cover-letter";
-  const contactPath = `${flowBasePath}/contact`;
 
   const [showMenu, setShowMenu] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -563,9 +562,6 @@ export default function Navbar() {
               </div>
             </div>
           </li>
-          <li><Link to={contactPath} onClick={handleLinkClick}>Contact</Link></li>
-
-
           {/* MOBILE AUTH */}
           <li className="mobile-auth">
             {initializing ? (

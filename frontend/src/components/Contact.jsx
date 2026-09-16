@@ -1,8 +1,9 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { apiUrl } from "../api/apiBase";
 import "./Contact.css";
 
 export default function Contact() {
+  const [countryCode, setCountryCode] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -11,6 +12,36 @@ export default function Contact() {
   });
 
   const [loading, setLoading] = useState(false);
+  const isPakistanVisitor = countryCode === "PK";
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const detectCountry = async () => {
+      try {
+        const response = await fetch("https://ipapi.co/json/", {
+          signal: controller.signal,
+        });
+
+        if (!response.ok) return;
+
+        const data = await response.json();
+        const detectedCountry = data?.country_code || data?.country;
+
+        if (detectedCountry) {
+          setCountryCode(String(detectedCountry).toUpperCase());
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          console.warn("Country detection failed:", error);
+        }
+      }
+    };
+
+    detectCountry();
+
+    return () => controller.abort();
+  }, []);
 
   const handleChange = (e) => {
     setFormData({
@@ -36,7 +67,7 @@ export default function Contact() {
       const data = await response.json().catch(() => null);
 
       if (response.ok) {
-        alert("✅ Message sent successfully!");
+        alert("Message sent successfully!");
         setFormData({
           name: "",
           email: "",
@@ -63,12 +94,9 @@ export default function Contact() {
 
         <p className="contact-description">
           If you have any questions, payment issues, refund requests, or need
-          technical support, please contact us using the details below or the form.
+          technical support, please contact us using the form.
         </p>
 
-        
-
-        {/* Contact Form */}
         <form className="contact-form" onSubmit={handleSubmit}>
           <div className="form-group">
             <label>Full Name</label>
@@ -117,21 +145,21 @@ export default function Contact() {
           <button type="submit" className="contact-btn" disabled={loading}>
             {loading ? "Sending..." : "Send Message"}
           </button>
-
-          {/* Business Contact Information */}
-        <div className="contact-info-box">
-          <h3>Business Information</h3>
-          <p><strong>Business Name:</strong> Resume Builder</p>
-          <p><strong>Business Type:</strong> Sole Proprietor</p>
-          <p><strong>Email:</strong> contact@resumebuilder.pk</p>
-          <p><strong>Phone:</strong> +92-318-2899723</p>
-          <p>
-            <strong>Address:</strong>Gulshan-e-Iqbal, Karachi, Pakistan
-          </p>
-          <p><strong>Support Hours:</strong> Monday – Saturday, 10:00 AM – 6:00 PM (PKT)</p>
-        </div>
-
         </form>
+
+        {isPakistanVisitor && (
+          <div className="contact-info-box">
+            <h3>Business Information</h3>
+            <p><strong>Business Name:</strong> Resume Builder</p>
+            <p><strong>Business Type:</strong> Sole Proprietor</p>
+            <p><strong>Email:</strong> contact@resumebuilder.pk</p>
+            <p><strong>Phone:</strong> +92-318-2899723</p>
+            <p>
+              <strong>Address:</strong> Gulshan-e-Iqbal, Karachi, Pakistan
+            </p>
+            <p><strong>Support Hours:</strong> Monday - Saturday, 10:00 AM - 6:00 PM (PKT)</p>
+          </div>
+        )}
       </div>
     </div>
   );
