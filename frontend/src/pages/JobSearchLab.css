@@ -679,11 +679,12 @@
 .modal-overlay {
   position: fixed;
   inset: 0;
-  z-index: 9999;
+  z-index: 100000;
   background: rgba(15, 23, 42, 0.55);
   display: grid;
   place-items: center;
   padding: 20px;
+  box-sizing: border-box;
 }
 
 .job-modal,
@@ -700,6 +701,30 @@
 
 .profile-modal {
   width: min(560px, 100%);
+}
+
+.job-modal {
+  max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 40px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+}
+
+.job-modal-content {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 30px;
+}
+
+.job-modal > .modal-close {
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
 }
 
 .modal-close {

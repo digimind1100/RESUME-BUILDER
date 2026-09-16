@@ -51,6 +51,20 @@ function JobSearchLab() {
   const [selectedJob, setSelectedJob] = useState(null);
   const [savedJobs, setSavedJobs] = useState([]);
 
+  useEffect(() => {
+    if (!selectedJob) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setSelectedJob(null);
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [selectedJob]);
+
   const [showProfile, setShowProfile] = useState(false);
 
   // --------------------------------------------------
@@ -1043,6 +1057,9 @@ function JobSearchLab() {
 
           <div
             className="job-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedJob.title || "Job details"}
             onClick={(e) =>
               e.stopPropagation()
             }
@@ -1050,6 +1067,8 @@ function JobSearchLab() {
 
             <button
               className="modal-close"
+              type="button"
+              aria-label="Close job details"
               onClick={() =>
                 setSelectedJob(null)
               }
@@ -1058,6 +1077,7 @@ function JobSearchLab() {
             </button>
 
 
+            <div className="job-modal-content">
             <div className="modal-company-logo">
 
               {(selectedJob.company ||
@@ -1224,6 +1244,8 @@ function JobSearchLab() {
                 </div>
 
               )}
+
+            </div>
 
           </div>
 
