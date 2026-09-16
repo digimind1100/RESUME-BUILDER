@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import "./JobSearchLab.css";
 import { Link } from "react-router-dom";
-import { apiUrl } from "../api/apiBase";
+import { fetchJobSearch } from "../api/jobSearch";
 
 const categories = [
   "All Categories",
@@ -31,7 +31,7 @@ const hiringStatuses = [
 function JobSearchLab() {
   const [search, setSearch] = useState("");
   const [location, setLocation] = useState("All Locations");
-  const [country, setCountry] = useState("pk");
+  const country = "pk";
 
   const [category, setCategory] = useState("All Categories");
   const [jobType, setJobType] = useState("All Types");
@@ -40,6 +40,9 @@ function JobSearchLab() {
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [warnings, setWarnings] = useState([]);
+  const [hasMore, setHasMore] = useState(false);
+  const searchRequest = useRef(0);
 
   const [totalCount, setTotalCount] = useState(0);
 
@@ -55,9 +58,11 @@ function JobSearchLab() {
   // --------------------------------------------------
 
   const searchJobs = async (searchPage = 1) => {
+    const requestId = ++searchRequest.current;
     try {
       setLoading(true);
       setError("");
+      setWarnings([]);
 
       const params = new URLSearchParams({
         query: search.trim(),
@@ -67,22 +72,16 @@ function JobSearchLab() {
         results_per_page: "20",
       });
 
-      const response = await fetch(
-        apiUrl(`jobs/search?${params.toString()}`)
-      );
-
-      const data = await response.json();
-
-      if (!response.ok || !data.success) {
-        throw new Error(
-          data.message || "Job search failed."
-        );
-      }
+      const data = await fetchJobSearch(params);
+      if (requestId !== searchRequest.current) return;
 
       setJobs((data.results || []).map(normalizeJob));
       setTotalCount(data.count || 0);
+      setWarnings(data.warnings || []);
+      setHasMore(data.hasMore ?? searchPage * 20 < (data.count || 0));
       setPage(searchPage);
     } catch (err) {
+      if (requestId !== searchRequest.current) return;
       console.error("Job search error:", err);
 
       setJobs([]);
@@ -93,7 +92,7 @@ function JobSearchLab() {
         "Unable to load jobs. Please try again."
       );
     } finally {
-      setLoading(false);
+      if (requestId === searchRequest.current) setLoading(false);
     }
   };
 
@@ -143,6 +142,7 @@ function JobSearchLab() {
 
   useEffect(() => {
     searchJobs(1);
+    return () => { searchRequest.current += 1; };
   }, []);
 
   // --------------------------------------------------
@@ -511,6 +511,10 @@ function JobSearchLab() {
 
         </div>
 
+
+        {warnings.length > 0 && (
+          <p role="status">{warnings.join(" ")}</p>
+        )}
 
         {/* ERROR */}
 
@@ -982,7 +986,7 @@ function JobSearchLab() {
               {/* PAGINATION */}
 
               {!loading &&
-                filteredJobs.length > 0 && (
+                (jobs.length > 0 || page > 1 || hasMore) && (
 
                   <div className="job-pagination">
 
@@ -1003,7 +1007,7 @@ function JobSearchLab() {
                     <button
                       className="secondary-button"
                       disabled={
-                        jobs.length < 20
+                        !hasMore
                       }
                       onClick={() =>
                         searchJobs(page + 1)
