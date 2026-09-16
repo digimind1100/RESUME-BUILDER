@@ -12,7 +12,7 @@ export default function Contact() {
   });
 
   const [loading, setLoading] = useState(false);
-  const isPakistanVisitor = countryCode === "US";
+  const isPakistanVisitor = countryCode === "PK";
 
   useEffect(() => {
     const controller = new AbortController();
