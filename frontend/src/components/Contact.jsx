@@ -2,6 +2,28 @@ import React, { useEffect, useState } from "react";
 import { apiUrl } from "../api/apiBase";
 import "./Contact.css";
 
+const getCountryCodeFromGeoData = (data) => {
+  const detectedCountry =
+    data?.country_code ||
+    data?.countryCode ||
+    data?.country;
+
+  if (detectedCountry) {
+    return String(detectedCountry).toUpperCase();
+  }
+
+  if (
+    data?.country_name === "Pakistan" ||
+    data?.countryName === "Pakistan" ||
+    data?.timezone === "Asia/Karachi" ||
+    data?.currency === "PKR"
+  ) {
+    return "PK";
+  }
+
+  return "";
+};
+
 export default function Contact() {
   const [countryCode, setCountryCode] = useState("");
   const [formData, setFormData] = useState({
@@ -16,23 +38,30 @@ export default function Contact() {
 
   useEffect(() => {
     const controller = new AbortController();
+    const geoEndpoints = [
+      "https://ipapi.co/json/",
+      "https://ipwho.is/",
+    ];
 
     const detectCountry = async () => {
-      try {
-        const response = await fetch("https://ipapi.co/json/", {
-          signal: controller.signal,
-        });
+      for (const endpoint of geoEndpoints) {
+        try {
+          const response = await fetch(endpoint, {
+            signal: controller.signal,
+          });
 
-        if (!response.ok) return;
+          if (!response.ok) continue;
 
-        const data = await response.json();
-        const detectedCountry = data?.country_code || data?.country;
+          const data = await response.json();
+          const detectedCountry = getCountryCodeFromGeoData(data);
 
-        if (detectedCountry) {
-          setCountryCode(String(detectedCountry).toUpperCase());
-        }
-      } catch (error) {
-        if (error.name !== "AbortError") {
+          if (detectedCountry) {
+            setCountryCode(detectedCountry);
+            return;
+          }
+        } catch (error) {
+          if (error.name === "AbortError") return;
+
           console.warn("Country detection failed:", error);
         }
       }
