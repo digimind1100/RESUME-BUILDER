@@ -33,3 +33,5 @@ STICKY_NOTES.md
 *.njsproj
 *.sln
 *.sw?
+/tmp/contact-fix/
+/tmp/jooble-fix/
