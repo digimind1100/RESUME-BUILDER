@@ -12,20 +12,20 @@ function verifyBounds(data) {
   const pdf = new jsPDF({ unit: 'pt' });
   for (const page of layoutResume(data)) {
     assert.ok(page.length);
-    let bottom = 43;
+    const bottoms = { header: 40, left: 40, right: 40 };
     for (const block of page) {
-      assert.ok(block.y >= bottom - .01, 'blocks must not overlap');
-      bottom = block.y + block.height;
-      assert.ok(bottom <= 793.01, 'content stays inside print margins');
+      assert.ok(block.y >= bottoms[block.column] - .01, 'blocks must not overlap within a column');
+      bottoms[block.column] = block.y + block.height;
+      assert.ok(bottoms[block.column] <= 801.01, 'content stays inside print margins');
       pdf.setFont('helvetica', block.bold ? 'bold' : 'normal'); pdf.setFontSize(block.size);
       for (const cell of block.cells) for (const line of cell.lines) assert.ok(pdf.getTextWidth(line) <= cell.width - block.pad * 2 + .1, 'wrapped text stays inside its column');
     }
     assert.ok(!['heading','job','meta'].includes(page.at(-1).kind), 'no orphaned heading');
   }
 }
-test('sample has three A4 pages with complete employer-attributed results', () => {
-  assert.equal(layoutResume(defaultData).length, 3);
-  assert.equal(createPdf(defaultData).getNumberOfPages(), 3);
+test('sample has two compact A4 pages with complete employer-attributed results', () => {
+  assert.equal(layoutResume(defaultData).length, 2);
+  assert.equal(createPdf(defaultData).getNumberOfPages(), 2);
   verifyBounds(defaultData);
   const output = text(defaultData);
   for (const result of ['5,000', '42%', '$2M+', '38,000', '3,500', '3,000+', '1,400+', '$50K', '14,000', '70%', '20 minutes']) assert.ok(output.includes(result), result);
@@ -67,13 +67,32 @@ test('long fields, links, cards and extra bullets paginate without loss or overf
   assert.ok(text(data).includes('distinct ending 34.'));
   assert.ok(layoutResume(data).length > 3);
 });
-test('Word uses native text, two-column tools, social hyperlinks and explicit page breaks', async () => {
+test('Word uses native text, two-column layout, social hyperlinks and natural page breaks', async () => {
   const word = await xml(defaultData);
-  assert.equal((word.match(/w:pageBreakBefore/g)||[]).length,2);
+  assert.equal((word.match(/w:pageBreakBefore/g)||[]).length,1);
   assert.ok(!word.includes('<w:drawing'));
   assert.ok(word.includes('Circle.so')); assert.ok(word.includes('Comsats University'));
   assert.ok(word.includes('w:hyperlink'));
-  const headings = ['Professional Summary','Key Achievements','Career Experience','Skills','Tools &amp; Platforms','Additional Experience','Certifications','Education'];
-  let last = -1;
-  for (const heading of headings) { const index = word.indexOf(heading); assert.ok(index > last,heading); last = index; }
+  for (const heading of ['SUMMARY','KEY ACHIEVEMENTS','EXPERIENCE','SKILLS','TOOLS &amp; PLATFORMS','ADDITIONAL EXPERIENCE','CERTIFICATIONS','EDUCATION']) assert.ok(word.includes(heading), heading);
+  assert.ok(word.includes('w:gridCol w:w="5940"'));
+  assert.ok(word.includes('w:gridCol w:w="3885"'));
+});
+
+test('natural flow fills the first page and every editable field has a source path', () => {
+  const pages = layoutResume(defaultData);
+  for (const column of ['left', 'right']) {
+    const blocks = pages[0].filter(b => b.column === column);
+    assert.ok(Math.max(...blocks.map(b=>b.y+b.height)) > 750);
+  }
+  assert.ok(!contentBlocks(defaultData).some(b=>b.kind==='break'));
+  for (const page of pages) for (const block of page) for (const cell of block.cells) {
+    if (block.kind === 'heading') continue;
+    assert.ok(cell.path?.length);
+    const value = cell.path.reduce((obj, key) => obj[key], defaultData);
+    assert.equal(cell.source, value);
+  }
+  const edited = structuredClone(defaultData);
+  edited.experience.push({title:'',employer:'',dates:'',location:'',bullets:['']});
+  const editorPages = layoutResume(edited, { includeEmpty: true });
+  assert.ok(editorPages.flat().some(b=>b.path?.[1]===6));
 });

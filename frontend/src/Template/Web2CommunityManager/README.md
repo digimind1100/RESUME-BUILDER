@@ -1,29 +1,25 @@
-﻿# Web2 Community Manager template
+﻿# Web2 Community Manager — compact draft
 
-Registered as catalog number `20`, stable storage/export ID `Web2CommunityManager`, route `/web2-community-manager`. It appears in `/templates` and the shared template picker. The template uses `TemplateLayout`, `useResumeTemplate`, existing download access checks, and the existing PDF copy service.
+Catalog number `20`, stable storage/export ID `Web2CommunityManager`, route `/web2-community-manager`. Uses the existing `TemplateLayout`, resume saving hook, and PDF/DOCX download controls.
 
-## Editing and content
+## Revised design
 
-The editor supports header/contact fields, summary, achievement cards, career and additional jobs, individual bullets, skills, tools, certifications, education, and social profiles. Repeated entries and bullets can be added, removed, and reordered. Social checkboxes and URLs are stored with the resume; empty or disabled profiles are omitted from every format. HTTP(S) URLs are linked; unsafe schemes remain plain text.
+Follows the supplied September 2026 Saeed resume visually: white header, blue role/employer accents, black section rules, experience and education on the left, summary and supporting sections on the right. Summary and experience bullets retain the original prompt's content. Public contact placeholders remain fictional.
 
-The public sample has fictional identity/contact placeholders. Supplied career outcomes retain their employer attribution. Tools are editable examples, and n8n is explicitly labeled as an example rather than a verified personal claim. No source PDF or separate Saeed CV was available in this checkout; the attached written requirements supplied the content.
+The large top editing form has been removed. Click CV text to edit it directly, then click outside the field to apply it; Escape cancels. Social selectors and add/remove/reorder controls are collapsed below the document. Empty fields have editor-only placeholders so they can be restored. Export omits empty optional content.
 
-## Rendering
+Body text is 9 pt with 1.18 line spacing and small bullet/entry gaps. Each column fills naturally with no forced breaks after specific jobs or skills. The supplied sample now uses **two A4 pages**, reduced from three. The final page contains only the remaining content rather than stretching it to fill the page.
 
-`contentBlocks` defines the common section order. `layoutResume` measures text and wraps/paginates at A4 dimensions with 43 pt (15.2 mm) side margins. SVG preview and jsPDF export share coordinates. PDF contains native text and links; Word uses native text in tables, with explicit page breaks. Social/category labels provide export-safe text fallbacks for the preview icons. The sample is three balanced pages. Longer edits can add pages without truncation.
+## Rendering and validation
 
-PDF uses the existing jsPDF Helvetica font. Full Unicode scripts outside that font's encoding require a separately licensed embedded font. Word uses Arial and may substitute according to the reader's installed fonts.
+`contentBlocks` records source data paths for inline editing; `layoutResume` measures and paginates both columns. SVG preview and text-based PDF share coordinates. DOCX uses native text and table columns. Saving retains the same data schema, so existing saved resumes continue to load.
 
-## Verification
-
-Run from `frontend`:
+From `frontend`:
 
 - `node --test scripts/web2-community-manager.test.mjs`
 - `node scripts/verify-web2-preview.mjs`
 - `npm run build`
 
-The preview generator writes `output/web2-community-manager` at the repository root and refreshes `public/images/simple-20.svg`. The thumbnail generator also supports this SVG template.
+Six automated tests cover two-page pagination, content preservation, source paths, wrapping/overflow stress, first-page fill, empty optional sections, persisted social selection, native Word text, and hyperlinks. Targeted ESLint and production build pass. Both PDF pages were rendered and visually inspected. Preview/export files are in `output/web2-community-manager`; the catalog thumbnail is `public/images/simple-20.svg`.
 
-Verified: five automated tests covering content attribution, three-page PDF pagination, wrapping/overflow stress, empty optional sections, serialized social selections, PDF/Word links, and native DOCX text/section order. Targeted ESLint passed. Production build passed with existing unrelated warnings. All three PDF pages were rendered using the native Windows PDF renderer and visually inspected.
-
-Limitations: the Browser runtime reported no available browsers, so live UI, browser print, and authenticated cloud save/download flows could not be exercised. No Word/LibreOffice renderer was available, so DOCX package structure was checked but Word's final pagination was not visually verified. The previous four-page reference PDF was unavailable for direct comparison. No deployment, commit, or push was performed.
+Limitations: no connected browser was available for live editing or browser-print checks. No Word/LibreOffice renderer was available for DOCX visual verification. PDF uses Helvetica's existing character coverage; scripts outside that encoding need an embedded font. No deployment, commit, or push was performed.
