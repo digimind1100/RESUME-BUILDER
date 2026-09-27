@@ -3,6 +3,7 @@ import path from "node:path";
 import puppeteer from "puppeteer";
 
 const templates = [
+  { number: 20, route: "/web2-community-manager", selector: ".wcm-page" },
   { number: 1, route: "/teacher-elite", selector: ".resume-a4.te-a4" },
   { number: 2, route: "/clean-professional", selector: ".resume-a4.cp-a4" },
   { number: 3, route: "/creative-bold", selector: ".resume-a4.cb-a4" },
@@ -86,11 +87,16 @@ try {
     await new Promise((resolve) => setTimeout(resolve, 700));
 
     const element = await page.$(template.selector);
-    const outputPath = path.join(outputDir, `simple-${template.number}.png`);
-    await element.screenshot({ path: outputPath });
+    const extension = template.number === 20 ? "svg" : "png";
+    const outputPath = path.join(outputDir, `simple-${template.number}.${extension}`);
+    if (extension === "svg") {
+      await fs.writeFile(outputPath, await element.evaluate(node => node.outerHTML));
+    } else {
+      await element.screenshot({ path: outputPath });
+    }
     await page.close();
 
-    console.log(`updated simple-${template.number}.png`);
+    console.log(`updated simple-${template.number}.${extension}`);
   }
 } finally {
   await browser.close();

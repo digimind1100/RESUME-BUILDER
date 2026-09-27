@@ -1,0 +1,79 @@
+﻿import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import JSZip from 'jszip';
+import { Packer } from 'docx';
+import { jsPDF } from 'jspdf';
+import { defaultData } from '../src/Template/Web2CommunityManager/data.js';
+import { contentBlocks, layoutResume, createPdf, createDocx, safeUrl } from '../src/Template/Web2CommunityManager/layout.js';
+
+const text = data => layoutResume(data).flatMap(page => page.flatMap(block => block.cells.flatMap(cell => cell.lines))).join(' ');
+const xml = async data => (await JSZip.loadAsync(await Packer.toBuffer(createDocx(data)))).file('word/document.xml').async('string');
+function verifyBounds(data) {
+  const pdf = new jsPDF({ unit: 'pt' });
+  for (const page of layoutResume(data)) {
+    assert.ok(page.length);
+    let bottom = 43;
+    for (const block of page) {
+      assert.ok(block.y >= bottom - .01, 'blocks must not overlap');
+      bottom = block.y + block.height;
+      assert.ok(bottom <= 793.01, 'content stays inside print margins');
+      pdf.setFont('helvetica', block.bold ? 'bold' : 'normal'); pdf.setFontSize(block.size);
+      for (const cell of block.cells) for (const line of cell.lines) assert.ok(pdf.getTextWidth(line) <= cell.width - block.pad * 2 + .1, 'wrapped text stays inside its column');
+    }
+    assert.ok(!['heading','job','meta'].includes(page.at(-1).kind), 'no orphaned heading');
+  }
+}
+test('sample has three A4 pages with complete employer-attributed results', () => {
+  assert.equal(layoutResume(defaultData).length, 3);
+  assert.equal(createPdf(defaultData).getNumberOfPages(), 3);
+  verifyBounds(defaultData);
+  const output = text(defaultData);
+  for (const result of ['5,000', '42%', '$2M+', '38,000', '3,500', '3,000+', '1,400+', '$50K', '14,000', '70%', '20 minutes']) assert.ok(output.includes(result), result);
+  for (const job of defaultData.experience) assert.ok(output.includes(job.employer));
+  assert.equal(contentBlocks(defaultData).filter(b => b.kind === 'bullet').length, defaultData.experience.reduce((n,j)=>n+j.bullets.length,0) + 1);
+});
+test('social selection survives serialization and is shared by every output', async () => {
+  const data = structuredClone(defaultData);
+  data.socials = [{ label: 'LinkedIn', enabled: false, url: 'https://example.com/hidden' }, { label: 'Website', enabled: true, url: 'https://example.com/visible' }, { label: 'X', enabled: true, url: '' }];
+  const restored = JSON.parse(JSON.stringify(data));
+  assert.deepEqual(restored.socials,data.socials);
+  assert.equal(contentBlocks(restored).filter(b=>b.kind==='social').length,1);
+  assert.ok(!text(restored).includes('hidden'));
+  const word = await xml(restored);
+  assert.ok(!word.includes('hidden')); assert.ok(word.includes('visible'));
+  const zip = await JSZip.loadAsync(await Packer.toBuffer(createDocx(restored)));
+  const rels = await zip.file('word/_rels/document.xml.rels').async('string');
+  assert.ok(rels.includes('https://example.com/visible')); assert.ok(!rels.includes('hidden'));
+  const rawPdf = createPdf(restored).output();
+  assert.ok(rawPdf.includes('https://example.com/visible')); assert.ok(!rawPdf.includes('hidden'));
+  assert.equal(safeUrl('javascript:alert(1)'),undefined);
+});
+test('empty optional fields and sections produce no labels or gaps', () => {
+  const data = { fullName: 'Name', jobTitle: '', contact: {}, socials: [], summary: '', experience: [], achievements: [], skills: [], tools: [], additional: [], certifications: [], education: [] };
+  assert.equal(layoutResume(data).length,1); assert.equal(contentBlocks(data).length,1);
+  assert.equal(text(data),'Name');
+  data.experience = [{ title: '', employer: '', location: '', dates: '', bullets: ['Standalone achievement'] }];
+  assert.ok(text(data).includes('Standalone achievement'));
+});
+test('long fields, links, cards and extra bullets paginate without loss or overflow', () => {
+  const data = structuredClone(defaultData);
+  data.fullName = 'A very long candidate name '.repeat(8);
+  data.summary = 'An extended summary with community experience and measurable impact. '.repeat(120);
+  data.socials[0].url = 'https://example.com/' + 'longpath'.repeat(45);
+  data.achievements[0].detail = 'An extended achievement description. '.repeat(80);
+  data.experience[0].title = 'A longer professional title '.repeat(16);
+  data.experience[0].bullets.push(...Array.from({length:35},(_,i)=>`Additional achievement ${i} with a distinct ending ${i}.`));
+  verifyBounds(data);
+  assert.ok(text(data).includes('distinct ending 34.'));
+  assert.ok(layoutResume(data).length > 3);
+});
+test('Word uses native text, two-column tools, social hyperlinks and explicit page breaks', async () => {
+  const word = await xml(defaultData);
+  assert.equal((word.match(/w:pageBreakBefore/g)||[]).length,2);
+  assert.ok(!word.includes('<w:drawing'));
+  assert.ok(word.includes('Circle.so')); assert.ok(word.includes('Comsats University'));
+  assert.ok(word.includes('w:hyperlink'));
+  const headings = ['Professional Summary','Key Achievements','Career Experience','Skills','Tools &amp; Platforms','Additional Experience','Certifications','Education'];
+  let last = -1;
+  for (const heading of headings) { const index = word.indexOf(heading); assert.ok(index > last,heading); last = index; }
+});

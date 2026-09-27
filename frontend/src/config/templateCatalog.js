@@ -1,6 +1,6 @@
 export const HIDDEN_PRODUCTION_TEMPLATES = new Set([12, 13, 14]);
 
-export const SIMPLE_TEMPLATES = Array.from({ length: 19 }, (_, i) => i + 1).filter(
+export const SIMPLE_TEMPLATES = Array.from({ length: 20 }, (_, i) => i + 1).filter(
   (templateId) => !HIDDEN_PRODUCTION_TEMPLATES.has(templateId)
 );
 
@@ -23,6 +23,7 @@ export const TEMPLATE_META = {
   16: { name: "Bank Job", category: "Banking" },
   17: { name: "Bank Job Clean", category: "Banking" },
   18: { name: "Bank Job Clean (Without Profile Image)", category: "Banking" },
+  20: { name: "Web2 Community Manager", category: "Community & Marketing", description: "An editable navy and teal CV with community achievements, career experience, and selected social profiles." },
   19: { name: "Production Manager", category: "Management" },
 };
 
@@ -46,6 +47,7 @@ export const TEMPLATE_ROUTES = {
   17: "/bank-job-clean",
   18: "/bank-job-clean-without-profile-image",
   19: "/production-manager",
+  20: "/web2-community-manager",
 };
 
 export const TEMPLATE_IDS = {
@@ -68,6 +70,7 @@ export const TEMPLATE_IDS = {
   17: "BankJobClean",
   18: "BankJobCleanNoPhoto",
   19: "ProductionManager",
+  20: "Web2CommunityManager",
 };
 
 export const NON_AI_TEMPLATE_GALLERY = SIMPLE_TEMPLATES.map((templateNumber) => ({
@@ -75,7 +78,8 @@ export const NON_AI_TEMPLATE_GALLERY = SIMPLE_TEMPLATES.map((templateNumber) => 
   name: TEMPLATE_META[templateNumber]?.name,
   category: TEMPLATE_META[templateNumber]?.category,
   route: TEMPLATE_ROUTES[templateNumber],
-  thumbnail: templateNumber === 19 ? "/images/simple-19.svg" : `/images/simple-${templateNumber}.png`,
+  description: TEMPLATE_META[templateNumber]?.description,
+  thumbnail: [19, 20].includes(templateNumber) ? `/images/simple-${templateNumber}.svg` : `/images/simple-${templateNumber}.png`,
 }));
 
 export const PREMIUM_TEMPLATE_COUNT = 2;

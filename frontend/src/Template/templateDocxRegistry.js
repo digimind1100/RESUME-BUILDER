@@ -1,3 +1,4 @@
+import { downloadWeb2CommunityManagerDocx } from "./Web2CommunityManager/layout";
 import { downloadTeacherEliteDocx } from "./TeacherElite/teacherEliteDocx";
 import { downloadCleanProfessionalDocx } from "./CleanProfessional/cleanProfessionalDocx";
 import { downloadMinimalAccentDocx } from "./MinimalAccent/minimalAccentDocx";
@@ -11,6 +12,7 @@ import { downloadAviationProDocx } from "./AviationPro/aviationProDocx";
 import { downloadBankJobDocx } from "./BankJob/bankJobDocx";
 
 const downloaders = {
+  Web2CommunityManager: downloadWeb2CommunityManagerDocx,
   TeacherElite: downloadTeacherEliteDocx,
   CleanProfessional: downloadCleanProfessionalDocx,
   MinimalAccent: downloadMinimalAccentDocx,
