@@ -3,6 +3,8 @@ import { test } from 'node:test';
 import JSZip from 'jszip';
 import { Packer } from 'docx';
 import { jsPDF } from 'jspdf';
+import { upgradeTemplateData } from '../src/Template/Web2CommunityManager/upgradeTemplateData.js';
+import { renderPageSvg } from '../src/Template/Web2CommunityManager/renderSvg.js';
 import { defaultData } from '../src/Template/Web2CommunityManager/data.js';
 import { contentBlocks, layoutResume, createPdf, createDocx, safeUrl } from '../src/Template/Web2CommunityManager/layout.js';
 
@@ -12,13 +14,16 @@ function verifyBounds(data) {
   const pdf = new jsPDF({ unit: 'pt' });
   for (const page of layoutResume(data)) {
     assert.ok(page.length);
-    const bottoms = { header: 40, left: 40, right: 40 };
+    const bottoms = { header: 40, left: 40, right: 40, footer: 40 };
     for (const block of page) {
       assert.ok(block.y >= bottoms[block.column] - .01, 'blocks must not overlap within a column');
       bottoms[block.column] = block.y + block.height;
       assert.ok(bottoms[block.column] <= 801.01, 'content stays inside print margins');
-      pdf.setFont('helvetica', block.bold ? 'bold' : 'normal'); pdf.setFontSize(block.size);
-      for (const cell of block.cells) for (const line of cell.lines) assert.ok(pdf.getTextWidth(line) <= cell.width - block.pad * 2 + .1, 'wrapped text stays inside its column');
+      for (const cell of block.cells) {
+        pdf.setFont('helvetica', cell.bold ? 'bold' : 'normal'); pdf.setFontSize(cell.size);
+        assert.ok(cell.y + cell.height <= 801.01, 'field stays on the page');
+        for (const line of cell.lines) assert.ok(pdf.getTextWidth(line) <= cell.width - cell.pad * 2 - cell.inset + .1, 'wrapped text stays inside its column');
+      }
     }
     assert.ok(!['heading','job','meta'].includes(page.at(-1).kind), 'no orphaned heading');
   }
@@ -37,7 +42,7 @@ test('social selection survives serialization and is shared by every output', as
   data.socials = [{ label: 'LinkedIn', enabled: false, url: 'https://example.com/hidden' }, { label: 'Website', enabled: true, url: 'https://example.com/visible' }, { label: 'X', enabled: true, url: '' }];
   const restored = JSON.parse(JSON.stringify(data));
   assert.deepEqual(restored.socials,data.socials);
-  assert.equal(contentBlocks(restored).filter(b=>b.kind==='social').length,1);
+  assert.equal(contentBlocks(restored).flatMap(b=>b.cells || []).filter(c=>c.kind==='social').length,1);
   assert.ok(!text(restored).includes('hidden'));
   const word = await xml(restored);
   assert.ok(!word.includes('hidden')); assert.ok(word.includes('visible'));
@@ -71,7 +76,7 @@ test('Word uses native text, two-column layout, social hyperlinks and natural pa
   const word = await xml(defaultData);
   assert.equal((word.match(/w:pageBreakBefore/g)||[]).length,1);
   assert.ok(!word.includes('<w:drawing'));
-  assert.ok(word.includes('Circle.so')); assert.ok(word.includes('Comsats University'));
+  assert.ok(word.includes('ACTIVE CIRCLE MEMBERS')); assert.ok(word.includes('Comsats University'));
   assert.ok(word.includes('w:hyperlink'));
   for (const heading of ['SUMMARY','KEY ACHIEVEMENTS','EXPERIENCE','SKILLS','TOOLS &amp; PLATFORMS','ADDITIONAL EXPERIENCE','CERTIFICATIONS','EDUCATION']) assert.ok(word.includes(heading), heading);
   assert.ok(word.includes('w:gridCol w:w="5940"'));
@@ -95,4 +100,54 @@ test('natural flow fills the first page and every editable field has a source pa
   edited.experience.push({title:'',employer:'',dates:'',location:'',bullets:['']});
   const editorPages = layoutResume(edited, { includeEmpty: true });
   assert.ok(editorPages.flat().some(b=>b.path?.[1]===6));
+});
+
+test('requested header, vector icons, metric cards and tool grid match the new blocks', () => {
+  const pages = layoutResume(defaultData);
+  assert.equal(defaultData.jobTitle, 'COMMUNITY & SOCIAL MEDIA MANAGER');
+  const row = pages[0].find(b=>b.kind==='contactRow');
+  assert.deepEqual(row.cells.map(c=>c.text), ['+923033221100','TalkwithSaeed@gmail.com','LinkedIn/TalkwithSaeed','Sahiwal, Punjab, Pakistan']);
+  assert.deepEqual(row.cells.map(c=>c.icon), ['phone','email','linkedin','location']);
+  assert.equal(row.cells[1].url,'mailto:TalkwithSaeed@gmail.com');
+  assert.equal(row.cells[2].url,'https://www.linkedin.com/in/TalkwithSaeed');
+  const cards = pages[0].find(b=>b.kind==='cards');
+  assert.equal(cards.rects.length,3);
+  assert.deepEqual(cards.cells.filter(c=>c.kind==='metric').map(c=>c.text),['5K','42%','20 MIN']);
+  const tools = pages.flat().filter(b=>b.kind==='tools');
+  assert.equal(tools.length,3);
+  tools.forEach(row=>{assert.equal(row.badges.length,2);assert.equal(row.groups.length,2);});
+  const rendered = renderPageSvg(pages[0],0,pages.length);
+  assert.ok(rendered.includes('viewBox="0 0 448 512"'), 'LinkedIn icon is present');
+  assert.ok(rendered.includes('rx="8"'), 'achievement cards have rounded corners');
+  assert.ok(defaultData.education.every(e=>e.detail.endsWith('\nMarketing')));
+});
+
+test('old stock content upgrades once without replacing personal edits or deleted entries', () => {
+  const data = structuredClone(defaultData);
+  data.jobTitle = 'Web2 Community Manager';
+  data.contact = { phone: '+00 000 000 0000', email: 'my-edited@example.com', location: '' };
+  data.achievements = [{title:'42% better retention',detail:'Health Tech Academy: improved 30-day member retention.'}, {title:'My custom result',detail:'My own wording'}];
+  data.socials[0].url='https://www.linkedin.com/in/your-profile';
+  data.socials[0].enabled=false;
+  data.education=[];
+  const next=upgradeTemplateData(data);
+  assert.equal(next.jobTitle,defaultData.jobTitle);
+  assert.equal(next.contact.phone,defaultData.contact.phone);
+  assert.equal(next.contact.email,'my-edited@example.com');
+  assert.equal(next.contact.location,'');
+  assert.equal(next.achievements[0].title,'42%');
+  assert.equal(next.achievements[1].title,'My custom result');
+  assert.deepEqual(next.education,[]);
+  assert.equal(next.socials[0].enabled,false);
+  next.jobTitle='Web2 Community Manager';
+  assert.equal(upgradeTemplateData(next),next,'later edits are never auto-replaced');
+});
+
+test('rendered editable content escapes markup while keeping links', () => {
+  const data=structuredClone(defaultData);
+  data.fullName='<script>alert("test")</script>';
+  const svg=renderPageSvg(layoutResume(data)[0],0,2);
+  assert.ok(!svg.includes('<script>'));
+  assert.ok(svg.includes('&lt;script&gt;'));
+  assert.ok(svg.includes('mailto:TalkwithSaeed@gmail.com'));
 });

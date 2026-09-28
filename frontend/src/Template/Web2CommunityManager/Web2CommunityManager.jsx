@@ -4,6 +4,8 @@ import useResumeTemplate from '../../hooks/useResumeTemplate';
 import { savePdfAndUploadCopy } from '../../services/resumePdfCopyService';
 import { defaultData } from './data';
 import { createPdf, layoutResume } from './layout';
+import { renderPageContent } from './renderSvg';
+import { upgradeTemplateData } from './upgradeTemplateData';
 import './Web2CommunityManager.css';
 
 const labels = { achievements: 'Key Achievements', experience: 'Experience', skills: 'Skills', tools: 'Tools & Platforms', additional: 'Additional Experience', certifications: 'Certifications', education: 'Education' };
@@ -11,7 +13,9 @@ const blankPair = { title: '', detail: '' };
 const blankJob = { title: '', employer: '', location: '', dates: '', bullets: [''] };
 
 export default function Web2CommunityManager() {
-  const { resumeData: data, setResumeData, handleSaveResume, loadResume } = useResumeTemplate('Web2CommunityManager', defaultData);
+  const { resumeData, setResumeData, handleSaveResume, loadResume } = useResumeTemplate('Web2CommunityManager', defaultData);
+  const data = useMemo(() => upgradeTemplateData(resumeData), [resumeData]);
+  useEffect(() => { if (data !== resumeData) setResumeData(data); }, [data, resumeData, setResumeData]);
   const [error, setError] = useState('');
   const [editing, setEditing] = useState(null);
   const [draft, setDraft] = useState('');
@@ -47,20 +51,19 @@ export default function Web2CommunityManager() {
       <div className="wcm-pages" aria-label="Editable CV">
         {pages.map((page, index) => { let activeEditor = null; return <svg className="wcm-page" key={index} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595.28 841.89" aria-label={`Editable CV page ${index + 1}`}>
           <rect width="595.28" height="841.89" fill="white" />
+          <g dangerouslySetInnerHTML={{ __html: renderPageContent(page) }} />
           {page.map((block, b) => <g key={`${block.path?.join('.') || block.kind}-${b}`}>
             {block.cells.map((cell, c) => {
               const fieldId = `${cell.path?.join('.')}-${index}-${block.fragment}`;
               const active = editing === fieldId;
-              if (active) activeEditor = <foreignObject className="wcm-active-editor no-pdf" x={cell.x} y={block.y} width={cell.width} height={Math.max(45, Math.min(350, Math.max(block.height + 10, Math.ceil(draft.length / (cell.width / (block.size * .5))) * block.lh + 20)))}>
-                  <textarea xmlns="http://www.w3.org/1999/xhtml" autoFocus aria-label={`Editing ${cell.path.join(' ')}`} value={draft} style={{ fontSize: block.size, lineHeight: `${block.lh}px`, fontWeight: block.bold ? 700 : 400, color: block.color }} onChange={event => setDraft(event.target.value)} onBlur={() => { updatePath(cell.path, draft); setEditing(null); }} onKeyDown={event => { if (event.key === 'Escape') { event.preventDefault(); setEditing(null); } }} />
+              if (active) activeEditor = <foreignObject className="wcm-active-editor no-pdf" x={cell.x} y={cell.y} width={cell.width} height={Math.max(45, Math.min(350, Math.max(cell.height + 10, Math.ceil(draft.length / (cell.width / (cell.size * .5))) * cell.lh + 20)))}>
+                  <textarea xmlns="http://www.w3.org/1999/xhtml" autoFocus aria-label={`Editing ${cell.path.join(' ')}`} value={draft} style={{ fontSize: cell.size, lineHeight: `${cell.lh}px`, fontWeight: cell.bold ? 700 : 400, color: cell.color }} onChange={event => setDraft(event.target.value)} onBlur={() => { updatePath(cell.path, draft); setEditing(null); }} onKeyDown={event => { if (event.key === 'Escape') { event.preventDefault(); setEditing(null); } }} />
                 </foreignObject>;
               return <g key={c} className={cell.path ? 'wcm-inline-field' : undefined}>
-                {cell.lines.map((line, l) => <text key={l} x={cell.x + block.pad} y={block.y + block.pad + block.size + l * block.lh} fontFamily="Arial, Helvetica, sans-serif" fontSize={block.size} fontWeight={block.bold ? 700 : 400} fill={block.color}>{line}</text>)}
-                {cell.path && <rect className="wcm-edit-hit no-pdf" x={cell.x} y={block.y} width={cell.width} height={block.height} tabIndex={0} role="button" aria-label={`Edit ${cell.path.join(' ')}`} onClick={() => { setEditing(fieldId); setDraft(cell.source || ''); }} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setEditing(fieldId); setDraft(cell.source || ''); } }}><title>Click to edit</title></rect>}
+                {cell.path && <rect className="wcm-edit-hit no-pdf" x={cell.x} y={cell.y} width={cell.width} height={cell.height} tabIndex={0} role="button" aria-label={`Edit ${cell.path.join(' ')}`} onClick={() => { setEditing(fieldId); setDraft(cell.source || ''); }} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setEditing(fieldId); setDraft(cell.source || ''); } }}><title>Click to edit</title></rect>}
 
               </g>;
             })}
-            {block.rule && <line x1={block.x} x2={block.x + block.width} y1={block.y + block.height - 2} y2={block.y + block.height - 2} stroke="#111" strokeWidth=".7" />}
           </g>)}
           {activeEditor}
           <text x="555" y="822" textAnchor="end" fontFamily="Arial" fontSize="8" fill="#777">{index + 1} / {pages.length}</text>
@@ -72,6 +75,7 @@ export default function Web2CommunityManager() {
           {(data.socials || []).map((profile, i) => <div className="wcm-profile-option" key={i}>
             <label><input type="checkbox" checked={profile.enabled} onChange={e => updatePath(['socials', i, 'enabled'], e.target.checked)} />Show</label>
             <input aria-label={`Profile ${i + 1} label`} value={profile.label} onChange={e => updatePath(['socials', i, 'label'], e.target.value)} />
+            <input aria-label={`Profile ${i + 1} display text`} placeholder="Display text" value={profile.display || ''} onChange={e => updatePath(['socials', i, 'display'], e.target.value)} />
             <input aria-label={`Profile ${i + 1} URL`} placeholder="https://..." value={profile.url} onChange={e => updatePath(['socials', i, 'url'], e.target.value)} />
             {controls(data.socials, i, value => change('socials', value), `profile ${i + 1}`)}
           </div>)}

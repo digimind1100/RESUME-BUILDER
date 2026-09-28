@@ -1,13 +1,13 @@
-﻿// Public demonstration data. Contact details are fictional; outcomes retain source attribution.
+﻿// Contact details explicitly supplied for this editable template; outcomes retain source attribution.
 export const defaultData = {
-  fullName: 'YOUR NAME', jobTitle: 'Web2 Community Manager',
-  contact: { email: 'your.name@example.com', phone: '+00 000 000 0000', location: 'Your city, country' },
-  socials: ['LinkedIn', 'X', 'Instagram', 'Facebook', 'Website', 'Other'].map(label => ({ label, enabled: label === 'LinkedIn', url: label === 'LinkedIn' ? 'https://www.linkedin.com/in/your-profile' : '' })),
+  fullName: 'YOUR NAME', jobTitle: 'COMMUNITY & SOCIAL MEDIA MANAGER',
+  contact: { phone: '+923033221100', email: 'TalkwithSaeed@gmail.com', location: 'Sahiwal, Punjab, Pakistan' },
+  socials: ['LinkedIn', 'X', 'Instagram', 'Facebook', 'Website', 'Other'].map(label => ({ label, enabled: label === 'LinkedIn', url: label === 'LinkedIn' ? 'https://www.linkedin.com/in/TalkwithSaeed' : '', display: label === 'LinkedIn' ? 'LinkedIn/TalkwithSaeed' : '' })),
   summary: 'Community manager experienced in growing engaged communities through thoughtful onboarding, retention programs, and content strategy. Combines social media and moderation leadership with live events, partnerships, and member support. Uses analytics, feedback, and regular reporting to improve the member experience and align community activity with business goals.',
   achievements: [
-    { title: '5,000 active members', detail: 'Health Tech Academy: grew Circle.so from zero in six months.' },
-    { title: '42% better retention', detail: 'Health Tech Academy: improved 30-day member retention.' },
-    { title: '4 hours to 20 minutes', detail: 'PIRATEPETS: reduced community response time.' },
+    { title: '5K', detail: 'ACTIVE CIRCLE MEMBERS' },
+    { title: '42%', detail: 'RETENTION IMPROVEMENT' },
+    { title: '20 MIN', detail: 'RESPONSE TIME' },
   ],
   experience: [
     { title: 'Community & Marketing Manager', employer: 'Health Tech Academy', location: 'Texas City, United States (remote)', dates: '10/2025 - 05/2026', bullets: [
@@ -57,12 +57,12 @@ export const defaultData = {
     { title: 'Analytics & member feedback', detail: 'KPI dashboards, retention analysis, reporting, feedback summaries' },
   ],
   tools: [
-    { title: 'Community', detail: 'Circle.so, Facebook Groups, LinkedIn Groups, Reddit' },
-    { title: 'Social', detail: 'Meta Business Suite, Canva, Buffer' },
-    { title: 'Operations', detail: 'Notion, Jira, Confluence, Zoom, Google Workspace' },
-    { title: 'Support & CRM', detail: 'Zendesk, HubSpot CRM' },
-    { title: 'Automation (example)', detail: 'n8n - editable example; confirm your own experience' },
-    { title: 'Measurement', detail: 'GA4, native platform insights, surveys' },
+    { title: 'Community', detail: 'Circle • Facebook Groups • LinkedIn Groups • Reddit' },
+    { title: 'Social', detail: 'Meta Business Suite • Canva • Buffer' },
+    { title: 'Operations', detail: 'Notion • Jira • Confluence • Zoom • Google Workspace' },
+    { title: 'Support & CRM', detail: 'Zendesk • HubSpot CRM' },
+    { title: 'Automation', detail: 'n8n • Content approvals • Reporting workflows' },
+    { title: 'Measurement', detail: 'GA4 • Platform insights • Surveys' },
   ],
   additional: [{ title: 'Ambassador', employer: 'SophiaVerse', location: 'US Ambassador; part-time volunteer', dates: '2022', bullets: ['Supported community campaigns, AMAs, ambassador activity, and product feedback.'] }],
   certifications: [
@@ -70,7 +70,7 @@ export const defaultData = {
     { title: 'HubSpot Content Marketing', detail: 'HubSpot Academy' }, { title: 'Claude & AI Workflows', detail: 'Anthropic AI Academy' },
   ],
   education: [
-    { title: 'Bachelor of Business Administration, BBA in Marketing', detail: 'Comsats University | 02/2015 - 03/2019 | Sahiwal, Pakistan | Marketing' },
-    { title: 'Master of Business Administration, MBA in Marketing', detail: 'GC University | 04/2019 - 05/2021 | Lahore, Pakistan | Marketing' },
+    { title: 'Bachelor of Business Administration - BBA in Marketing', detail: 'Comsats University  /  02/2015 - 03/2019  /  Sahiwal, Pakistan\nMarketing' },
+    { title: 'Master of Business Administration - MBA in Marketing', detail: 'GC University  /  04/2019 - 05/2021  /  Lahore, Pakistan\nMarketing' },
   ],
 };

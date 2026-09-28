@@ -1,18 +1,17 @@
 ﻿import { jsPDF } from 'jspdf';
 import { Document, Packer, Paragraph, TextRun, ExternalHyperlink, Table, TableRow, TableCell, WidthType, BorderStyle } from 'docx';
+import { contactIcons } from './icons.js';
 
-export const colors = { navy: '#111111', teal: '#1685e6', ink: '#333333' };
+export const colors = { navy: '#142840', teal: '#05758c', ink: '#26374a', pale: '#f3f8f9', muted: '#5c7189' };
 export const safeUrl = value => /^https?:\/\//i.test(value || '') ? value : undefined;
 const present = value => String(value ?? '').trim();
 const hasContent = value => typeof value === 'string' ? Boolean(present(value)) : Array.isArray(value) ? value.some(hasContent) : value && typeof value === 'object' ? Object.values(value).some(hasContent) : false;
 export const pageGeometry = { width: 595.28, height: 841.89, margin: 40, bottom: 801, leftWidth: 297, rightWidth: 194.28, gutter: 24 };
+const field = (text, path, kind, extra = {}) => ({ text: present(text), source: String(text ?? ''), path, kind, ...extra });
 
-// Source paths make the displayed CV itself editable without a separate form.
 export function contentBlocks(data, includeEmpty = false) {
   const blocks = [];
-  const add = (kind, text, path, column, extra = {}) => {
-    if (present(text) || (includeEmpty && path)) blocks.push({ kind, text: present(text), source: String(text ?? ''), path, column, ...extra });
-  };
+  const add = (kind, text, path, column, extra = {}) => { if (present(text) || (includeEmpty && path)) blocks.push({ ...field(text, path, kind, extra), column }); };
   const heading = (text, column, section) => add('heading', text.toUpperCase(), null, column, { section });
   const pairs = (label, key, column) => {
     const list = data[key] || [];
@@ -27,136 +26,190 @@ export function contentBlocks(data, includeEmpty = false) {
   };
   add('name', data.fullName, ['fullName'], 'header');
   add('role', data.jobTitle, ['jobTitle'], 'header');
-  const contactCells = Object.entries(data.contact || {}).filter(([, value]) => present(value) || includeEmpty).map(([key,value]) => ({ text: present(value), source: String(value || ''), path: ['contact', key] }));
-  if (contactCells.length) blocks.push({ kind: 'contact', cells: contactCells, column: 'header' });
+  const contact = [];
+  for (const key of ['phone', 'email']) if (present(data.contact?.[key]) || includeEmpty) contact.push(field(data.contact?.[key], ['contact',key], 'contact', { icon: key, weight: key === 'phone' ? 20 : 29, url: key === 'email' && present(data.contact?.email) ? `mailto:${data.contact.email}` : key === 'phone' && present(data.contact?.phone) ? `tel:${data.contact.phone.replace(/[^+\d]/g,'')}` : undefined }));
   (data.socials || []).forEach((profile, i) => {
-    if (profile.enabled && (present(profile.url) || includeEmpty)) add('social', profile.url, ['socials', i, 'url'], 'header', { prefix: `${profile.label}: `, url: safeUrl(profile.url) });
+    if (!profile.enabled || (!present(profile.url) && !includeEmpty)) return;
+    const hasDisplay = present(profile.display);
+    contact.push(field(hasDisplay ? profile.display : profile.url, ['socials',i,hasDisplay ? 'display' : 'url'], 'social', { icon: profile.label === 'LinkedIn' ? 'linkedin' : undefined, url: safeUrl(profile.url), weight: 26 }));
   });
+  if (present(data.contact?.location) || includeEmpty) contact.push(field(data.contact?.location, ['contact','location'], 'contact', { icon: 'location', weight: 25 }));
+  if (contact.length) blocks.push({ kind: 'contactRow', column: 'header', cells: contact });
+  const achievements = (data.achievements || []).map((entry,i) => ({ entry, i })).filter(({entry}) => hasContent(entry) || includeEmpty);
+  if (achievements.length) {
+    heading('Key Achievements', 'header', 'achievements');
+    for (let i=0;i<achievements.length;i+=3) blocks.push({kind:'cards',column:'header', groups: achievements.slice(i,i+3).map(({entry,i}) => ({ fields: [field(entry.title,['achievements',i,'title'],'metric'),field(entry.detail,['achievements',i,'detail'],'metricLabel')] }))});
+  }
   const jobs = (label, key, column) => {
     if (!(data[key] || []).some(hasContent) && !includeEmpty) return;
     heading(label, column, key);
-    (data[key] || []).forEach((job, i) => {
+    (data[key] || []).forEach((job,i) => {
       if (!hasContent(job) && !includeEmpty) return;
-      add('job', job.title, [key, i, 'title'], column);
-      add('employer', job.employer, [key, i, 'employer'], column);
-      add('meta', job.dates, [key, i, 'dates'], column);
-      add('meta', job.location, [key, i, 'location'], column);
-      (job.bullets || []).forEach((bullet, j) => add('bullet', bullet, [key, i, 'bullets', j], column, { prefix: '• ' }));
-      blocks.push({ kind: 'gap', column });
+      add('job',job.title,[key,i,'title'],column);
+      add('employer',job.employer,[key,i,'employer'],column);
+      add('meta',job.dates,[key,i,'dates'],column);
+      add('meta',job.location,[key,i,'location'],column);
+      (job.bullets || []).forEach((bullet,j)=>add('bullet',bullet,[key,i,'bullets',j],column,{prefix:'• '}));
+      blocks.push({kind:'gap',column});
     });
   };
-  jobs('Experience', 'experience', 'left');
-  pairs('Education', 'education', 'left');
-  if (present(data.summary) || includeEmpty) { heading('Summary', 'right', 'summary'); add('summary', data.summary, ['summary'], 'right'); }
-  pairs('Key Achievements', 'achievements', 'right');
-  pairs('Skills', 'skills', 'right');
-  jobs('Additional Experience', 'additional', 'right');
-  pairs('Tools & Platforms', 'tools', 'right');
-  pairs('Certifications', 'certifications', 'right');
+  jobs('Experience','experience','left');
+  if (present(data.summary) || includeEmpty) {heading('Summary','right','summary');add('summary',data.summary,['summary'],'right');}
+  pairs('Skills','skills','right');
+  jobs('Additional Experience','additional','right');
+  pairs('Certifications','certifications','right');
+  const tools=(data.tools || []).map((entry,i)=>({entry,i})).filter(({entry})=>hasContent(entry)||includeEmpty);
+  if(tools.length) {
+    heading('Tools & Platforms','footer','tools');
+    const badges = ['C','M','N','Z','arrow','A'];
+    for(let i=0;i<tools.length;i+=2) blocks.push({kind:'tools',column:'footer',groups:tools.slice(i,i+2).map(({entry,i})=>({badge:badges[i] || entry.title?.charAt(0) || 'T',fields:[field(entry.title,['tools',i,'title'],'toolTitle',{uppercase:true}),field(entry.detail,['tools',i,'detail'],'toolDetail')]}))});
+  }
+  pairs('Education','education','footer');
   return blocks;
 }
-
 const style = kind => ({
-  name: { size: 23, bold: true, color: colors.navy, pad: 1.5 },
-  role: { size: 12, bold: true, color: colors.teal, pad: 1.5 },
-  heading: { size: 11.5, bold: true, color: colors.navy, pad: 4, rule: true },
-  job: { size: 10, bold: true, color: colors.navy, pad: 1 },
-  employer: { size: 9.5, bold: true, color: colors.teal, pad: 1 },
-  meta: { size: 8, color: '#535353', pad: .5 },
-  pairTitle: { size: 9, bold: true, color: colors.navy, pad: 1 },
-  contact: { size: 8, color: colors.ink, pad: 2 },
-  social: { size: 8, color: colors.teal, pad: 1 },
-}[kind] || { size: 9, color: colors.ink, pad: 1 });
+  name:{size:23,bold:true,color:colors.navy,pad:1.5},role:{size:12,bold:true,color:colors.teal,pad:1.5},
+  heading:{size:10,bold:true,color:colors.teal,pad:4,rule:true},job:{size:10,bold:true,color:colors.navy,pad:1},
+  employer:{size:9.5,bold:true,color:'#1685e6',pad:1},meta:{size:8,color:'#535353',pad:.5},
+  pairTitle:{size:9,bold:true,color:colors.navy,pad:1},contact:{size:7.3,color:colors.ink,pad:2},social:{size:7.3,color:colors.ink,pad:2},
+  metric:{size:22,bold:true,color:colors.navy,pad:1},metricLabel:{size:8.2,bold:true,color:colors.muted,pad:2},
+  toolTitle:{size:7.5,bold:true,color:colors.teal,pad:1},toolDetail:{size:8.5,color:colors.navy,pad:1},
+}[kind] || {size:9,color:colors.ink,pad:1});
 
-export function layoutResume(data, { includeEmpty = false } = {}) {
-  const measure = new jsPDF({ unit: 'pt', format: 'a4' });
-  const pages = [[]];
-  const { margin, bottom, leftWidth, rightWidth, gutter } = pageGeometry;
-  const blocks = contentBlocks(data, includeEmpty);
-  let headerEnd = margin;
-  const place = (column, x, width, start) => {
-    let pageIndex = 0, y = start;
-    const next = () => { pageIndex++; pages[pageIndex] ||= []; y = margin; };
-    for (const block of blocks.filter(b => b.column === column)) {
-      if (block.kind === 'gap') { y += 4; continue; }
-      const s = style(block.kind), lh = s.size * 1.18;
-      measure.setFont('helvetica', s.bold ? 'bold' : 'normal'); measure.setFontSize(s.size);
-      const cells = block.cells || [{ text: `${block.prefix || ''}${block.text}`, source: block.source, path: block.path, url: block.url }];
-      const cw = width / cells.length;
-      const row = cells.map(cell => ({ ...cell, lines: measure.splitTextToSize(cell.text || (includeEmpty && cell.path ? 'Click to edit' : ''), cw - s.pad * 2) }));
-      const count = Math.max(...row.map(cell => cell.lines.length));
-      const height = count * lh + s.pad * 2;
-      const reserve = block.kind === 'heading' ? 35 : block.kind === 'job' ? 44 : block.kind === 'employer' ? 28 : block.kind === 'pairTitle' ? 18 : 0;
-      if (y + height + reserve > bottom && height < bottom - margin && pages[pageIndex].some(b => b.column === column)) next();
-      let lineIndex = 0;
-      while (lineIndex < count) {
-        const take = Math.min(count - lineIndex, Math.floor((bottom - y - s.pad * 2) / lh));
-        if (take < 1) { next(); continue; }
-        const h = take * lh + s.pad * 2;
-        pages[pageIndex].push({ ...block, ...s, x, y, width, height: h, lh, fragment: lineIndex, cells: row.map((cell, i) => ({ ...cell, x: x + i * cw, width: cw, lines: cell.lines.slice(lineIndex, lineIndex + take) })) });
-        y += h; lineIndex += take;
-        if (lineIndex < count) next();
+export function layoutResume(data,{includeEmpty=false}={}) {
+  const measure=new jsPDF({unit:'pt',format:'a4'}), pages=[[]];
+  const {margin,bottom,leftWidth,rightWidth,gutter}=pageGeometry;
+  const fullWidth=leftWidth+gutter+rightWidth;
+  const blocks=contentBlocks(data,includeEmpty);
+  const measureCell=(cell,width)=>{
+    const s=style(cell.kind); const inset=cell.icon ? 13 : 0;
+    measure.setFont('helvetica',s.bold?'bold':'normal'); measure.setFontSize(s.size);
+    const text=cell.text ? `${cell.prefix || ''}${cell.uppercase ? cell.text.toUpperCase():cell.text}` : includeEmpty && cell.path ? 'Click to edit' : '';
+    const lines=measure.splitTextToSize(text,width-s.pad*2-inset);
+    const lh=s.size*1.18;
+    return {...cell,...s,width,lines,lh,inset,height:lines.length*lh+s.pad*2};
+  };
+  const measureBlock=(block,width)=>{
+    const cells=[],rects=[],badges=[];
+    if(block.groups) {
+      const cols=block.kind==='cards'?3:2, gap=block.kind==='cards'?9:20,cw=(width-gap*(cols-1))/cols;
+      let height=0;
+      block.groups.forEach((group,i)=>{
+        const dx=i*(cw+gap), inset=block.kind==='cards'?12:32;
+        let y=block.kind==='cards'?10:6;
+        group.fields.forEach(f=>{
+          if(!present(f.text)&&!includeEmpty)return;
+          const cell=measureCell(f,cw-inset-(block.kind==='cards'?10:0));
+          cells.push({...cell,x:dx+inset,y,group:i});y+=cell.height;
+        });
+        height=Math.max(height,y+(block.kind==='cards'?10:7));
+        if(group.badge)badges.push({x:dx,y:7,size:22,label:group.badge});
+      });
+      if(block.kind==='cards')block.groups.forEach((_,i)=>rects.push({x:i*(cw+gap),y:0,width:cw,height,fill:colors.pale,radius:8}));
+      return {cells,rects,badges,height};
+    }
+    if(block.kind==='contactRow') {
+      const total=block.cells.reduce((n,c)=>n+c.weight,0); let x=0;
+      block.cells.forEach(c=>{const cell=measureCell(c,width*c.weight/total);cells.push({...cell,x,y:0});x+=cell.width;});
+      return {cells,rects,badges,height:Math.max(...cells.map(c=>c.height))};
+    }
+    const cell=measureCell(block,width); return {cells:[{...cell,x:0,y:0}],rects,badges,height:cell.height};
+  };
+  const place=(column,x,width,start,startPage=0)=>{
+    let pageIndex=startPage,y=start;
+    const next=()=>{pageIndex++;pages[pageIndex] ||= [];y=margin;};
+    const queue=blocks.filter(b=>b.column===column);
+    for(let b=0;b<queue.length;b++) {
+      const block=queue[b];if(block.kind==='gap'){y+=4;continue;}
+      let measured=measureBlock(block,width);
+      // Exceptionally long cards/rows fall back to flowing fields, never clipped content.
+      if(measured.height>bottom-margin && (block.groups || block.cells)) {
+        const fields=block.groups?block.groups.flatMap(g=>g.fields):block.cells;
+        queue.splice(b,1,...fields.map(f=>({...f,column})));b--;continue;
+      }
+      const reserve=block.kind==='heading'?35:block.kind==='job'?44:block.kind==='employer'?28:block.kind==='pairTitle'?18:0;
+      if(y+measured.height+reserve>bottom && measured.height<bottom-margin && y>margin)next();
+      if(measured.height<=bottom-margin) {
+        if(y+measured.height>bottom)next();
+        pages[pageIndex].push({...block,...style(block.kind),x,y,width,height:measured.height,fragment:0,cells:measured.cells.map(c=>({...c,x:x+c.x,y:y+c.y})),rects:measured.rects.map(r=>({...r,x:x+r.x,y:y+r.y})),badges:measured.badges.map(r=>({...r,x:x+r.x,y:y+r.y}))});y+=measured.height;
+      } else {
+        const cell=measured.cells[0];let lineIndex=0;
+        while(lineIndex<cell.lines.length){
+          const take=Math.min(cell.lines.length-lineIndex,Math.floor((bottom-y-cell.pad*2)/cell.lh));
+          if(take<1){next();continue;}
+          const height=take*cell.lh+cell.pad*2;
+          pages[pageIndex].push({...block,...style(block.kind),x,y,width,height,fragment:lineIndex,cells:[{...cell,x,y,height,lines:cell.lines.slice(lineIndex,lineIndex+take)}],rects:[],badges:[]});y+=height;lineIndex+=take;if(lineIndex<cell.lines.length)next();
+        }
       }
     }
-    return { y, pageIndex };
+    return {y,pageIndex};
   };
-  const header = place('header', margin, leftWidth + gutter + rightWidth, margin);
-  headerEnd = header.y + 7;
-  // An exceptionally long edited header may occupy full pages before the columns.
-  const headerPages = pages.splice(0, header.pageIndex);
-  place('left', margin, leftWidth, headerEnd);
-  place('right', margin + leftWidth + gutter, rightWidth, headerEnd);
-  return [...headerPages, ...pages].filter(page => page.length);
+  const header=place('header',margin,fullWidth,margin);
+  const left=place('left',margin,leftWidth,header.y+7,header.pageIndex);
+  const right=place('right',margin+leftWidth+gutter,rightWidth,header.y+7,header.pageIndex);
+  const lastPage=Math.max(left.pageIndex,right.pageIndex);
+  const footerY=Math.max(left.pageIndex===lastPage?left.y:margin,right.pageIndex===lastPage?right.y:margin)+9;
+  place('footer',margin,fullWidth,footerY,lastPage);
+  return pages.filter(page=>page.length);
 }
 
 export function createPdf(data) {
-  const pdf = new jsPDF({ unit: 'pt', format: 'a4', compress: true });
-  const pages = layoutResume(data);
-  pages.forEach((page, index) => {
-    if (index) pdf.addPage();
-    page.forEach(block => {
-      pdf.setFont('helvetica', block.bold ? 'bold' : 'normal'); pdf.setFontSize(block.size); pdf.setTextColor(block.color);
-      block.cells.forEach(cell => {
-        cell.lines.forEach((line, i) => pdf.text(line, cell.x + block.pad, block.y + block.pad + block.size + i * block.lh));
-        if (cell.url) pdf.link(cell.x, block.y, cell.width, block.height, { url: cell.url });
+  const pdf=new jsPDF({unit:'pt',format:'a4',compress:true});
+  const pages=layoutResume(data);
+  pages.forEach((page,index)=>{
+    if(index)pdf.addPage();
+    page.forEach(block=>{
+      block.rects.forEach(r=>{pdf.setFillColor(r.fill);pdf.roundedRect(r.x,r.y,r.width,r.height,r.radius,r.radius,'F');});
+      block.badges.forEach(b=>{
+        pdf.setFillColor(colors.navy);pdf.roundedRect(b.x,b.y,b.size,b.size,5,5,'F');pdf.setTextColor('#ffffff');pdf.setFont('helvetica','bold');pdf.setFontSize(9);
+        if(b.label==='arrow'){pdf.setDrawColor('#ffffff');pdf.setLineWidth(1.1);pdf.line(b.x+8,b.y+14,b.x+14,b.y+8);pdf.line(b.x+10,b.y+8,b.x+14,b.y+8);pdf.line(b.x+14,b.y+8,b.x+14,b.y+12);}else pdf.text(b.label,b.x+b.size/2,b.y+14,{align:'center'});
       });
-      if (block.rule) { pdf.setDrawColor('#111111'); pdf.setLineWidth(.7); pdf.line(block.x, block.y + block.height - 2, block.x + block.width, block.y + block.height - 2); }
+      block.cells.forEach(cell=>{
+        pdf.setFont('helvetica',cell.bold?'bold':'normal');pdf.setFontSize(cell.size);pdf.setTextColor(cell.color);
+        if(cell.icon && contactIcons[cell.icon]){
+          const icon=contactIcons[cell.icon], dims=icon.viewBox.split(' ').map(Number), scale=9/Math.max(dims[2],dims[3]);
+          const x=cell.x+cell.pad,y=cell.y+cell.pad+.3;
+          pdf.setFillColor(colors.teal);pdf.path(icon.ops.map(op=>({op:op.op,c:op.c.map((v,i)=>v*scale+(i%2?y:x))}))).fill();
+        }
+        cell.lines.forEach((line,i)=>pdf.text(line,cell.x+cell.pad+cell.inset,cell.y+cell.pad+cell.size+i*cell.lh));
+        if(cell.url)pdf.link(cell.x,cell.y,cell.width,cell.height,{url:cell.url});
+      });
+      if(block.rule){pdf.setDrawColor('#d7e3e9');pdf.setLineWidth(.7);pdf.line(block.x,block.y+block.height-2,block.x+block.width,block.y+block.height-2);}
     });
-    pdf.setFontSize(8); pdf.setTextColor('#777777'); pdf.text(`${index + 1} / ${pages.length}`, 555, 822, { align: 'right' });
-  });
-  return pdf;
+    pdf.setFontSize(8);pdf.setTextColor('#777777');pdf.text(`${index+1} / ${pages.length}`,555,822,{align:'right'});
+  });return pdf;
 }
 
 export function createDocx(data) {
-  const none = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
-  const borders = { top: none, bottom: none, left: none, right: none, insideHorizontal: none, insideVertical: none };
-  const paragraphs = block => block.cells.flatMap(cell => cell.lines.map((line, i) => {
-    const run = new TextRun({ text: line, font: 'Arial', size: block.size * 2, bold: block.bold, color: block.color.slice(1) });
-    return new Paragraph({ children: cell.url ? [new ExternalHyperlink({ link: cell.url, children: [run] })] : [run], spacing: { before: i === 0 ? Math.round(block.pad * 20) : 0, after: i === cell.lines.length - 1 ? Math.round(block.pad * 20) : 0, line: Math.round(block.lh * 20), lineRule: 'exact' }, border: block.rule ? { bottom: { style: BorderStyle.SINGLE, size: 6, color: '111111' } } : undefined });
-  }));
-  const children = [];
-  layoutResume(data).forEach((page, index) => {
-    if (index) children.push(new Paragraph({ pageBreakBefore: true, spacing: { before: 0, after: 0, line: 1 }, children: [] }));
-    page.filter(b => b.column === 'header').forEach(block => {
-      if (block.kind !== 'contact') { children.push(...paragraphs(block)); return; }
-      const width = Math.round(10305 / block.cells.length);
-      children.push(new Table({ width: { size: 10305, type: WidthType.DXA }, columnWidths: block.cells.map(() => width), borders, rows: [new TableRow({ children: block.cells.map(cell => new TableCell({ width: { size: width, type: WidthType.DXA }, margins: { top: 0, bottom: 0, left: 0, right: 0 }, children: paragraphs({ ...block, cells: [cell] }) })) })] }));
-    });
-    const columns = ['left', 'right'].map(column => {
-      const result = []; let bottom = null;
-      page.filter(b => b.column === column).forEach(block => {
-        if (bottom !== null && block.y > bottom) result.push(new Paragraph({ spacing: { line: Math.round((block.y - bottom) * 20), lineRule: 'exact', before: 0, after: 0 }, children: [] }));
-        result.push(...paragraphs(block)); bottom = block.y + block.height;
-      });
-      return result.length ? result : [new Paragraph('')];
-    });
-    children.push(new Table({ width: { size: 10305, type: WidthType.DXA }, columnWidths: [5940, 480, 3885], borders, rows: [new TableRow({ children: [columns[0], [new Paragraph('')], columns[1]].map((content, i) => new TableCell({ width: { size: [5940,480,3885][i], type: WidthType.DXA }, margins: { top: 0, bottom: 0, left: 0, right: 0 }, children: content })) })] }));
+  const none={style:BorderStyle.NONE,size:0,color:'FFFFFF'},borders={top:none,bottom:none,left:none,right:none,insideHorizontal:none,insideVertical:none};
+  const paragraphs=cell=>cell.lines.map((line,i)=>{
+    const run=new TextRun({text:line,font:'Arial',size:cell.size*2,bold:cell.bold,color:cell.color.slice(1)});
+    return new Paragraph({children:cell.url?[new ExternalHyperlink({link:cell.url,children:[run]})]:[run],spacing:{before:i===0?Math.round(cell.pad*20):0,after:i===cell.lines.length-1?Math.round(cell.pad*20):0,line:Math.round(cell.lh*20),lineRule:'exact'}});
   });
-  return new Document({ sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 800, bottom: 800, left: 800, right: 800 } } }, children }] });
+  const renderBlock=block=>{
+    if(block.kind==='cards'||block.kind==='tools'||block.kind==='contactRow'){
+      const groups=block.kind==='contactRow'?block.cells.map(c=>[c]):Array.from({length:block.groups.length},(_,i)=>block.cells.filter(c=>c.group===i));
+      const widths=block.kind==='contactRow'?block.cells.map(c=>Math.round(c.width*20)):groups.map(()=>Math.round(block.width*20/groups.length));
+      return [new Table({width:{size:Math.round(block.width*20),type:WidthType.DXA},columnWidths:widths,borders,rows:[new TableRow({cantSplit:true,children:groups.map((cells,i)=>new TableCell({width:{size:widths[i],type:WidthType.DXA},shading:block.kind==='cards'?{fill:colors.pale.slice(1)}:undefined,margins:{top:block.kind==='cards'?160:0,bottom:block.kind==='cards'?160:0,left:block.kind==='cards'?160:0,right:80},children:cells.length?cells.flatMap(paragraphs):[new Paragraph('')]}))})]})];
+    }
+    const result=block.cells.flatMap(paragraphs);
+    if(block.rule)result[0]=new Paragraph({children:[new TextRun({text:block.text,font:'Arial',size:block.size*2,bold:true,color:colors.teal.slice(1)})],spacing:{before:80,after:80,line:Math.round(block.cells[0].lh*20),lineRule:'exact'},border:{bottom:{style:BorderStyle.SINGLE,size:4,color:'D7E3E9'}}});
+    return result;
+  };
+  const children=[];
+  layoutResume(data).forEach((page,index)=>{
+    if(index)children.push(new Paragraph({pageBreakBefore:true,spacing:{before:0,after:0,line:1},children:[]}));
+    page.filter(b=>b.column==='header').forEach(b=>children.push(...renderBlock(b)));
+    const columns=['left','right'].map(column=>{
+      const result=[];let bottom=null;
+      page.filter(b=>b.column===column).forEach(block=>{
+        if(bottom!==null && block.y>bottom)result.push(new Paragraph({spacing:{line:Math.round((block.y-bottom)*20),lineRule:'exact',before:0,after:0},children:[]}));
+        result.push(...renderBlock(block));bottom=block.y+block.height;
+      });return result.length?result:[new Paragraph('')];
+    });
+    if(page.some(b=>b.column==='left'||b.column==='right'))children.push(new Table({width:{size:10305,type:WidthType.DXA},columnWidths:[5940,480,3885],borders,rows:[new TableRow({children:[columns[0],[new Paragraph('')],columns[1]].map((content,i)=>new TableCell({width:{size:[5940,480,3885][i],type:WidthType.DXA},margins:{top:0,bottom:0,left:0,right:0},children:content}))})]}));
+    page.filter(b=>b.column==='footer').forEach(b=>children.push(...renderBlock(b)));
+  });
+  return new Document({sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:800,bottom:800,left:800,right:800}}},children}]});
 }
-export async function downloadWeb2CommunityManagerDocx(data) {
-  const blob = await Packer.toBlob(createDocx(data));
-  const url = URL.createObjectURL(blob), anchor = document.createElement('a');
-  anchor.href = url; anchor.download = 'Web2-Community-Manager.docx'; anchor.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
+export async function downloadWeb2CommunityManagerDocx(data){const blob=await Packer.toBlob(createDocx(data));const url=URL.createObjectURL(blob),anchor=document.createElement('a');anchor.href=url;anchor.download='Web2-Community-Manager.docx';anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
