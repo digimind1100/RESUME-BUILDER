@@ -35,12 +35,16 @@ export function contentBlocks(data, includeEmpty = false) {
   });
   if (present(data.contact?.location) || includeEmpty) contact.push(field(data.contact?.location, ['contact','location'], 'contact', { icon: 'location', weight: 25 }));
   if (contact.length) blocks.push({ kind: 'contactRow', column: 'header', cells: contact });
+  if (blocks.length) { blocks[0].borderTop = true; blocks.at(-1).borderBottom = true; }
   const achievements = (data.achievements || []).map((entry,i) => ({ entry, i })).filter(({entry}) => hasContent(entry) || includeEmpty);
   if (achievements.length) {
     heading('Key Achievements', 'header', 'achievements');
     for (let i=0;i<achievements.length;i+=3) blocks.push({kind:'cards',column:'header', groups: achievements.slice(i,i+3).map(({entry,i}) => ({ fields: [field(entry.title,['achievements',i,'title'],'metric'),field(entry.detail,['achievements',i,'detail'],'metricLabel')] }))});
   }
-  if (present(data.summary) || includeEmpty) {heading('Summary','header','summary');add('summary',data.summary,['summary'],'header');}
+  if (present(data.summary) || includeEmpty) {
+    heading('Summary','header','summary'); blocks.at(-1).borderTop = true;
+    add('summary',data.summary,['summary'],'header',{borderBottom:true});
+  }
   const jobs = (label, key, column) => {
     if (!(data[key] || []).some(hasContent) && !includeEmpty) return;
     heading(label, column, key);
@@ -150,6 +154,9 @@ export function layoutResume(data,{includeEmpty=false}={}) {
   const lastPage=Math.max(left.pageIndex,right.pageIndex);
   const footerY=Math.max(left.pageIndex===lastPage?left.y:margin,right.pageIndex===lastPage?right.y:margin)+9;
   place('footer',margin,fullWidth,footerY,lastPage);
+  for (const page of pages) for (const block of page) {
+    if (block.section === 'summary') block.rule = false;
+  }
   return pages.filter(page=>page.length);
 }
 
@@ -174,6 +181,11 @@ export function createPdf(data) {
         cell.lines.forEach((line,i)=>pdf.text(line,cell.x+cell.pad+cell.inset,cell.y+cell.pad+cell.size+i*cell.lh));
         if(cell.url)pdf.link(cell.x,cell.y,cell.width,cell.height,{url:cell.url});
       });
+      if(block.borderTop || block.borderBottom){
+        pdf.setDrawColor('#9bafb9');pdf.setLineWidth(.5);
+        if(block.borderTop)pdf.line(block.x,block.y-2,block.x+block.width,block.y-2);
+        if(block.borderBottom)pdf.line(block.x,block.y+block.height+1,block.x+block.width,block.y+block.height+1);
+      }
       if(block.rule){pdf.setDrawColor('#d7e3e9');pdf.setLineWidth(.7);pdf.line(block.x,block.y+block.height-2,block.x+block.width,block.y+block.height-2);}
     });
     pdf.setFontSize(8);pdf.setTextColor('#777777');pdf.text(`${index+1} / ${pages.length}`,555,822,{align:'right'});
@@ -182,17 +194,18 @@ export function createPdf(data) {
 
 export function createDocx(data) {
   const none={style:BorderStyle.NONE,size:0,color:'FFFFFF'},borders={top:none,bottom:none,left:none,right:none,insideHorizontal:none,insideVertical:none};
+  const divider={style:BorderStyle.SINGLE,size:4,color:'9BAFB9'};
   const paragraphs=cell=>cell.lines.map((line,i)=>{
     const run=new TextRun({text:line,font:'Arial',size:cell.size*2,bold:cell.bold,color:cell.color.slice(1)});
-    return new Paragraph({children:cell.url?[new ExternalHyperlink({link:cell.url,children:[run]})]:[run],spacing:{before:i===0?Math.round(cell.pad*20):0,after:i===cell.lines.length-1?Math.round(cell.pad*20):0,line:Math.round(cell.lh*20),lineRule:'exact'}});
+    return new Paragraph({children:cell.url?[new ExternalHyperlink({link:cell.url,children:[run]})]:[run],spacing:{before:i===0?Math.round(cell.pad*20):0,after:i===cell.lines.length-1?Math.round(cell.pad*20):0,line:Math.round(cell.lh*20),lineRule:'exact'},border:{...(cell.borderTop && i===0?{top:divider}:{}),...(cell.borderBottom && i===cell.lines.length-1?{bottom:divider}:{})}});
   });
   const renderBlock=block=>{
     if(block.kind==='cards'||block.kind==='tools'||block.kind==='contactRow'){
       const groups=block.kind==='contactRow'?block.cells.map(c=>[c]):Array.from({length:block.groups.length},(_,i)=>block.cells.filter(c=>c.group===i));
       const widths=block.kind==='contactRow'?block.cells.map(c=>Math.round(c.width*20)):groups.map(()=>Math.round(block.width*20/groups.length));
-      return [new Table({width:{size:Math.round(block.width*20),type:WidthType.DXA},columnWidths:widths,borders,rows:[new TableRow({cantSplit:true,children:groups.map((cells,i)=>new TableCell({width:{size:widths[i],type:WidthType.DXA},shading:block.kind==='cards'?{fill:colors.pale.slice(1)}:undefined,margins:{top:block.kind==='cards'?160:0,bottom:block.kind==='cards'?160:0,left:block.kind==='cards'?160:0,right:80},children:cells.length?cells.flatMap(paragraphs):[new Paragraph('')]}))})]})];
+      return [new Table({width:{size:Math.round(block.width*20),type:WidthType.DXA},columnWidths:widths,borders:{...borders,...(block.borderBottom?{bottom:divider}:{})},rows:[new TableRow({cantSplit:true,children:groups.map((cells,i)=>new TableCell({width:{size:widths[i],type:WidthType.DXA},shading:block.kind==='cards'?{fill:colors.pale.slice(1)}:undefined,margins:{top:block.kind==='cards'?160:0,bottom:block.kind==='cards'?160:0,left:block.kind==='cards'?160:0,right:80},children:cells.length?cells.flatMap(paragraphs):[new Paragraph('')]}))})]})];
     }
-    const result=block.cells.flatMap(paragraphs);
+    const result=block.cells.flatMap(cell=>paragraphs({...cell,borderTop:block.borderTop,borderBottom:block.borderBottom}));
     if(block.rule)result[0]=new Paragraph({children:[new TextRun({text:block.text,font:'Arial',size:block.size*2,bold:true,color:colors.teal.slice(1)})],spacing:{before:80,after:80,line:Math.round(block.cells[0].lh*20),lineRule:'exact'},border:{bottom:{style:BorderStyle.SINGLE,size:4,color:'D7E3E9'}}});
     return result;
   };
