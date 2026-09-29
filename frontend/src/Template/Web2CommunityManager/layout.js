@@ -83,14 +83,16 @@ export function contentBlocks(data, includeEmpty = false) {
   };
   jobs('Experience','experience','left');
   pairs('Skills','skills','right');
-  jobs('Additional Experience','additional','right');
   pairs('Certifications','certifications','right');
   const tools=(data.tools || []).map((entry,i)=>({entry,i})).filter(({entry})=>hasContent(entry)||includeEmpty);
   if(tools.length) {
-    heading('Tools & Platforms','footer','tools');
+    heading('Tools & Platforms','right','tools');
     const badges = ['C','M','N','Z','arrow','A'];
-    for(let i=0;i<tools.length;i+=2) blocks.push({kind:'tools',column:'footer',groups:tools.slice(i,i+2).map(({entry,i})=>({badge:badges[i] || entry.title?.charAt(0) || 'T',fields:[field(entry.title,['tools',i,'title'],'toolTitle',{uppercase:true}),field(entry.detail,['tools',i,'detail'],'toolDetail')]}))});
+    // Read the former two-column grid down each column, preserving editable source indices.
+    const stackedTools = [...tools.filter(({i})=>i%2===0), ...tools.filter(({i})=>i%2===1)];
+    for(const {entry,i} of stackedTools) blocks.push({kind:'tools',column:'right',groups:[{badge:badges[i] || entry.title?.charAt(0) || 'T',fields:[field(entry.title,['tools',i,'title'],'toolTitle',{uppercase:true}),field(entry.detail,['tools',i,'detail'],'toolDetail')]}]});
   }
+  jobs('Additional Experience','additional','right');
   pairs('Education','education','footer');
   return blocks;
 }
@@ -119,7 +121,7 @@ export function layoutResume(data,{includeEmpty=false}={}) {
   const measureBlockContent=(block,width)=>{
     const cells=[],rects=[],badges=[];
     if(block.groups) {
-      const cols=block.kind==='cards'?3:2, gap=block.kind==='cards'?9:20,cw=(width-gap*(cols-1))/cols;
+      const cols=block.kind==='cards'?3:1, gap=block.kind==='cards'?9:20,cw=(width-gap*(cols-1))/cols;
       let height=0;
       block.groups.forEach((group,i)=>{
         const dx=i*(cw+gap), inset=block.kind==='cards'?12:32;

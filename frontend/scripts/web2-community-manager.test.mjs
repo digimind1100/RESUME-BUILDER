@@ -115,8 +115,10 @@ test('requested header, vector icons, metric cards and tool grid match the new b
   assert.equal(cards.rects.length,3);
   assert.deepEqual(cards.cells.filter(c=>c.kind==='metric').map(c=>c.text),['5K','42%','20 MIN']);
   const tools = pages.flat().filter(b=>b.kind==='tools');
-  assert.equal(tools.length,3);
-  tools.forEach(row=>{assert.equal(row.badges.length,2);assert.equal(row.groups.length,2);});
+  assert.equal(tools.length,6);
+  tools.forEach(row=>{assert.equal(row.badges.length,1);assert.equal(row.groups.length,1);assert.equal(row.column,'right');});
+  assert.deepEqual(tools.map(row=>row.badges[0].label),['C','N','arrow','M','Z','A']);
+  assert.deepEqual(pages.flat().filter(b=>b.column==='right' && b.kind==='heading').map(b=>b.section),['skills','certifications','tools','additional']);
   const rendered = renderPageSvg(pages[0],0,pages.length);
   assert.ok(rendered.includes('viewBox="0 0 448 512"'), 'LinkedIn icon is present');
   assert.ok(rendered.includes('rx="8"'), 'achievement cards have rounded corners');
