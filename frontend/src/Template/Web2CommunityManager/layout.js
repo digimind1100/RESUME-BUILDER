@@ -8,6 +8,7 @@ const present = value => String(value ?? '').trim();
 const hasContent = value => typeof value === 'string' ? Boolean(present(value)) : Array.isArray(value) ? value.some(hasContent) : value && typeof value === 'object' ? Object.values(value).some(hasContent) : false;
 export const pageGeometry = { width: 595.28, height: 841.89, margin: 40, bottom: 801, leftWidth: 297, rightWidth: 194.28, gutter: 24 };
 const borderedBlockPadding = 6;
+const achievementBlockPadding = 6;
 const field = (text, path, kind, extra = {}) => ({ text: present(text), source: String(text ?? ''), path, kind, ...extra });
 
 export function contentBlocks(data, includeEmpty = false) {
@@ -40,7 +41,9 @@ export function contentBlocks(data, includeEmpty = false) {
   const achievements = (data.achievements || []).map((entry,i) => ({ entry, i })).filter(({entry}) => hasContent(entry) || includeEmpty);
   if (achievements.length) {
     heading('Key Achievements', 'header', 'achievements');
+    blocks.at(-1).paddingTop = achievementBlockPadding;
     for (let i=0;i<achievements.length;i+=3) blocks.push({kind:'cards',column:'header', groups: achievements.slice(i,i+3).map(({entry,i}) => ({ fields: [field(entry.title,['achievements',i,'title'],'metric'),field(entry.detail,['achievements',i,'detail'],'metricLabel')] }))});
+    blocks.at(-1).paddingBottom = achievementBlockPadding;
   }
   if (present(data.summary) || includeEmpty) {
     heading('Summary','header','summary'); blocks.at(-1).borderTop = true;
@@ -122,9 +125,9 @@ export function layoutResume(data,{includeEmpty=false}={}) {
   };
   const measureBlock=(block,width)=>{
     const measured=measureBlockContent(block,width);
-    const top=block.borderTop?(block.borderTopPadding ?? borderedBlockPadding):0;
-    const bottom=block.borderBottom?borderedBlockPadding:0;
-    return {...measured,height:measured.height+top+bottom,cells:measured.cells.map(cell=>({...cell,y:cell.y+top}))};
+    const top=(block.paddingTop || 0)+(block.borderTop?(block.borderTopPadding ?? borderedBlockPadding):0);
+    const bottom=(block.paddingBottom || 0)+(block.borderBottom?borderedBlockPadding:0);
+    return {...measured,height:measured.height+top+bottom,cells:measured.cells.map(cell=>({...cell,y:cell.y+top})),rects:measured.rects.map(rect=>({...rect,y:rect.y+top})),badges:measured.badges.map(badge=>({...badge,y:badge.y+top}))};
   };
   const place=(column,x,width,start,startPage=0)=>{
     let pageIndex=startPage,y=start;
@@ -210,10 +213,10 @@ export function createDocx(data) {
     if(block.kind==='cards'||block.kind==='tools'||block.kind==='contactRow'){
       const groups=block.kind==='contactRow'?block.cells.map(c=>[c]):Array.from({length:block.groups.length},(_,i)=>block.cells.filter(c=>c.group===i));
       const widths=block.kind==='contactRow'?block.cells.map(c=>Math.round(c.width*20)):groups.map(()=>Math.round(block.width*20/groups.length));
-      return [new Table({width:{size:Math.round(block.width*20),type:WidthType.DXA},columnWidths:widths,borders:{...borders,...(block.borderBottom?{bottom:divider}:{})},rows:[new TableRow({cantSplit:true,children:groups.map((cells,i)=>new TableCell({width:{size:widths[i],type:WidthType.DXA},shading:block.kind==='cards'?{fill:colors.pale.slice(1)}:undefined,margins:{top:block.kind==='cards'?160:0,bottom:block.kind==='cards'?160:block.borderBottom?borderedBlockPadding*20:0,left:block.kind==='cards'?160:0,right:80},children:cells.length?cells.flatMap(paragraphs):[new Paragraph('')]}))})]})];
+      return [new Table({width:{size:Math.round(block.width*20),type:WidthType.DXA},columnWidths:widths,borders:{...borders,...(block.borderBottom?{bottom:divider}:{})},rows:[new TableRow({cantSplit:true,children:groups.map((cells,i)=>new TableCell({width:{size:widths[i],type:WidthType.DXA},shading:block.kind==='cards'?{fill:colors.pale.slice(1)}:undefined,margins:{top:block.kind==='cards'?160:0,bottom:block.kind==='cards'?160:block.borderBottom?borderedBlockPadding*20:0,left:block.kind==='cards'?160:0,right:80},children:cells.length?cells.flatMap(paragraphs):[new Paragraph('')]}))})]}),...(block.paddingBottom?[new Paragraph({children:[],spacing:{before:0,after:0,line:block.paddingBottom*20,lineRule:'exact'}})]:[])];
     }
     const result=block.cells.flatMap(cell=>paragraphs({...cell,borderTop:block.borderTop,borderBottom:block.borderBottom}));
-    if(block.rule)result[0]=new Paragraph({children:[new TextRun({text:block.text,font:'Arial',size:block.size*2,bold:true,color:colors.teal.slice(1)})],spacing:{before:80,after:80,line:Math.round(block.cells[0].lh*20),lineRule:'exact'},border:{bottom:{style:BorderStyle.SINGLE,size:4,color:'D7E3E9'}}});
+    if(block.rule)result[0]=new Paragraph({children:[new TextRun({text:block.text,font:'Arial',size:block.size*2,bold:true,color:colors.teal.slice(1)})],spacing:{before:80+(block.paddingTop || 0)*20,after:80,line:Math.round(block.cells[0].lh*20),lineRule:'exact'},border:{bottom:{style:BorderStyle.SINGLE,size:4,color:'D7E3E9'}}});
     return result;
   };
   const children=[];
