@@ -64,8 +64,8 @@ export function contentBlocks(data, includeEmpty = false) {
     heading('Summary','header','summary'); blocks.at(-1).borderTop = true;
     const headingStyle = style('heading'), summaryStyle = style('summary');
     const visibleTopGap = borderedBlockPadding + headingStyle.pad + headingStyle.size * (1 - 0.718);
-    // Account for the paragraph's line box and Helvetica's descending letters.
-    const borderBottomPadding = visibleTopGap - summaryStyle.pad - summaryStyle.size * (0.18 - 0.207);
+    // Account for descending letters, then reduce the bottom gap by 2px at the 794px preview width.
+    const borderBottomPadding = visibleTopGap - summaryStyle.pad - summaryStyle.size * (0.18 - 0.207) - 2 * pageGeometry.width / 794;
     add('summary',data.summary,['summary'],'header',{borderBottom:true,borderBottomPadding});
   }
   const jobs = (label, key, column) => {
