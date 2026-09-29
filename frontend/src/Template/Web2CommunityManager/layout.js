@@ -9,12 +9,23 @@ const hasContent = value => typeof value === 'string' ? Boolean(present(value)) 
 export const pageGeometry = { width: 595.28, height: 841.89, margin: 40, bottom: 801, leftWidth: 297, rightWidth: 194.28, gutter: 24 };
 const borderedBlockPadding = 6;
 const achievementBlockPadding = 6;
+const bodySectionGap = 7;
 const field = (text, path, kind, extra = {}) => ({ text: present(text), source: String(text ?? ''), path, kind, ...extra });
 
 export function contentBlocks(data, includeEmpty = false) {
   const blocks = [];
   const add = (kind, text, path, column, extra = {}) => { if (present(text) || (includeEmpty && path)) blocks.push({ ...field(text, path, kind, extra), column }); };
-  const heading = (text, column, section) => add('heading', text.toUpperCase(), null, column, { section });
+  const heading = (text, column, section) => {
+    const extra = { section };
+    if (section === 'experience') {
+      // Match Summary-divider-to-cap-top with baseline-to-heading-divider.
+      const headingStyle = style('heading');
+      const topGap = bodySectionGap + headingStyle.pad + headingStyle.size * (1 - 0.718);
+      const bottomGap = headingStyle.pad + headingStyle.size * 0.18 - 2;
+      extra.paddingBottom = topGap - bottomGap;
+    }
+    add('heading', text.toUpperCase(), null, column, extra);
+  };
   const pairs = (label, key, column) => {
     const list = data[key] || [];
     if (!list.some(hasContent) && !includeEmpty) return;
@@ -167,8 +178,8 @@ export function layoutResume(data,{includeEmpty=false}={}) {
     return {y,pageIndex};
   };
   const header=place('header',margin,fullWidth,margin);
-  const left=place('left',margin,leftWidth,header.y+7,header.pageIndex);
-  const right=place('right',margin+leftWidth+gutter,rightWidth,header.y+7,header.pageIndex);
+  const left=place('left',margin,leftWidth,header.y+bodySectionGap,header.pageIndex);
+  const right=place('right',margin+leftWidth+gutter,rightWidth,header.y+bodySectionGap,header.pageIndex);
   const lastPage=Math.max(left.pageIndex,right.pageIndex);
   const footerY=Math.max(left.pageIndex===lastPage?left.y:margin,right.pageIndex===lastPage?right.y:margin)+9;
   place('footer',margin,fullWidth,footerY,lastPage);
