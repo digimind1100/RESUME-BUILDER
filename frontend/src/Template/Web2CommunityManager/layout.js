@@ -36,7 +36,7 @@ export function contentBlocks(data, includeEmpty = false) {
   });
   if (present(data.contact?.location) || includeEmpty) contact.push(field(data.contact?.location, ['contact','location'], 'contact', { icon: 'location', weight: 25 }));
   if (contact.length) blocks.push({ kind: 'contactRow', column: 'header', cells: contact });
-  if (blocks.length) { blocks[0].borderTop = true; blocks.at(-1).borderBottom = true; }
+  if (blocks.length) { blocks[0].borderTop = true; blocks[0].borderTopPadding = 0; blocks.at(-1).borderBottom = true; }
   const achievements = (data.achievements || []).map((entry,i) => ({ entry, i })).filter(({entry}) => hasContent(entry) || includeEmpty);
   if (achievements.length) {
     heading('Key Achievements', 'header', 'achievements');
@@ -122,7 +122,7 @@ export function layoutResume(data,{includeEmpty=false}={}) {
   };
   const measureBlock=(block,width)=>{
     const measured=measureBlockContent(block,width);
-    const top=block.borderTop?borderedBlockPadding:0;
+    const top=block.borderTop?(block.borderTopPadding ?? borderedBlockPadding):0;
     const bottom=block.borderBottom?borderedBlockPadding:0;
     return {...measured,height:measured.height+top+bottom,cells:measured.cells.map(cell=>({...cell,y:cell.y+top}))};
   };
@@ -204,7 +204,7 @@ export function createDocx(data) {
   const divider={style:BorderStyle.SINGLE,size:4,color:'9BAFB9'};
   const paragraphs=cell=>cell.lines.map((line,i)=>{
     const run=new TextRun({text:line,font:'Arial',size:cell.size*2,bold:cell.bold,color:cell.color.slice(1)});
-    return new Paragraph({children:cell.url?[new ExternalHyperlink({link:cell.url,children:[run]})]:[run],spacing:{before:i===0?Math.round((cell.pad+(cell.borderTop?borderedBlockPadding:0))*20):0,after:i===cell.lines.length-1?Math.round((cell.pad+(cell.borderBottom?borderedBlockPadding:0))*20):0,line:Math.round(cell.lh*20),lineRule:'exact'},border:{...(cell.borderTop && i===0?{top:divider}:{}),...(cell.borderBottom && i===cell.lines.length-1?{bottom:divider}:{})}});
+    return new Paragraph({children:cell.url?[new ExternalHyperlink({link:cell.url,children:[run]})]:[run],spacing:{before:i===0?Math.round((cell.pad+(cell.borderTop?(cell.borderTopPadding ?? borderedBlockPadding):0))*20):0,after:i===cell.lines.length-1?Math.round((cell.pad+(cell.borderBottom?borderedBlockPadding:0))*20):0,line:Math.round(cell.lh*20),lineRule:'exact'},border:{...(cell.borderTop && i===0?{top:divider}:{}),...(cell.borderBottom && i===cell.lines.length-1?{bottom:divider}:{})}});
   });
   const renderBlock=block=>{
     if(block.kind==='cards'||block.kind==='tools'||block.kind==='contactRow'){
