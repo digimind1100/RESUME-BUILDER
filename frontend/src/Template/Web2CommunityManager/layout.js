@@ -40,10 +40,14 @@ export function contentBlocks(data, includeEmpty = false) {
   if (blocks.length) { blocks[0].borderTop = true; blocks[0].borderTopPadding = 0; blocks.at(-1).borderBottom = true; }
   const achievements = (data.achievements || []).map((entry,i) => ({ entry, i })).filter(({entry}) => hasContent(entry) || includeEmpty);
   if (achievements.length) {
+    const headingStyle = style('heading');
+    // Match visible uppercase text bounds (Helvetica Bold cap height: 718/1000).
+    const visibleGap = achievementBlockPadding + headingStyle.pad + headingStyle.size * (1 - 0.718);
     heading('Key Achievements', 'header', 'achievements');
     blocks.at(-1).paddingTop = achievementBlockPadding;
+    blocks.at(-1).paddingBottom = visibleGap - (headingStyle.pad + headingStyle.size * 0.18);
     for (let i=0;i<achievements.length;i+=3) blocks.push({kind:'cards',column:'header', groups: achievements.slice(i,i+3).map(({entry,i}) => ({ fields: [field(entry.title,['achievements',i,'title'],'metric'),field(entry.detail,['achievements',i,'detail'],'metricLabel')] }))});
-    blocks.at(-1).paddingBottom = achievementBlockPadding;
+    blocks.at(-1).paddingBottom = visibleGap;
   }
   if (present(data.summary) || includeEmpty) {
     heading('Summary','header','summary'); blocks.at(-1).borderTop = true;
@@ -216,7 +220,7 @@ export function createDocx(data) {
       return [new Table({width:{size:Math.round(block.width*20),type:WidthType.DXA},columnWidths:widths,borders:{...borders,...(block.borderBottom?{bottom:divider}:{})},rows:[new TableRow({cantSplit:true,children:groups.map((cells,i)=>new TableCell({width:{size:widths[i],type:WidthType.DXA},shading:block.kind==='cards'?{fill:colors.pale.slice(1)}:undefined,margins:{top:block.kind==='cards'?160:0,bottom:block.kind==='cards'?160:block.borderBottom?borderedBlockPadding*20:0,left:block.kind==='cards'?160:0,right:80},children:cells.length?cells.flatMap(paragraphs):[new Paragraph('')]}))})]}),...(block.paddingBottom?[new Paragraph({children:[],spacing:{before:0,after:0,line:block.paddingBottom*20,lineRule:'exact'}})]:[])];
     }
     const result=block.cells.flatMap(cell=>paragraphs({...cell,borderTop:block.borderTop,borderBottom:block.borderBottom}));
-    if(block.rule)result[0]=new Paragraph({children:[new TextRun({text:block.text,font:'Arial',size:block.size*2,bold:true,color:colors.teal.slice(1)})],spacing:{before:80+(block.paddingTop || 0)*20,after:80,line:Math.round(block.cells[0].lh*20),lineRule:'exact'},border:{bottom:{style:BorderStyle.SINGLE,size:4,color:'D7E3E9'}}});
+    if(block.rule)result[0]=new Paragraph({children:[new TextRun({text:block.text,font:'Arial',size:block.size*2,bold:true,color:colors.teal.slice(1)})],spacing:{before:80+(block.paddingTop || 0)*20,after:80+(block.paddingBottom || 0)*20,line:Math.round(block.cells[0].lh*20),lineRule:'exact'},border:{bottom:{style:BorderStyle.SINGLE,size:4,color:'D7E3E9'}}});
     return result;
   };
   const children=[];
