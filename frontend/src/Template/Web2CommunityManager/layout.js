@@ -83,7 +83,6 @@ export function contentBlocks(data, includeEmpty = false) {
   };
   jobs('Experience','experience','left');
   pairs('Skills','skills','right');
-  pairs('Certifications','certifications','right');
   const tools=(data.tools || []).map((entry,i)=>({entry,i})).filter(({entry})=>hasContent(entry)||includeEmpty);
   if(tools.length) {
     heading('Tools & Platforms','right','tools');
@@ -92,6 +91,7 @@ export function contentBlocks(data, includeEmpty = false) {
     const stackedTools = [...tools.filter(({i})=>i%2===0), ...tools.filter(({i})=>i%2===1)];
     for(const {entry,i} of stackedTools) blocks.push({kind:'tools',column:'right',groups:[{badge:badges[i] || entry.title?.charAt(0) || 'T',fields:[field(entry.title,['tools',i,'title'],'toolTitle',{uppercase:true}),field(entry.detail,['tools',i,'detail'],'toolDetail')]}]});
   }
+  pairs('Certifications','certifications','right');
   jobs('Additional Experience','additional','right');
   pairs('Education','education','footer');
   return blocks;
