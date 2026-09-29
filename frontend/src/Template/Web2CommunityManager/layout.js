@@ -18,11 +18,11 @@ export function contentBlocks(data, includeEmpty = false) {
   const heading = (text, column, section) => {
     const extra = { section };
     if (section === 'experience' || section === 'skills') {
-      // Keep both headings aligned; reduce the bottom gap by 2px at the 794px preview width.
+      // Keep both headings aligned; reduce the bottom gap by 4px at the 794px preview width.
       const headingStyle = style('heading');
       const topGap = bodySectionGap + headingStyle.pad + headingStyle.size * (1 - 0.718);
       const bottomGap = headingStyle.pad + headingStyle.size * 0.18 - 2;
-      extra.paddingBottom = topGap - bottomGap - 2 * pageGeometry.width / 794;
+      extra.paddingBottom = topGap - bottomGap - 4 * pageGeometry.width / 794;
     }
     add('heading', text.toUpperCase(), null, column, extra);
   };
