@@ -17,8 +17,8 @@ export function contentBlocks(data, includeEmpty = false) {
   const add = (kind, text, path, column, extra = {}) => { if (present(text) || (includeEmpty && path)) blocks.push({ ...field(text, path, kind, extra), column }); };
   const heading = (text, column, section) => {
     const extra = { section };
-    if (section === 'experience') {
-      // Match Summary-divider-to-cap-top with baseline-to-heading-divider.
+    if (section === 'experience' || section === 'skills') {
+      // Keep both column headings on the same baseline and divider, with equal visible gaps.
       const headingStyle = style('heading');
       const topGap = bodySectionGap + headingStyle.pad + headingStyle.size * (1 - 0.718);
       const bottomGap = headingStyle.pad + headingStyle.size * 0.18 - 2;
