@@ -7,6 +7,7 @@ export const safeUrl = value => /^https?:\/\//i.test(value || '') ? value : unde
 const present = value => String(value ?? '').trim();
 const hasContent = value => typeof value === 'string' ? Boolean(present(value)) : Array.isArray(value) ? value.some(hasContent) : value && typeof value === 'object' ? Object.values(value).some(hasContent) : false;
 export const pageGeometry = { width: 595.28, height: 841.89, margin: 40, bottom: 801, leftWidth: 297, rightWidth: 194.28, gutter: 24 };
+const borderedBlockPadding = 6;
 const field = (text, path, kind, extra = {}) => ({ text: present(text), source: String(text ?? ''), path, kind, ...extra });
 
 export function contentBlocks(data, includeEmpty = false) {
@@ -93,7 +94,7 @@ export function layoutResume(data,{includeEmpty=false}={}) {
     const lh=s.size*1.18;
     return {...cell,...s,width,lines,lh,inset,height:lines.length*lh+s.pad*2};
   };
-  const measureBlock=(block,width)=>{
+  const measureBlockContent=(block,width)=>{
     const cells=[],rects=[],badges=[];
     if(block.groups) {
       const cols=block.kind==='cards'?3:2, gap=block.kind==='cards'?9:20,cw=(width-gap*(cols-1))/cols;
@@ -118,6 +119,12 @@ export function layoutResume(data,{includeEmpty=false}={}) {
       return {cells,rects,badges,height:Math.max(...cells.map(c=>c.height))};
     }
     const cell=measureCell(block,width); return {cells:[{...cell,x:0,y:0}],rects,badges,height:cell.height};
+  };
+  const measureBlock=(block,width)=>{
+    const measured=measureBlockContent(block,width);
+    const top=block.borderTop?borderedBlockPadding:0;
+    const bottom=block.borderBottom?borderedBlockPadding:0;
+    return {...measured,height:measured.height+top+bottom,cells:measured.cells.map(cell=>({...cell,y:cell.y+top}))};
   };
   const place=(column,x,width,start,startPage=0)=>{
     let pageIndex=startPage,y=start;
@@ -183,8 +190,8 @@ export function createPdf(data) {
       });
       if(block.borderTop || block.borderBottom){
         pdf.setDrawColor('#9bafb9');pdf.setLineWidth(.5);
-        if(block.borderTop)pdf.line(block.x,block.y-2,block.x+block.width,block.y-2);
-        if(block.borderBottom)pdf.line(block.x,block.y+block.height+1,block.x+block.width,block.y+block.height+1);
+        if(block.borderTop)pdf.line(block.x,block.y,block.x+block.width,block.y);
+        if(block.borderBottom)pdf.line(block.x,block.y+block.height,block.x+block.width,block.y+block.height);
       }
       if(block.rule){pdf.setDrawColor('#d7e3e9');pdf.setLineWidth(.7);pdf.line(block.x,block.y+block.height-2,block.x+block.width,block.y+block.height-2);}
     });
@@ -197,13 +204,13 @@ export function createDocx(data) {
   const divider={style:BorderStyle.SINGLE,size:4,color:'9BAFB9'};
   const paragraphs=cell=>cell.lines.map((line,i)=>{
     const run=new TextRun({text:line,font:'Arial',size:cell.size*2,bold:cell.bold,color:cell.color.slice(1)});
-    return new Paragraph({children:cell.url?[new ExternalHyperlink({link:cell.url,children:[run]})]:[run],spacing:{before:i===0?Math.round(cell.pad*20):0,after:i===cell.lines.length-1?Math.round(cell.pad*20):0,line:Math.round(cell.lh*20),lineRule:'exact'},border:{...(cell.borderTop && i===0?{top:divider}:{}),...(cell.borderBottom && i===cell.lines.length-1?{bottom:divider}:{})}});
+    return new Paragraph({children:cell.url?[new ExternalHyperlink({link:cell.url,children:[run]})]:[run],spacing:{before:i===0?Math.round((cell.pad+(cell.borderTop?borderedBlockPadding:0))*20):0,after:i===cell.lines.length-1?Math.round((cell.pad+(cell.borderBottom?borderedBlockPadding:0))*20):0,line:Math.round(cell.lh*20),lineRule:'exact'},border:{...(cell.borderTop && i===0?{top:divider}:{}),...(cell.borderBottom && i===cell.lines.length-1?{bottom:divider}:{})}});
   });
   const renderBlock=block=>{
     if(block.kind==='cards'||block.kind==='tools'||block.kind==='contactRow'){
       const groups=block.kind==='contactRow'?block.cells.map(c=>[c]):Array.from({length:block.groups.length},(_,i)=>block.cells.filter(c=>c.group===i));
       const widths=block.kind==='contactRow'?block.cells.map(c=>Math.round(c.width*20)):groups.map(()=>Math.round(block.width*20/groups.length));
-      return [new Table({width:{size:Math.round(block.width*20),type:WidthType.DXA},columnWidths:widths,borders:{...borders,...(block.borderBottom?{bottom:divider}:{})},rows:[new TableRow({cantSplit:true,children:groups.map((cells,i)=>new TableCell({width:{size:widths[i],type:WidthType.DXA},shading:block.kind==='cards'?{fill:colors.pale.slice(1)}:undefined,margins:{top:block.kind==='cards'?160:0,bottom:block.kind==='cards'?160:0,left:block.kind==='cards'?160:0,right:80},children:cells.length?cells.flatMap(paragraphs):[new Paragraph('')]}))})]})];
+      return [new Table({width:{size:Math.round(block.width*20),type:WidthType.DXA},columnWidths:widths,borders:{...borders,...(block.borderBottom?{bottom:divider}:{})},rows:[new TableRow({cantSplit:true,children:groups.map((cells,i)=>new TableCell({width:{size:widths[i],type:WidthType.DXA},shading:block.kind==='cards'?{fill:colors.pale.slice(1)}:undefined,margins:{top:block.kind==='cards'?160:0,bottom:block.kind==='cards'?160:block.borderBottom?borderedBlockPadding*20:0,left:block.kind==='cards'?160:0,right:80},children:cells.length?cells.flatMap(paragraphs):[new Paragraph('')]}))})]})];
     }
     const result=block.cells.flatMap(cell=>paragraphs({...cell,borderTop:block.borderTop,borderBottom:block.borderBottom}));
     if(block.rule)result[0]=new Paragraph({children:[new TextRun({text:block.text,font:'Arial',size:block.size*2,bold:true,color:colors.teal.slice(1)})],spacing:{before:80,after:80,line:Math.round(block.cells[0].lh*20),lineRule:'exact'},border:{bottom:{style:BorderStyle.SINGLE,size:4,color:'D7E3E9'}}});

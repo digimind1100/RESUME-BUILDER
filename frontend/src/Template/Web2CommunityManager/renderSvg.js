@@ -11,7 +11,7 @@ export function renderPageContent(page) {
       return iconSvg + (cell.url ? `<a href="${esc(cell.url)}">${lines}</a>` : lines);
     }).join('');
     const rule = block.rule ? `<line x1="${block.x}" x2="${block.x+block.width}" y1="${block.y+block.height-2}" y2="${block.y+block.height-2}" stroke="#d7e3e9" stroke-width=".7"/>` : '';
-    const dividers = [block.borderTop ? block.y-2 : null, block.borderBottom ? block.y+block.height+1 : null].filter(y=>y!==null).map(y=>`<line x1="${block.x}" x2="${block.x+block.width}" y1="${y}" y2="${y}" stroke="#9bafb9" stroke-width=".5"/>`).join('');
+    const dividers = [block.borderTop ? block.y : null, block.borderBottom ? block.y+block.height : null].filter(y=>y!==null).map(y=>`<line x1="${block.x}" x2="${block.x+block.width}" y1="${y}" y2="${y}" stroke="#9bafb9" stroke-width=".5"/>`).join('');
     return backgrounds + badges + cells + rule + dividers;
   }).join('');
 }

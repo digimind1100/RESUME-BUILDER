@@ -87,7 +87,8 @@ test('natural flow fills the first page and every editable field has a source pa
   const pages = layoutResume(defaultData);
   for (const column of ['left', 'right'].filter(column => pages.slice(1).some(page => page.some(block => block.column === column)))) {
     const blocks = pages[0].filter(b => b.column === column);
-    assert.ok(Math.max(...blocks.map(b=>b.y+b.height)) > 750);
+    // Allow the next job heading and its first lines to stay together.
+    assert.ok(Math.max(...blocks.map(b=>b.y+b.height)) > 735);
   }
   assert.ok(!contentBlocks(defaultData).some(b=>b.kind==='break'));
   for (const page of pages) for (const block of page) for (const cell of block.cells) {
