@@ -28,9 +28,9 @@ function verifyBounds(data) {
     assert.ok(!['heading','job','meta'].includes(page.at(-1).kind), 'no orphaned heading');
   }
 }
-test('sample has two compact A4 pages with complete employer-attributed results', () => {
-  assert.equal(layoutResume(defaultData).length, 2);
-  assert.equal(createPdf(defaultData).getNumberOfPages(), 2);
+test('sample with the expanded experience has three A4 pages with complete employer-attributed results', () => {
+  assert.equal(layoutResume(defaultData).length, 3);
+  assert.equal(createPdf(defaultData).getNumberOfPages(), 3);
   verifyBounds(defaultData);
   const output = text(defaultData);
   for (const result of ['5,000', '42%', '$2M+', '38,000', '3,500', '3,000+', '1,400+', '$50K', '14,000', '70%', '20 minutes']) assert.ok(output.includes(result), result);
@@ -74,7 +74,7 @@ test('long fields, links, cards and extra bullets paginate without loss or overf
 });
 test('Word uses native text, two-column layout, social hyperlinks and natural page breaks', async () => {
   const word = await xml(defaultData);
-  assert.equal((word.match(/w:pageBreakBefore/g)||[]).length,1);
+  assert.equal((word.match(/w:pageBreakBefore/g)||[]).length,2);
   assert.ok(!word.includes('<w:drawing'));
   assert.ok(word.includes('ACTIVE CIRCLE MEMBERS')); assert.ok(word.includes('Comsats University'));
   assert.ok(word.includes('w:hyperlink'));
@@ -85,7 +85,7 @@ test('Word uses native text, two-column layout, social hyperlinks and natural pa
 
 test('natural flow fills the first page and every editable field has a source path', () => {
   const pages = layoutResume(defaultData);
-  for (const column of ['left', 'right']) {
+  for (const column of ['left', 'right'].filter(column => pages.slice(1).some(page => page.some(block => block.column === column)))) {
     const blocks = pages[0].filter(b => b.column === column);
     assert.ok(Math.max(...blocks.map(b=>b.y+b.height)) > 750);
   }

@@ -40,6 +40,7 @@ export function contentBlocks(data, includeEmpty = false) {
     heading('Key Achievements', 'header', 'achievements');
     for (let i=0;i<achievements.length;i+=3) blocks.push({kind:'cards',column:'header', groups: achievements.slice(i,i+3).map(({entry,i}) => ({ fields: [field(entry.title,['achievements',i,'title'],'metric'),field(entry.detail,['achievements',i,'detail'],'metricLabel')] }))});
   }
+  if (present(data.summary) || includeEmpty) {heading('Summary','header','summary');add('summary',data.summary,['summary'],'header');}
   const jobs = (label, key, column) => {
     if (!(data[key] || []).some(hasContent) && !includeEmpty) return;
     heading(label, column, key);
@@ -54,7 +55,6 @@ export function contentBlocks(data, includeEmpty = false) {
     });
   };
   jobs('Experience','experience','left');
-  if (present(data.summary) || includeEmpty) {heading('Summary','right','summary');add('summary',data.summary,['summary'],'right');}
   pairs('Skills','skills','right');
   jobs('Additional Experience','additional','right');
   pairs('Certifications','certifications','right');
