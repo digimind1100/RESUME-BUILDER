@@ -1,4 +1,4 @@
-﻿.wcm-workspace{width:100%;color:#333;font-family:Arial,Helvetica,sans-serif}
+.wcm-workspace{width:100%;color:#333;font-family:Arial,Helvetica,sans-serif}
 .wcm-pages{max-width:794px;margin:auto}
 .wcm-page{display:block;width:100%;height:auto;margin:0 0 20px;box-shadow:0 3px 18px #142d4520;background:white;overflow:visible}
 .wcm-page text{user-select:text}
@@ -19,14 +19,14 @@
 .wcm-profile-option input[type=checkbox]{width:auto}
 .wcm-bullet-option{display:flex;justify-content:space-between;gap:8px;padding:5px 0}
 .wcm-bullet-option>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:65%}
-@media print{@page{size:A4;margin:0}body:has(.wcm-workspace) *{visibility:hidden}body:has(.wcm-workspace) .wcm-pages,body:has(.wcm-workspace) .wcm-pages *{visibility:visible}.wcm-pages{position:absolute;left:0;top:0;width:210mm;max-width:none}.wcm-page{width:210mm;height:297mm;margin:0;box-shadow:none;break-after:page}.wcm-page:last-child{break-after:auto}.template-layout--web2-community-manager .no-pdf{display:none!important}}
+@media print{@page{size:A4;margin:0}body:has(.wcm-workspace) *{visibility:hidden}body:has(.wcm-workspace) .wcm-pages,body:has(.wcm-workspace) .wcm-pages *{visibility:visible}.wcm-pages{position:absolute;left:0;top:0;width:210mm;max-width:none}.wcm-page{width:210mm;height:297mm;margin:0;box-shadow:none;break-after:page}.wcm-page:last-child{break-after:auto}.template-layout--web2community-manager .no-pdf{display:none!important}}
 /* Keep the desktop picker at its previous two-card width. */
 @media (min-width: 901px), (min-width: 769px) and (orientation: portrait) {
-  .template-layout--web2-community-manager { --template-toolbar-width: min(794px, calc(100vw - 394px)); }
-  .template-layout--web2-community-manager .template-workspace { justify-content: space-between; }
-  .template-layout--web2-community-manager .template-picker { flex: 0 0 340px; width: 340px; max-width: 340px; }
-  .template-layout--web2-community-manager .template-picker-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .template-layout--web2-community-manager .template-picker-heading { width: 340px; max-width: 340px; }
-  .template-layout--web2-community-manager .template-preview-stage { flex: 0 1 794px; width: calc(100% - 358px); max-width: 794px; }
-  .template-layout--web2-community-manager .template-preview-stage > .wcm-workspace { width: 100%; max-width: 794px; }
+  .template-layout--web2community-manager { --template-toolbar-width: min(794px, calc(100vw - 394px)); }
+  .template-layout--web2community-manager .template-workspace { justify-content: space-between; }
+  .template-layout--web2community-manager .template-picker { flex: 0 0 340px; width: 340px; max-width: 340px; }
+  .template-layout--web2community-manager .template-picker-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .template-layout--web2community-manager .template-picker-heading { width: 340px; max-width: 340px; }
+  .template-layout--web2community-manager .template-preview-stage { flex: 0 1 794px; width: calc(100% - 358px); max-width: 794px; }
+  .template-layout--web2community-manager .template-preview-stage > .wcm-workspace { width: 100%; max-width: 794px; }
 }
