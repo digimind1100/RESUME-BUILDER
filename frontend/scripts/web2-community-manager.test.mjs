@@ -1,4 +1,4 @@
-﻿import assert from 'node:assert/strict';
+import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import JSZip from 'jszip';
 import { Packer } from 'docx';
@@ -28,9 +28,9 @@ function verifyBounds(data) {
     assert.ok(!['heading','job','meta'].includes(page.at(-1).kind), `no orphaned heading: ${page.at(-1).text}`);
   }
 }
-test('sample with the expanded experience has three A4 pages with complete employer-attributed results', () => {
-  assert.equal(layoutResume(defaultData).length, 3);
-  assert.equal(createPdf(defaultData).getNumberOfPages(), 3);
+test('sample with the expanded experience has two A4 pages with complete employer-attributed results', () => {
+  assert.equal(layoutResume(defaultData).length, 2);
+  assert.equal(createPdf(defaultData).getNumberOfPages(), 2);
   verifyBounds(defaultData);
   const output = text(defaultData);
   for (const result of ['5,000', '42%', '$2M+', '38,000', '3,500', '3,000+', '1,400+', '$50K', '14,000', '70%', '20 minutes']) assert.ok(output.includes(result), result);
@@ -74,13 +74,13 @@ test('long fields, links, cards and extra bullets paginate without loss or overf
 });
 test('Word uses native text, two-column layout, social hyperlinks and natural page breaks', async () => {
   const word = await xml(defaultData);
-  assert.equal((word.match(/w:pageBreakBefore/g)||[]).length,2);
+  assert.equal((word.match(/w:pageBreakBefore/g)||[]).length,1);
   assert.ok(!word.includes('<w:drawing'));
   assert.ok(word.includes('ACTIVE CIRCLE MEMBERS')); assert.ok(word.includes('Comsats University'));
   assert.ok(word.includes('w:hyperlink'));
   for (const heading of ['SUMMARY','KEY ACHIEVEMENTS','EXPERIENCE','SKILLS','TOOLS &amp; PLATFORMS','ADDITIONAL EXPERIENCE','CERTIFICATIONS','EDUCATION']) assert.ok(word.includes(heading), heading);
-  assert.ok(word.includes('w:gridCol w:w="5940"'));
-  assert.ok(word.includes('w:gridCol w:w="3885"'));
+
+
   assert.ok(word.includes('w:gridCol w:w="4912"'));
   assert.ok(word.includes('w:gridCol w:w="4913"'));
 });
@@ -130,15 +130,11 @@ test('requested header, vector icons, metric cards and tool grid match the new b
   assert.equal(cards.rects.length,3);
   assert.deepEqual(cards.cells.filter(c=>c.kind==='metric').map(c=>c.text),['5K','42%','20 MIN']);
   const tools = pages.flat().filter(b=>b.kind==='tools');
-  assert.equal(tools.length,6);
-  for(const page of pages) {
-    const pageTools=page.filter(b=>b.kind==='tools');
-    pageTools.slice(1).forEach((row,i)=>assert.ok(Math.abs(row.badges[0].y-pageTools[i].badges[0].y-39)<0.001,'tool icons have equal vertical spacing'));
-  }
-  tools.forEach(row=>{assert.equal(row.badges.length,1);assert.equal(row.groups.length,1);assert.equal(row.column,'right');});
-  assert.deepEqual(tools.map(row=>row.badges[0].label),['C','N','arrow','M','Z','A']);
-  assert.deepEqual(pages.flat().filter(b=>b.column==='right' && b.kind==='heading').map(b=>b.section),['tools','certifications','additional']);
-  const skillRows=pages.flat().filter(b=>b.kind==='skills');
+  assert.equal(tools.length,2);
+  tools.forEach(row=>{assert.equal(row.badges.length,3);assert.equal(row.groups.length,3);assert.ok(row.badges.every(b=>b.y===row.badges[0].y));});
+  assert.deepEqual(tools.flatMap(row=>row.badges.map(b=>b.label)),['C','N','arrow','M','Z','A']);
+  assert.deepEqual(pages.flat().filter(b=>b.row==='supplemental' && b.kind==='heading').map(b=>b.section),['tools','certifications','additional']);
+  const skillRows=pages.flat().filter(b=>b.kind==='skills' && b.row==='skills');
   assert.equal(skillRows.length,2);
   for(const row of skillRows) {
     const titles=row.cells.filter(c=>c.kind==='pairTitle');

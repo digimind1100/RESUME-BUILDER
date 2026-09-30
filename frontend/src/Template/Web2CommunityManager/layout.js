@@ -30,12 +30,9 @@ export function contentBlocks(data, includeEmpty = false) {
     const list = data[key] || [];
     if (!list.some(hasContent) && !includeEmpty) return;
     heading(label, column, key);
-    list.forEach((entry, i) => {
-      if (!hasContent(entry) && !includeEmpty) return;
-      add('pairTitle', entry.title, [key, i, 'title'], column);
-      add('pair', entry.detail, [key, i, 'detail'], column);
-      blocks.push({ kind: 'gap', column });
-    });
+    const entries=list.map((entry,i)=>({entry,i})).filter(({entry})=>hasContent(entry)||includeEmpty);
+    const columns=key==='education'?2:3;
+    for(let i=0;i<entries.length;i+=columns) blocks.push({kind:'skills',column,columns,groups:entries.slice(i,i+columns).map(({entry,i})=>({fields:[field(entry.title,[key,i,'title'],'pairTitle'),field(entry.detail,[key,i,'detail'],'pair')]}))});
   };
   add('name', data.fullName, ['fullName'], 'header');
   add('role', data.jobTitle, ['jobTitle'], 'header');
@@ -93,7 +90,7 @@ export function contentBlocks(data, includeEmpty = false) {
     const badges = ['C','M','N','Z','arrow','A'];
     // Read the former two-column grid down each column, preserving editable source indices.
     const stackedTools = [...tools.filter(({i})=>i%2===0), ...tools.filter(({i})=>i%2===1)];
-    for(const {entry,i} of stackedTools) blocks.push({kind:'tools',column:'right',groups:[{badge:badges[i] || entry.title?.charAt(0) || 'T',fields:[field(entry.title,['tools',i,'title'],'toolTitle',{uppercase:true}),field(entry.detail,['tools',i,'detail'],'toolDetail')]}]});
+    for(let n=0;n<stackedTools.length;n+=3) blocks.push({kind:'tools',column:'right',columns:3,groups:stackedTools.slice(n,n+3).map(({entry,i})=>({badge:badges[i] || entry.title?.charAt(0) || 'T',fields:[field(entry.title,['tools',i,'title'],'toolTitle',{uppercase:true}),field(entry.detail,['tools',i,'detail'],'toolDetail')]}))});
   }
   pairs('Certifications','certifications','right');
   jobs('Additional Experience','additional','right');
@@ -125,7 +122,7 @@ export function layoutResume(data,{includeEmpty=false}={}) {
   const measureBlockContent=(block,width)=>{
     const cells=[],rects=[],badges=[];
     if(block.groups) {
-      const cols=block.kind==='cards'||block.kind==='skills'?3:1, gap=block.kind==='cards'?9:20,cw=(width-gap*(cols-1))/cols;
+      const cols=block.columns || (block.kind==='cards'||block.kind==='skills'?3:1), gap=block.kind==='cards'?9:20,cw=(width-gap*(cols-1))/cols;
       let height=0;
       block.groups.forEach((group,i)=>{
         const dx=i*(cw+gap), inset=block.kind==='cards'?12:block.kind==='skills'?0:32;
@@ -210,7 +207,7 @@ export function layoutResume(data,{includeEmpty=false}={}) {
     cursor={pageIndex,y:Math.max(...ends.filter(end=>end.pageIndex===pageIndex).map(end=>end.y))+8};
   }
   cursor=place('left',margin,fullWidth,cursor.y,cursor.pageIndex,blocks.filter(b=>b.column==='skills'),'skills');
-  const right=place('right',margin+leftWidth+gutter,rightWidth,cursor.y,cursor.pageIndex,null,'supplemental');
+  const right=place('left',margin,fullWidth,cursor.y,cursor.pageIndex,blocks.filter(b=>b.column==='right'),'supplemental');
   const lastPage=right.pageIndex;
   const footerY=right.y+9;
   place('footer',margin,fullWidth,footerY,lastPage);
@@ -261,7 +258,7 @@ export function createDocx(data) {
   });
   const renderBlock=block=>{
     if(block.kind==='cards'||block.kind==='tools'||block.kind==='skills'||block.kind==='contactRow'){
-      const groups=block.kind==='contactRow'?block.cells.map(c=>[c]):Array.from({length:block.groups.length},(_,i)=>block.cells.filter(c=>c.group===i));
+      const groups=block.kind==='contactRow'?block.cells.map(c=>[c]):Array.from({length:block.columns || (block.kind==='cards'||block.kind==='skills'?3:block.groups.length)},(_,i)=>block.cells.filter(c=>c.group===i));
       const widths=block.kind==='contactRow'?block.cells.map(c=>Math.round(c.width*20)):groups.map(()=>Math.round(block.width*20/groups.length));
       return [new Table({width:{size:Math.round(block.width*20),type:WidthType.DXA},columnWidths:widths,borders:{...borders,...(block.borderBottom?{bottom:divider}:{})},rows:[new TableRow({cantSplit:true,children:groups.map((cells,i)=>new TableCell({width:{size:widths[i],type:WidthType.DXA},shading:block.kind==='cards'?{fill:colors.pale.slice(1)}:undefined,margins:{top:block.kind==='cards'?160:0,bottom:block.kind==='cards'?160:block.borderBottom?borderedBlockPadding*20:0,left:block.kind==='cards'?160:0,right:80},children:cells.length?cells.flatMap(paragraphs):[new Paragraph('')]}))})]}),...(block.paddingBottom?[new Paragraph({children:[],spacing:{before:0,after:0,line:block.paddingBottom*20,lineRule:'exact'}})]:[])];
     }
@@ -275,7 +272,7 @@ export function createDocx(data) {
     page.filter(b=>b.column==='header').forEach(b=>children.push(...renderBlock(b)));
     for(const row of [...new Set(page.filter(b=>b.column==='left'||b.column==='right').map(b=>b.row))]) {
     const rowBlocks=page.filter(b=>b.row===row && (b.column==='left'||b.column==='right'));
-    if(row==='skills') { rowBlocks.forEach(block=>children.push(...renderBlock(block))); continue; }
+    if(row==='skills' || row==='supplemental') { rowBlocks.forEach(block=>children.push(...renderBlock(block))); continue; }
     const widths=row==='supplemental'?[5940,480,3885]:[4912,480,4913];
     const columns=['left','right'].map(column=>{
       const result=[];let bottom=null;
