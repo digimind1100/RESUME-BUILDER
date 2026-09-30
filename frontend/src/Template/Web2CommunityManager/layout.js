@@ -82,7 +82,11 @@ export function contentBlocks(data, includeEmpty = false) {
     });
   };
   jobs('Experience','experience','left');
-  pairs('Skills','skills','right');
+  const skills=(data.skills || []).map((entry,i)=>({entry,i})).filter(({entry})=>hasContent(entry)||includeEmpty);
+  if(skills.length || includeEmpty) {
+    heading('Skills','skills','skills');
+    for(let i=0;i<skills.length;i+=3) blocks.push({kind:'skills',column:'skills',groups:skills.slice(i,i+3).map(({entry,i})=>({fields:[field(entry.title,['skills',i,'title'],'pairTitle'),field(entry.detail,['skills',i,'detail'],'pair')]}))});
+  }
   const tools=(data.tools || []).map((entry,i)=>({entry,i})).filter(({entry})=>hasContent(entry)||includeEmpty);
   if(tools.length) {
     heading('Tools & Platforms','right','tools');
@@ -121,11 +125,11 @@ export function layoutResume(data,{includeEmpty=false}={}) {
   const measureBlockContent=(block,width)=>{
     const cells=[],rects=[],badges=[];
     if(block.groups) {
-      const cols=block.kind==='cards'?3:1, gap=block.kind==='cards'?9:20,cw=(width-gap*(cols-1))/cols;
+      const cols=block.kind==='cards'||block.kind==='skills'?3:1, gap=block.kind==='cards'?9:20,cw=(width-gap*(cols-1))/cols;
       let height=0;
       block.groups.forEach((group,i)=>{
-        const dx=i*(cw+gap), inset=block.kind==='cards'?12:32;
-        let y=block.kind==='cards'?10:6;
+        const dx=i*(cw+gap), inset=block.kind==='cards'?12:block.kind==='skills'?0:32;
+        let y=block.kind==='cards'?10:block.kind==='skills'?0:6;
         group.fields.forEach(f=>{
           if(!present(f.text)&&!includeEmpty)return;
           const cell=measureCell(f,cw-inset-(block.kind==='cards'?10:0));
@@ -133,7 +137,7 @@ export function layoutResume(data,{includeEmpty=false}={}) {
         });
         // A shared 39pt tool row keeps icon spacing even for one- and two-line details.
         // Longer edited content can still expand naturally without overlapping.
-        height=Math.max(height,block.kind==='cards'?y+10:Math.max(39,y));
+        height=Math.max(height,block.kind==='cards'?y+10:block.kind==='skills'?y+4:Math.max(39,y));
         if(group.badge)badges.push({x:dx,y:7,size:22,label:group.badge});
       });
       if(block.kind==='cards')block.groups.forEach((_,i)=>rects.push({x:i*(cw+gap),y:0,width:cw,height,fill:colors.pale,radius:8}));
@@ -205,6 +209,7 @@ export function layoutResume(data,{includeEmpty=false}={}) {
     const pageIndex=Math.max(...ends.map(end=>end.pageIndex));
     cursor={pageIndex,y:Math.max(...ends.filter(end=>end.pageIndex===pageIndex).map(end=>end.y))+8};
   }
+  cursor=place('left',margin,fullWidth,cursor.y,cursor.pageIndex,blocks.filter(b=>b.column==='skills'),'skills');
   const right=place('right',margin+leftWidth+gutter,rightWidth,cursor.y,cursor.pageIndex,null,'supplemental');
   const lastPage=right.pageIndex;
   const footerY=right.y+9;
@@ -255,7 +260,7 @@ export function createDocx(data) {
     return new Paragraph({alignment:cell.align || 'left',children:cell.url?[new ExternalHyperlink({link:cell.url,children:[run]})]:[run],spacing:{before:i===0?Math.round((cell.pad+(cell.borderTop?(cell.borderTopPadding ?? borderedBlockPadding):0))*20):0,after:i===cell.lines.length-1?Math.round((cell.pad+(cell.borderBottom?(cell.borderBottomPadding ?? borderedBlockPadding):0))*20):0,line:Math.round(cell.lh*20),lineRule:'exact'},border:{...(cell.borderTop && i===0?{top:divider}:{}),...(cell.borderBottom && i===cell.lines.length-1?{bottom:divider}:{})}});
   });
   const renderBlock=block=>{
-    if(block.kind==='cards'||block.kind==='tools'||block.kind==='contactRow'){
+    if(block.kind==='cards'||block.kind==='tools'||block.kind==='skills'||block.kind==='contactRow'){
       const groups=block.kind==='contactRow'?block.cells.map(c=>[c]):Array.from({length:block.groups.length},(_,i)=>block.cells.filter(c=>c.group===i));
       const widths=block.kind==='contactRow'?block.cells.map(c=>Math.round(c.width*20)):groups.map(()=>Math.round(block.width*20/groups.length));
       return [new Table({width:{size:Math.round(block.width*20),type:WidthType.DXA},columnWidths:widths,borders:{...borders,...(block.borderBottom?{bottom:divider}:{})},rows:[new TableRow({cantSplit:true,children:groups.map((cells,i)=>new TableCell({width:{size:widths[i],type:WidthType.DXA},shading:block.kind==='cards'?{fill:colors.pale.slice(1)}:undefined,margins:{top:block.kind==='cards'?160:0,bottom:block.kind==='cards'?160:block.borderBottom?borderedBlockPadding*20:0,left:block.kind==='cards'?160:0,right:80},children:cells.length?cells.flatMap(paragraphs):[new Paragraph('')]}))})]}),...(block.paddingBottom?[new Paragraph({children:[],spacing:{before:0,after:0,line:block.paddingBottom*20,lineRule:'exact'}})]:[])];
@@ -270,6 +275,7 @@ export function createDocx(data) {
     page.filter(b=>b.column==='header').forEach(b=>children.push(...renderBlock(b)));
     for(const row of [...new Set(page.filter(b=>b.column==='left'||b.column==='right').map(b=>b.row))]) {
     const rowBlocks=page.filter(b=>b.row===row && (b.column==='left'||b.column==='right'));
+    if(row==='skills') { rowBlocks.forEach(block=>children.push(...renderBlock(block))); continue; }
     const widths=row==='supplemental'?[5940,480,3885]:[4912,480,4913];
     const columns=['left','right'].map(column=>{
       const result=[];let bottom=null;
