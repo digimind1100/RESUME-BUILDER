@@ -25,7 +25,7 @@ function verifyBounds(data) {
         for (const line of cell.lines) assert.ok(pdf.getTextWidth(line) <= cell.width - cell.pad * 2 - cell.inset + .1, 'wrapped text stays inside its column');
       }
     }
-    assert.ok(!['heading','job','meta'].includes(page.at(-1).kind), 'no orphaned heading');
+    assert.ok(!['heading','job','meta'].includes(page.at(-1).kind), `no orphaned heading: ${page.at(-1).text}`);
   }
 }
 test('sample with the expanded experience has three A4 pages with complete employer-attributed results', () => {
@@ -81,6 +81,21 @@ test('Word uses native text, two-column layout, social hyperlinks and natural pa
   for (const heading of ['SUMMARY','KEY ACHIEVEMENTS','EXPERIENCE','SKILLS','TOOLS &amp; PLATFORMS','ADDITIONAL EXPERIENCE','CERTIFICATIONS','EDUCATION']) assert.ok(word.includes(heading), heading);
   assert.ok(word.includes('w:gridCol w:w="5940"'));
   assert.ok(word.includes('w:gridCol w:w="3885"'));
+  assert.ok(word.includes('w:gridCol w:w="4912"'));
+  assert.ok(word.includes('w:gridCol w:w="4913"'));
+});
+
+test('experience pairs start together in equal columns and retain editable source indices', () => {
+  const pages=layoutResume(defaultData);
+  const jobs=pages.flatMap((page,pageIndex)=>page.filter(b=>b.kind==='job' && b.path?.[0]==='experience').map(b=>({...b,pageIndex})));
+  assert.equal(jobs.length,6);
+  for(let i=0;i<jobs.length;i+=2) {
+    assert.equal(jobs[i].pageIndex,jobs[i+1].pageIndex);
+    assert.equal(jobs[i].y,jobs[i+1].y);
+    assert.equal(jobs[i].width,jobs[i+1].width);
+    assert.equal(jobs[i].path[1],i);
+    assert.equal(jobs[i+1].path[1],i+1);
+  }
 });
 
 test('natural flow fills the first page and every editable field has a source path', () => {
@@ -116,8 +131,10 @@ test('requested header, vector icons, metric cards and tool grid match the new b
   assert.deepEqual(cards.cells.filter(c=>c.kind==='metric').map(c=>c.text),['5K','42%','20 MIN']);
   const tools = pages.flat().filter(b=>b.kind==='tools');
   assert.equal(tools.length,6);
-  assert.equal(pages[0].filter(b=>b.kind==='tools').length,6,'all six default tool categories fit on the first page');
-  tools.slice(1).forEach((row,i)=>assert.ok(Math.abs(row.badges[0].y-tools[i].badges[0].y-39)<0.001,'tool icons have equal vertical spacing'));
+  for(const page of pages) {
+    const pageTools=page.filter(b=>b.kind==='tools');
+    pageTools.slice(1).forEach((row,i)=>assert.ok(Math.abs(row.badges[0].y-pageTools[i].badges[0].y-39)<0.001,'tool icons have equal vertical spacing'));
+  }
   tools.forEach(row=>{assert.equal(row.badges.length,1);assert.equal(row.groups.length,1);assert.equal(row.column,'right');});
   assert.deepEqual(tools.map(row=>row.badges[0].label),['C','N','arrow','M','Z','A']);
   assert.deepEqual(pages.flat().filter(b=>b.column==='right' && b.kind==='heading').map(b=>b.section),['skills','tools','certifications','additional']);

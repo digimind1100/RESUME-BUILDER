@@ -152,10 +152,11 @@ export function layoutResume(data,{includeEmpty=false}={}) {
     const bottom=(block.paddingBottom || 0)+(block.borderBottom?(block.borderBottomPadding ?? borderedBlockPadding):0);
     return {...measured,height:measured.height+top+bottom,cells:measured.cells.map(cell=>({...cell,y:cell.y+top})),rects:measured.rects.map(rect=>({...rect,y:rect.y+top})),badges:measured.badges.map(badge=>({...badge,y:badge.y+top}))};
   };
-  const place=(column,x,width,start,startPage=0)=>{
+  const place=(column,x,width,start,startPage=0,source=null,row=null)=>{
     let pageIndex=startPage,y=start;
+    pages[pageIndex] ||= [];
     const next=()=>{pageIndex++;pages[pageIndex] ||= [];y=margin;};
-    const queue=blocks.filter(b=>b.column===column);
+    const queue=(source || blocks.filter(b=>b.column===column)).map(block=>({...block,column,row}));
     for(let b=0;b<queue.length;b++) {
       const block=queue[b];if(block.kind==='gap'){y+=4;continue;}
       let measured=measureBlock(block,width);
@@ -182,10 +183,31 @@ export function layoutResume(data,{includeEmpty=false}={}) {
     return {y,pageIndex};
   };
   const header=place('header',margin,fullWidth,margin);
-  const left=place('left',margin,leftWidth,header.y+bodySectionGap,header.pageIndex);
-  const right=place('right',margin+leftWidth+gutter,rightWidth,header.y+bodySectionGap,header.pageIndex);
-  const lastPage=Math.max(left.pageIndex,right.pageIndex);
-  const footerY=Math.max(left.pageIndex===lastPage?left.y:margin,right.pageIndex===lastPage?right.y:margin)+9;
+  const experience=blocks.filter(b=>b.column==='left');
+  let cursor=place('header',margin,fullWidth,header.y+bodySectionGap,header.pageIndex,experience.filter(b=>b.kind==='heading'));
+  const jobGroups=[];
+  for(const block of experience.filter(b=>b.kind!=='heading')) {
+    const index=block.path?.[1];
+    if(index!==undefined) { if(jobGroups.at(-1)?.index!==index)jobGroups.push({index,blocks:[]});jobGroups.at(-1).blocks.push(block); }
+  }
+  const experienceWidth=(fullWidth-gutter)/2;
+  for(let i=0;i<jobGroups.length;i+=2) {
+    const pair=jobGroups.slice(i,i+2);
+    // Start both jobs together; let long rows flow across pages without wasting the remaining space.
+    const startHeight=Math.max(...pair.map(job=>measureBlock(job.blocks[0],experienceWidth).height+44));
+    if(startHeight<=bottom-margin && cursor.y+startHeight>bottom && cursor.y>margin) {
+      if(i===0) {
+        pages[cursor.pageIndex]=pages[cursor.pageIndex].filter(b=>b.section!=='experience');
+        cursor=place('header',margin,fullWidth,margin,cursor.pageIndex+1,experience.filter(b=>b.kind==='heading'));
+      } else cursor={y:margin,pageIndex:cursor.pageIndex+1};
+    }
+    const ends=pair.map((job,j)=>place(j?'right':'left',margin+j*(experienceWidth+gutter),experienceWidth,cursor.y,cursor.pageIndex,job.blocks,i/2));
+    const pageIndex=Math.max(...ends.map(end=>end.pageIndex));
+    cursor={pageIndex,y:Math.max(...ends.filter(end=>end.pageIndex===pageIndex).map(end=>end.y))+8};
+  }
+  const right=place('right',margin+leftWidth+gutter,rightWidth,cursor.y,cursor.pageIndex,null,'supplemental');
+  const lastPage=right.pageIndex;
+  const footerY=right.y+9;
   place('footer',margin,fullWidth,footerY,lastPage);
   for (const page of pages) for (const block of page) {
     if (block.section === 'summary') block.rule = false;
@@ -246,14 +268,18 @@ export function createDocx(data) {
   layoutResume(data).forEach((page,index)=>{
     if(index)children.push(new Paragraph({pageBreakBefore:true,spacing:{before:0,after:0,line:1},children:[]}));
     page.filter(b=>b.column==='header').forEach(b=>children.push(...renderBlock(b)));
+    for(const row of [...new Set(page.filter(b=>b.column==='left'||b.column==='right').map(b=>b.row))]) {
+    const rowBlocks=page.filter(b=>b.row===row && (b.column==='left'||b.column==='right'));
+    const widths=row==='supplemental'?[5940,480,3885]:[4912,480,4913];
     const columns=['left','right'].map(column=>{
       const result=[];let bottom=null;
-      page.filter(b=>b.column===column).forEach(block=>{
+      rowBlocks.filter(b=>b.column===column).forEach(block=>{
         if(bottom!==null && block.y>bottom)result.push(new Paragraph({spacing:{line:Math.round((block.y-bottom)*20),lineRule:'exact',before:0,after:0},children:[]}));
         result.push(...renderBlock(block));bottom=block.y+block.height;
       });return result.length?result:[new Paragraph('')];
     });
-    if(page.some(b=>b.column==='left'||b.column==='right'))children.push(new Table({width:{size:10305,type:WidthType.DXA},columnWidths:[5940,480,3885],borders,rows:[new TableRow({children:[columns[0],[new Paragraph('')],columns[1]].map((content,i)=>new TableCell({width:{size:[5940,480,3885][i],type:WidthType.DXA},margins:{top:0,bottom:0,left:0,right:0},children:content}))})]}));
+    children.push(new Table({width:{size:10305,type:WidthType.DXA},columnWidths:widths,borders,rows:[new TableRow({children:[columns[0],[new Paragraph('')],columns[1]].map((content,i)=>new TableCell({width:{size:widths[i],type:WidthType.DXA},margins:{top:0,bottom:0,left:0,right:0},children:content}))})]}));
+    }
     page.filter(b=>b.column==='footer').forEach(b=>children.push(...renderBlock(b)));
   });
   return new Document({sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:800,bottom:800,left:800,right:800}}},children}]});
