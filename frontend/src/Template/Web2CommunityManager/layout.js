@@ -194,6 +194,13 @@ export function layoutResume(data,{includeEmpty=false}={}) {
   const experienceWidth=(fullWidth-gutter)/2;
   for(let i=0;i<jobGroups.length;i+=2) {
     const pair=jobGroups.slice(i,i+2);
+    if(i===0) {
+      // Match the Summary text-to-divider gap below the Experience divider.
+      const headingStyle=style('heading'), jobStyle=style('job');
+      const summaryVisualGap=borderedBlockPadding+headingStyle.pad+headingStyle.size*(1-0.718)-2*pageGeometry.width/794;
+      const jobVisualGap=2+jobStyle.pad+jobStyle.size*(1-0.718);
+      pair.forEach(job=>{job.blocks[0]={...job.blocks[0],paddingTop:summaryVisualGap-jobVisualGap};});
+    }
     // Start both jobs together; let long rows flow across pages without wasting the remaining space.
     const startHeight=Math.max(...pair.map(job=>measureBlock(job.blocks[0],experienceWidth).height+44));
     if(startHeight<=bottom-margin && cursor.y+startHeight>bottom && cursor.y>margin) {
@@ -254,7 +261,7 @@ export function createDocx(data) {
   const divider={style:BorderStyle.SINGLE,size:4,color:'9BAFB9'};
   const paragraphs=cell=>cell.lines.map((line,i)=>{
     const run=new TextRun({text:line,font:'Arial',size:cell.size*2,bold:cell.bold,color:cell.color.slice(1)});
-    return new Paragraph({alignment:cell.align || 'left',children:cell.url?[new ExternalHyperlink({link:cell.url,children:[run]})]:[run],spacing:{before:i===0?Math.round((cell.pad+(cell.borderTop?(cell.borderTopPadding ?? borderedBlockPadding):0))*20):0,after:i===cell.lines.length-1?Math.round((cell.pad+(cell.borderBottom?(cell.borderBottomPadding ?? borderedBlockPadding):0))*20):0,line:Math.round(cell.lh*20),lineRule:'exact'},border:{...(cell.borderTop && i===0?{top:divider}:{}),...(cell.borderBottom && i===cell.lines.length-1?{bottom:divider}:{})}});
+    return new Paragraph({alignment:cell.align || 'left',children:cell.url?[new ExternalHyperlink({link:cell.url,children:[run]})]:[run],spacing:{before:i===0?Math.round((cell.pad+(cell.paddingTop || 0)+(cell.borderTop?(cell.borderTopPadding ?? borderedBlockPadding):0))*20):0,after:i===cell.lines.length-1?Math.round((cell.pad+(cell.borderBottom?(cell.borderBottomPadding ?? borderedBlockPadding):0))*20):0,line:Math.round(cell.lh*20),lineRule:'exact'},border:{...(cell.borderTop && i===0?{top:divider}:{}),...(cell.borderBottom && i===cell.lines.length-1?{bottom:divider}:{})}});
   });
   const renderBlock=block=>{
     if(block.kind==='cards'||block.kind==='tools'||block.kind==='skills'||block.kind==='contactRow'){
