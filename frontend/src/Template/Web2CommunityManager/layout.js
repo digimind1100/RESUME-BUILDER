@@ -92,7 +92,7 @@ export function contentBlocks(data, includeEmpty = false) {
       }
       const bulletStart=blocks.length;
       (job.bullets || []).forEach((bullet,j)=>add('bullet',bullet,[key,i,'bullets',j],column,{prefix:'• '}));
-      if(blocks.length>bulletStart) blocks[bulletStart].paddingTop=2*pageGeometry.width/794;
+      if(blocks.length>bulletStart) blocks[bulletStart].paddingTop=4*pageGeometry.width/794;
       blocks.push({kind:'gap',column});
     });
   };
