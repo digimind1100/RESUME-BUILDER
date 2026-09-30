@@ -81,7 +81,9 @@ export function contentBlocks(data, includeEmpty = false) {
         const visualGap=previous.pad+previous.size*(0.18-0.207)+current.pad+current.size*(1-0.718);
         blocks[n].paddingTop=6.5-visualGap;
       }
+      const bulletStart=blocks.length;
       (job.bullets || []).forEach((bullet,j)=>add('bullet',bullet,[key,i,'bullets',j],column,{prefix:'• '}));
+      if(blocks.length>bulletStart) blocks[bulletStart].paddingTop=2*pageGeometry.width/794;
       blocks.push({kind:'gap',column});
     });
   };
