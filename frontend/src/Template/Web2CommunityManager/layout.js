@@ -17,9 +17,10 @@ export function contentBlocks(data, includeEmpty = false) {
   const blocks = [];
   const add = (kind, text, path, column, extra = {}) => { if (present(text) || (includeEmpty && path)) blocks.push({ ...field(text, path, kind, extra), column }); };
   const heading = (text, column, section) => {
-    const extra = { section, align: ['summary','experience','skills'].includes(section) ? 'center' : 'left' };
-    if(section==='skills') Object.assign(extra,{borderTop:true,borderTopPadding:bodySectionGap,ruleColor:'#9bafb9',ruleWidth:0.5});
-    if (section === 'experience' || section === 'skills') {
+    const framedHeading=['skills','tools','certifications','additional','education'].includes(section);
+    const extra = { section, align: framedHeading || ['summary','experience'].includes(section) ? 'center' : 'left' };
+    if(framedHeading) Object.assign(extra,{borderTop:true,borderTopPadding:bodySectionGap,ruleColor:'#9bafb9',ruleWidth:0.5});
+    if (section === 'experience' || framedHeading) {
       // Keep both headings aligned; reduce the bottom gap by 4px at the 794px preview width.
       const headingStyle = style('heading');
       const topGap = bodySectionGap + headingStyle.pad + headingStyle.size * (1 - 0.718);
