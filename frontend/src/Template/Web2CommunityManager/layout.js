@@ -75,6 +75,14 @@ export function contentBlocks(data, includeEmpty = false) {
       add('employer',job.employer,[key,i,'employer'],column);
       add('meta',job.dates,[key,i,'dates'],column);
       add('meta',job.location,[key,i,'location'],column);
+      const headingStyle=style('heading');
+      const titleGap=borderedBlockPadding+headingStyle.pad+headingStyle.size*(1-0.718)-2*pageGeometry.width/794;
+      for(const block of blocks.slice(jobStart)) {
+        if(block.kind==='job' || block.path?.at(-1)==='location') {
+          const s=style(block.kind), gap=block.kind==='job'?titleGap:6.5;
+          Object.assign(block,{borderBottom:true,borderBottomWidthRatio:1,borderBottomPadding:block.kind==='job'?gap-s.pad-s.size*(0.18-0.207):0});
+        }
+      }
       // Equal visible gaps between metadata lines, accounting for font size and descenders.
       for(let n=jobStart+1;n<blocks.length;n++) {
         const previous=style(blocks[n-1].kind), current=style(blocks[n].kind);
@@ -262,7 +270,7 @@ export function createPdf(data) {
       if(block.borderTop || block.borderBottom){
         pdf.setDrawColor('#9bafb9');pdf.setLineWidth(.5);
         if(block.borderTop)pdf.line(block.x,block.y,block.x+block.width*(block.borderWidthRatio || 1),block.y);
-        if(block.borderBottom)pdf.line(block.x,block.y+block.height,block.x+block.width*(block.borderWidthRatio || 1),block.y+block.height);
+        if(block.borderBottom)pdf.line(block.x,block.y+block.height,block.x+block.width*(block.borderBottomWidthRatio || block.borderWidthRatio || 1),block.y+block.height);
       }
       if(block.rule){pdf.setDrawColor('#d7e3e9');pdf.setLineWidth(.7);pdf.line(block.x,block.y+block.height-2,block.x+block.width,block.y+block.height-2);}
     });
@@ -283,7 +291,7 @@ export function createDocx(data) {
       const widths=block.kind==='contactRow'?block.cells.map(c=>Math.round(c.width*20)):groups.map(()=>Math.round(block.width*20/groups.length));
       return [new Table({width:{size:Math.round(block.width*20),type:WidthType.DXA},columnWidths:widths,borders:{...borders,...(block.borderBottom?{bottom:divider}:{})},rows:[new TableRow({cantSplit:true,children:groups.map((cells,i)=>new TableCell({width:{size:widths[i],type:WidthType.DXA},shading:block.kind==='cards'?{fill:colors.pale.slice(1)}:undefined,margins:{top:block.kind==='cards'?160:0,bottom:block.kind==='cards'?160:block.borderBottom?borderedBlockPadding*20:0,left:block.kind==='cards'?160:0,right:80},children:cells.length?cells.flatMap(paragraphs):[new Paragraph('')]}))})]}),...(block.paddingBottom?[new Paragraph({children:[],spacing:{before:0,after:0,line:block.paddingBottom*20,lineRule:'exact'}})]:[])];
     }
-    const result=block.cells.flatMap(cell=>paragraphs({...cell,borderTop:block.borderTop && !block.borderWidthRatio,borderBottom:block.borderBottom && !block.borderWidthRatio}));
+    const result=block.cells.flatMap(cell=>paragraphs({...cell,borderTop:block.borderTop && !block.borderWidthRatio,borderBottom:block.borderBottom && (!block.borderWidthRatio || block.borderBottomWidthRatio)}));
     if(block.rule)result[0]=new Paragraph({alignment:block.align || 'left',children:[new TextRun({text:block.text,font:'Arial',size:block.size*2,bold:true,color:colors.teal.slice(1)})],spacing:{before:80+(block.paddingTop || 0)*20,after:80+(block.paddingBottom || 0)*20,line:Math.round(block.cells[0].lh*20),lineRule:'exact'},border:{bottom:{style:BorderStyle.SINGLE,size:4,color:'D7E3E9'}}});
     if(block.borderWidthRatio) result.unshift(new Paragraph({children:[],indent:{right:Math.round(block.width*(1-block.borderWidthRatio)*20)},spacing:{before:0,after:Math.round(block.borderTopPadding*20),line:1,lineRule:'exact'},border:{top:divider}}));
     return result;
