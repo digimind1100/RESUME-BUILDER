@@ -116,6 +116,7 @@ test('requested header, vector icons, metric cards and tool grid match the new b
   assert.deepEqual(cards.cells.filter(c=>c.kind==='metric').map(c=>c.text),['5K','42%','20 MIN']);
   const tools = pages.flat().filter(b=>b.kind==='tools');
   assert.equal(tools.length,6);
+  assert.equal(pages[0].filter(b=>b.kind==='tools').length,6,'all six default tool categories fit on the first page');
   tools.forEach(row=>{assert.equal(row.badges.length,1);assert.equal(row.groups.length,1);assert.equal(row.column,'right');});
   assert.deepEqual(tools.map(row=>row.badges[0].label),['C','N','arrow','M','Z','A']);
   assert.deepEqual(pages.flat().filter(b=>b.column==='right' && b.kind==='heading').map(b=>b.section),['skills','tools','certifications','additional']);

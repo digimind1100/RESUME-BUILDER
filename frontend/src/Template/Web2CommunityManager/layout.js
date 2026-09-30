@@ -131,7 +131,7 @@ export function layoutResume(data,{includeEmpty=false}={}) {
           const cell=measureCell(f,cw-inset-(block.kind==='cards'?10:0));
           cells.push({...cell,x:dx+inset,y,group:i});y+=cell.height;
         });
-        height=Math.max(height,y+(block.kind==='cards'?10:7));
+        height=Math.max(height,y+(block.kind==='cards'?10:5));
         if(group.badge)badges.push({x:dx,y:7,size:22,label:group.badge});
       });
       if(block.kind==='cards')block.groups.forEach((_,i)=>rects.push({x:i*(cw+gap),y:0,width:cw,height,fill:colors.pale,radius:8}));
