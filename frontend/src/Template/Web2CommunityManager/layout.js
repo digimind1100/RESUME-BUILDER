@@ -79,7 +79,7 @@ export function contentBlocks(data, includeEmpty = false) {
       for(let n=jobStart+1;n<blocks.length;n++) {
         const previous=style(blocks[n-1].kind), current=style(blocks[n].kind);
         const visualGap=previous.pad+previous.size*(0.18-0.207)+current.pad+current.size*(1-0.718);
-        blocks[n].paddingTop=5-visualGap;
+        blocks[n].paddingTop=6.5-visualGap;
       }
       (job.bullets || []).forEach((bullet,j)=>add('bullet',bullet,[key,i,'bullets',j],column,{prefix:'• '}));
       blocks.push({kind:'gap',column});
