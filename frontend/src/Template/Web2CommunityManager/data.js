@@ -33,9 +33,7 @@ export const defaultData = {
       'Built a tiered engagement program and produced social posts, articles, and promotional material.',
       'Delivered 19 AMAs with 3,000+ participants and seven X Spaces generating 1,400+ followers.',
       'Managed a $50K community marketing budget and coordinated liaison work with stakeholders.',
-      'Used community analytics to report performance and refine engagement activity.',
-      'Developed welcome messages and channel guides to help new members find project updates and join relevant discussions.',
-      'Collected recurring questions and feature requests from Telegram, Discord, and X, then shared them with the project team to improve community communications.'
+      'Used community analytics to report performance and refine engagement activity.'
     ] },
     { title: 'Lead Community Manager', employer: 'Vingt.io', location: 'Canada (remote)', dates: '03/2022 - 02/2023', bullets: [
       'Grew Telegram to 14,000 and Discord to 8,000 members while expanding the X community.',

@@ -184,7 +184,7 @@ export function layoutResume(data,{includeEmpty=false}={}) {
         const fields=block.groups?block.groups.flatMap(g=>g.fields):block.cells;
         queue.splice(b,1,...fields.map(f=>({...f,column})));b--;continue;
       }
-      const reserve=block.kind==='heading'?35:block.kind==='job'?44:block.kind==='employer'?28:block.kind==='pairTitle'?18:0;
+      const reserve=block.section==='education' && queue[b+1]?Math.max(35,Math.min(bottom-margin-measured.height,measureBlock(queue[b+1],width).height)):block.kind==='heading'?35:block.kind==='job'?44:block.kind==='employer'?28:block.kind==='pairTitle'?18:0;
       if(y+measured.height+reserve>bottom && measured.height<bottom-margin && y>margin)next();
       if(measured.height<=bottom-margin) {
         if(y+measured.height>bottom)next();
