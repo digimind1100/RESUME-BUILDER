@@ -70,10 +70,17 @@ export function contentBlocks(data, includeEmpty = false) {
     heading(label, column, key);
     (data[key] || []).forEach((job,i) => {
       if (!hasContent(job) && !includeEmpty) return;
+      const jobStart=blocks.length;
       add('job',job.title,[key,i,'title'],column);
       add('employer',job.employer,[key,i,'employer'],column);
       add('meta',job.dates,[key,i,'dates'],column);
       add('meta',job.location,[key,i,'location'],column);
+      // Equal visible gaps between metadata lines, accounting for font size and descenders.
+      for(let n=jobStart+1;n<blocks.length;n++) {
+        const previous=style(blocks[n-1].kind), current=style(blocks[n].kind);
+        const visualGap=previous.pad+previous.size*(0.18-0.207)+current.pad+current.size*(1-0.718);
+        blocks[n].paddingTop=5-visualGap;
+      }
       (job.bullets || []).forEach((bullet,j)=>add('bullet',bullet,[key,i,'bullets',j],column,{prefix:'• '}));
       blocks.push({kind:'gap',column});
     });
