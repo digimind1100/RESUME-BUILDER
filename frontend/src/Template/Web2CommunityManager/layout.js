@@ -18,7 +18,7 @@ export function contentBlocks(data, includeEmpty = false) {
   const add = (kind, text, path, column, extra = {}) => { if (present(text) || (includeEmpty && path)) blocks.push({ ...field(text, path, kind, extra), column }); };
   const heading = (text, column, section) => {
     const extra = { section, align: ['summary','experience','skills'].includes(section) ? 'center' : 'left' };
-    if(section==='skills') Object.assign(extra,{borderTop:true,borderTopPadding:bodySectionGap});
+    if(section==='skills') Object.assign(extra,{borderTop:true,borderTopPadding:bodySectionGap,ruleColor:'#9bafb9',ruleWidth:0.5});
     if (section === 'experience' || section === 'skills') {
       // Keep both headings aligned; reduce the bottom gap by 4px at the 794px preview width.
       const headingStyle = style('heading');
@@ -172,6 +172,8 @@ export function layoutResume(data,{includeEmpty=false}={}) {
     const bottom=(block.paddingBottom || 0)+(block.borderBottom?(block.borderBottomPadding ?? borderedBlockPadding):0);
     return {...measured,height:measured.height+top+bottom,cells:measured.cells.map(cell=>({...cell,y:cell.y+top})),rects:measured.rects.map(rect=>({...rect,y:rect.y+top})),badges:measured.badges.map(badge=>({...badge,y:badge.y+top}))};
   };
+  const firstSkillsRow=blocks.find(b=>b.kind==='skills' && b.column==='skills');
+  if(firstSkillsRow) firstSkillsRow.paddingTop=3*pageGeometry.width/794;
   const place=(column,x,width,start,startPage=0,source=null,row=null)=>{
     let pageIndex=startPage,y=start;
     pages[pageIndex] ||= [];
@@ -274,7 +276,7 @@ export function createPdf(data) {
         if(block.borderTop)pdf.line(block.x,block.y,block.x+block.width*(block.borderWidthRatio || 1),block.y);
         if(block.borderBottom)pdf.line(block.x,block.y+block.height,block.x+block.width*(block.borderBottomWidthRatio || block.borderWidthRatio || 1),block.y+block.height);
       }
-      if(block.rule){pdf.setDrawColor('#d7e3e9');pdf.setLineWidth(.7);pdf.line(block.x,block.y+block.height-2,block.x+block.width,block.y+block.height-2);}
+      if(block.rule){pdf.setDrawColor(block.ruleColor || '#d7e3e9');pdf.setLineWidth(block.ruleWidth ?? .7);pdf.line(block.x,block.y+block.height-2,block.x+block.width,block.y+block.height-2);}
     });
     pdf.setFontSize(8);pdf.setTextColor('#777777');pdf.text(`${index+1} / ${pages.length}`,555,822,{align:'right'});
   });return pdf;
@@ -291,10 +293,10 @@ export function createDocx(data) {
     if(block.kind==='cards'||block.kind==='tools'||block.kind==='skills'||block.kind==='contactRow'){
       const groups=block.kind==='contactRow'?block.cells.map(c=>[c]):Array.from({length:block.columns || (block.kind==='cards'||block.kind==='skills'?3:block.groups.length)},(_,i)=>block.cells.filter(c=>c.group===i));
       const widths=block.kind==='contactRow'?block.cells.map(c=>Math.round(c.width*20)):groups.map(()=>Math.round(block.width*20/groups.length));
-      return [new Table({width:{size:Math.round(block.width*20),type:WidthType.DXA},columnWidths:widths,borders:{...borders,...(block.borderBottom?{bottom:divider}:{})},rows:[new TableRow({cantSplit:true,children:groups.map((cells,i)=>new TableCell({width:{size:widths[i],type:WidthType.DXA},shading:block.kind==='cards'?{fill:colors.pale.slice(1)}:undefined,margins:{top:block.kind==='cards'?160:0,bottom:block.kind==='cards'?160:block.borderBottom?borderedBlockPadding*20:0,left:block.kind==='cards'?160:0,right:80},children:cells.length?cells.flatMap(paragraphs):[new Paragraph('')]}))})]}),...(block.paddingBottom?[new Paragraph({children:[],spacing:{before:0,after:0,line:block.paddingBottom*20,lineRule:'exact'}})]:[])];
+      return [new Table({width:{size:Math.round(block.width*20),type:WidthType.DXA},columnWidths:widths,borders:{...borders,...(block.borderBottom?{bottom:divider}:{})},rows:[new TableRow({cantSplit:true,children:groups.map((cells,i)=>new TableCell({width:{size:widths[i],type:WidthType.DXA},shading:block.kind==='cards'?{fill:colors.pale.slice(1)}:undefined,margins:{top:block.kind==='cards'?160:(block.paddingTop || 0)*20,bottom:block.kind==='cards'?160:block.borderBottom?borderedBlockPadding*20:0,left:block.kind==='cards'?160:0,right:80},children:cells.length?cells.flatMap(paragraphs):[new Paragraph('')]}))})]}),...(block.paddingBottom?[new Paragraph({children:[],spacing:{before:0,after:0,line:block.paddingBottom*20,lineRule:'exact'}})]:[])];
     }
     const result=block.cells.flatMap(cell=>paragraphs({...cell,borderTop:block.borderTop && !block.borderWidthRatio,borderBottom:block.borderBottom && (!block.borderWidthRatio || block.borderBottomWidthRatio)}));
-    if(block.rule)result[0]=new Paragraph({alignment:block.align || 'left',children:[new TextRun({text:block.text,font:'Arial',size:block.size*2,bold:true,color:colors.teal.slice(1)})],spacing:{before:80+((block.paddingTop || 0)+(block.borderTop?(block.borderTopPadding ?? borderedBlockPadding):0))*20,after:80+(block.paddingBottom || 0)*20,line:Math.round(block.cells[0].lh*20),lineRule:'exact'},border:{...(block.borderTop?{top:divider}:{}),bottom:{style:BorderStyle.SINGLE,size:4,color:'D7E3E9'}}});
+    if(block.rule)result[0]=new Paragraph({alignment:block.align || 'left',children:[new TextRun({text:block.text,font:'Arial',size:block.size*2,bold:true,color:colors.teal.slice(1)})],spacing:{before:80+((block.paddingTop || 0)+(block.borderTop?(block.borderTopPadding ?? borderedBlockPadding):0))*20,after:80+(block.paddingBottom || 0)*20,line:Math.round(block.cells[0].lh*20),lineRule:'exact'},border:{...(block.borderTop?{top:divider}:{}),bottom:{style:BorderStyle.SINGLE,size:4,color:(block.ruleColor || '#d7e3e9').slice(1)}}});
     if(block.borderWidthRatio) result.unshift(new Paragraph({children:[],indent:{right:Math.round(block.width*(1-block.borderWidthRatio)*20)},spacing:{before:0,after:Math.round(block.borderTopPadding*20),line:1,lineRule:'exact'},border:{top:divider}}));
     return result;
   };

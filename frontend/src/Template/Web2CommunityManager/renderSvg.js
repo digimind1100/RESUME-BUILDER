@@ -10,7 +10,7 @@ export function renderPageContent(page) {
       const lines = cell.lines.map((line,i) => `<text x="${cell.align==='center'?cell.x+cell.width/2:cell.x+cell.pad+cell.inset}" text-anchor="${cell.align==='center'?'middle':'start'}" y="${cell.y+cell.pad+cell.size+i*cell.lh}" font-family="Arial,Helvetica,sans-serif" font-size="${cell.size}" font-weight="${cell.bold?700:400}" fill="${cell.color}">${esc(line)}</text>`).join('');
       return iconSvg + (cell.url ? `<a href="${esc(cell.url)}">${lines}</a>` : lines);
     }).join('');
-    const rule = block.rule ? `<line x1="${block.x}" x2="${block.x+block.width}" y1="${block.y+block.height-2}" y2="${block.y+block.height-2}" stroke="#d7e3e9" stroke-width=".7"/>` : '';
+    const rule = block.rule ? `<line x1="${block.x}" x2="${block.x+block.width}" y1="${block.y+block.height-2}" y2="${block.y+block.height-2}" stroke="${block.ruleColor || '#d7e3e9'}" stroke-width="${block.ruleWidth ?? .7}"/>` : '';
     const dividers = [block.borderTop ? block.y : null, block.borderBottom ? block.y+block.height : null].filter(y=>y!==null).map(y=>`<line x1="${block.x}" x2="${block.x+block.width*((y===block.y?block.borderWidthRatio:block.borderBottomWidthRatio) || block.borderWidthRatio || 1)}" y1="${y}" y2="${y}" stroke="#9bafb9" stroke-width=".5"/>`).join('');
     return backgrounds + badges + cells + rule + dividers;
   }).join('');
