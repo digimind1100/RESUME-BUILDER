@@ -10,6 +10,7 @@ export const pageGeometry = { width: 595.28, height: 841.89, margin: 40, bottom:
 const borderedBlockPadding = 6;
 const achievementBlockPadding = 6;
 const bodySectionGap = 7;
+const experiencePaddingIncrease = 3 * pageGeometry.width / 794;
 const field = (text, path, kind, extra = {}) => ({ text: present(text), source: String(text ?? ''), path, kind, ...extra });
 
 export function contentBlocks(data, includeEmpty = false) {
@@ -79,15 +80,15 @@ export function contentBlocks(data, includeEmpty = false) {
       const titleGap=borderedBlockPadding+headingStyle.pad+headingStyle.size*(1-0.718)-2*pageGeometry.width/794;
       for(const block of blocks.slice(jobStart)) {
         if(block.kind==='job' || block.path?.at(-1)==='location') {
-          const s=style(block.kind), gap=block.kind==='job'?titleGap:6.5;
-          Object.assign(block,{borderBottom:true,borderBottomWidthRatio:1,borderBottomPadding:block.kind==='job'?gap-s.pad-s.size*(0.18-0.207):0});
+          const s=style(block.kind), gap=block.kind==='job'?titleGap:6.5-style('job').pad-style('job').size*(0.18-0.207)+experiencePaddingIncrease;
+          Object.assign(block,{borderBottom:true,borderBottomWidthRatio:1,borderBottomPadding:gap-s.pad-s.size*(0.18-0.207)});
         }
       }
       // Equal visible gaps between metadata lines, accounting for font size and descenders.
       for(let n=jobStart+1;n<blocks.length;n++) {
         const previous=style(blocks[n-1].kind), current=style(blocks[n].kind);
         const visualGap=previous.pad+previous.size*(0.18-0.207)+current.pad+current.size*(1-0.718);
-        blocks[n].paddingTop=6.5-visualGap;
+        blocks[n].paddingTop=6.5-visualGap+(blocks[n].kind==='employer'?experiencePaddingIncrease:0);
       }
       const bulletStart=blocks.length;
       (job.bullets || []).forEach((bullet,j)=>add('bullet',bullet,[key,i,'bullets',j],column,{prefix:'• '}));
