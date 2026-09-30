@@ -1,4 +1,4 @@
-﻿import { jsPDF } from 'jspdf';
+import { jsPDF } from 'jspdf';
 import { Document, Packer, Paragraph, TextRun, ExternalHyperlink, Table, TableRow, TableCell, WidthType, BorderStyle } from 'docx';
 import { contactIcons } from './icons.js';
 
@@ -16,7 +16,7 @@ export function contentBlocks(data, includeEmpty = false) {
   const blocks = [];
   const add = (kind, text, path, column, extra = {}) => { if (present(text) || (includeEmpty && path)) blocks.push({ ...field(text, path, kind, extra), column }); };
   const heading = (text, column, section) => {
-    const extra = { section };
+    const extra = { section, align: section === 'summary' || section === 'experience' ? 'center' : 'left' };
     if (section === 'experience' || section === 'skills') {
       // Keep both headings aligned; reduce the bottom gap by 4px at the 794px preview width.
       const headingStyle = style('heading');
@@ -233,7 +233,7 @@ export function createPdf(data) {
           const x=cell.x+cell.pad,y=cell.y+cell.pad+.3;
           pdf.setFillColor(colors.teal);pdf.path(icon.ops.map(op=>({op:op.op,c:op.c.map((v,i)=>v*scale+(i%2?y:x))}))).fill();
         }
-        cell.lines.forEach((line,i)=>pdf.text(line,cell.x+cell.pad+cell.inset,cell.y+cell.pad+cell.size+i*cell.lh));
+        cell.lines.forEach((line,i)=>pdf.text(line,cell.align==='center'?cell.x+cell.width/2:cell.x+cell.pad+cell.inset,cell.y+cell.pad+cell.size+i*cell.lh,{align:cell.align || 'left'}));
         if(cell.url)pdf.link(cell.x,cell.y,cell.width,cell.height,{url:cell.url});
       });
       if(block.borderTop || block.borderBottom){
@@ -252,7 +252,7 @@ export function createDocx(data) {
   const divider={style:BorderStyle.SINGLE,size:4,color:'9BAFB9'};
   const paragraphs=cell=>cell.lines.map((line,i)=>{
     const run=new TextRun({text:line,font:'Arial',size:cell.size*2,bold:cell.bold,color:cell.color.slice(1)});
-    return new Paragraph({children:cell.url?[new ExternalHyperlink({link:cell.url,children:[run]})]:[run],spacing:{before:i===0?Math.round((cell.pad+(cell.borderTop?(cell.borderTopPadding ?? borderedBlockPadding):0))*20):0,after:i===cell.lines.length-1?Math.round((cell.pad+(cell.borderBottom?(cell.borderBottomPadding ?? borderedBlockPadding):0))*20):0,line:Math.round(cell.lh*20),lineRule:'exact'},border:{...(cell.borderTop && i===0?{top:divider}:{}),...(cell.borderBottom && i===cell.lines.length-1?{bottom:divider}:{})}});
+    return new Paragraph({alignment:cell.align || 'left',children:cell.url?[new ExternalHyperlink({link:cell.url,children:[run]})]:[run],spacing:{before:i===0?Math.round((cell.pad+(cell.borderTop?(cell.borderTopPadding ?? borderedBlockPadding):0))*20):0,after:i===cell.lines.length-1?Math.round((cell.pad+(cell.borderBottom?(cell.borderBottomPadding ?? borderedBlockPadding):0))*20):0,line:Math.round(cell.lh*20),lineRule:'exact'},border:{...(cell.borderTop && i===0?{top:divider}:{}),...(cell.borderBottom && i===cell.lines.length-1?{bottom:divider}:{})}});
   });
   const renderBlock=block=>{
     if(block.kind==='cards'||block.kind==='tools'||block.kind==='contactRow'){
@@ -261,7 +261,7 @@ export function createDocx(data) {
       return [new Table({width:{size:Math.round(block.width*20),type:WidthType.DXA},columnWidths:widths,borders:{...borders,...(block.borderBottom?{bottom:divider}:{})},rows:[new TableRow({cantSplit:true,children:groups.map((cells,i)=>new TableCell({width:{size:widths[i],type:WidthType.DXA},shading:block.kind==='cards'?{fill:colors.pale.slice(1)}:undefined,margins:{top:block.kind==='cards'?160:0,bottom:block.kind==='cards'?160:block.borderBottom?borderedBlockPadding*20:0,left:block.kind==='cards'?160:0,right:80},children:cells.length?cells.flatMap(paragraphs):[new Paragraph('')]}))})]}),...(block.paddingBottom?[new Paragraph({children:[],spacing:{before:0,after:0,line:block.paddingBottom*20,lineRule:'exact'}})]:[])];
     }
     const result=block.cells.flatMap(cell=>paragraphs({...cell,borderTop:block.borderTop,borderBottom:block.borderBottom}));
-    if(block.rule)result[0]=new Paragraph({children:[new TextRun({text:block.text,font:'Arial',size:block.size*2,bold:true,color:colors.teal.slice(1)})],spacing:{before:80+(block.paddingTop || 0)*20,after:80+(block.paddingBottom || 0)*20,line:Math.round(block.cells[0].lh*20),lineRule:'exact'},border:{bottom:{style:BorderStyle.SINGLE,size:4,color:'D7E3E9'}}});
+    if(block.rule)result[0]=new Paragraph({alignment:block.align || 'left',children:[new TextRun({text:block.text,font:'Arial',size:block.size*2,bold:true,color:colors.teal.slice(1)})],spacing:{before:80+(block.paddingTop || 0)*20,after:80+(block.paddingBottom || 0)*20,line:Math.round(block.cells[0].lh*20),lineRule:'exact'},border:{bottom:{style:BorderStyle.SINGLE,size:4,color:'D7E3E9'}}});
     return result;
   };
   const children=[];
