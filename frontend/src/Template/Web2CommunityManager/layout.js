@@ -257,9 +257,12 @@ export function layoutResume(data,{includeEmpty=false}={}) {
 
 export function createPdf(data) {
   const pdf=new jsPDF({unit:'pt',format:'a4',compress:true});
+  pdf.setCharSpace(0);
   const pages=layoutResume(data);
   pages.forEach((page,index)=>{
     if(index)pdf.addPage();
+    // Reset word spacing too: use natural font advances, never justified body text.
+    pdf.internal.write('0 Tw');
     page.forEach(block=>{
       block.rects.forEach(r=>{pdf.setFillColor(r.fill);pdf.roundedRect(r.x,r.y,r.width,r.height,r.radius,r.radius,'F');});
       block.badges.forEach(b=>{
@@ -273,7 +276,7 @@ export function createPdf(data) {
           const x=cell.x+cell.pad,y=cell.y+cell.pad+.3;
           pdf.setFillColor(colors.teal);pdf.path(icon.ops.map(op=>({op:op.op,c:op.c.map((v,i)=>v*scale+(i%2?y:x))}))).fill();
         }
-        cell.lines.forEach((line,i)=>pdf.text(line,cell.align==='center'?cell.x+cell.width/2:cell.x+cell.pad+cell.inset,cell.y+cell.pad+cell.size+i*cell.lh,{align:cell.align || 'left'}));
+        cell.lines.forEach((line,i)=>pdf.text(line,cell.align==='center'?cell.x+cell.width/2:cell.x+cell.pad+cell.inset,cell.y+cell.pad+cell.size+i*cell.lh,{align:cell.align==='center'?'center':'left',charSpace:0,horizontalScale:1}));
         if(cell.url)pdf.link(cell.x,cell.y,cell.width,cell.height,{url:cell.url});
       });
       if(block.borderTop || block.borderBottom){

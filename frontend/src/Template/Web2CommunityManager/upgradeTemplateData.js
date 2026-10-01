@@ -2,8 +2,24 @@
 
 import { previousContent } from './previousContent.js';
 
+const candidateRevision = '2026-10-01-experience-v2';
+const normalized = value => String(value || '').trim().toLowerCase().replace(/\s+/g,' ');
+
+export function repairSaeedCandidate(data) {
+  if(data._web2SaeedRevision===candidateRevision)return data;
+  // Only this named candidate with matching contact details and the six source employers.
+  // Do not identify people by template defaults, employer names or version numbers alone.
+  const nameMatches=normalized(data.fullName)==='muhammad saeed';
+  const emailMatches=normalized(data.contact?.email)==='talkwithsaeed@gmail.com';
+  const phoneMatches=String(data.contact?.phone || '').replace(/\D/g,'')==='923033221100';
+  const employers=(data.experience || []).map(job=>normalized(job.employer));
+  const rolesMatch=employers.length===6 && defaultData.experience.every(job=>employers.includes(normalized(job.employer)));
+  if(!nameMatches || !emailMatches || !phoneMatches || !rolesMatch)return data;
+  return {...data,summary:defaultData.summary,experience:structuredClone(defaultData.experience),_web2SaeedRevision:candidateRevision};
+}
+
 function upgradeContent(data) {
-  if(data._web2ContentVersion===1)return data;
+  if(data._web2ContentVersion===1)return repairSaeedCandidate(data);
   const next=structuredClone(data);
   next._web2ContentVersion=1;
   if(next.fullName==='YOUR NAME')next.fullName=defaultData.fullName;
@@ -12,7 +28,7 @@ function upgradeContent(data) {
     const old=previousContent.experience.find(entry=>entry.employer===job.employer);
     return old && JSON.stringify(job)===JSON.stringify(old)?structuredClone(defaultData.experience.find(entry=>entry.employer===job.employer)):job;
   });
-  return next;
+  return repairSaeedCandidate(next);
 }
 
 // Upgrade only the previous stock sample values. Personal edits remain untouched.

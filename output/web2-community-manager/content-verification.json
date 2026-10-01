@@ -27,11 +27,32 @@
     }
   ],
   "totalBullets": 38,
+  "savedDataReproduction": {
+    "before": [
+      7,
+      7,
+      5,
+      6,
+      4,
+      5
+    ],
+    "after": [
+      8,
+      7,
+      8,
+      6,
+      4,
+      5
+    ]
+  },
   "checks": [
     "Exact source name and summary",
     "All six roles ordered newest to oldest",
     "Exact dates, locations and bullet text",
     "Every bullet under the correct employer, once only",
+    "Exact bullet counts; obsolete bullets and $50K shorthand absent",
+    "PDF operators use zero character/word spacing and 100% horizontal scale",
+    "Mixed saved candidate corrected before export",
     "Job heading and first two bullets share a PDF page",
     "No PDF bullet split across pages",
     "DOCX extracted text matches source",
@@ -40,6 +61,7 @@
   ],
   "problems": [],
   "limitations": [
+    "No browser session was available to inspect the actual user saved record; the mixed state was reproduced.",
     "DOCX visual rendering unavailable: Word/LibreOffice is not installed."
   ]
 }

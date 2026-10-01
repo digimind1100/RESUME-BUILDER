@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { apiUrl } from "../api/apiBase";
+import { identityResumeData, resolveTemplateData } from './resumeTemplateData.js';
 
-export default function useResumeTemplate(templateId, defaultData) {
+export default function useResumeTemplate(templateId, defaultData, normalizeData = identityResumeData) {
   const STORAGE_KEY = `${templateId}_resumeData`;
 
   const [resumeData, setResumeData] = useState(() => {
     const saved = localStorage.getItem(STORAGE_KEY);
-    return saved ? { ...defaultData, ...JSON.parse(saved) } : defaultData;
+    return resolveTemplateData(defaultData, saved ? JSON.parse(saved) : null, normalizeData);
   });
   const [isInitialLoad, setIsInitialLoad] = useState(true);
   const [saveStatus] = useState("");
@@ -87,7 +88,7 @@ export default function useResumeTemplate(templateId, defaultData) {
         },
         body: JSON.stringify({
           templateId,
-          data: resumeData,
+          data: normalizeData(resumeData),
         }),
       });
 
@@ -124,10 +125,7 @@ export default function useResumeTemplate(templateId, defaultData) {
       const result = await response.json();
 
       if (response.ok && result.success && result.resume) {
-        setResumeData({
-          ...defaultData,
-          ...result.resume,
-        });
+        setResumeData(resolveTemplateData(defaultData, result.resume, normalizeData));
       }
     } catch (error) {
       console.error("Load Resume Error:", error);

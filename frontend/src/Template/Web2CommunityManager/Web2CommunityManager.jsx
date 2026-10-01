@@ -13,7 +13,7 @@ const blankPair = { title: '', detail: '' };
 const blankJob = { title: '', employer: '', location: '', dates: '', bullets: [''] };
 
 export default function Web2CommunityManager() {
-  const { resumeData, setResumeData, handleSaveResume, loadResume } = useResumeTemplate('Web2CommunityManager', defaultData);
+  const { resumeData, setResumeData, handleSaveResume, loadResume } = useResumeTemplate('Web2CommunityManager', defaultData, upgradeTemplateData);
   const data = useMemo(() => upgradeTemplateData(resumeData), [resumeData]);
   useEffect(() => { if (data !== resumeData) setResumeData(data); }, [data, resumeData, setResumeData]);
   const [error, setError] = useState('');

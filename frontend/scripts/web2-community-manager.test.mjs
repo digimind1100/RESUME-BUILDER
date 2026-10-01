@@ -8,6 +8,8 @@ import { renderPageSvg } from '../src/Template/Web2CommunityManager/renderSvg.js
 import { defaultData } from '../src/Template/Web2CommunityManager/data.js';
 import revisedContent from './fixtures/web2-revised-content.json' with { type: 'json' };
 import { previousContent } from '../src/Template/Web2CommunityManager/previousContent.js';
+import { resolveTemplateData } from '../src/hooks/resumeTemplateData.js';
+import { staleCandidate } from './fixtures/web2-stale-candidate.js';
 import { contentBlocks, layoutResume, createPdf, createDocx, safeUrl } from '../src/Template/Web2CommunityManager/layout.js';
 
 const text = data => layoutResume(data).flatMap(page => page.flatMap(block => block.cells.flatMap(cell => cell.lines))).join(' ');
@@ -116,9 +118,37 @@ test('revised content matches the supplied source and old default content upgrad
   for(const key of ['fullName','summary','experience'])assert.deepEqual(next[key],revisedContent[key]);
   for(const key of ['education','skills','tools','certifications'])assert.deepEqual(next[key],old[key]);
   old.experience[0].bullets[0]='My personal achievement';
+  old.fullName='Another candidate';
   assert.equal(upgradeTemplateData(old).experience[0].bullets[0],'My personal achievement');
   next.experience[0].bullets[0]='Edited after migration';
   assert.equal(upgradeTemplateData(next),next);
+});
+
+test('mixed saved Saeed candidate replaces complete arrays after local and server merges, once only', () => {
+  const stale=staleCandidate();
+  const local=resolveTemplateData(defaultData,JSON.parse(JSON.stringify(stale)),upgradeTemplateData);
+  const server=resolveTemplateData(defaultData,stale,upgradeTemplateData);
+  assert.deepEqual(local,server);
+  assert.deepEqual(local.experience,revisedContent.experience);
+  assert.deepEqual(local.experience.map(job=>job.bullets.length),[8,7,8,6,4,5]);
+  assert.equal(local.summary,revisedContent.summary);
+  for(const key of ['skills','tools','education','certifications','additional'])assert.deepEqual(local[key],stale[key]);
+  assert.deepEqual(stale,staleCandidate(),'repair does not mutate a stored object');
+  local.experience[0].bullets[0]='An intentional subsequent edit';
+  assert.equal(upgradeTemplateData(local),local);
+  assert.equal(resolveTemplateData(defaultData,local,upgradeTemplateData).experience[0].bullets[0],'An intentional subsequent edit');
+});
+
+test('candidate repair does not replace other users saved resumes', () => {
+  for(const key of ['fullName','email','phone']) {
+    const other=staleCandidate();
+    if(key==='fullName')other.fullName='Another candidate';
+    else other.contact[key]=key==='email'?'another@example.com':'+12025550123';
+    assert.equal(upgradeTemplateData(other),other);
+    assert.deepEqual(resolveTemplateData(defaultData,other,upgradeTemplateData),other);
+  }
+  const unrelated={fullName:'Someone Else',experience:[{employer:'Other Employer',bullets:['Keep this']} ]};
+  assert.deepEqual(resolveTemplateData(defaultData,unrelated).experience,unrelated.experience,'shared hook default remains unchanged');
 });
 
 test('long roles repeat employer labels and never split bullets; oversized bullets fail explicitly', () => {
