@@ -24,14 +24,18 @@ export default function Web2CommunityManager() {
   const loadRef = useRef(loadResume);
   loadRef.current = loadResume;
   useEffect(() => { const reload = () => loadRef.current(); window.addEventListener('userLoggedIn', reload); return () => window.removeEventListener('userLoggedIn', reload); }, []);
-  const change = (key, value) => setResumeData(previous => ({ ...previous, [key]: value }));
-  const updatePath = (path, value) => setResumeData(previous => {
-    const next = structuredClone(previous);
+  const commitData = next => {
+    try { layoutResume(next, { includeEmpty: true }); setResumeData(next); setError(''); }
+    catch (failure) { setError(failure.message); }
+  };
+  const change = (key, value) => commitData({ ...data, [key]: value });
+  const updatePath = (path, value) => {
+    const next = structuredClone(data);
     let target = next;
     path.slice(0, -1).forEach(key => { target = target[key]; });
     target[path.at(-1)] = value;
-    return next;
-  });
+    commitData(next);
+  };
   const move = (items, index, delta) => { const next = [...items]; [next[index], next[index + delta]] = [next[index + delta], next[index]]; return next; };
   const controls = (items, index, onChange, label) => <span className="wcm-entry-controls">
     <button type="button" aria-label={`Move ${label} up`} disabled={!index} onClick={() => onChange(move(items, index, -1))}>↑</button>

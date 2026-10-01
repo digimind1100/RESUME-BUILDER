@@ -1,8 +1,23 @@
 ﻿import { defaultData } from './data.js';
 
+import { previousContent } from './previousContent.js';
+
+function upgradeContent(data) {
+  if(data._web2ContentVersion===1)return data;
+  const next=structuredClone(data);
+  next._web2ContentVersion=1;
+  if(next.fullName==='YOUR NAME')next.fullName=defaultData.fullName;
+  if(next.summary===previousContent.summary)next.summary=defaultData.summary;
+  next.experience=(next.experience || []).map(job=>{
+    const old=previousContent.experience.find(entry=>entry.employer===job.employer);
+    return old && JSON.stringify(job)===JSON.stringify(old)?structuredClone(defaultData.experience.find(entry=>entry.employer===job.employer)):job;
+  });
+  return next;
+}
+
 // Upgrade only the previous stock sample values. Personal edits remain untouched.
 export function upgradeTemplateData(data) {
-  if (data._web2LayoutVersion === 2) return data;
+  if (data._web2LayoutVersion === 2) return upgradeContent(data);
   const next = structuredClone(data);
   next._web2LayoutVersion = 2;
   if (next.jobTitle === 'Web2 Community Manager') next.jobTitle = defaultData.jobTitle;
@@ -27,5 +42,5 @@ export function upgradeTemplateData(data) {
     const i = oldEducation.indexOf(entry.detail);
     if (i >= 0) { entry.detail = defaultData.education[i].detail; entry.title = entry.title.replace(', BBA', ' - BBA').replace(', MBA', ' - MBA'); }
   });
-  return JSON.stringify(next) === JSON.stringify(data) ? data : next;
+  return upgradeContent(JSON.stringify(next) === JSON.stringify(data) ? data : next);
 }

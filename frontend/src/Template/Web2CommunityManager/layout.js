@@ -188,7 +188,7 @@ export function layoutResume(data,{includeEmpty=false}={}) {
         const fields=block.groups?block.groups.flatMap(g=>g.fields):block.cells;
         queue.splice(b,1,...fields.map(f=>({...f,column})));b--;continue;
       }
-      const reserve=block.section==='education' && queue[b+1]?Math.max(35,Math.min(bottom-margin-measured.height,measureBlock(queue[b+1],width).height)):block.kind==='heading'?35:block.kind==='job'?44:block.kind==='employer'?28:block.kind==='pairTitle'?18:0;
+      const reserve=row==='experience'?0:block.section==='education' && queue[b+1]?Math.max(35,Math.min(bottom-margin-measured.height,measureBlock(queue[b+1],width).height)):block.kind==='heading'?35:block.kind==='job'?44:block.kind==='employer'?28:block.kind==='pairTitle'?18:0;
       if(y+measured.height+reserve>bottom && measured.height<bottom-margin && y>margin)next();
       if(measured.height<=bottom-margin) {
         if(y+measured.height>bottom)next();
@@ -213,32 +213,36 @@ export function layoutResume(data,{includeEmpty=false}={}) {
     const index=block.path?.[1];
     if(index!==undefined) { if(jobGroups.at(-1)?.index!==index)jobGroups.push({index,blocks:[]});jobGroups.at(-1).blocks.push(block); }
   }
-  const experienceWidth=(fullWidth-gutter)/2;
-  for(let i=0;i<jobGroups.length;i+=2) {
-    const pair=jobGroups.slice(i,i+2);
-    if(i>0) {
-      const headingStyle=style('heading'), jobStyle=style('job');
-      const visualGap=borderedBlockPadding+headingStyle.pad+headingStyle.size*(1-0.718)-2*pageGeometry.width/794;
-      pair.forEach(job=>{job.blocks[0]={...job.blocks[0],borderTop:true,borderWidthRatio:0.25,borderTopPadding:visualGap-jobStyle.pad-jobStyle.size*(1-0.718)};});
-    }
-    if(i===0) {
-      // Match the Summary text-to-divider gap below the Experience divider.
-      const headingStyle=style('heading'), jobStyle=style('job');
-      const summaryVisualGap=borderedBlockPadding+headingStyle.pad+headingStyle.size*(1-0.718)-2*pageGeometry.width/794;
-      const jobVisualGap=2+jobStyle.pad+jobStyle.size*(1-0.718);
-      pair.forEach(job=>{job.blocks[0]={...job.blocks[0],paddingTop:summaryVisualGap-jobVisualGap};});
-    }
-    // Start both jobs together; let long rows flow across pages without wasting the remaining space.
-    const startHeight=Math.max(...pair.map(job=>measureBlock(job.blocks[0],experienceWidth).height+44));
-    if(startHeight<=bottom-margin && cursor.y+startHeight>bottom && cursor.y>margin) {
+  for(let i=0;i<jobGroups.length;i++) {
+    const job=jobGroups[i], jobStyle=style('job'), headingStyle=style('heading');
+    const visualGap=borderedBlockPadding+headingStyle.pad+headingStyle.size*(1-0.718)-2*pageGeometry.width/794;
+    if(i>0)job.blocks[0]={...job.blocks[0],borderTop:true,borderWidthRatio:0.25,borderTopPadding:visualGap-jobStyle.pad-jobStyle.size*(1-0.718)};
+    else job.blocks[0]={...job.blocks[0],paddingTop:visualGap-(2+jobStyle.pad+jobStyle.size*(1-0.718))};
+    const bulletIndices=job.blocks.flatMap((block,index)=>block.kind==='bullet'?[index]:[]);
+    const keepThrough=bulletIndices[Math.min(1,bulletIndices.length-1)] ?? job.blocks.length-1;
+    job.blocks.forEach((block,index)=>{block.keepNext=index<keepThrough;});
+    const startHeight=job.blocks.slice(0,keepThrough+1).reduce((sum,block)=>sum+measureBlock(block,fullWidth).height,0);
+    if(startHeight>bottom-margin)throw new Error('The job heading and first two bullets are too long for one page. Shorten this role before exporting.');
+    if(cursor.y+startHeight>bottom) {
       if(i===0) {
-        pages[cursor.pageIndex]=pages[cursor.pageIndex].filter(b=>b.section!=='experience');
-        cursor=place('header',margin,fullWidth,margin,cursor.pageIndex+1,experience.filter(b=>b.kind==='heading'));
+        pages[cursor.pageIndex]=pages[cursor.pageIndex].filter(block=>block.section!=='experience');
+        cursor=place('header',margin,fullWidth,margin,cursor.pageIndex+1,experience.filter(block=>block.kind==='heading'));
+        if(cursor.y+startHeight>bottom)throw new Error('The first role and Experience heading are too long for one page.');
       } else cursor={y:margin,pageIndex:cursor.pageIndex+1};
     }
-    const ends=pair.map((job,j)=>place(j?'right':'left',margin+j*(experienceWidth+gutter),experienceWidth,cursor.y,cursor.pageIndex,job.blocks,i/2));
-    const pageIndex=Math.max(...ends.map(end=>end.pageIndex));
-    cursor={pageIndex,y:Math.max(...ends.filter(end=>end.pageIndex===pageIndex).map(end=>end.y))+8};
+    for(let n=0;n<job.blocks.length;n++) {
+      const block=job.blocks[n], height=measureBlock(block,fullWidth).height;
+      if(height>bottom-margin)throw new Error('An experience bullet is too long for one page. Shorten it before exporting; bullets are never split.');
+      if(cursor.y+height>bottom) {
+        const employer=data.experience[job.index].employer;
+        const continued={...field(employer,['experience',job.index,'employer'],'employer'),text:employer+' (continued)',continuation:true,keepNext:true};
+        const continuedHeight=measureBlock(continued,fullWidth).height;
+        if(continuedHeight+height>bottom-margin)throw new Error('An experience bullet and its continuation label are too long for one page.');
+        cursor=place('left',margin,fullWidth,margin,cursor.pageIndex+1,[continued],'experience');
+      }
+      cursor=place('left',margin,fullWidth,cursor.y,cursor.pageIndex,[block],'experience');
+    }
+    cursor.y+=8;
   }
   cursor=place('left',margin,fullWidth,cursor.y,cursor.pageIndex,blocks.filter(b=>b.column==='skills'),'skills');
   const right=place('left',margin,fullWidth,cursor.y,cursor.pageIndex,blocks.filter(b=>b.column==='right'),'supplemental');
@@ -286,10 +290,12 @@ export function createPdf(data) {
 export function createDocx(data) {
   const none={style:BorderStyle.NONE,size:0,color:'FFFFFF'},borders={top:none,bottom:none,left:none,right:none,insideHorizontal:none,insideVertical:none};
   const divider={style:BorderStyle.SINGLE,size:4,color:'9BAFB9'};
-  const paragraphs=cell=>cell.lines.map((line,i)=>{
-    const run=new TextRun({text:line,font:'Arial',size:cell.size*2,bold:cell.bold,color:cell.color.slice(1)});
-    return new Paragraph({alignment:cell.align || 'left',children:cell.url?[new ExternalHyperlink({link:cell.url,children:[run]})]:[run],spacing:{before:i===0?Math.round((cell.pad+(cell.paddingTop || 0)+(cell.borderTop?(cell.borderTopPadding ?? borderedBlockPadding):0))*20):0,after:i===cell.lines.length-1?Math.round((cell.pad+(cell.borderBottom?(cell.borderBottomPadding ?? borderedBlockPadding):0))*20):0,line:Math.round(cell.lh*20),lineRule:'exact'},border:{...(cell.borderTop && i===0?{top:divider}:{}),...(cell.borderBottom && i===cell.lines.length-1?{bottom:divider}:{})}});
-  });
+  const paragraphs=cell=>[new Paragraph({
+    alignment:cell.align || 'left',keepLines:cell.kind==='bullet' || Boolean(cell.keepNext),keepNext:Boolean(cell.keepNext),
+    children:cell.url?[new ExternalHyperlink({link:cell.url,children:cell.lines.map((line,i)=>new TextRun({text:line,break:i?1:0,font:'Arial',size:cell.size*2,bold:cell.bold,color:cell.color.slice(1)}))})]:cell.lines.map((line,i)=>new TextRun({text:line,break:i?1:0,font:'Arial',size:cell.size*2,bold:cell.bold,color:cell.color.slice(1)})),
+    spacing:{before:Math.round((cell.pad+(cell.paddingTop || 0)+(cell.borderTop?(cell.borderTopPadding ?? borderedBlockPadding):0))*20),after:Math.round((cell.pad+(cell.borderBottom?(cell.borderBottomPadding ?? borderedBlockPadding):0))*20),line:Math.round(cell.lh*20),lineRule:'exact'},
+    border:{...(cell.borderTop?{top:divider}:{}),...(cell.borderBottom?{bottom:divider}:{})}
+  })];
   const renderBlock=block=>{
     if(block.kind==='cards'||block.kind==='tools'||block.kind==='skills'||block.kind==='contactRow'){
       const groups=block.kind==='contactRow'?block.cells.map(c=>[c]):Array.from({length:block.columns || (block.kind==='cards'||block.kind==='skills'?3:block.groups.length)},(_,i)=>block.cells.filter(c=>c.group===i));
@@ -297,28 +303,19 @@ export function createDocx(data) {
       return [new Table({width:{size:Math.round(block.width*20),type:WidthType.DXA},columnWidths:widths,borders:{...borders,...(block.borderBottom?{bottom:divider}:{})},rows:[new TableRow({cantSplit:true,children:groups.map((cells,i)=>new TableCell({width:{size:widths[i],type:WidthType.DXA},shading:block.kind==='cards'?{fill:colors.pale.slice(1)}:undefined,margins:{top:block.kind==='cards'?160:(block.paddingTop || 0)*20,bottom:block.kind==='cards'?160:block.borderBottom?borderedBlockPadding*20:0,left:block.kind==='cards'?160:0,right:80},children:cells.length?cells.flatMap(paragraphs):[new Paragraph('')]}))})]}),...(block.paddingBottom?[new Paragraph({children:[],spacing:{before:0,after:0,line:block.paddingBottom*20,lineRule:'exact'}})]:[])];
     }
     const result=block.cells.flatMap(cell=>paragraphs({...cell,borderTop:block.borderTop && !block.borderWidthRatio,borderBottom:block.borderBottom && (!block.borderWidthRatio || block.borderBottomWidthRatio)}));
-    if(block.rule)result[0]=new Paragraph({alignment:block.align || 'left',children:[new TextRun({text:block.text,font:'Arial',size:block.size*2,bold:true,color:colors.teal.slice(1)})],spacing:{before:80+((block.paddingTop || 0)+(block.borderTop?(block.borderTopPadding ?? borderedBlockPadding):0))*20,after:80+(block.paddingBottom || 0)*20,line:Math.round(block.cells[0].lh*20),lineRule:'exact'},border:{...(block.borderTop?{top:divider}:{}),bottom:{style:BorderStyle.SINGLE,size:4,color:(block.ruleColor || '#d7e3e9').slice(1)}}});
-    if(block.borderWidthRatio) result.unshift(new Paragraph({children:[],indent:{right:Math.round(block.width*(1-block.borderWidthRatio)*20)},spacing:{before:0,after:Math.round(block.borderTopPadding*20),line:1,lineRule:'exact'},border:{top:divider}}));
+    if(block.rule)result[0]=new Paragraph({keepNext:true,alignment:block.align || 'left',children:[new TextRun({text:block.text,font:'Arial',size:block.size*2,bold:true,color:colors.teal.slice(1)})],spacing:{before:80+((block.paddingTop || 0)+(block.borderTop?(block.borderTopPadding ?? borderedBlockPadding):0))*20,after:80+(block.paddingBottom || 0)*20,line:Math.round(block.cells[0].lh*20),lineRule:'exact'},border:{...(block.borderTop?{top:divider}:{}),bottom:{style:BorderStyle.SINGLE,size:4,color:(block.ruleColor || '#d7e3e9').slice(1)}}});
+    if(block.borderWidthRatio) result.unshift(new Paragraph({keepNext:true,children:[],indent:{right:Math.round(block.width*(1-block.borderWidthRatio)*20)},spacing:{before:0,after:Math.round(block.borderTopPadding*20),line:1,lineRule:'exact'},border:{top:divider}}));
     return result;
   };
   const children=[];
   layoutResume(data).forEach((page,index)=>{
     if(index)children.push(new Paragraph({pageBreakBefore:true,spacing:{before:0,after:0,line:1},children:[]}));
-    page.filter(b=>b.column==='header').forEach(b=>children.push(...renderBlock(b)));
-    for(const row of [...new Set(page.filter(b=>b.column==='left'||b.column==='right').map(b=>b.row))]) {
-    const rowBlocks=page.filter(b=>b.row===row && (b.column==='left'||b.column==='right'));
-    if(row==='skills' || row==='supplemental') { rowBlocks.forEach(block=>children.push(...renderBlock(block))); continue; }
-    const widths=row==='supplemental'?[5940,480,3885]:[4912,480,4913];
-    const columns=['left','right'].map(column=>{
-      const result=[];let bottom=null;
-      rowBlocks.filter(b=>b.column===column).forEach(block=>{
-        if(bottom!==null && block.y>bottom)result.push(new Paragraph({spacing:{line:Math.round((block.y-bottom)*20),lineRule:'exact',before:0,after:0},children:[]}));
-        result.push(...renderBlock(block));bottom=block.y+block.height;
-      });return result.length?result:[new Paragraph('')];
-    });
-    children.push(new Table({width:{size:10305,type:WidthType.DXA},columnWidths:widths,borders,rows:[new TableRow({children:[columns[0],[new Paragraph('')],columns[1]].map((content,i)=>new TableCell({width:{size:widths[i],type:WidthType.DXA},margins:{top:0,bottom:0,left:0,right:0},children:content}))})]}));
+    let previousBottom=null;
+    for(const block of page) {
+      if(previousBottom!==null && block.y>previousBottom)children.push(new Paragraph({children:[],keepNext:true,spacing:{before:0,after:0,line:Math.round((block.y-previousBottom)*20),lineRule:'exact'}}));
+      children.push(...renderBlock(block));
+      previousBottom=block.y+block.height;
     }
-    page.filter(b=>b.column==='footer').forEach(b=>children.push(...renderBlock(b)));
   });
   return new Document({sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:800,bottom:800,left:800,right:800}}},children}]});
 }

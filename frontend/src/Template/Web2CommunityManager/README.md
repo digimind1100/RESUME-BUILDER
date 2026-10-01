@@ -1,27 +1,24 @@
-﻿# Web2 Community Manager — compact draft
+# Web2 Community Manager
 
-Catalog number `20`, stable storage/export ID `Web2CommunityManager`, route `/web2-community-manager`. Uses the existing `TemplateLayout`, resume saving hook, and PDF/DOCX download controls.
+Catalog number 20, storage/export ID Web2CommunityManager, route /web2-community-manager.
 
-## Revised design
+The default candidate is MUHAMMAD SAEED. Summary and six primary roles match the supplied October 2026 revision verbatim, including dates, locations, punctuation and 38 bullets. frontend/scripts/fixtures/web2-revised-content.json records that supplied content for regression checks. Education, Certifications, Skills, Tools, Additional Experience, achievements and contact details retain their previous content.
 
-Follows the supplied September 2026 Saeed resume visually: white header, blue role/employer accents, black section rules, experience and education on the left, summary and supporting sections on the right. Three pale rounded achievement cards span the header; a two-column tools grid with navy badges and the requested education layout span the final page. Summary and experience bullets retain the original prompt's content. The header uses the explicitly requested phone, email, LinkedIn display/link, and Sahiwal location, with editable inline text and vector contact icons.
+Primary experience uses the full content width, newest to oldest. Each job heading, metadata and first two bullets stay together. Later bullets move intact to the next page with an editable employer label suffixed (continued). A bullet or opening group larger than a page produces a clear validation error instead of silently splitting or truncating content. The editor validates changes before applying them so oversized text does not replace the existing resume.
 
-The large top editing form has been removed. Click CV text to edit it directly, then click outside the field to apply it; Escape cancels. Social selectors and add/remove/reorder controls are collapsed below the document. Empty fields have editor-only placeholders so they can be restored. Export omits empty optional content.
+SVG editor and PDF share layoutResume. Native DOCX paragraphs follow the same page allocation, with keep-lines and keep-next constraints, explicit page breaks and continuation labels. All source fields remain editable, including repeated employer labels. Existing exact stock entries migrate once; personally edited roles and other sections remain intact.
 
-Body text is 9 pt with 1.18 line spacing and small bullet/entry gaps. Each column fills naturally with no forced breaks after specific jobs or skills. The supplied sample now uses **two A4 pages**, reduced from three. The final page contains only the remaining content rather than stretching it to fill the page.
+## Verification
 
-## Rendering and validation
+From the repository root:
 
-`contentBlocks` records source data paths for inline editing; `layoutResume` measures and paginates both columns. SVG preview and text-based PDF share coordinates. DOCX uses native text and table columns. Saving retains the same data schema, so existing saved resumes continue to load.
+    node --test frontend/scripts/web2-community-manager.test.mjs
+    node frontend/scripts/verify-web2-preview.mjs
+    npm.cmd install --prefix output/web2-community-manager/qa-runtime --cache output/web2-community-manager/qa-cache pdfjs-dist@6.3.289 --no-save --package-lock=false --ignore-scripts
+    node frontend/scripts/verify-web2-content.mjs
 
-From `frontend`:
+The PDF text check uses PDF.js to extract the actual exported PDF and compares it against the supplied content. It verifies role order, exact bullet attribution and uniqueness, dates, locations, heading/first-two-bullet grouping, complete bullets per page, and continuation labels in a longer test resume. It also checks DOCX XML text and editor/PDF sample layout parity.
 
-- `node --test scripts/web2-community-manager.test.mjs`
-- `node scripts/verify-web2-preview.mjs`
-- `npm run build`
+The current sample has three A4 pages. PDF pages were rendered with output/web2-community-manager/render-pdf.ps1 and visually inspected. Verification reports, extracted text, PDF, DOCX and page previews are in that output directory. Twelve unit tests, targeted lint and the production build pass. The build reports existing warnings in unrelated templates, CSS and bundle size.
 
-Nine automated tests cover two-page pagination, content preservation, source paths, wrapping/overflow stress, first-page fill, empty optional sections, persisted social selection, native Word text, hyperlinks, screenshot block structure, and preservation of custom edits during the one-time stock-data upgrade. Targeted ESLint and production build pass. Both PDF pages were rendered and visually inspected. Preview/export files are in `output/web2-community-manager`; the catalog thumbnail is `public/images/simple-20.svg`.
-
-Limitations: no connected browser was available for live editing or browser-print checks. No Word/LibreOffice renderer was available for DOCX visual verification. PDF uses Helvetica's existing character coverage; scripts outside that encoding need an embedded font. No deployment, commit, or push was performed.
-
-Desktop picker styling is scoped to this template: 340 px wide and exactly two cards per row. Mobile scrolling behavior is preserved. Old stock fields upgrade once to the revised defaults; customized fields and disabled profiles remain intact.
+DOCX text and pagination constraints are verified structurally. Word/LibreOffice is unavailable on this machine, so DOCX rendering and visual verification could not be completed. Live browser editing was not tested in this pass.

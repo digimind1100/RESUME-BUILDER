@@ -1,0 +1,45 @@
+{
+  "pages": 3,
+  "roles": [
+    {
+      "employer": "Health Tech Academy",
+      "bullets": 8
+    },
+    {
+      "employer": "DaMeta1",
+      "bullets": 7
+    },
+    {
+      "employer": "OPUS.AI",
+      "bullets": 8
+    },
+    {
+      "employer": "Vingt.io",
+      "bullets": 6
+    },
+    {
+      "employer": "PIRATEPETS",
+      "bullets": 4
+    },
+    {
+      "employer": "AUTHENTIUM",
+      "bullets": 5
+    }
+  ],
+  "totalBullets": 38,
+  "checks": [
+    "Exact source name and summary",
+    "All six roles ordered newest to oldest",
+    "Exact dates, locations and bullet text",
+    "Every bullet under the correct employer, once only",
+    "Job heading and first two bullets share a PDF page",
+    "No PDF bullet split across pages",
+    "DOCX extracted text matches source",
+    "Editor and PDF use identical sample layout",
+    "Long-role PDF extraction confirms employer continuation labels and unbroken bullets"
+  ],
+  "problems": [],
+  "limitations": [
+    "DOCX visual rendering unavailable: Word/LibreOffice is not installed."
+  ]
+}
