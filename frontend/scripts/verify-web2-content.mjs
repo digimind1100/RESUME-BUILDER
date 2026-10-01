@@ -31,7 +31,8 @@ function verify(text,label) {
   text=normalize(text);
   assert.ok(text.includes(source.fullName),label+' name');
   assert.ok(text.includes(normalize(source.summary)),label+' exact summary');
-  let previous=-1;
+  let previous=text.indexOf('EXPERIENCE');
+  assert.ok(previous>=0,label+' experience heading');
   const results=source.experience.map((job,i)=>{
     const position=text.indexOf(job.employer,previous+1);
     assert.ok(position>previous,label+' employer order: '+job.employer);

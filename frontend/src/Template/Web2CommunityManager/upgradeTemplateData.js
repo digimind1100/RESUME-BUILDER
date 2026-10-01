@@ -6,7 +6,6 @@ const candidateRevision = '2026-10-01-experience-v2';
 const normalized = value => String(value || '').trim().toLowerCase().replace(/\s+/g,' ');
 
 export function repairSaeedCandidate(data) {
-  if(data._web2SaeedRevision===candidateRevision)return data;
   // Only this named candidate with matching contact details and the six source employers.
   // Do not identify people by template defaults, employer names or version numbers alone.
   const nameMatches=normalized(data.fullName)==='muhammad saeed';
@@ -15,7 +14,11 @@ export function repairSaeedCandidate(data) {
   const employers=(data.experience || []).map(job=>normalized(job.employer));
   const rolesMatch=employers.length===6 && defaultData.experience.every(job=>employers.includes(normalized(job.employer)));
   if(!nameMatches || !emailMatches || !phoneMatches || !rolesMatch)return data;
-  return {...data,summary:defaultData.summary,experience:structuredClone(defaultData.experience),_web2SaeedRevision:candidateRevision};
+  if(data._web2SaeedRevision===candidateRevision) {
+    if(data._web2SaeedSummaryRevision===1)return data;
+    return {...data,summary:defaultData.summary,_web2SaeedSummaryRevision:1};
+  }
+  return {...data,summary:defaultData.summary,experience:structuredClone(defaultData.experience),_web2SaeedRevision:candidateRevision,_web2SaeedSummaryRevision:1};
 }
 
 function upgradeContent(data) {

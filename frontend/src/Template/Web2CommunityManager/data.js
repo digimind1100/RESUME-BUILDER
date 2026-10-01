@@ -45,7 +45,7 @@ export const defaultData = {
       "display": ""
     }
   ],
-  "summary": "Community and social media manager with experience across education, AI and Web3 projects. Built a Circle.so community of 5,000 active users in six months and improved 30-day member retention by 42%. Scaled Telegram communities to 38,000 members and Discord communities to 8,000 members. Led eight moderators across four time zones and managed a $50,000 community marketing budget. Skilled in onboarding, retention, content strategy, moderation, live events, partnerships and performance reporting.",
+  "summary": "Community and social media manager with experience across education, AI and Web3 projects. Built Health Tech Academy’s Circle.so community to 5,000 active users in six months and improved 30-day retention by 42%. Grew DaMeta1’s Telegram community to 38,000 members and led eight moderators across four time zones. Built Vingt.io’s Discord community to 8,000 members and managed a $50,000 community marketing budget at OPUS.AI. Skilled in onboarding, retention, content strategy, moderation, live events, partnerships and performance reporting.",
   "achievements": [
     {
       "title": "5K",
