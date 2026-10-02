@@ -67,14 +67,14 @@ export const defaultData = {
       "dates": "October 2025 – May 2026",
       "location": "Texas City, United States | Remote",
       "bullets": [
-        "Built a Circle.so community from zero to 5,000 active users within six months through structured onboarding and engagement programs.",
+        "Built and scaled a Circle.so community from zero to 5,000 active users within six months through structured onboarding and member engagement programs.",
         "Improved 30-day member retention by 42% through onboarding and ongoing engagement initiatives.",
-        "Developed and implemented content strategies across the community platform and social channels to sustain member engagement.",
-        "Planned and ran community contests, AMAs and engagement activities.",
-        "Hosted webinars and live sessions on Zoom to support member learning and participation.",
-        "Managed task workflows and sprint tracking in Jira.",
-        "Maintained KPI dashboards and delivered weekly performance reports in Confluence.",
-        "Designed community and social media graphics using Canva."
+        "Developed and implemented content strategies across the community platform and social media channels to sustain member participation.",
+        "Planned and ran community contests, AMAs and engagement activities to encourage member interaction.",
+        "Hosted webinars and live sessions on Zoom to support learning and community engagement.",
+        "Managed task workflows and tracked project sprints in Jira.",
+        "Maintained KPI dashboards and delivered weekly performance reports in Confluence to track community results.",
+        "Designed community and social media graphics using Canva to support content and campaigns."
       ]
     },
     {
