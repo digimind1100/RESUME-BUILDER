@@ -18,9 +18,13 @@ export function repairSaeedCandidate(data) {
     let next=data;
     if(next._web2SaeedSummaryRevision!==2)next={...next,summary:defaultData.summary,_web2SaeedSummaryRevision:2};
     if(next._web2SaeedHealthAcademyRevision!==1)next={...next,experience:next.experience.map(job=>normalized(job.employer)==='health tech academy'?{...job,bullets:[...defaultData.experience.find(entry=>entry.employer==='Health Tech Academy').bullets]}:job),_web2SaeedHealthAcademyRevision:1};
+    if(next._web2SaeedRemainingRolesRevision!==1) {
+      const revisedEmployers=['dameta1','opus.ai','vingt.io','piratepets','authentium'];
+      next={...next,experience:next.experience.map(job=>revisedEmployers.includes(normalized(job.employer))?{...job,bullets:[...defaultData.experience.find(entry=>normalized(entry.employer)===normalized(job.employer)).bullets]}:job),_web2SaeedRemainingRolesRevision:1};
+    }
     return next;
   }
-  return {...data,summary:defaultData.summary,experience:structuredClone(defaultData.experience),_web2SaeedRevision:candidateRevision,_web2SaeedSummaryRevision:2,_web2SaeedHealthAcademyRevision:1};
+  return {...data,summary:defaultData.summary,experience:structuredClone(defaultData.experience),_web2SaeedRevision:candidateRevision,_web2SaeedSummaryRevision:2,_web2SaeedHealthAcademyRevision:1,_web2SaeedRemainingRolesRevision:1};
 }
 
 function upgradeContent(data) {
