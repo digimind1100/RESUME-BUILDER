@@ -15,10 +15,10 @@ export function repairSaeedCandidate(data) {
   const rolesMatch=employers.length===6 && defaultData.experience.every(job=>employers.includes(normalized(job.employer)));
   if(!nameMatches || !emailMatches || !phoneMatches || !rolesMatch)return data;
   if(data._web2SaeedRevision===candidateRevision) {
-    if(data._web2SaeedSummaryRevision===1)return data;
-    return {...data,summary:defaultData.summary,_web2SaeedSummaryRevision:1};
+    if(data._web2SaeedSummaryRevision===2)return data;
+    return {...data,summary:defaultData.summary,_web2SaeedSummaryRevision:2};
   }
-  return {...data,summary:defaultData.summary,experience:structuredClone(defaultData.experience),_web2SaeedRevision:candidateRevision,_web2SaeedSummaryRevision:1};
+  return {...data,summary:defaultData.summary,experience:structuredClone(defaultData.experience),_web2SaeedRevision:candidateRevision,_web2SaeedSummaryRevision:2};
 }
 
 function upgradeContent(data) {
