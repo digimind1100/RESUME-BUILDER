@@ -34,7 +34,7 @@ export function contentBlocks(data, includeEmpty = false) {
     if (!list.some(hasContent) && !includeEmpty) return;
     heading(label, column, key);
     const entries=list.map((entry,i)=>({entry,i})).filter(({entry})=>hasContent(entry)||includeEmpty);
-    const columns=key==='education'?2:3;
+    const columns=1;
     for(let i=0;i<entries.length;i+=columns) blocks.push({kind:'skills',column,columns,groups:entries.slice(i,i+columns).map(({entry,i})=>({fields:[field(entry.title,[key,i,'title'],'pairTitle'),field(entry.detail,[key,i,'detail'],'pair')]}))});
   };
   add('name', data.fullName, ['fullName'], 'header');
@@ -102,7 +102,7 @@ export function contentBlocks(data, includeEmpty = false) {
   const skills=(data.skills || []).map((entry,i)=>({entry,i})).filter(({entry})=>hasContent(entry)||includeEmpty);
   if(skills.length || includeEmpty) {
     heading('Skills','skills','skills');
-    for(let i=0;i<skills.length;i+=3) blocks.push({kind:'skills',column:'skills',groups:skills.slice(i,i+3).map(({entry,i})=>({fields:[field(entry.title,['skills',i,'title'],'pairTitle'),field(entry.detail,['skills',i,'detail'],'pair')]}))});
+    for(let i=0;i<skills.length;i++) blocks.push({kind:'skills',column:'skills',columns:1,groups:skills.slice(i,i+1).map(({entry,i})=>({fields:[field(entry.title,['skills',i,'title'],'pairTitle'),field(entry.detail,['skills',i,'detail'],'pair')]}))});
   }
   const tools=(data.tools || []).map((entry,i)=>({entry,i})).filter(({entry})=>hasContent(entry)||includeEmpty);
   if(tools.length) {
@@ -110,7 +110,7 @@ export function contentBlocks(data, includeEmpty = false) {
     const badges = ['C','M','N','Z','arrow','A'];
     // Read the former two-column grid down each column, preserving editable source indices.
     const stackedTools = [...tools.filter(({i})=>i%2===0), ...tools.filter(({i})=>i%2===1)];
-    for(let n=0;n<stackedTools.length;n+=3) blocks.push({kind:'tools',column:'right',columns:3,groups:stackedTools.slice(n,n+3).map(({entry,i})=>({badge:badges[i] || entry.title?.charAt(0) || 'T',fields:[field(entry.title,['tools',i,'title'],'toolTitle',{uppercase:true}),field(entry.detail,['tools',i,'detail'],'toolDetail')]}))});
+    for(let n=0;n<stackedTools.length;n++) blocks.push({kind:'tools',column:'right',columns:1,groups:stackedTools.slice(n,n+1).map(({entry,i})=>({badge:badges[i] || entry.title?.charAt(0) || 'T',fields:[field(entry.title,['tools',i,'title'],'toolTitle',{uppercase:true}),field(entry.detail,['tools',i,'detail'],'toolDetail')]}))});
   }
   pairs('Certifications','certifications','right');
   jobs('Additional Experience','additional','right');

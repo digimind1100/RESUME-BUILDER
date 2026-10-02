@@ -32,9 +32,9 @@ function verifyBounds(data) {
     assert.ok(!['heading','job','meta'].includes(page.at(-1).kind), `no orphaned heading: ${page.at(-1).text}`);
   }
 }
-test('sample with the expanded experience has three A4 pages with complete employer-attributed results', () => {
-  assert.equal(layoutResume(defaultData).length, 3);
-  assert.equal(createPdf(defaultData).getNumberOfPages(), 3);
+test('sample with the expanded experience has four A4 pages with complete employer-attributed results', () => {
+  assert.equal(layoutResume(defaultData).length, 4);
+  assert.equal(createPdf(defaultData).getNumberOfPages(), 4);
   verifyBounds(defaultData);
   const output = text(defaultData);
   for (const result of ['5,000', '42%', '$2M+', '38,000', '3,500', '3,000+', '1,400+', '$50,000', '14,000', '70%', '20 minutes']) assert.ok(output.includes(result), result);
@@ -78,7 +78,7 @@ test('long fields, links, cards and extra bullets paginate without loss or overf
 });
 test('Word uses native single-column experience, protected bullets, hyperlinks and page breaks', async () => {
   const word = await xml(defaultData);
-  assert.equal((word.match(/w:pageBreakBefore/g)||[]).length,2);
+  assert.equal((word.match(/w:pageBreakBefore/g)||[]).length,3);
   assert.ok(!word.includes('<w:drawing'));
   assert.ok(word.includes('ACTIVE CIRCLE MEMBERS')); assert.ok(word.includes('Comsats University'));
   assert.ok(word.includes('w:hyperlink'));
@@ -194,8 +194,9 @@ test('natural flow fills the first page and every editable field has a source pa
   assert.ok(editorPages.flat().some(b=>b.path?.[1]===6));
 });
 
-test('requested header, vector icons, metric cards and tool grid match the new blocks', () => {
+test('requested header, vector icons, metric cards and single-column sections match the new blocks', () => {
   const pages = layoutResume(defaultData);
+  for (const block of contentBlocks(defaultData).filter(b=>b.kind==='skills'||b.kind==='tools')) { assert.equal(block.columns,1); assert.equal(block.groups.length,1); }
   assert.equal(defaultData.jobTitle, 'COMMUNITY & SOCIAL MEDIA MANAGER');
   const row = pages[0].find(b=>b.kind==='contactRow');
   assert.deepEqual(row.cells.map(c=>c.text), ['+923033221100','TalkwithSaeed@gmail.com','LinkedIn/TalkwithSaeed','Sahiwal, Punjab, Pakistan']);
@@ -206,17 +207,17 @@ test('requested header, vector icons, metric cards and tool grid match the new b
   assert.equal(cards.rects.length,3);
   assert.deepEqual(cards.cells.filter(c=>c.kind==='metric').map(c=>c.text),['5K','42%','20 MIN']);
   const tools = pages.flat().filter(b=>b.kind==='tools');
-  assert.equal(tools.length,2);
-  tools.forEach(row=>{assert.equal(row.badges.length,3);assert.equal(row.groups.length,3);assert.ok(row.badges.every(b=>b.y===row.badges[0].y));});
+  assert.equal(tools.length,6);
+  tools.forEach(row=>{assert.equal(row.badges.length,1);assert.equal(row.groups.length,1);assert.ok(row.badges.every(b=>b.y===row.badges[0].y));});
   assert.deepEqual(tools.flatMap(row=>row.badges.map(b=>b.label)),['C','N','arrow','M','Z','A']);
   assert.deepEqual(pages.flat().filter(b=>b.row==='supplemental' && b.kind==='heading').map(b=>b.section),['tools','certifications','additional']);
   const skillRows=pages.flat().filter(b=>b.kind==='skills' && b.row==='skills');
-  assert.equal(skillRows.length,2);
+  assert.equal(skillRows.length,defaultData.skills.length);
   for(const row of skillRows) {
     const titles=row.cells.filter(c=>c.kind==='pairTitle');
-    assert.equal(titles.length,3);
+    assert.equal(titles.length,1);
     assert.ok(titles.every(c=>c.y===titles[0].y));
-    assert.ok(titles[0].x<titles[1].x && titles[1].x<titles[2].x);
+    assert.equal(row.columns,1);
   }
   const rendered = renderPageSvg(pages[0],0,pages.length);
   assert.ok(rendered.includes('viewBox="0 0 448 512"'), 'LinkedIn icon is present');
