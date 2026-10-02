@@ -6,11 +6,11 @@ export const colors = { navy: '#142840', teal: '#05758c', ink: '#26374a', pale: 
 export const safeUrl = value => /^https?:\/\//i.test(value || '') ? value : undefined;
 const present = value => String(value ?? '').trim();
 const hasContent = value => typeof value === 'string' ? Boolean(present(value)) : Array.isArray(value) ? value.some(hasContent) : value && typeof value === 'object' ? Object.values(value).some(hasContent) : false;
-export const pageGeometry = { width: 595.28, height: 841.89, margin: 40, bottom: 801, leftWidth: 297, rightWidth: 194.28, gutter: 24 };
-const borderedBlockPadding = 6;
-const achievementBlockPadding = 6;
-const bodySectionGap = 7;
-const experiencePaddingIncrease = 3 * pageGeometry.width / 794;
+export const pageGeometry = { width: 595.28, height: 841.89, margin: 28, bottom: 813.89, leftWidth: 297, rightWidth: 194.28, gutter: 24 };
+const borderedBlockPadding = 4;
+const achievementBlockPadding = 4;
+const bodySectionGap = 5;
+const experiencePaddingIncrease = 2 * pageGeometry.width / 794;
 const field = (text, path, kind, extra = {}) => ({ text: present(text), source: String(text ?? ''), path, kind, ...extra });
 
 export function contentBlocks(data, includeEmpty = false) {
@@ -128,8 +128,8 @@ const style = kind => ({
 
 export function layoutResume(data,{includeEmpty=false}={}) {
   const measure=new jsPDF({unit:'pt',format:'a4'}), pages=[[]];
-  const {margin,bottom,leftWidth,rightWidth,gutter}=pageGeometry;
-  const fullWidth=leftWidth+gutter+rightWidth;
+  const {margin,bottom}=pageGeometry;
+  const fullWidth=pageGeometry.width-2*margin;
   const blocks=contentBlocks(data,includeEmpty);
   const measureCell=(cell,width)=>{
     const s=style(cell.kind); const inset=cell.icon ? 13 : 0;
@@ -152,9 +152,9 @@ export function layoutResume(data,{includeEmpty=false}={}) {
           const cell=measureCell(f,cw-inset-(block.kind==='cards'?10:0));
           cells.push({...cell,x:dx+inset,y,group:i});y+=cell.height;
         });
-        // A shared 39pt tool row keeps icon spacing even for one- and two-line details.
+        // A shared 30pt tool row keeps icon spacing even for one- and two-line details.
         // Longer edited content can still expand naturally without overlapping.
-        height=Math.max(height,block.kind==='cards'?y+10:block.kind==='skills'?y+4:Math.max(39,y));
+        height=Math.max(height,block.kind==='cards'?y+10:block.kind==='skills'?y+2:Math.max(30,y));
         if(group.badge)badges.push({x:dx,y:7,size:22,label:group.badge});
       });
       if(block.kind==='cards')block.groups.forEach((_,i)=>rects.push({x:i*(cw+gap),y:0,width:cw,height,fill:colors.pale,radius:8}));
@@ -188,9 +188,11 @@ export function layoutResume(data,{includeEmpty=false}={}) {
         const fields=block.groups?block.groups.flatMap(g=>g.fields):block.cells;
         queue.splice(b,1,...fields.map(f=>({...f,column})));b--;continue;
       }
-      const reserve=row==='experience'?0:block.section==='education' && queue[b+1]?Math.max(35,Math.min(bottom-margin-measured.height,measureBlock(queue[b+1],width).height)):block.kind==='heading'?35:block.kind==='job'?44:block.kind==='employer'?28:block.kind==='pairTitle'?18:0;
-      if(y+measured.height+reserve>bottom && measured.height<bottom-margin && y>margin)next();
-      if(measured.height<=bottom-margin) {
+      const reserve=row==='experience'?0:block.kind==='heading' && queue[b+1]?Math.max(35,Math.min(bottom-margin-measured.height,measureBlock(queue[b+1],width).height+(queue[b+1].kind==='job'?44:queue[b+1].kind==='employer'?28:0))):block.kind==='heading'?35:block.kind==='job'?44:block.kind==='employer'?28:block.kind==='pairTitle'?18:0;
+      const followsHeading=queue[b-1]?.kind==='heading';
+      const needsSplitAfterHeading=followsHeading && !block.groups && !block.cells && measured.height+measureBlock(queue[b-1],width).height>bottom-margin;
+      if(!needsSplitAfterHeading && y+measured.height+reserve>bottom && measured.height<bottom-margin && y>margin)next();
+      if(measured.height<=bottom-margin && !needsSplitAfterHeading) {
         if(y+measured.height>bottom)next();
         pages[pageIndex].push({...block,...style(block.kind),x,y,width,height:measured.height,fragment:0,cells:measured.cells.map(c=>({...c,x:x+c.x,y:y+c.y})),rects:measured.rects.map(r=>({...r,x:x+r.x,y:y+r.y})),badges:measured.badges.map(r=>({...r,x:x+r.x,y:y+r.y}))});y+=measured.height;
       } else {
@@ -320,6 +322,6 @@ export function createDocx(data) {
       previousBottom=block.y+block.height;
     }
   });
-  return new Document({sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:800,bottom:800,left:800,right:800}}},children}]});
+  return new Document({sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:pageGeometry.margin*20,bottom:pageGeometry.margin*20,left:pageGeometry.margin*20,right:pageGeometry.margin*20}}},children}]});
 }
 export async function downloadWeb2CommunityManagerDocx(data){const blob=await Packer.toBlob(createDocx(data));const url=URL.createObjectURL(blob),anchor=document.createElement('a');anchor.href=url;anchor.download='Web2-Community-Manager.docx';anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}

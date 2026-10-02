@@ -10,7 +10,7 @@ import revisedContent from './fixtures/web2-revised-content.json' with { type: '
 import { previousContent } from '../src/Template/Web2CommunityManager/previousContent.js';
 import { resolveTemplateData } from '../src/hooks/resumeTemplateData.js';
 import { staleCandidate } from './fixtures/web2-stale-candidate.js';
-import { contentBlocks, layoutResume, createPdf, createDocx, safeUrl } from '../src/Template/Web2CommunityManager/layout.js';
+import { contentBlocks, layoutResume, createPdf, createDocx, safeUrl, pageGeometry } from '../src/Template/Web2CommunityManager/layout.js';
 
 const text = data => layoutResume(data).flatMap(page => page.flatMap(block => block.cells.flatMap(cell => cell.lines))).join(' ');
 const xml = async data => (await JSZip.loadAsync(await Packer.toBuffer(createDocx(data)))).file('word/document.xml').async('string');
@@ -18,23 +18,23 @@ function verifyBounds(data) {
   const pdf = new jsPDF({ unit: 'pt' });
   for (const page of layoutResume(data)) {
     assert.ok(page.length);
-    const bottoms = { header: 40, left: 40, right: 40, footer: 40 };
+    const bottoms = { header: pageGeometry.margin, left: pageGeometry.margin, right: pageGeometry.margin, footer: pageGeometry.margin };
     for (const block of page) {
       assert.ok(block.y >= bottoms[block.column] - .01, 'blocks must not overlap within a column');
       bottoms[block.column] = block.y + block.height;
-      assert.ok(bottoms[block.column] <= 801.01, 'content stays inside print margins');
+      assert.ok(bottoms[block.column] <= pageGeometry.bottom + .01, 'content stays inside print margins');
       for (const cell of block.cells) {
         pdf.setFont('helvetica', cell.bold ? 'bold' : 'normal'); pdf.setFontSize(cell.size);
-        assert.ok(cell.y + cell.height <= 801.01, 'field stays on the page');
+        assert.ok(cell.y + cell.height <= pageGeometry.bottom + .01, 'field stays on the page');
         for (const line of cell.lines) assert.ok(pdf.getTextWidth(line) <= cell.width - cell.pad * 2 - cell.inset + .1, 'wrapped text stays inside its column');
       }
     }
     assert.ok(!['heading','job','meta'].includes(page.at(-1).kind), `no orphaned heading: ${page.at(-1).text}`);
   }
 }
-test('sample with the expanded experience has four A4 pages with complete employer-attributed results', () => {
-  assert.equal(layoutResume(defaultData).length, 4);
-  assert.equal(createPdf(defaultData).getNumberOfPages(), 4);
+test('sample with the expanded experience has three A4 pages with complete employer-attributed results', () => {
+  assert.equal(layoutResume(defaultData).length, 3);
+  assert.equal(createPdf(defaultData).getNumberOfPages(), 3);
   verifyBounds(defaultData);
   const output = text(defaultData);
   for (const result of ['5,000', '42%', '$2M+', '38,000', '3,500', '3,000+', '1,400+', '$50,000', '14,000', '70%', '20 minutes']) assert.ok(output.includes(result), result);
@@ -78,7 +78,7 @@ test('long fields, links, cards and extra bullets paginate without loss or overf
 });
 test('Word uses native single-column experience, protected bullets, hyperlinks and page breaks', async () => {
   const word = await xml(defaultData);
-  assert.equal((word.match(/w:pageBreakBefore/g)||[]).length,3);
+  assert.equal((word.match(/w:pageBreakBefore/g)||[]).length,2);
   assert.ok(!word.includes('<w:drawing'));
   assert.ok(word.includes('ACTIVE CIRCLE MEMBERS')); assert.ok(word.includes('Comsats University'));
   assert.ok(word.includes('w:hyperlink'));
@@ -96,8 +96,8 @@ test('single-column experience keeps headings and first two bullets together, wi
   assert.equal(jobs.length,6);
   for(let i=0;i<jobs.length;i++) {
     assert.equal(jobs[i].path[1],i);
-    assert.equal(jobs[i].x,40);
-    assert.equal(jobs[i].width,515.28);
+    assert.equal(jobs[i].x,pageGeometry.margin);
+    assert.equal(jobs[i].width,pageGeometry.width-2*pageGeometry.margin);
     const firstTwo=pages[jobs[i].pageIndex].filter(b=>b.kind==='bullet' && b.path?.[0]==='experience' && b.path[1]===i && b.path[3]<2);
     assert.equal(firstTwo.length,2);
   }
@@ -179,7 +179,7 @@ test('natural flow fills the first page and every editable field has a source pa
   for (const column of ['left', 'right'].filter(column => pages.slice(1).some(page => page.some(block => block.column === column)))) {
     const blocks = pages[0].filter(b => b.column === column);
     // Allow the next job heading and its first lines to stay together.
-    assert.ok(Math.max(...blocks.map(b=>b.y+b.height)) > 735);
+    assert.ok(Math.max(...blocks.map(b=>b.y+b.height)) > pageGeometry.bottom - 110);
   }
   assert.ok(!contentBlocks(defaultData).some(b=>b.kind==='break'));
   for (const page of pages) for (const block of page) for (const cell of block.cells) {
