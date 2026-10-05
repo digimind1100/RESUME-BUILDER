@@ -79,7 +79,9 @@ test('long fields, links, cards and extra bullets paginate without loss or overf
 test('Word uses native single-column experience, protected bullets, hyperlinks and page breaks', async () => {
   const word = await xml(defaultData);
   assert.equal((word.match(/w:pageBreakBefore/g)||[]).length,2);
-  assert.ok(!word.includes('<w:drawing'));
+  assert.equal((word.match(/<w:drawing/g)||[]).length,4);
+  const zip = await JSZip.loadAsync(await Packer.toBuffer(createDocx(defaultData)));
+  assert.equal(Object.keys(zip.files).filter(name => /^word\/media\/.+\.svg$/.test(name)).length,4);
   assert.ok(word.includes('ACTIVE CIRCLE MEMBERS')); assert.ok(word.includes('Comsats University'));
   assert.ok(word.includes('w:hyperlink'));
   for (const heading of ['SUMMARY','KEY ACHIEVEMENTS','EXPERIENCE','SKILLS','TOOLS &amp; PLATFORMS','ADDITIONAL EXPERIENCE','CERTIFICATIONS','EDUCATION']) assert.ok(word.includes(heading), heading);
