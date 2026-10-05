@@ -1,5 +1,5 @@
 import { jsPDF } from 'jspdf';
-import { Document, Packer, Paragraph, TextRun, ExternalHyperlink, Table, TableRow, TableCell, WidthType, BorderStyle } from 'docx';
+import { Document, Packer, Paragraph, TextRun, ExternalHyperlink, Table, TableRow, TableCell, WidthType, BorderStyle, HeightRule, VerticalAlignTable } from 'docx';
 import { contactIcons } from './icons.js';
 
 export const colors = { navy: '#142840', teal: '#05758c', ink: '#26374a', pale: '#f3f8f9', muted: '#5c7189' };
@@ -295,6 +295,7 @@ export function createPdf(data) {
 export function createDocx(data) {
   const none={style:BorderStyle.NONE,size:0,color:'FFFFFF'},borders={top:none,bottom:none,left:none,right:none,insideHorizontal:none,insideVertical:none};
   const divider={style:BorderStyle.SINGLE,size:4,color:'9BAFB9'};
+  const headingHeight=360;
   const docxIconRun=iconKey=>{
     const iconText={phone:'☎',email:'✉',linkedin:'in',location:'⌖'}[iconKey];
     if(!iconText)return null;
@@ -315,13 +316,15 @@ export function createDocx(data) {
     border:{...(cell.borderTop?{top:divider}:{}),...(cell.borderBottom?{bottom:divider}:{})}
   })];
   const renderBlock=block=>{
+    if(block.rule){
+      return [new Table({width:{size:Math.round(block.width*20),type:WidthType.DXA},columnWidths:[Math.round(block.width*20)],borders,rows:[new TableRow({cantSplit:true,height:{value:headingHeight,rule:HeightRule.EXACT},children:[new TableCell({width:{size:Math.round(block.width*20),type:WidthType.DXA},verticalAlign:VerticalAlignTable.CENTER,margins:{top:0,bottom:0,left:0,right:0},borders:{top:block.borderTop?divider:none,bottom:{style:BorderStyle.SINGLE,size:4,color:(block.ruleColor || '#d7e3e9').slice(1)},left:none,right:none},children:[new Paragraph({keepNext:true,alignment:block.align || 'left',children:[new TextRun({text:block.text,font:'Arial',size:block.size*2,bold:true,color:colors.teal.slice(1)})],spacing:{before:0,after:0,line:Math.round(block.cells[0].lh*20),lineRule:'exact'}})]})]})]})];
+    }
     if(block.kind==='cards'||block.kind==='tools'||block.kind==='skills'||block.kind==='contactRow'){
       const groups=block.kind==='contactRow'?block.cells.map(c=>[c]):Array.from({length:block.columns || (block.kind==='cards'||block.kind==='skills'?3:block.groups.length)},(_,i)=>block.cells.filter(c=>c.group===i));
       const widths=block.kind==='contactRow'?block.cells.map(c=>Math.round(c.width*20)):groups.map(()=>Math.round(block.width*20/groups.length));
       return [new Table({width:{size:Math.round(block.width*20),type:WidthType.DXA},columnWidths:widths,borders:{...borders,...(block.borderBottom?{bottom:divider}:{})},rows:[new TableRow({cantSplit:true,children:groups.map((cells,i)=>new TableCell({width:{size:widths[i],type:WidthType.DXA},shading:block.kind==='cards'?{fill:colors.pale.slice(1)}:undefined,margins:{top:block.kind==='cards'?160:block.kind==='contactRow'?44:(block.paddingTop || 0)*20,bottom:block.kind==='cards'?160:block.kind==='contactRow'?72:block.borderBottom?borderedBlockPadding*20:0,left:block.kind==='cards'?160:block.kind==='contactRow'?0:0,right:block.kind==='contactRow'?40:80},children:cells.length?cells.flatMap(paragraphs):[new Paragraph('')]}))})]}),...(block.paddingBottom?[new Paragraph({children:[],spacing:{before:0,after:0,line:block.paddingBottom*20,lineRule:'exact'}})]:[])];
     }
     const result=block.cells.flatMap(cell=>paragraphs({...cell,borderTop:block.borderTop && !block.borderWidthRatio,borderBottom:block.borderBottom && (!block.borderWidthRatio || block.borderBottomWidthRatio)}));
-    if(block.rule)result[0]=new Paragraph({keepNext:true,alignment:block.align || 'left',children:[new TextRun({text:block.text,font:'Arial',size:block.size*2,bold:true,color:colors.teal.slice(1)})],spacing:{before:100+((block.paddingTop || 0)+(block.borderTop?(block.borderTopPadding ?? borderedBlockPadding):0))*20,after:100+(block.paddingBottom || 0)*20,line:Math.round(block.cells[0].lh*20),lineRule:'exact'},border:{...(block.borderTop?{top:divider}:{}),bottom:{style:BorderStyle.SINGLE,size:4,color:(block.ruleColor || '#d7e3e9').slice(1)}}});
     if(block.borderWidthRatio) result.unshift(new Paragraph({keepNext:true,children:[],indent:{right:Math.round(block.width*(1-block.borderWidthRatio)*20)},spacing:{before:0,after:Math.round(block.borderTopPadding*20),line:1,lineRule:'exact'},border:{top:divider}}));
     return result;
   };
