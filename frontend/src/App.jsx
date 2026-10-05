@@ -22,6 +22,7 @@ import BankJob from "./Template/BankJob/BankJob";
 import BankJobClean from "./Template/BankJobClean/BankJobClean";
 import BankJobCleanNoPhoto from "./Template/BankJobCleanNoPhoto/BankJobCleanNoPhoto";
 import Web2CommunityManager from "./Template/Web2CommunityManager/Web2CommunityManager";
+import FreeBasic from "./Template/FreeBasic/FreeBasic";
 import ProductionManager from "./Template/ProductionManager/ProductionManager";
 import TeacherElite from "./Template/TeacherElite/TeacherElite";
 import BuilderGuard from "./components/guards/BuilderGuard";
@@ -888,7 +889,7 @@ function AppContent() {
         <Route path="/medical-elites" element={<MedicalElites />} />
         <Route path="/engineer-elites" element={<EngineerElites />} />
         <Route path="/soft-tech" element={<SoftTech />} />
-        <Route path="/free-basic" element={<Navigate to="/templates" replace />} />
+        <Route path="/free-basic" element={<FreeBasic />} />
         <Route path="/royal-designer" element={<Navigate to="/templates" replace />} />
         <Route path="/neoedge-pro" element={<Navigate to="/templates" replace />} />
         <Route path="/neoEdge-pro" element={<Navigate to="/templates" replace />} />

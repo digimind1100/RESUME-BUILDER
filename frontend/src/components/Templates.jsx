@@ -74,6 +74,7 @@ useEffect(() => {
 
 
 const handleUseTemplate = (route) => {
+  if (route === "/free-basic") { navigate(route); return; }
 
   // 🔥 DEV MODE BYPASS (CRITICAL)
   if (DEV_MODE.enabled) {

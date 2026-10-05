@@ -1,4 +1,4 @@
-export const HIDDEN_PRODUCTION_TEMPLATES = new Set([12, 13, 14]);
+export const HIDDEN_PRODUCTION_TEMPLATES = new Set([13, 14]);
 
 export const SIMPLE_TEMPLATES = Array.from({ length: 20 }, (_, i) => i + 1).filter(
   (templateId) => !HIDDEN_PRODUCTION_TEMPLATES.has(templateId)
@@ -16,7 +16,7 @@ export const TEMPLATE_META = {
   9: { name: "Data Analyst", category: "Data" },
   10: { name: "Engineer Prime", category: "Engineering" },
   11: { name: "Aviation Pro", category: "Aviation" },
-  12: { name: "Free Basic", category: "Free Template" },
+  12: { name: "Elegant Essentials", category: "Free Template" },
   13: { name: "Royal Designer", category: "Royal Designer" },
   14: { name: "NeoEdge Pro", category: "NeoEdge Pro" },
   15: { name: "Florence Classic", category: "FlorenceClassic" },
@@ -79,7 +79,7 @@ export const NON_AI_TEMPLATE_GALLERY = SIMPLE_TEMPLATES.map((templateNumber) => 
   category: TEMPLATE_META[templateNumber]?.category,
   route: TEMPLATE_ROUTES[templateNumber],
   description: TEMPLATE_META[templateNumber]?.description,
-  thumbnail: [19, 20].includes(templateNumber) ? `/images/simple-${templateNumber}.svg` : `/images/simple-${templateNumber}.png`,
+  thumbnail: [12, 19, 20].includes(templateNumber) ? `/images/simple-${templateNumber}.svg` : `/images/simple-${templateNumber}.png`,
 }));
 
 export const PREMIUM_TEMPLATE_COUNT = 2;
