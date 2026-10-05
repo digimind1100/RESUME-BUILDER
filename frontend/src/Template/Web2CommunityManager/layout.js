@@ -4,6 +4,7 @@ import { contactIcons } from './icons.js';
 
 export const colors = { navy: '#142840', teal: '#05758c', ink: '#26374a', pale: '#f3f8f9', muted: '#5c7189' };
 export const safeUrl = value => /^https?:\/\//i.test(value || '') ? value : undefined;
+export const contactIcon = { frame: 12, glyph: 6.4, textGap: 5 };
 const present = value => String(value ?? '').trim();
 const hasContent = value => typeof value === 'string' ? Boolean(present(value)) : Array.isArray(value) ? value.some(hasContent) : value && typeof value === 'object' ? Object.values(value).some(hasContent) : false;
 export const pageGeometry = { width: 595.28, height: 841.89, margin: 28, bottom: 813.89, leftWidth: 297, rightWidth: 194.28, gutter: 24 };
@@ -19,13 +20,13 @@ export function contentBlocks(data, includeEmpty = false) {
   const heading = (text, column, section) => {
     const framedHeading=['skills','tools','certifications','additional','education'].includes(section);
     const extra = { section, align: framedHeading || ['summary','experience'].includes(section) ? 'center' : 'left' };
-    if(framedHeading) Object.assign(extra,{borderTop:true,borderTopPadding:bodySectionGap,ruleColor:'#9bafb9',ruleWidth:0.5});
+    if(framedHeading) Object.assign(extra,{borderTop:true,borderTopPadding:bodySectionGap + 0.5,ruleColor:'#9bafb9',ruleWidth:0.5});
     if (section === 'experience' || framedHeading) {
       // Keep both headings aligned; reduce the bottom gap by 4px at the 794px preview width.
       const headingStyle = style('heading');
       const topGap = bodySectionGap + headingStyle.pad + headingStyle.size * (1 - 0.718);
-      const bottomGap = headingStyle.pad + headingStyle.size * 0.18 - 2;
-      extra.paddingBottom = topGap - bottomGap - 4 * pageGeometry.width / 794;
+      const bottomGap = headingStyle.pad + headingStyle.size * 0.18 - 1;
+      extra.paddingBottom = topGap - bottomGap - 3.5 * pageGeometry.width / 794;
     }
     add('heading', text.toUpperCase(), null, column, extra);
   };
@@ -119,9 +120,9 @@ export function contentBlocks(data, includeEmpty = false) {
 }
 const style = kind => ({
   name:{size:23,bold:true,color:colors.navy,pad:1.5},role:{size:12,bold:true,color:colors.teal,pad:1.5},
-  heading:{size:10,bold:true,color:colors.teal,pad:4,rule:true},job:{size:10,bold:true,color:colors.navy,pad:1},
+  heading:{size:10,bold:true,color:colors.teal,pad:4.2,rule:true},job:{size:10,bold:true,color:colors.navy,pad:1},
   employer:{size:9.5,bold:true,color:'#1685e6',pad:1},meta:{size:8,color:'#535353',pad:.5},
-  pairTitle:{size:9,bold:true,color:colors.navy,pad:1},contact:{size:7.3,color:colors.ink,pad:2},social:{size:7.3,color:colors.ink,pad:2},
+  pairTitle:{size:9,bold:true,color:colors.navy,pad:1},contact:{size:7.3,color:colors.ink,pad:2.4},social:{size:7.3,color:colors.ink,pad:2.4},
   metric:{size:22,bold:true,color:colors.navy,pad:1},metricLabel:{size:8.2,bold:true,color:colors.muted,pad:2},
   toolTitle:{size:7.5,bold:true,color:colors.teal,pad:1},toolDetail:{size:8.5,color:colors.navy,pad:1},
 }[kind] || {size:9,color:colors.ink,pad:1});
@@ -132,7 +133,7 @@ export function layoutResume(data,{includeEmpty=false}={}) {
   const fullWidth=pageGeometry.width-2*margin;
   const blocks=contentBlocks(data,includeEmpty);
   const measureCell=(cell,width)=>{
-    const s=style(cell.kind); const inset=cell.icon ? 13 : 0;
+    const s=style(cell.kind); const inset=cell.icon ? contactIcon.frame + contactIcon.textGap : 0;
     measure.setFont('helvetica',s.bold?'bold':'normal'); measure.setFontSize(s.size);
     const text=cell.text ? `${cell.prefix || ''}${cell.uppercase ? cell.text.toUpperCase():cell.text}` : includeEmpty && cell.path ? 'Click to edit' : '';
     const lines=measure.splitTextToSize(text,width-s.pad*2-inset);
@@ -274,9 +275,11 @@ export function createPdf(data) {
       block.cells.forEach(cell=>{
         pdf.setFont('helvetica',cell.bold?'bold':'normal');pdf.setFontSize(cell.size);pdf.setTextColor(cell.color);
         if(cell.icon && contactIcons[cell.icon]){
-          const icon=contactIcons[cell.icon], dims=icon.viewBox.split(' ').map(Number), scale=9/Math.max(dims[2],dims[3]);
-          const x=cell.x+cell.pad,y=cell.y+cell.pad+.3;
-          pdf.setFillColor(colors.teal);pdf.path(icon.ops.map(op=>({op:op.op,c:op.c.map((v,i)=>v*scale+(i%2?y:x))}))).fill();
+          const icon=contactIcons[cell.icon], dims=icon.viewBox.split(' ').map(Number), scale=contactIcon.glyph/Math.max(dims[2],dims[3]);
+          const x=cell.x+cell.pad,y=cell.y+(cell.height-contactIcon.frame)/2;
+          const glyphX=x+(contactIcon.frame-dims[2]*scale)/2,glyphY=y+(contactIcon.frame-dims[3]*scale)/2;
+          pdf.setFillColor(colors.teal);pdf.circle(x+contactIcon.frame/2,y+contactIcon.frame/2,contactIcon.frame/2,'F');
+          pdf.setFillColor('#ffffff');pdf.path(icon.ops.map(op=>({op:op.op,c:op.c.map((v,i)=>v*scale+(i%2?glyphY:glyphX))}))).fill();
         }
         cell.lines.forEach((line,i)=>pdf.text(line,cell.align==='center'?cell.x+cell.width/2:cell.x+cell.pad+cell.inset,cell.y+cell.pad+cell.size+i*cell.lh,{align:cell.align==='center'?'center':'left',charSpace:0,horizontalScale:1}));
         if(cell.url)pdf.link(cell.x,cell.y,cell.width,cell.height,{url:cell.url});
