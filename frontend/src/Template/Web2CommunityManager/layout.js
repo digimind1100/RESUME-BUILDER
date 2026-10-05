@@ -1,5 +1,5 @@
 import { jsPDF } from 'jspdf';
-import { Document, ImageRun, Packer, Paragraph, TextRun, ExternalHyperlink, Table, TableRow, TableCell, WidthType, BorderStyle } from 'docx';
+import { Document, Packer, Paragraph, TextRun, ExternalHyperlink, Table, TableRow, TableCell, WidthType, BorderStyle } from 'docx';
 import { contactIcons } from './icons.js';
 
 export const colors = { navy: '#142840', teal: '#05758c', ink: '#26374a', pale: '#f3f8f9', muted: '#5c7189' };
@@ -295,16 +295,14 @@ export function createPdf(data) {
 export function createDocx(data) {
   const none={style:BorderStyle.NONE,size:0,color:'FFFFFF'},borders={top:none,bottom:none,left:none,right:none,insideHorizontal:none,insideVertical:none};
   const divider={style:BorderStyle.SINGLE,size:4,color:'9BAFB9'};
-  const fallbackPng=new Uint8Array([137,80,78,71,13,10,26,10,0,0,0,13,73,72,68,82,0,0,0,1,0,0,0,1,8,6,0,0,0,31,21,196,137,0,0,0,13,73,68,65,84,120,156,99,248,255,255,63,0,5,254,2,254,167,53,129,132,0,0,0,0,73,69,78,68,174,66,96,130]);
-  const iconRun=iconKey=>{
-    const icon=contactIcons[iconKey];
-    if(!icon)return null;
-    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="${colors.teal}"/><svg x="5" y="5" width="10" height="10" viewBox="${icon.viewBox}" fill="#ffffff">${icon.paths.map(d=>`<path d="${d}"/>`).join('')}</svg></svg>`;
-    return new ImageRun({type:'svg',data:new TextEncoder().encode(svg),fallback:{type:'png',data:fallbackPng},transformation:{width:12,height:12},altText:{title:iconKey,description:`${iconKey} icon`}});
+  const docxIconRun=iconKey=>{
+    const iconText={phone:'☎',email:'✉',linkedin:'in',location:'⌖'}[iconKey];
+    if(!iconText)return null;
+    return new TextRun({text:iconText,font:iconKey==='linkedin'?'Arial':'Segoe UI Symbol',size:iconKey==='linkedin'?12:14,bold:true,color:colors.teal.slice(1)});
   };
   const textRuns=cell=>cell.lines.map((line,i)=>new TextRun({text:line,break:i?1:0,font:'Arial',size:cell.size*2,bold:cell.bold,color:cell.color.slice(1)}));
   const contactChildren=cell=>{
-    const icon=iconRun(cell.icon);
+    const icon=docxIconRun(cell.icon);
     const children=icon?[icon,new TextRun({text:' ',font:'Arial',size:cell.size*2})]:[];
     children.push(...textRuns(cell));
     return children;
