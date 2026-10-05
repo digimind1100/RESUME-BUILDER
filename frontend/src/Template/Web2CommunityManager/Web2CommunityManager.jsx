@@ -3,7 +3,7 @@ import TemplateLayout from '../TemplateLayout';
 import useResumeTemplate from '../../hooks/useResumeTemplate';
 import { savePdfAndUploadCopy } from '../../services/resumePdfCopyService';
 import { defaultData } from './data';
-import { createPdf, layoutResume } from './layout';
+import { createPdf, downloadWeb2CommunityManagerDocx, layoutResume } from './layout';
 import { renderPageContent } from './renderSvg';
 import { upgradeTemplateData } from './upgradeTemplateData';
 import './Web2CommunityManager.css';
@@ -49,7 +49,11 @@ export default function Web2CommunityManager() {
     catch { setError('PDF download failed. Please try again.'); }
     finally { busy.current = false; }
   };
-  return <TemplateLayout templateId="Web2CommunityManager" resumeData={data} handleSaveResume={handleSaveResume} onDownloadPDF={download} onReset={() => { setEditing(null); setResumeData(structuredClone(defaultData)); }}>
+  const downloadWordDocx = async () => {
+    try { await downloadWeb2CommunityManagerDocx(data); }
+    catch { setError('Word DOCX download failed. Please try again.'); }
+  };
+  return <TemplateLayout templateId="Web2CommunityManager" resumeData={data} handleSaveResume={handleSaveResume} onDownloadPDF={download} onDownloadWordDocx={downloadWordDocx} onReset={() => { setEditing(null); setResumeData(structuredClone(defaultData)); }}>
     <div className="wcm-workspace">
       {error && <p className="no-pdf" role="alert">{error}</p>}
       <div className="wcm-pages" aria-label="Editable CV">
