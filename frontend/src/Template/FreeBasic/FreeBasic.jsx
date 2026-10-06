@@ -9,6 +9,8 @@ import "./FreeBasic.css";
 
 const STORAGE_KEY = "FreeBasic-v2";
 const AI_SUMMARY_USED_KEY = "FreeBasic-summary-ai-used";
+const AI_SUMMARY_ATTEMPTS_KEY = "FreeBasic-summary-ai-attempts";
+const AI_SUMMARY_MAX_ATTEMPTS = 2;
 
 const getApiBaseUrl = () => {
   const rawUrl = import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || "http://localhost:3001";
@@ -18,6 +20,12 @@ const getApiBaseUrl = () => {
 const cleanAiSummary = (summary) => {
   const text = typeof summary === "string" ? summary : summary?.text || summary?.summary || summary?.title || "";
   return text.replace(/\*\*/g, "").replace(/^[-\s]+/, "").trim();
+};
+
+const getInitialAiAttempts = () => {
+  const savedAttempts = Number(localStorage.getItem(AI_SUMMARY_ATTEMPTS_KEY));
+  if (Number.isFinite(savedAttempts) && savedAttempts > 0) return Math.min(savedAttempts, AI_SUMMARY_MAX_ATTEMPTS);
+  return localStorage.getItem(AI_SUMMARY_USED_KEY) === "1" ? 1 : 0;
 };
 
 const INITIAL = {
@@ -45,8 +53,9 @@ export default function FreeBasic() {
   const [revision, setRevision] = useState(0);
   const [busy, setBusy] = useState(false);
   const [aiLoading, setAiLoading] = useState(false);
-  const [aiUsed, setAiUsed] = useState(() => localStorage.getItem(AI_SUMMARY_USED_KEY) === "1");
+  const [aiAttempts, setAiAttempts] = useState(getInitialAiAttempts);
   const [status, setStatus] = useState("");
+  const aiAttemptsRemaining = Math.max(0, AI_SUMMARY_MAX_ATTEMPTS - aiAttempts);
   const update = (path, value) => {
     setData(previous => {
       const next = structuredClone(previous);
@@ -66,17 +75,17 @@ export default function FreeBasic() {
     const firstJob = data.jobs?.[0];
     const title = data.title || firstJob?.title || "Professional";
     const skillText = data.skills?.filter(Boolean).slice(0, 4).join(", ") || "communication, organization, and problem solving";
-    const focus = firstJob?.bullets?.[0]?.replace(/\.$/, "").toLowerCase() || "supporting daily operations";
-    return `${title} with practical experience in ${focus}. Skilled in ${skillText}, with a focus on reliable service, organized follow-up, and clear collaboration.`;
+    const focus = firstJob?.bullets?.[0]?.replace(/\.$/, "").toLowerCase() || `supporting ${title.toLowerCase()} responsibilities`;
+    return `${title} focused on ${focus}. Brings practical experience aligned with ${title.toLowerCase()} roles, strong ${skillText} skills, and a clear approach to reliable service, organized follow-up, and team collaboration.`;
   };
   const writeAiSummary = async () => {
-    if (aiUsed) {
-      setStatus("Free AI summary already used on this device.");
+    if (aiAttemptsRemaining <= 0) {
+      setStatus("Both free AI summary attempts have been used on this device.");
       return;
     }
 
     setAiLoading(true);
-    setStatus("Writing your free AI summary...");
+    setStatus(`Writing your free AI summary for ${data.title || "your job title"}...`);
     try {
       let generated = "";
       try {
@@ -86,9 +95,11 @@ export default function FreeBasic() {
           body: JSON.stringify({
             type: "summary",
             jobTitle: data.title,
+            targetJobTitle: data.title,
             currentSummary: data.summary,
             experience: data.jobs,
             skills: data.skills,
+            instruction: `Write a concise professional resume summary specifically for the job title "${data.title}". Use the candidate experience and skills, and keep it editable and ATS friendly.`,
           }),
         });
 
@@ -102,9 +113,11 @@ export default function FreeBasic() {
       }
 
       update(["summary"], generated || buildFallbackSummary());
-      localStorage.setItem(AI_SUMMARY_USED_KEY, "1");
-      setAiUsed(true);
-      setStatus("AI summary added. You can edit it now.");
+      const nextAttempts = Math.min(aiAttempts + 1, AI_SUMMARY_MAX_ATTEMPTS);
+      localStorage.setItem(AI_SUMMARY_ATTEMPTS_KEY, String(nextAttempts));
+      localStorage.setItem(AI_SUMMARY_USED_KEY, nextAttempts > 0 ? "1" : "0");
+      setAiAttempts(nextAttempts);
+      setStatus(`AI summary added for ${data.title || "your job title"}. ${AI_SUMMARY_MAX_ATTEMPTS - nextAttempts} attempt${AI_SUMMARY_MAX_ATTEMPTS - nextAttempts === 1 ? "" : "s"} left.`);
     } finally {
       setAiLoading(false);
     }
@@ -145,7 +158,7 @@ export default function FreeBasic() {
       <section className="fb-summary">
         <div className="fb-section-title-row">
           <h2 {...editable(["summaryHeading"], "Summary heading")}>{data.summaryHeading}</h2>
-          <button type="button" className="fb-ai-summary-btn" onClick={writeAiSummary} disabled={busy || aiLoading || aiUsed}>{aiLoading ? "Writing..." : aiUsed ? "AI used" : "Write with AI"}</button>
+          <button type="button" className="fb-ai-summary-btn" onClick={writeAiSummary} disabled={busy || aiLoading || aiAttemptsRemaining <= 0}>{aiLoading ? "Writing..." : aiAttemptsRemaining <= 0 ? "AI limit used" : `Write with AI (${aiAttemptsRemaining})`}</button>
         </div>
         <p {...editable(["summary"], "Professional summary")}>{data.summary}</p>
       </section>
