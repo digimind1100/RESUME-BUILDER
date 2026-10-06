@@ -8,10 +8,24 @@ import Watermark from "../../components/Watermark";
 import "./FreeBasic.css";
 
 const STORAGE_KEY = "FreeBasic-v2";
+const AI_SUMMARY_USED_KEY = "FreeBasic-summary-ai-used";
+
+const getApiBaseUrl = () => {
+  const rawUrl = import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || "http://localhost:3001";
+  return rawUrl.replace(/\/+$/, "").replace(/\/api$/, "");
+};
+
+const cleanAiSummary = (summary) => {
+  const text = typeof summary === "string" ? summary : summary?.text || summary?.summary || summary?.title || "";
+  return text.replace(/\*\*/g, "").replace(/^[-\s]+/, "").trim();
+};
+
 const INITIAL = {
   name: "Ahmed Khan", title: "Customer Support Specialist",
   phone: "+92 300 1234567", email: "ahmed.khan@example.com", location: "Karachi, Pakistan",
   degree: "Bachelor of Business Administration", university: "University of Karachi", educationDates: "2018 - 2022",
+  summaryHeading: "Professional Summary",
+  summary: "Customer support specialist with experience handling customer enquiries, maintaining accurate records, coordinating follow-ups, and supporting teams to improve response quality. Skilled in communication, Microsoft Office, time management, and problem solving.",
   contactHeading: "Contact", educationHeading: "Education", experienceHeading: "Work Experience", skillsHeading: "Skills",
   jobs: [
     { title: "Customer Support Specialist", company: "ABC Services | Karachi", dates: "2023 - Present", bullets: ["Resolve customer enquiries through email and phone.", "Maintain accurate records and follow up on open cases.", "Coordinate with teams to improve response times."] },
@@ -30,6 +44,8 @@ export default function FreeBasic() {
   const [data, setData] = useState(loadResume);
   const [revision, setRevision] = useState(0);
   const [busy, setBusy] = useState(false);
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiUsed, setAiUsed] = useState(() => localStorage.getItem(AI_SUMMARY_USED_KEY) === "1");
   const [status, setStatus] = useState("");
   const update = (path, value) => {
     setData(previous => {
@@ -46,6 +62,53 @@ export default function FreeBasic() {
     onBlur: event => update(path, event.currentTarget.innerText.trim()),
     onPaste: event => { event.preventDefault(); document.execCommand("insertText", false, event.clipboardData.getData("text/plain")); },
   });
+  const buildFallbackSummary = () => {
+    const firstJob = data.jobs?.[0];
+    const title = data.title || firstJob?.title || "Professional";
+    const skillText = data.skills?.filter(Boolean).slice(0, 4).join(", ") || "communication, organization, and problem solving";
+    const focus = firstJob?.bullets?.[0]?.replace(/\.$/, "").toLowerCase() || "supporting daily operations";
+    return `${title} with practical experience in ${focus}. Skilled in ${skillText}, with a focus on reliable service, organized follow-up, and clear collaboration.`;
+  };
+  const writeAiSummary = async () => {
+    if (aiUsed) {
+      setStatus("Free AI summary already used on this device.");
+      return;
+    }
+
+    setAiLoading(true);
+    setStatus("Writing your free AI summary...");
+    try {
+      let generated = "";
+      try {
+        const response = await fetch(`${getApiBaseUrl()}/api/suggest`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            type: "summary",
+            jobTitle: data.title,
+            currentSummary: data.summary,
+            experience: data.jobs,
+            skills: data.skills,
+          }),
+        });
+
+        if (response.ok) {
+          const result = await response.json();
+          const rawItems = Array.isArray(result.items) ? result.items : [result.summary, result.text].filter(Boolean);
+          generated = rawItems.map(cleanAiSummary).find(Boolean) || "";
+        }
+      } catch (error) {
+        console.warn("Free AI summary fallback used:", error);
+      }
+
+      update(["summary"], generated || buildFallbackSummary());
+      localStorage.setItem(AI_SUMMARY_USED_KEY, "1");
+      setAiUsed(true);
+      setStatus("AI summary added. You can edit it now.");
+    } finally {
+      setAiLoading(false);
+    }
+  };
   const download = async () => {
     document.activeElement?.blur();
     setBusy(true); setStatus("Preparing your PDF...");
@@ -79,6 +142,13 @@ export default function FreeBasic() {
     <div className="fb-paper-scroll"><article key={revision} className="fb-a4" ref={resumeRef} aria-label="Editable resume">
       <Watermark show={true} />
       <header className="fb-header"><h1 {...editable(["name"], "Full name")}>{data.name}</h1><p {...editable(["title"], "Professional title")}>{data.title}</p></header>
+      <section className="fb-summary">
+        <div className="fb-section-title-row">
+          <h2 {...editable(["summaryHeading"], "Summary heading")}>{data.summaryHeading}</h2>
+          <button type="button" className="fb-ai-summary-btn" onClick={writeAiSummary} disabled={busy || aiLoading || aiUsed}>{aiLoading ? "Writing..." : aiUsed ? "AI used" : "Write with AI"}</button>
+        </div>
+        <p {...editable(["summary"], "Professional summary")}>{data.summary}</p>
+      </section>
       <div className="fb-body">
         <aside className="fb-sidebar">
           <section><h2 {...editable(["contactHeading"], "Contact heading")}>{data.contactHeading}</h2><p {...editable(["phone"], "Phone")}>{data.phone}</p><p {...editable(["email"], "Email")}>{data.email}</p><p {...editable(["location"], "Location")}>{data.location}</p></section>
