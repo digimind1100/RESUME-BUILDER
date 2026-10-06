@@ -77,7 +77,7 @@ export default function FreeBasic() {
     </div>
     <p className="fb-status" role="status" aria-live="polite">{status || "Free to edit and download"}</p>
     <div className="fb-paper-scroll"><article key={revision} className="fb-a4" ref={resumeRef} aria-label="Editable resume">
-      <Watermark show={true} text="DigiMind" />
+      <Watermark show={true} />
       <header className="fb-header"><h1 {...editable(["name"], "Full name")}>{data.name}</h1><p {...editable(["title"], "Professional title")}>{data.title}</p></header>
       <div className="fb-body">
         <aside className="fb-sidebar">
