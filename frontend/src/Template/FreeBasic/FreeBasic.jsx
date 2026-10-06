@@ -4,18 +4,19 @@ import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
 import { savePdfAndUploadCopy } from "../../services/resumePdfCopyService";
 import { trackResumeDownload } from "../../services/statsService";
+import Watermark from "../../components/Watermark";
 import "./FreeBasic.css";
 
 const STORAGE_KEY = "FreeBasic-v2";
 const INITIAL = {
   name: "Ahmed Khan", title: "Customer Support Specialist",
   phone: "+92 300 1234567", email: "ahmed.khan@example.com", location: "Karachi, Pakistan",
-  degree: "Bachelor of Business Administration", university: "University of Karachi", educationDates: "2018 – 2022",
+  degree: "Bachelor of Business Administration", university: "University of Karachi", educationDates: "2018 - 2022",
   contactHeading: "Contact", educationHeading: "Education", experienceHeading: "Work Experience", skillsHeading: "Skills",
   jobs: [
-    { title: "Customer Support Specialist", company: "ABC Services | Karachi", dates: "2023 – Present", bullets: ["Resolve customer enquiries through email and phone.", "Maintain accurate records and follow up on open cases.", "Coordinate with teams to improve response times."] },
-    { title: "Customer Support Associate", company: "XYZ Solutions | Karachi", dates: "2022 – 2023", bullets: ["Assisted customers with product and account questions.", "Escalated complex cases to the appropriate team.", "Prepared weekly reports on customer feedback."] },
-    { title: "Customer Service Intern", company: "City Retail | Karachi", dates: "2021 – 2022", bullets: ["Supported daily customer service operations.", "Updated customer records and service logs.", "Helped the team organise routine follow-ups."] },
+    { title: "Customer Support Specialist", company: "ABC Services | Karachi", dates: "2023 - Present", bullets: ["Resolve customer enquiries through email and phone.", "Maintain accurate records and follow up on open cases.", "Coordinate with teams to improve response times."] },
+    { title: "Customer Support Associate", company: "XYZ Solutions | Karachi", dates: "2022 - 2023", bullets: ["Assisted customers with product and account questions.", "Escalated complex cases to the appropriate team.", "Prepared weekly reports on customer feedback."] },
+    { title: "Customer Service Intern", company: "City Retail | Karachi", dates: "2021 - 2022", bullets: ["Supported daily customer service operations.", "Updated customer records and service logs.", "Helped the team organise routine follow-ups."] },
   ],
   skills: ["Customer Service", "Microsoft Office", "Communication", "Time Management", "Problem Solving", "Team Collaboration"],
 };
@@ -47,12 +48,11 @@ export default function FreeBasic() {
   });
   const download = async () => {
     document.activeElement?.blur();
-    setBusy(true); setStatus("Preparing your PDF…");
+    setBusy(true); setStatus("Preparing your PDF...");
     try {
       await document.fonts.ready;
       const canvas = await html2canvas(resumeRef.current, { scale: 2, useCORS: true, backgroundColor: "#ffffff", onclone: doc => doc.querySelector(".fb-a4")?.classList.add("fb-export") });
       const pdf = new jsPDF("p", "mm", "a4");
-      // Slice long resumes into A4 pages instead of clipping content at the bottom.
       const pageHeight = Math.floor(canvas.width * 297 / 210);
       for (let top = 0; top < canvas.height; top += pageHeight) {
         if (top) pdf.addPage();
@@ -73,10 +73,11 @@ export default function FreeBasic() {
   return <div className="fb-wrapper">
     <div className="fb-toolbar">
       <div><span className="fb-free-badge">FREE TEMPLATE</span><h1>Elegant Essentials</h1><p>Click any text to personalise your resume. Your edits save on this device.</p></div>
-      <div className="fb-buttons"><button onClick={download} disabled={busy}>{busy ? "Preparing PDF…" : "Download free PDF"}</button><button onClick={() => navigate("/templates")}>Templates</button><button onClick={reset} disabled={busy}>Reset</button></div>
+      <div className="fb-buttons"><button onClick={download} disabled={busy}>{busy ? "Preparing PDF..." : "Download free PDF"}</button><button onClick={() => navigate("/templates")}>Templates</button><button onClick={reset} disabled={busy}>Reset</button></div>
     </div>
     <p className="fb-status" role="status" aria-live="polite">{status || "Free to edit and download"}</p>
     <div className="fb-paper-scroll"><article key={revision} className="fb-a4" ref={resumeRef} aria-label="Editable resume">
+      <Watermark show={true} text="DigiMind" />
       <header className="fb-header"><h1 {...editable(["name"], "Full name")}>{data.name}</h1><p {...editable(["title"], "Professional title")}>{data.title}</p></header>
       <div className="fb-body">
         <aside className="fb-sidebar">
