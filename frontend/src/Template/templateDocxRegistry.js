@@ -13,6 +13,7 @@ import { downloadBankJobDocx } from "./BankJob/bankJobDocx";
 
 const downloaders = {
   Web2CommunityManager: downloadWeb2CommunityManagerDocx,
+  Web3SeniorCommunityManager: data => downloadWeb2CommunityManagerDocx(data, 'Web3-Senior-Community-Manager.docx'),
   TeacherElite: downloadTeacherEliteDocx,
   CleanProfessional: downloadCleanProfessionalDocx,
   MinimalAccent: downloadMinimalAccentDocx,

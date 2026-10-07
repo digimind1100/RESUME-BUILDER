@@ -3,6 +3,7 @@ import path from "node:path";
 import puppeteer from "puppeteer";
 
 const templates = [
+  { number: 21, route: "/web3-senior-community-manager", selector: ".wcm-page" },
   { number: 20, route: "/web2-community-manager", selector: ".wcm-page" },
   { number: 1, route: "/teacher-elite", selector: ".resume-a4.te-a4" },
   { number: 2, route: "/clean-professional", selector: ".resume-a4.cp-a4" },

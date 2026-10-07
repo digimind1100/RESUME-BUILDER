@@ -2,19 +2,19 @@
 import TemplateLayout from '../TemplateLayout';
 import useResumeTemplate from '../../hooks/useResumeTemplate';
 import { savePdfAndUploadCopy } from '../../services/resumePdfCopyService';
-import { defaultData } from './data';
+import { defaultData as web2DefaultData } from './data';
 import { createPdf, downloadWeb2CommunityManagerDocx, layoutResume } from './layout';
 import { renderPageContent } from './renderSvg';
-import { upgradeTemplateData } from './upgradeTemplateData';
+import { upgradeTemplateData as upgradeWeb2TemplateData } from './upgradeTemplateData';
 import './Web2CommunityManager.css';
 
 const labels = { achievements: 'Key Achievements', experience: 'Experience', skills: 'Skills', tools: 'Tools & Platforms', additional: 'Additional Experience', certifications: 'Certifications', education: 'Education' };
 const blankPair = { title: '', detail: '' };
 const blankJob = { title: '', employer: '', location: '', dates: '', bullets: [''] };
 
-export default function Web2CommunityManager() {
-  const { resumeData, setResumeData, handleSaveResume, loadResume } = useResumeTemplate('Web2CommunityManager', defaultData, upgradeTemplateData);
-  const data = useMemo(() => upgradeTemplateData(resumeData), [resumeData]);
+export default function Web2CommunityManager({ templateId = 'Web2CommunityManager', defaultData = web2DefaultData, upgradeTemplateData = upgradeWeb2TemplateData, fileName = 'Web2-Community-Manager' }) {
+  const { resumeData, setResumeData, handleSaveResume, loadResume } = useResumeTemplate(templateId, defaultData, upgradeTemplateData);
+  const data = useMemo(() => upgradeTemplateData(resumeData), [resumeData, upgradeTemplateData]);
   useEffect(() => { if (data !== resumeData) setResumeData(data); }, [data, resumeData, setResumeData]);
   const [error, setError] = useState('');
   const [editing, setEditing] = useState(null);
@@ -45,15 +45,15 @@ export default function Web2CommunityManager() {
   const download = async () => {
     if (busy.current) return;
     busy.current = true; setError('');
-    try { await savePdfAndUploadCopy({ pdf: createPdf(data), fileName: 'Web2-Community-Manager.pdf', templateId: 'Web2CommunityManager', downloadType: 'nonAi' }); }
+    try { await savePdfAndUploadCopy({ pdf: createPdf(data), fileName: `${fileName}.pdf`, templateId, downloadType: 'nonAi' }); }
     catch { setError('PDF download failed. Please try again.'); }
     finally { busy.current = false; }
   };
   const downloadWordDocx = async () => {
-    try { await downloadWeb2CommunityManagerDocx(data); }
+    try { await downloadWeb2CommunityManagerDocx(data, `${fileName}.docx`); }
     catch { setError('Word DOCX download failed. Please try again.'); }
   };
-  return <TemplateLayout templateId="Web2CommunityManager" resumeData={data} handleSaveResume={handleSaveResume} onDownloadPDF={download} onDownloadWordDocx={downloadWordDocx} onReset={() => { setEditing(null); setResumeData(structuredClone(defaultData)); }}>
+  return <TemplateLayout templateId={templateId} resumeData={data} handleSaveResume={handleSaveResume} onDownloadPDF={download} onDownloadWordDocx={downloadWordDocx} onReset={() => { setEditing(null); setResumeData(structuredClone(defaultData)); }}>
     <div className="wcm-workspace">
       {error && <p className="no-pdf" role="alert">{error}</p>}
       <div className="wcm-pages" aria-label="Editable CV">

@@ -1,10 +1,11 @@
 export const HIDDEN_PRODUCTION_TEMPLATES = new Set([13, 14]);
 
-export const SIMPLE_TEMPLATES = Array.from({ length: 20 }, (_, i) => i + 1).filter(
+export const SIMPLE_TEMPLATES = Array.from({ length: 21 }, (_, i) => i + 1).filter(
   (templateId) => !HIDDEN_PRODUCTION_TEMPLATES.has(templateId)
 );
 
 export const TEMPLATE_META = {
+  21: { name: "Web3 Senior Community Manager", category: "Community & Marketing", description: "An editable Web3 CV for community growth, token launches, KOL partnerships and ecosystem operations." },
   1: { name: "Teacher Elite", category: "All Roles" },
   2: { name: "Clean Professional", category: "Corporate" },
   3: { name: "Creative Bold", category: "Creative" },
@@ -28,6 +29,7 @@ export const TEMPLATE_META = {
 };
 
 export const TEMPLATE_ROUTES = {
+  21: "/web3-senior-community-manager",
   1: "/teacher-elite",
   2: "/clean-professional",
   3: "/creative-bold",
@@ -51,6 +53,7 @@ export const TEMPLATE_ROUTES = {
 };
 
 export const TEMPLATE_IDS = {
+  21: "Web3SeniorCommunityManager",
   1: "TeacherElite",
   2: "CleanProfessional",
   3: "CreativeBold",
@@ -79,7 +82,7 @@ export const NON_AI_TEMPLATE_GALLERY = SIMPLE_TEMPLATES.map((templateNumber) => 
   category: TEMPLATE_META[templateNumber]?.category,
   route: TEMPLATE_ROUTES[templateNumber],
   description: TEMPLATE_META[templateNumber]?.description,
-  thumbnail: [12, 19, 20].includes(templateNumber) ? `/images/simple-${templateNumber}.svg` : `/images/simple-${templateNumber}.png`,
+  thumbnail: [12, 19, 20, 21].includes(templateNumber) ? `/images/simple-${templateNumber}.svg` : `/images/simple-${templateNumber}.png`,
 }));
 
 export const PREMIUM_TEMPLATE_COUNT = 2;

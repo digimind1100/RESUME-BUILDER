@@ -1,0 +1,39 @@
+{
+  "pages": 3,
+  "roles": [
+    {
+      "employer": "Health Tech Academy",
+      "bullets": 8
+    },
+    {
+      "employer": "DaMeta1",
+      "bullets": 7
+    },
+    {
+      "employer": "OPUS.AI",
+      "bullets": 8
+    },
+    {
+      "employer": "Vingt.io",
+      "bullets": 6
+    },
+    {
+      "employer": "PIRATEPETS",
+      "bullets": 4
+    },
+    {
+      "employer": "AUTHENTIUM",
+      "bullets": 5
+    }
+  ],
+  "additionalBullets": 2,
+  "checks": [
+    "Exact summary and all bullets in PDF/DOCX",
+    "Correct employer order, dates and locations",
+    "No duplicated or split bullets",
+    "Supporting content unchanged from Web2",
+    "Editable field source paths",
+    "Independent catalog ID and route"
+  ],
+  "problems": []
+}

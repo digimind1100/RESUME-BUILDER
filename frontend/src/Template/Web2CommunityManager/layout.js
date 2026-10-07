@@ -340,4 +340,4 @@ export function createDocx(data) {
   });
   return new Document({sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:pageGeometry.margin*20,bottom:pageGeometry.margin*20,left:pageGeometry.margin*20,right:pageGeometry.margin*20}}},children}]});
 }
-export async function downloadWeb2CommunityManagerDocx(data){const blob=await Packer.toBlob(createDocx(data));const url=URL.createObjectURL(blob),anchor=document.createElement('a');anchor.href=url;anchor.download='Web2-Community-Manager.docx';anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+export async function downloadWeb2CommunityManagerDocx(data,fileName='Web2-Community-Manager.docx'){const blob=await Packer.toBlob(createDocx(data));const url=URL.createObjectURL(blob),anchor=document.createElement('a');anchor.href=url;anchor.download=fileName;anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
