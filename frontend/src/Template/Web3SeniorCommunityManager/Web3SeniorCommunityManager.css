@@ -1,0 +1,16 @@
+/* Match the existing toolbar without changing its size or the left picker. */
+@media (min-width: 901px), (min-width: 769px) and (orientation: portrait) {
+  .template-layout--web3senior-community-manager .template-preview-stage {
+    width: min(var(--template-toolbar-width), calc(100vw - 36px));
+    flex: 0 0 auto;
+  }
+  .template-layout--web3senior-community-manager .template-preview-stage > .wcm-workspace {
+    width: 100%;
+    max-width: none;
+  }
+  .template-layout--web3senior-community-manager .wcm-pages,
+  .template-layout--web3senior-community-manager .wcm-options {
+    width: 100%;
+    max-width: none;
+  }
+}
