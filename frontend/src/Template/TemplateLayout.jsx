@@ -364,10 +364,10 @@ const TemplateLayout = ({
       <div className="content">
         <div className="template-workspace">
           <aside
-            ref={templatePickerRef}
             className="template-picker no-pdf"
             aria-label="Resume templates"
           >
+            <div className="template-picker-panel" ref={templatePickerRef}>
             <div className="template-picker-heading no-pdf">
               Explore Premium Template
             </div>
@@ -410,6 +410,7 @@ const TemplateLayout = ({
                 </button>
                 );
               })}
+            </div>
             </div>
           </aside>
 

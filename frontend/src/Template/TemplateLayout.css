@@ -580,3 +580,39 @@
     font-size: 9px;
   }
 }
+
+/* Preserve the workspace footprint and all right-side geometry. */
+.template-picker-panel { display: contents; }
+@media (min-width: 901px), (min-width: 769px) and (orientation: portrait) {
+  .template-layout .template-picker {
+    overflow: visible;
+    background: transparent;
+    border-right-color: transparent;
+  }
+  .template-layout .template-picker-panel {
+    display: block;
+    box-sizing: border-box;
+    width: max(204px, calc(100vw - 962px));
+    max-height: calc(100vh - 202px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #f8fafc;
+  }
+  .template-layout .template-picker-heading {
+    width: max(220px, calc(100vw - 946px));
+    max-width: max(220px, calc(100vw - 946px));
+  }
+  .template-layout .template-picker-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .template-layout .template-picker-item {
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+    min-width: 0;
+  }
+  .template-layout .template-picker-item img,
+  .template-layout .template-picker-reference-thumb {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 210 / 297;
+  }
+}
