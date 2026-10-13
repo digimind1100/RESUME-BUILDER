@@ -22,6 +22,7 @@ const data={...defaultData,profilePhoto:pixel};const pages=layoutResume(data);
 assert.ok(renderPageSvg(pages[0],0,pages.length).includes('<image '));
 assert.ok(createPdf(data).output().includes('/Subtype /Image'));
 const zip=await JSZip.loadAsync(await Packer.toBuffer(createDocx(data)));
-const xml=await zip.file('word/document.xml').async('string');assert.ok(xml.includes('wp:anchor'));assert.ok(Object.keys(zip.files).some(k=>k.startsWith('word/media/')&&k.endsWith('.png')));
+const xml=await zip.file('word/document.xml').async('string');assert.ok(xml.includes('wp:anchor'));
+const nameParagraph=xml.match(/<w:p[ >][\s\S]*?<\/w:p>/)[0];assert.ok(nameParagraph.includes('w:right="2120"'),'Word top divider uses the same text-column width as the contact bottom divider');assert.ok(Object.keys(zip.files).some(k=>k.startsWith('word/media/')&&k.endsWith('.png')));
 const removed=await JSZip.loadAsync(await Packer.toBuffer(createDocx(defaultData)));assert.ok(!(await removed.file('word/document.xml').async('string')).includes('wp:anchor'));
 });
