@@ -21,6 +21,7 @@ import AviationPro from "./Template/AviationPro/AviationPro";
 import BankJob from "./Template/BankJob/BankJob";
 import BankJobClean from "./Template/BankJobClean/BankJobClean";
 import BankJobCleanNoPhoto from "./Template/BankJobCleanNoPhoto/BankJobCleanNoPhoto";
+import Web2CommunityManagerPhoto from "./Template/Web2CommunityManagerPhoto/Web2CommunityManagerPhoto";
 import Web3SeniorCommunityManager from "./Template/Web3SeniorCommunityManager/Web3SeniorCommunityManager";
 import Web2CommunityManager from "./Template/Web2CommunityManager/Web2CommunityManager";
 import FreeBasic from "./Template/FreeBasic/FreeBasic";
@@ -904,6 +905,7 @@ function AppContent() {
         <Route path="/bank-job" element={<BankJob />} />
         <Route path="/bank-job-clean" element={<BankJobClean />} />
         <Route path="/bank-job-clean-without-profile-image" element={<BankJobCleanNoPhoto />} />
+        <Route path="/web2-community-manager-with-photo" element={<Web2CommunityManagerPhoto />} />
         <Route path="/web3-senior-community-manager" element={<Web3SeniorCommunityManager />} />
         <Route path="/web2-community-manager" element={<Web2CommunityManager />} />
         <Route path="/production-manager" element={<ProductionManager />} />

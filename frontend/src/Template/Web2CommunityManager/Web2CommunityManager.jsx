@@ -28,6 +28,19 @@ export default function Web2CommunityManager({ templateId = 'Web2CommunityManage
     try { layoutResume(next, { includeEmpty: true }); setResumeData(next); setError(''); }
     catch (failure) { setError(failure.message); }
   };
+  const uploadPhoto = async event => {
+    const file=event.target.files?.[0]; if(!file)return;
+    try {
+      if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('Choose a JPG, PNG or WebP image.');
+      if(file.size>5*1024*1024)throw new Error('Choose an image smaller than 5 MB.');
+      const bitmap=await createImageBitmap(file);
+      const canvas=document.createElement('canvas');canvas.width=512;canvas.height=512;
+      const side=Math.min(bitmap.width,bitmap.height);
+      canvas.getContext('2d').drawImage(bitmap,(bitmap.width-side)/2,(bitmap.height-side)/2,side,side,0,0,512,512);bitmap.close();
+      commitData({...data,profilePhoto:canvas.toDataURL('image/png')});
+    } catch(failure){setError(failure.message);}
+    event.target.value='';
+  };
   const change = (key, value) => commitData({ ...data, [key]: value });
   const updatePath = (path, value) => {
     const next = structuredClone(data);
@@ -73,12 +86,14 @@ export default function Web2CommunityManager({ templateId = 'Web2CommunityManage
               </g>;
             })}
           </g>)}
+          {index===0 && data.profilePhotoEnabled && page.find(block=>block.photo) && (()=>{const photo=page.find(block=>block.photo).photo;return <foreignObject className="no-pdf" x={photo.x} y={photo.y} width={photo.width} height={photo.height}><label xmlns="http://www.w3.org/1999/xhtml" style={{display:'block',width:'100%',height:'100%',cursor:'pointer'}} title="Upload or replace profile photo"><input aria-label="Upload profile photo" type="file" accept="image/jpeg,image/png,image/webp" onChange={uploadPhoto} style={{opacity:0,width:'100%',height:'100%',cursor:'pointer'}} /></label></foreignObject>;})()}
           {activeEditor}
           <text x="555" y="822" textAnchor="end" fontFamily="Arial" fontSize="8" fill="#777">{index + 1} / {pages.length}</text>
         </svg>; })}
       </div>
       <div className="wcm-options no-pdf">
         <p>Click any text on the CV to edit it. Click outside the field to apply your change.</p>
+        {data.profilePhotoEnabled && <div><label>Profile photo <input type="file" accept="image/jpeg,image/png,image/webp" onChange={uploadPhoto} /></label>{data.profilePhoto && <button type="button" onClick={()=>change('profilePhoto','')}>Remove photo</button>}</div>}
         <details><summary>Social profiles</summary>
           {(data.socials || []).map((profile, i) => <div className="wcm-profile-option" key={i}>
             <label><input type="checkbox" checked={profile.enabled} onChange={e => updatePath(['socials', i, 'enabled'], e.target.checked)} />Show</label>

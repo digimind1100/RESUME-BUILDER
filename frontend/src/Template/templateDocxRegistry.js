@@ -12,6 +12,7 @@ import { downloadAviationProDocx } from "./AviationPro/aviationProDocx";
 import { downloadBankJobDocx } from "./BankJob/bankJobDocx";
 
 const downloaders = {
+  Web2CommunityManagerPhoto: data => downloadWeb2CommunityManagerDocx(data, "Web2-Community-Manager-With-Photo.docx"),
   Web2CommunityManager: downloadWeb2CommunityManagerDocx,
   Web3SeniorCommunityManager: data => downloadWeb2CommunityManagerDocx(data, 'Web3-Senior-Community-Manager.docx'),
   TeacherElite: downloadTeacherEliteDocx,

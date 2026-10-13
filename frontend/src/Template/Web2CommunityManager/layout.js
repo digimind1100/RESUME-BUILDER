@@ -1,5 +1,5 @@
 import { jsPDF } from 'jspdf';
-import { Document, Packer, Paragraph, TextRun, ExternalHyperlink, Table, TableRow, TableCell, WidthType, BorderStyle, HeightRule, VerticalAlignTable } from 'docx';
+import { ImageRun, Document, Packer, Paragraph, TextRun, ExternalHyperlink, Table, TableRow, TableCell, WidthType, BorderStyle, HeightRule, VerticalAlignTable } from 'docx';
 import { contactIcons } from './icons.js';
 
 export const colors = { navy: '#142840', teal: '#05758c', ink: '#26374a', pale: '#f3f8f9', muted: '#5c7189' };
@@ -207,7 +207,16 @@ export function layoutResume(data,{includeEmpty=false}={}) {
     }
     return {y,pageIndex};
   };
-  const header=place('header',margin,fullWidth,margin);
+  let header;
+  if(data.profilePhotoEnabled) {
+    const headerBlocks=blocks.filter(b=>b.column==='header');
+    const personal=headerBlocks.filter(b=>['name','role','contactRow'].includes(b.kind));
+    const photoSize=68, textWidth=fullWidth-photoSize-14;
+    const personalEnd=place('header',margin,textWidth,margin+5,0,personal);
+    const photo={x:margin+fullWidth-photoSize,y:margin+5,width:photoSize,height:photoSize,src:/^data:image\/png;base64,/.test(data.profilePhoto || '')?data.profilePhoto:''};
+    if(pages[0]?.[0])pages[0][0].photo=photo;
+    header=place('header',margin,fullWidth,Math.max(personalEnd.y,photo.y+photoSize)+6,personalEnd.pageIndex,headerBlocks.filter(b=>!personal.includes(b)));
+  } else header=place('header',margin,fullWidth,margin);
   const experience=blocks.filter(b=>b.column==='left');
   let cursor=place('header',margin,fullWidth,header.y+bodySectionGap,header.pageIndex,experience.filter(b=>b.kind==='heading'));
   const jobGroups=[];
@@ -266,6 +275,7 @@ export function createPdf(data) {
     // Reset word spacing too: use natural font advances, never justified body text.
     pdf.internal.write('0 Tw');
     page.forEach(block=>{
+      if(block.photo?.src)pdf.addImage(block.photo.src,'PNG',block.photo.x,block.photo.y,block.photo.width,block.photo.height);
       block.rects.forEach(r=>{pdf.setFillColor(r.fill);pdf.roundedRect(r.x,r.y,r.width,r.height,r.radius,r.radius,'F');});
       block.badges.forEach(b=>{
         pdf.setFillColor(colors.navy);pdf.roundedRect(b.x,b.y,b.size,b.size,5,5,'F');pdf.setTextColor('#ffffff');pdf.setFont('helvetica','bold');pdf.setFontSize(9);
@@ -334,7 +344,13 @@ export function createDocx(data) {
     let previousBottom=null;
     for(const block of page) {
       if(previousBottom!==null && block.y>previousBottom)children.push(new Paragraph({children:[],keepNext:true,spacing:{before:0,after:0,line:Math.round((block.y-previousBottom)*20),lineRule:'exact'}}));
-      children.push(...renderBlock(block));
+      const rendered=renderBlock(block);
+      if(block.photo?.src) {
+        const photo=block.photo;
+        const image=new ImageRun({type:'png',data:Uint8Array.from(atob(photo.src.split(',')[1]),c=>c.charCodeAt(0)),transformation:{width:photo.width*4/3,height:photo.height*4/3},floating:{horizontalPosition:{relative:'page',offset:Math.round(photo.x*12700)},verticalPosition:{relative:'page',offset:Math.round(photo.y*12700)},wrap:{type:'none'},allowOverlap:true,behindDocument:false}});
+        if(rendered[0] instanceof Paragraph)rendered[0].addChildElement(image);
+      }
+      children.push(...rendered);
       previousBottom=block.y+block.height;
     }
   });

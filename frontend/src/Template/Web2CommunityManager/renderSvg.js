@@ -12,7 +12,9 @@ export function renderPageContent(page) {
     }).join('');
     const rule = block.rule ? `<line x1="${block.x}" x2="${block.x+block.width}" y1="${block.y+block.height-2}" y2="${block.y+block.height-2}" stroke="${block.ruleColor || '#d7e3e9'}" stroke-width="${block.ruleWidth ?? .7}"/>` : '';
     const dividers = [block.borderTop ? block.y : null, block.borderBottom ? block.y+block.height : null].filter(y=>y!==null).map(y=>`<line x1="${block.x}" x2="${block.x+block.width*((y===block.y?block.borderWidthRatio:block.borderBottomWidthRatio) || block.borderWidthRatio || 1)}" y1="${y}" y2="${y}" stroke="#9bafb9" stroke-width=".5"/>`).join('');
-    return backgrounds + badges + cells + rule + dividers;
+    const photo=block.photo;
+    const portrait=photo?(photo.src?`<image x="${photo.x}" y="${photo.y}" width="${photo.width}" height="${photo.height}" href="${esc(photo.src)}"/>`:`<rect x="${photo.x}" y="${photo.y}" width="${photo.width}" height="${photo.height}" rx="4" fill="#f3f8f9" stroke="#9bafb9"/><text x="${photo.x+photo.width/2}" y="${photo.y+photo.height/2}" text-anchor="middle" font-family="Arial" font-size="8" fill="#5c7189">Profile photo</text>`):'';
+    return backgrounds + badges + cells + rule + dividers + portrait;
   }).join('');
 }
 export function renderPageSvg(page,index,count) {
