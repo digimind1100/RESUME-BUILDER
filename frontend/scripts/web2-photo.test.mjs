@@ -12,8 +12,10 @@ test('photo copy preserves all existing content and paginates without overflow',
 const {profilePhoto,profilePhotoEnabled,...rest}=defaultData;assert.deepEqual(rest,original);assert.equal(profilePhotoEnabled,true);assert.equal(profilePhoto,'');
 const pages=layoutResume(defaultData);assert.equal(pages.length,3);
 for(const p of pages)for(const b of p)assert.ok(b.y+b.height<=pageGeometry.bottom+.01);
-const portrait=pages[0][0].photo;assert.equal(portrait.width,92);assert.equal(portrait.height,92);
-const rows=pages[0].filter(b=>b.kind==='contactRow');assert.deepEqual(rows.map(row=>row.cells.map(c=>c.icon)),[['phone','email'],['linkedin','location']]);for(const b of pages[0].filter(b=>['name','role','contactRow'].includes(b.kind)))for(const c of b.cells)assert.ok(c.x+c.width<portrait.x);
+const portrait=pages[0][0].photo;assert.equal(portrait.width,portrait.height);
+const headerBottom=pages[0].filter(b=>b.kind==='contactRow').at(-1);assert.equal(portrait.y+portrait.height,headerBottom.y+headerBottom.height);
+const rows=pages[0].filter(b=>b.kind==='contactRow');assert.deepEqual(rows.map(row=>row.cells.map(c=>c.icon)),[['phone','email'],['linkedin','location']]);
+assert.equal(rows[0].cells[0].x,rows[1].cells[0].x);assert.equal(rows[0].cells[1].x,rows[1].cells[1].x);for(const b of pages[0].filter(b=>['name','role','contactRow'].includes(b.kind)))for(const c of b.cells)assert.ok(c.x+c.width<portrait.x);
 });
 test('uploaded photo is rendered in SVG, PDF and Word; removal omits image',async()=>{
 const data={...defaultData,profilePhoto:pixel};const pages=layoutResume(data);

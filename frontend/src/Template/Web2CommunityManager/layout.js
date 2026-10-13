@@ -50,7 +50,7 @@ export function contentBlocks(data, includeEmpty = false) {
   if(data.profilePhotoEnabled) {
     const primary=contact.filter(cell=>['phone','email'].includes(cell.path?.[1]));
     const secondary=contact.filter(cell=>!primary.includes(cell));
-    for(const cells of [primary,secondary])if(cells.length)blocks.push({kind:'contactRow',column:'header',cells,paddingTop:4});
+    for(const cells of [primary,secondary])if(cells.length)blocks.push({kind:'contactRow',column:'header',cells:cells.map(cell=>({...cell,weight:1})),paddingTop:4});
   } else if (contact.length) blocks.push({ kind: 'contactRow', column: 'header', cells: contact });
   if (blocks.length) { blocks[0].borderTop = true; blocks[0].borderTopPadding = 0; blocks.at(-1).borderBottom = true; }
   const achievements = (data.achievements || []).map((entry,i) => ({ entry, i })).filter(({entry}) => hasContent(entry) || includeEmpty);
@@ -215,8 +215,9 @@ export function layoutResume(data,{includeEmpty=false}={}) {
   if(data.profilePhotoEnabled) {
     const headerBlocks=blocks.filter(b=>b.column==='header');
     const personal=headerBlocks.filter(b=>['name','role','contactRow'].includes(b.kind));
-    const photoSize=92, textWidth=fullWidth-photoSize-14;
+    const textWidth=fullWidth-92-14;
     const personalEnd=place('header',margin,textWidth,margin+5,0,personal);
+    const photoSize=Math.min(92,personalEnd.y-(margin+5));
     const photo={x:margin+fullWidth-photoSize,y:margin+5,width:photoSize,height:photoSize,src:/^data:image\/png;base64,/.test(data.profilePhoto || '')?data.profilePhoto:''};
     if(pages[0]?.[0])pages[0][0].photo=photo;
     header=place('header',margin,fullWidth,Math.max(personalEnd.y,photo.y+photoSize)+6,personalEnd.pageIndex,headerBlocks.filter(b=>!personal.includes(b)));
