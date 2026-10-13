@@ -47,7 +47,11 @@ export function contentBlocks(data, includeEmpty = false) {
     contact.push(field(hasDisplay ? profile.display : profile.url, ['socials',i,hasDisplay ? 'display' : 'url'], 'social', { icon: profile.label === 'LinkedIn' ? 'linkedin' : undefined, url: safeUrl(profile.url), weight: 26 }));
   });
   if (present(data.contact?.location) || includeEmpty) contact.push(field(data.contact?.location, ['contact','location'], 'contact', { icon: 'location', weight: 25 }));
-  if (contact.length) blocks.push({ kind: 'contactRow', column: 'header', cells: contact });
+  if(data.profilePhotoEnabled) {
+    const primary=contact.filter(cell=>['phone','email'].includes(cell.path?.[1]));
+    const secondary=contact.filter(cell=>!primary.includes(cell));
+    for(const cells of [primary,secondary])if(cells.length)blocks.push({kind:'contactRow',column:'header',cells,paddingTop:4});
+  } else if (contact.length) blocks.push({ kind: 'contactRow', column: 'header', cells: contact });
   if (blocks.length) { blocks[0].borderTop = true; blocks[0].borderTopPadding = 0; blocks.at(-1).borderBottom = true; }
   const achievements = (data.achievements || []).map((entry,i) => ({ entry, i })).filter(({entry}) => hasContent(entry) || includeEmpty);
   if (achievements.length) {
@@ -211,7 +215,7 @@ export function layoutResume(data,{includeEmpty=false}={}) {
   if(data.profilePhotoEnabled) {
     const headerBlocks=blocks.filter(b=>b.column==='header');
     const personal=headerBlocks.filter(b=>['name','role','contactRow'].includes(b.kind));
-    const photoSize=68, textWidth=fullWidth-photoSize-14;
+    const photoSize=92, textWidth=fullWidth-photoSize-14;
     const personalEnd=place('header',margin,textWidth,margin+5,0,personal);
     const photo={x:margin+fullWidth-photoSize,y:margin+5,width:photoSize,height:photoSize,src:/^data:image\/png;base64,/.test(data.profilePhoto || '')?data.profilePhoto:''};
     if(pages[0]?.[0])pages[0][0].photo=photo;
