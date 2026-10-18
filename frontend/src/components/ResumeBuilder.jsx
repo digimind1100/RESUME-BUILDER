@@ -309,8 +309,7 @@ const ResumeBuilder = () => {
   };
 
   const handleSignupSuccess = () => {
-    setShowSignupModal(false);
-    setShowReviewPopup(true);
+    handleAiAccessSuccess();
   };
 
   /* ---------------- RENDER ---------------- */

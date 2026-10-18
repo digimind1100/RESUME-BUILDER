@@ -106,7 +106,7 @@ export default function PreviewPanelQR({
 
   const handleSignupSuccess = () => {
     setShowSignupModal(false);
-    setShowReviewPopup(true);
+    fileInputRef.current?.click();
   };
 
   // Payment Guard End

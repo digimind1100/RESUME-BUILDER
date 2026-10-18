@@ -86,7 +86,7 @@ export default function PreviewPanel({
 
   const handleSignupSuccess = () => {
     setShowSignupModal(false);
-    setShowReviewPopup(true);
+    fileInputRef.current?.click();
   };
 
 

@@ -285,3 +285,11 @@
     padding: 24px 20px;
   }
 }
+.pricing-vote-options { display: grid; gap: 12px; border: 0; padding: 0; margin: 20px 0; text-align: left; }
+.pricing-vote-options legend { margin-bottom: 10px; font-weight: 600; color: #334155; }
+.pricing-vote-choice { display: flex; align-items: center; gap: 14px; padding: 16px; border: 2px solid #cbd5e1; border-radius: 12px; cursor: pointer; color: #0f172a; }
+.pricing-vote-choice.selected { border-color: #2563eb; background: #eff6ff; }
+.pricing-vote-choice:focus-within { outline: 2px solid #2563eb; outline-offset: 3px; }
+.pricing-vote-choice input { accent-color: #2563eb; width: 18px; height: 18px; }
+.review-gate-modal { overflow-y: auto; }
+#pricing-vote-title { padding: 18px 12px 0; }

@@ -5,9 +5,11 @@ import AdminAnalytics from "./AdminAnalytics";
 import AdminJobs from "./AdminJobs";
 import AdminPendingPayments from "./AdminPendingPayments";
 import AdminReviews from "./AdminReviews";
+import AdminPricingVotes from "./AdminPricingVotes";
 import "./AdminDashboard.css";
 
 const sections = [
+  { id: "votes", label: "Pricing votes", description: "Rs 199, Rs 399 and Rs 599 poll results.", path: "/admin/pricing-votes", icon: FiBarChart2 },
   {
     id: "analytics",
     label: "Analytics",
@@ -43,6 +45,7 @@ export default function AdminDashboard() {
   const navigate = useNavigate();
 
   const activeSection = useMemo(() => {
+    if (location.pathname.includes("/pricing-votes")) return "votes";
     if (location.pathname.includes("/review")) return "reviews";
     if (location.pathname.includes("/payment")) return "payments";
     if (location.pathname.includes("/jobs")) return "jobs";
@@ -82,7 +85,9 @@ export default function AdminDashboard() {
       </aside>
 
       <section className="admin-dashboard-content">
-        {activeSection === "reviews" ? (
+        {activeSection === "votes" ? (
+          <AdminPricingVotes />
+        ) : activeSection === "reviews" ? (
           <AdminReviews embedded />
         ) : activeSection === "payments" ? (
           <AdminPendingPayments embedded />

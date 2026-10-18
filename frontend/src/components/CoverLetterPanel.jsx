@@ -336,7 +336,8 @@ const fullPreviewRef = useRef(null);
     setShowSignupModal(false);
 
     if (pendingAction === "generate") {
-      setShowReviewPopup(true);
+      setPendingAction(null);
+      runGenerateWithAccess();
     }
   };
 

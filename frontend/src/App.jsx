@@ -291,6 +291,14 @@ function AppContent() {
           }
         />
         <Route
+          path="/admin/pricing-votes"
+          element={
+            <AdminGuard>
+              <AdminDashboard />
+            </AdminGuard>
+          }
+        />
+        <Route
           path="/admin/reviews"
           element={
             <AdminGuard>

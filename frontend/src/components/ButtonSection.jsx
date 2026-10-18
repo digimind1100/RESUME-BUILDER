@@ -6,7 +6,7 @@ import { useAuth } from "../context/AuthContext";
 import ReviewPopup from "./review/ReviewPopup";
 import SignupModal from "./auth/SignupModal";
 import PaymentModal from "./payment/PaymentModal";
-import { hasReviewAccess } from "../utils/reviewAccess";
+import { hasPricingVote as hasReviewAccess } from "../services/pricingVoteService";
 import API from "../api/authApi";
 
 export default function ButtonSection({

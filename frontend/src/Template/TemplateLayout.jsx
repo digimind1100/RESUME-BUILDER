@@ -6,7 +6,7 @@ import ReviewPopup from "../components/review/ReviewPopup";
 import PaymentModal from "../components/payment/PaymentModal";
 import "./TemplateLayout.css";
 import { useLocation, useNavigate } from "react-router-dom";
-import { hasReviewAccess } from "../utils/reviewAccess";
+import { hasPricingVote as hasReviewAccess } from "../services/pricingVoteService";
 import API from "../api/authApi";
 import { NON_AI_TEMPLATE_GALLERY } from "../config/templateCatalog";
 import { downloadResumeDocx } from "./resumeDocx";
@@ -264,7 +264,7 @@ const TemplateLayout = ({
       setTimeout(async () => {
         const hasReviewed = hasReviewAccess(user);
 
-        if (hasReviewed) {
+        if (hasReviewed || pendingAction === "profileImage") {
           continuePendingAction();
         } else {
           setShowReviewPopup(true);

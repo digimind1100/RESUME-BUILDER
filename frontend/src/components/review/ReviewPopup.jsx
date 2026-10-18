@@ -1,281 +1,82 @@
-import React, { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useAuth } from "../../context/AuthContext";
-import { grantReviewAccess } from "../../utils/reviewAccess";
-import { MIN_REVIEW_LENGTH, validateReviewText } from "../../utils/reviewValidation";
+import { PRICE_CHOICES, PRICING_CAMPAIGN, pricingRequest, rememberPricingVote } from "../../services/pricingVoteService";
 import "./ReviewPopup.css";
 
-const API_BASE =
-  import.meta.env.VITE_API_BASE_URL ||
-  "https://resume-builder-backend-66wy.onrender.com/api";
-
-const reviewEndpoint = API_BASE.endsWith("/api")
-  ? `${API_BASE}/reviews`
-  : `${API_BASE}/api/reviews`;
-const MAX_REVIEW_PHOTO_SIZE = 700 * 1024;
-
-export default function ReviewPopup({ templateId, onClose, onSuccess }) {
-  const modalRoot = document.getElementById("modal-root");
-  const { isEmailVerified, refreshUser, setUser, user } = useAuth();
-  const photoInputRef = useRef(null);
-
-  const [rating, setRating] = useState(5);
-  const [gender, setGender] = useState("");
-  const [showPhoto, setShowPhoto] = useState(false);
-  const [selectedPhoto, setSelectedPhoto] = useState("");
-  const [photoError, setPhotoError] = useState("");
-  const [comment, setComment] = useState("");
+export default function PricingVotePopup({ templateId, onClose, onSuccess }) {
+  const { user } = useAuth();
+  const [price, setPrice] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const trimmedComment = comment.trim();
-  const remainingChars = Math.max(0, MIN_REVIEW_LENGTH - trimmedComment.length);
-  const reviewValidation = validateReviewText(trimmedComment);
-  const hasMinimumLength = trimmedComment.length >= MIN_REVIEW_LENGTH;
-  const displayPhoto = selectedPhoto || user?.picture || "";
-
-  if (!modalRoot) return null;
-
-  const handleSubmit = async (event) => {
+  const formRef = useRef(null);
+  const busy = useRef(false);
+  useEffect(() => {
+    const previous = document.activeElement;
+    formRef.current?.querySelector("input")?.focus();
+    const handleKey = (event) => {
+      if (event.key === "Escape" && !busy.current) onClose();
+      if (event.key === "Tab") {
+        const items = [...formRef.current.querySelectorAll("button:not(:disabled), input:not(:disabled)")];
+        const first = items[0], last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+        if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+      }
+    };
+    document.addEventListener("keydown", handleKey);
+    return () => { document.removeEventListener("keydown", handleKey); previous?.focus(); };
+  }, [onClose]);
+  useEffect(() => {
+    let active = true;
+    pricingRequest("/pricing-votes/status").then(async (data) => {
+      if (active && (data.hasVoted || data.closed) && !busy.current) {
+        busy.current = true;
+        setLoading(true);
+        rememberPricingVote(user);
+        try { await onSuccess?.(); onClose(); }
+        catch { if (active) setError("Please retry your download."); }
+        finally { busy.current = false; if (active) setLoading(false); }
+      }
+    }).catch(() => {});
+    return () => { active = false; };
+  }, [user, onSuccess, onClose]);
+  const submit = async (event) => {
     event.preventDefault();
-    if (loading) return;
-
-    const token = localStorage.getItem("token");
-    if (!token) {
-      setError("Please login again to submit your review.");
-      return;
-    }
-
-    if (!isEmailVerified) {
-      setError("Please verify your email before submitting a review.");
-      return;
-    }
-
-    if (!reviewValidation.isValid) {
-      setError(reviewValidation.message);
-      return;
-    }
-
+    if (busy.current || !PRICE_CHOICES.includes(Number(price))) return;
+    busy.current = true;
     setLoading(true);
     setError("");
-
     try {
-      const res = await fetch(reviewEndpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({
-          rating,
-          comment: trimmedComment,
-          templateId,
-          gender,
-          showPhoto: showPhoto && Boolean(displayPhoto),
-          photoUrl: selectedPhoto,
-        }),
-      });
-
-      const data = await res.json();
-
-      if (!res.ok || data.success === false) {
-        setError(data.message || "Review submission failed. Please try again.");
-        return;
-      }
-
-      grantReviewAccess(user);
-
-      await refreshUser();
-
-      setUser((prev) =>
-        prev
-          ? {
-              ...prev,
-              canAccessPremium: true,
-            }
-          : prev
-      );
-
-      if (typeof onSuccess === "function") {
-        await onSuccess(data);
-      }
-
-      onClose();
+      await pricingRequest("/pricing-votes", { method: "POST", body: JSON.stringify({ campaignId: PRICING_CAMPAIGN, price: Number(price), templateId }) });
+      rememberPricingVote(user);
     } catch (err) {
-      console.error("Review submit error:", err);
-      setError("Network error. Please try again.");
-    } finally {
+      setError(err.message);
+      busy.current = false;
       setLoading(false);
-    }
-  };
-
-  const openPhotoPicker = () => {
-    photoInputRef.current?.click();
-  };
-
-  const handlePhotoToggle = (event) => {
-    const checked = event.target.checked;
-    setShowPhoto(checked);
-    setPhotoError("");
-
-    if (checked) {
-      openPhotoPicker();
-    }
-  };
-
-  const handlePhotoChange = (event) => {
-    const file = event.target.files?.[0];
-    setPhotoError("");
-
-    if (!file) return;
-
-    if (!file.type.startsWith("image/")) {
-      setPhotoError("Please choose a JPG, PNG, or WebP image.");
-      event.target.value = "";
       return;
     }
-
-    if (file.size > MAX_REVIEW_PHOTO_SIZE) {
-      setPhotoError("Please choose an image under 700 KB.");
-      event.target.value = "";
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === "string") {
-        setSelectedPhoto(reader.result);
-        setShowPhoto(true);
-      }
-    };
-    reader.onerror = () => {
-      setPhotoError("Could not read this image. Please choose another one.");
-    };
-    reader.readAsDataURL(file);
+    try { await onSuccess?.(); onClose(); }
+    catch { setError("Your vote is saved. Please close this window and retry your download."); }
+    finally { busy.current = false; setLoading(false); }
   };
-
   return createPortal(
     <div className="review-gate-overlay">
-      <div className="review-gate-modal">
-        <button
-          type="button"
-          className="review-gate-close"
-          onClick={onClose}
-          aria-label="Close review popup"
-        >
-          &times;
-        </button>
-        <h2 className="review-gate-title">Unlock Resume Access</h2>
-        <p className="review-gate-subtitle">
-          Write a precise review of at least {MIN_REVIEW_LENGTH} characters. Helpful, detailed reviews may be displayed on the Home Page after approval.
-        </p>
-
-        <form className="review-gate-form" onSubmit={handleSubmit}>
-          <label className="review-gate-label">Rating</label>
-          <div className="review-gate-stars">
-            {[1, 2, 3, 4, 5].map((star) => (
-              <button
-                key={star}
-                type="button"
-                className={star <= rating ? "active" : ""}
-                onClick={() => setRating(star)}
-                aria-label={`${star} star rating`}
-              >
-                ★
-              </button>
-            ))}
-          </div>
-
-          <label className="review-gate-label" htmlFor="review-gender">
-            Avatar
-          </label>
-          <select
-            id="review-gender"
-            className="review-gate-select"
-            value={gender}
-            onChange={(event) => setGender(event.target.value)}
-          >
-            <option value="">Default avatar</option>
-            <option value="male">Male avatar</option>
-            <option value="female">Female avatar</option>
-          </select>
-
-          <div className="review-gate-photo-option">
-            <label className="review-gate-photo">
-              <input
-                type="checkbox"
-                checked={showPhoto}
-                onChange={handlePhotoToggle}
-              />
-              <span>Show my real photo with my review</span>
-            </label>
-            <p className="review-gate-photo-help">
-              {displayPhoto
-                ? "Real photos make reviews look more genuine and help visitors trust the experience."
-                : "Check this option to choose a photo. If no photo is selected, an avatar will be used."}
-            </p>
-            <input
-              ref={photoInputRef}
-              className="review-gate-photo-input"
-              type="file"
-              accept="image/png,image/jpeg,image/webp"
-              onChange={handlePhotoChange}
-            />
-            {showPhoto && (
-              <div className="review-gate-photo-actions">
-                {displayPhoto && (
-                  <img className="review-gate-photo-preview" src={displayPhoto} alt="" />
-                )}
-                <button
-                  type="button"
-                  className="review-gate-photo-button"
-                  onClick={openPhotoPicker}
-                >
-                  {displayPhoto ? "Change Photo" : "Choose Photo"}
-                </button>
-              </div>
-            )}
-            {photoError && <div className="review-gate-photo-error">{photoError}</div>}
-          </div>
-
-          <label className="review-gate-label" htmlFor="review-comment">
-            Review
-          </label>
-          <textarea
-            id="review-comment"
-            className="review-gate-input"
-            rows="4"
-            value={comment}
-            onChange={(event) => setComment(event.target.value)}
-            placeholder="What helped you most: templates, AI writing, PDF download, or ease of use?"
-            required
-          />
-          <div className={reviewValidation.isValid ? "review-gate-help valid" : "review-gate-help"}>
-            {hasMinimumLength
-              ? reviewValidation.message
-              : `${remainingChars} more characters needed for a meaningful review.`}
-          </div>
-
-          {error && <div className="review-gate-error">{error}</div>}
-
-          <button
-            type="submit"
-            className="review-gate-submit"
-            disabled={loading || !hasMinimumLength}
-          >
-            {loading ? "Submitting..." : "Submit Review"}
-          </button>
-
-          <button
-            type="button"
-            className="review-gate-cancel"
-            onClick={onClose}
-            disabled={loading}
-          >
-            Cancel
-          </button>
-        </form>
-      </div>
-    </div>,
-    modalRoot
+      <form ref={formRef} onSubmit={submit} className="review-gate-modal" role="dialog" aria-modal="true" aria-labelledby="pricing-vote-title" aria-describedby="pricing-vote-description">
+        <button type="button" className="review-gate-close" aria-label="Close pricing vote" onClick={onClose} disabled={loading}>&times;</button>
+        <h2 id="pricing-vote-title" className="review-gate-title">What price does this app deserve?</h2>
+        <p id="pricing-vote-description" className="review-gate-subtitle">Help us choose our future price. Cast your vote to download your resume for free. No payment is required.</p>
+        <fieldset className="pricing-vote-options" disabled={loading}>
+          <legend>Choose a price</legend>
+          {PRICE_CHOICES.map((choice) => <label key={choice} className={Number(price) === choice ? "pricing-vote-choice selected" : "pricing-vote-choice"}>
+            <input type="radio" name="price" value={choice} checked={Number(price) === choice} onChange={(event) => setPrice(event.target.value)} required />
+            <strong>Rs {choice}</strong>
+          </label>)}
+        </fieldset>
+        <p className="review-gate-subtitle">One vote per account in our one-month pricing poll.</p>
+        {error && <p className="review-gate-error" role="alert">{error}</p>}
+        <button className="review-gate-submit" type="submit" disabled={loading || !price}>{loading ? "Saving vote & preparing download..." : "Submit Vote & Download Free"}</button>
+        <button className="review-gate-cancel" type="button" onClick={onClose} disabled={loading}>Cancel</button>
+      </form>
+    </div>, document.getElementById("modal-root") || document.body
   );
 }

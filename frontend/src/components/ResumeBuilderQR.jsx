@@ -250,8 +250,7 @@ const ResumeBuilderQR = () => {
   };
 
   const handleSignupSuccess = () => {
-    setShowSignupModal(false);
-    setShowReviewPopup(true);
+    handleAiAccessSuccess();
   };
 
   // --- Generate QR ---
