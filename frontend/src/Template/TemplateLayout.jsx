@@ -6,7 +6,6 @@ import ReviewPopup from "../components/review/ReviewPopup";
 import PaymentModal from "../components/payment/PaymentModal";
 import "./TemplateLayout.css";
 import { useLocation, useNavigate } from "react-router-dom";
-import { hasPricingVote as hasReviewAccess } from "../services/pricingVoteService";
 import API from "../api/authApi";
 import { NON_AI_TEMPLATE_GALLERY } from "../config/templateCatalog";
 import { downloadResumeDocx } from "./resumeDocx";
@@ -88,7 +87,7 @@ const TemplateLayout = ({
     };
   }, [templateId]);
   
-  const { isAuthenticated, user } = useAuth();
+  const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const canDownloadWordDocx = Boolean(onDownloadWordDocx || resumeData);
@@ -212,8 +211,6 @@ const TemplateLayout = ({
   }, []);
 
   const handleDownload = async (format = "pdf") => {
-    console.log("CLICKED DOWNLOAD");
-
     const token = localStorage.getItem("token");
 
     if (!token || !isAuthenticated) {
@@ -222,20 +219,8 @@ const TemplateLayout = ({
       return;
     }
 
-    const hasReviewed = hasReviewAccess(user);
-    console.log("HAS REVIEW ACCESS:", hasReviewed);
-
-    if (!hasReviewed) {
-      setPendingAction(format === "word" ? "downloadWord" : "download");
-      window.dispatchEvent(
-        new CustomEvent("openReviewPopup", {
-          detail: { pendingAction: format === "word" ? "downloadWord" : "download" },
-        })
-      );
-      return;
-    }
-
-    await runDownload(format);
+    setPendingAction(format === "word" ? "downloadWord" : "download");
+    setShowPaymentModal(true);
   };
 
   const continuePendingAction = async () => {
@@ -262,20 +247,25 @@ const TemplateLayout = ({
 
     if (pendingAction === "download" || pendingAction === "downloadWord" || pendingAction === "profileImage") {
       setTimeout(async () => {
-        const hasReviewed = hasReviewAccess(user);
-
-        if (hasReviewed || pendingAction === "profileImage") {
+        if (pendingAction === "profileImage") {
           continuePendingAction();
-        } else {
-          setShowReviewPopup(true);
+          return;
         }
+
+        setShowPaymentModal(true);
       }, 500);
     }
   };
 
-  const handleReviewSuccess = () => {
-    setShowReviewPopup(false);
-    continuePendingAction();
+  const handlePaymentSuccess = async () => {
+    const action = pendingAction;
+    setShowPaymentModal(false);
+    setPendingAction(null);
+
+    if (action === "download" || action === "downloadWord") {
+      await runDownload(action === "downloadWord" ? "word" : "pdf");
+      setShowReviewPopup(true);
+    }
   };
 
   const templatePickerItems = [
@@ -431,14 +421,14 @@ const TemplateLayout = ({
         <ReviewPopup
           templateId={templateId}
           onClose={() => setShowReviewPopup(false)}
-          onSuccess={handleReviewSuccess}
+          onSuccess={() => setShowReviewPopup(false)}
         />
       )}
 
       {showPaymentModal && (
         <PaymentModal
           onClose={() => setShowPaymentModal(false)}
-          onSuccess={() => setShowPaymentModal(false)}
+          onSuccess={handlePaymentSuccess}
         />
       )}
 
