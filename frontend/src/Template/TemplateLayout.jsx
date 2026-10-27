@@ -2,8 +2,8 @@ import { useAuth } from "../context/AuthContext";
 import React, { useEffect, useState, useRef } from "react";
 
 import SignupModal from "../components/auth/SignupModal";
-import ReviewPopup from "../components/review/ReviewPopup";
 import PaymentModal from "../components/payment/PaymentModal";
+import { useReview } from "../context/ReviewContext";
 import "./TemplateLayout.css";
 import { useLocation, useNavigate } from "react-router-dom";
 import API from "../api/authApi";
@@ -36,7 +36,6 @@ const TemplateLayout = ({
 
   const [pendingAction, setPendingAction] = useState(null);
   const [showSignupModal, setShowSignupModal] = useState(false);
-  const [showReviewPopup, setShowReviewPopup] = useState(false);
   const [showPaymentModal, setShowPaymentModal] = useState(false);
 
   const resumeRef = React.useRef(null);
@@ -88,6 +87,7 @@ const TemplateLayout = ({
   }, [templateId]);
   
   const { isAuthenticated } = useAuth();
+  const { triggerReview } = useReview();
   const navigate = useNavigate();
   const location = useLocation();
   const canDownloadWordDocx = Boolean(onDownloadWordDocx || resumeData);
@@ -122,18 +122,18 @@ const TemplateLayout = ({
         accessRes.data.canDownloadPdf === false
       ) {
         setShowPaymentModal(true);
-        return;
+        return false;
       }
     } catch (err) {
       console.error("Download access check error:", err.response?.data || err.message);
 
       if (err.response?.status === 402 || err.response?.data?.paymentRequired) {
         setShowPaymentModal(true);
-        return;
+        return false;
       }
 
       alert(err.response?.data?.message || "Download not allowed");
-      return;
+      return false;
     }
 
     if (format === "word") {
@@ -164,6 +164,8 @@ const TemplateLayout = ({
     } catch (err) {
       console.error("Download mark error:", err.response?.data || err.message);
     }
+
+    return true;
   };
 
 
@@ -177,21 +179,9 @@ const TemplateLayout = ({
       setShowSignupModal(true);
     };
 
-    const openReview = (event) => {
-      if (event?.detail?.pendingAction) {
-        setPendingAction(event.detail.pendingAction);
-      }
-      setShowReviewPopup(true);
-    };
-
     window.addEventListener(
       "openSignupModal",
       openSignup
-    );
-
-    window.addEventListener(
-      "openReviewPopup",
-      openReview
     );
 
     return () => {
@@ -199,11 +189,6 @@ const TemplateLayout = ({
       window.removeEventListener(
         "openSignupModal",
         openSignup
-      );
-
-      window.removeEventListener(
-        "openReviewPopup",
-        openReview
       );
 
     };
@@ -263,8 +248,8 @@ const TemplateLayout = ({
     setPendingAction(null);
 
     if (action === "download" || action === "downloadWord") {
-      await runDownload(action === "downloadWord" ? "word" : "pdf");
-      setShowReviewPopup(true);
+      const downloaded = await runDownload(action === "downloadWord" ? "word" : "pdf");
+      if (downloaded) triggerReview?.();
     }
   };
 
@@ -414,14 +399,6 @@ const TemplateLayout = ({
         <SignupModal
           onClose={() => setShowSignupModal(false)}
           onSuccess={handleSignupSuccess}
-        />
-      )}
-
-      {showReviewPopup && (
-        <ReviewPopup
-          templateId={templateId}
-          onClose={() => setShowReviewPopup(false)}
-          onSuccess={() => setShowReviewPopup(false)}
         />
       )}
 

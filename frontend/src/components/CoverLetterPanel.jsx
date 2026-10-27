@@ -5,9 +5,7 @@ import { downloadCoverLetterDocx } from "./downloadCoverLetterDocx";
 import PaymentModal from "../components/payment/PaymentModal";
 import { useAuth } from "../context/AuthContext";
 import { FaEnvelope, FaLock, FaMapMarkerAlt, FaPhoneAlt } from "react-icons/fa";
-import ReviewPopup from "./review/ReviewPopup";
 import SignupModal from "./auth/SignupModal";
-import { hasReviewAccess } from "../utils/reviewAccess";
 import API from "../api/authApi";
 
 export default function CoverLetterPanel() {
@@ -33,7 +31,6 @@ export default function CoverLetterPanel() {
   const [isEditing, setIsEditing] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [showPayment, setShowPayment] = useState(false);
-  const [showReviewPopup, setShowReviewPopup] = useState(false);
   const [showSignupModal, setShowSignupModal] = useState(false);
   const [pendingAction, setPendingAction] = useState(null);
   const previewRef = useRef(null);
@@ -42,8 +39,7 @@ export default function CoverLetterPanel() {
     user?.isPaid &&
     user?.accessUntil &&
     new Date(user.accessUntil) > new Date();
-  const hasReviewed = hasReviewAccess(user);
-  const canUseCoverLetter = isPremium || hasReviewed;
+  const canUseCoverLetter = isPremium || Boolean(user);
   const coverLetterUsageKey = user
     ? `coverLetterGenerated:${user.id || user._id || user.email}`
     : null;
@@ -314,22 +310,7 @@ const fullPreviewRef = useRef(null);
       return;
     }
 
-    if (!hasReviewed) {
-      setPendingAction("generate");
-      setShowReviewPopup(true);
-      return;
-    }
-
     await runGenerateWithAccess();
-  };
-
-  const handleReviewSuccess = async () => {
-    setShowReviewPopup(false);
-
-    if (pendingAction === "generate") {
-      setPendingAction(null);
-      await runGenerateWithAccess();
-    }
   };
 
   const handleSignupSuccess = () => {
@@ -511,14 +492,6 @@ const fullPreviewRef = useRef(null);
           isOpen={showPayment}
           onClose={() => setShowPayment(false)}
           onSuccess={handlePaymentSuccess}
-        />
-      )}
-
-      {showReviewPopup && (
-        <ReviewPopup
-          templateId="cover-letter"
-          onClose={() => setShowReviewPopup(false)}
-          onSuccess={handleReviewSuccess}
         />
       )}
 

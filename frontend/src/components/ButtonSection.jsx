@@ -3,11 +3,15 @@ import { useNavigate } from "react-router-dom";
 import "./ButtonSection.css";
 import { downloadResumeAndTriggerReview } from "./DownloadPDF";
 import { useAuth } from "../context/AuthContext";
-import ReviewPopup from "./review/ReviewPopup";
+import { useReview } from "../context/ReviewContext";
 import SignupModal from "./auth/SignupModal";
 import PaymentModal from "./payment/PaymentModal";
-import { hasPricingVote as hasReviewAccess } from "../services/pricingVoteService";
 import API from "../api/authApi";
+import { downloadResumeDocx } from "../Template/resumeDocx";
+
+const hasActivePremium = (user) => Boolean(
+  user?.isPaid && user?.accessUntil && new Date(user.accessUntil).getTime() > Date.now()
+);
 
 export default function ButtonSection({
   isEditing,
@@ -18,100 +22,121 @@ export default function ButtonSection({
   resumeData = null,
   showResetResume = false,
   onResetResume,
+  canDownloadPremium = false,
 }) {
-  const { user, isEmailVerified } = useAuth();
+  const { user, isEmailVerified, refreshUser } = useAuth();
+  const { triggerReview } = useReview();
   const navigate = useNavigate();
-  const [showReviewPopup, setShowReviewPopup] = useState(false);
   const [showSignupModal, setShowSignupModal] = useState(false);
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [pendingAction, setPendingAction] = useState(null);
+  const [paymentConfirmed, setPaymentConfirmed] = useState(false);
+  const hasPremiumAccess = canDownloadPremium || paymentConfirmed || hasActivePremium(user);
 
-  const canAccessPremium = hasReviewAccess(user);
-
-  const runDownload = async () => {
+  const requestDownload = (format) => {
     const token = localStorage.getItem("token");
+    setPendingAction(format);
 
+    if (!token || !user || !isEmailVerified) {
+      setShowSignupModal(true);
+      return;
+    }
+
+    if (!hasPremiumAccess) {
+      setShowPaymentModal(true);
+      return;
+    }
+
+    runDownload(format);
+  };
+
+  const runDownload = async (format) => {
+    const token = localStorage.getItem("token");
     if (!token) {
-      setPendingAction("download");
+      setPendingAction(format);
       setShowSignupModal(true);
       return;
     }
 
     try {
       const accessRes = await API.get("/stats/download/access", {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+        headers: { Authorization: `Bearer ${token}` },
       });
 
-      if (
-        accessRes.data.paymentRequired ||
-        accessRes.data.canDownloadPdf === false
-      ) {
+      if (accessRes.data.paymentRequired || accessRes.data.canDownloadPdf === false) {
+        setPendingAction(format);
         setShowPaymentModal(true);
         return;
       }
     } catch (err) {
-      console.error("AI PDF access check error:", err.response?.data || err.message);
-
+      console.error("AI download access check error:", err.response?.data || err.message);
       if (err.response?.status === 402 || err.response?.data?.paymentRequired) {
+        setPendingAction(format);
         setShowPaymentModal(true);
-        return;
+      } else {
+        alert(err.response?.data?.message || "Download not allowed");
       }
-
-      alert(err.response?.data?.message || "Download not allowed");
       return;
     }
 
     try {
-      const downloaded = await downloadResumeAndTriggerReview({
-        downloadType: "ai",
-        templateId: saveTemplateId,
-      });
-
-      if (!downloaded) return;
-
-      await API.post(
-        "/stats/download",
-        { type: "ai" },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
+      if (format === "word") {
+        const form = resumeData?.formData || {};
+        const workItems = Array.isArray(resumeData?.workExperiences) ? resumeData.workExperiences : [];
+        const skillItems = Array.isArray(resumeData?.skills) ? resumeData.skills : [];
+        const wordData = {
+          ...form,
+          fullName: form.fullName || "Resume",
+          jobTitle: resumeData?.jobTitle || form.jobTitle,
+          summary: form.summary || form.profile || form.about,
+          contact: {
+            email: form.email,
+            phone: form.phone,
+            location: [form.address, form.city, form.country].filter(Boolean).join(", "),
+            linkedin: form.linkedin,
           },
-        }
-      );
+          skills: skillItems.map((item) => typeof item === "string" ? item : item.text || item.title || "").filter(Boolean),
+          experience: workItems.map((item) => ({
+            title: item.title || item.text || "",
+            company: item.company || "",
+            dates: item.years || item.duration || "",
+            description: item.description || item.text || item.title || "",
+          })),
+          education: form.education || [],
+        };
+        await downloadResumeDocx(wordData, { templateId: saveTemplateId });
+      } else {
+        const downloaded = await downloadResumeAndTriggerReview({
+          downloadType: "ai",
+          templateId: saveTemplateId,
+        });
+        if (!downloaded) return;
+      }
+
+      try {
+        await API.post(
+          "/stats/download",
+          { type: "ai", format },
+          { headers: { Authorization: `Bearer ${token}` } }
+        );
+      } catch (err) {
+        console.error("AI download tracking failed:", err.response?.data || err.message);
+      }
+      triggerReview?.();
     } catch (err) {
-      console.error("Download / Review error:", err);
+      console.error("AI download failed:", err);
+      alert("Could not create the download. Please try again.");
     }
-  };
-
-  const handleDownloadClick = async () => {
-    const token = localStorage.getItem("token");
-
-    if (!token || !user) {
-      setPendingAction("download");
-      setShowSignupModal(true);
-      return;
-    }
-
-    if (!isEmailVerified) {
-      setPendingAction("download");
-      setShowSignupModal(true);
-      return;
-    }
-
-    if (!canAccessPremium) {
-      setShowReviewPopup(true);
-      return;
-    }
-
-    await runDownload();
   };
 
   const runSaveResume = async () => {
+    if (!resumeData) {
+      alert("Nothing to save yet");
+      return;
+    }
+
     try {
       const token = localStorage.getItem("token");
-
       if (!token) {
         setPendingAction("save");
         setShowSignupModal(true);
@@ -122,24 +147,15 @@ export default function ButtonSection({
         "https://resume-builder-backend-66wy.onrender.com/api/resume/save",
         {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify({
-            templateId: saveTemplateId,
-            data: resumeData,
-          }),
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ templateId: saveTemplateId, data: resumeData }),
         }
       );
-
       const result = await response.json();
-
       if (!response.ok) {
         alert(result.message || "Save failed");
         return;
       }
-
       alert("Resume saved to MongoDB successfully");
     } catch (err) {
       console.error("Save resume error:", err);
@@ -147,75 +163,52 @@ export default function ButtonSection({
     }
   };
 
-  const handleSaveResumeClick = async () => {
-    if (!resumeData) {
-      alert("Nothing to save yet");
-      return;
-    }
-
-    await runSaveResume();
-  };
-
-  const handleReviewSuccess = async () => {
-    setShowReviewPopup(false);
-    await runDownload();
-  };
-
   const handleSignupSuccess = () => {
     setShowSignupModal(false);
-
     if (pendingAction === "save") {
       setPendingAction(null);
       runSaveResume();
       return;
     }
+    setShowPaymentModal(true);
+  };
 
-    setPendingAction(null);
-    setShowReviewPopup(true);
+  const handlePaymentSuccess = async () => {
+    const action = pendingAction;
+    setPaymentConfirmed(true);
+    setShowPaymentModal(false);
+    await refreshUser();
+    if (action === "pdf" || action === "word") {
+      await runDownload(action);
+    }
   };
 
   return (
     <div className="button-section-container button-section">
       <div className="button-section-inner">
         {showSaveResume && (
-          <button className="common-btn" onClick={handleSaveResumeClick}>
+          <button className="common-btn" onClick={runSaveResume}>
             Save Resume in Database
           </button>
         )}
 
         {showResetResume && (
-          <button className="common-btn" onClick={onResetResume}>
-            Reset
-          </button>
+          <button className="common-btn" onClick={onResetResume}>Reset</button>
         )}
 
-        <button className="common-btn" onClick={handleDownloadClick}>
+        <button className="common-btn" onClick={() => requestDownload("pdf")}>
           Download PDF
         </button>
+        <button className="common-btn" onClick={() => requestDownload("word")}>
+          Download Word Docx
+        </button>
 
-        <button
-          className="common-btn"
-          onClick={() => setIsEditing((prev) => !prev)}
-        >
+        <button className="common-btn" onClick={() => setIsEditing((prev) => !prev)}>
           {isEditing ? "Lock Preview" : "Edit Preview"}
         </button>
-
-        <button className="common-btn" onClick={handleDeleteSelected}>
-          Delete Selected
-        </button>
-
-        <button className="common-btn" onClick={() => navigate("/templates")}>
-          Templates
-        </button>
+        <button className="common-btn" onClick={handleDeleteSelected}>Delete Selected</button>
+        <button className="common-btn" onClick={() => navigate("/templates")}>Templates</button>
       </div>
-
-      {showReviewPopup && (
-        <ReviewPopup
-          templateId="resume-builder"
-          onClose={() => setShowReviewPopup(false)}
-          onSuccess={handleReviewSuccess}
-        />
-      )}
 
       {showSignupModal && (
         <SignupModal
@@ -228,7 +221,7 @@ export default function ButtonSection({
       {showPaymentModal && (
         <PaymentModal
           onClose={() => setShowPaymentModal(false)}
-          onSuccess={() => setShowPaymentModal(false)}
+          onSuccess={handlePaymentSuccess}
         />
       )}
     </div>

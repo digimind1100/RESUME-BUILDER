@@ -1,10 +1,7 @@
 import { useEffect, useRef } from "react";
-import { useAuth } from "../context/AuthContext";
-import { hasReviewAccess } from "../utils/reviewAccess";
 
 export default function useProfileImage(setResumeData, checkPaymentStatus) {
   const fileInputRef = useRef(null);
-  const { user } = useAuth();
 
   const handleImageUpload = (event) => {
     const file = event.target.files?.[0];
@@ -29,17 +26,6 @@ const openImagePicker = async (event) => {
   if (!token) {
     window.dispatchEvent(
       new CustomEvent("openSignupModal", {
-        detail: { pendingAction: "profileImage" },
-      })
-    );
-    return;
-  }
-
-  const hasPaid = hasReviewAccess(user);
-
-  if (!hasPaid) {
-    window.dispatchEvent(
-      new CustomEvent("openReviewPopup", {
         detail: { pendingAction: "profileImage" },
       })
     );

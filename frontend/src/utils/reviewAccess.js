@@ -1,3 +1,3 @@
-// Premium editing is free during the launch campaign. Downloads use a separate vote gate.
+// Basic signed-in access used by profile and cover-letter UI guards.
 export const hasReviewAccess = (user) => Boolean(user);
 export const grantReviewAccess = () => {};

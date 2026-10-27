@@ -10,9 +10,8 @@ import FormatButtons from "./FormatButtons";
 import ThemeSelector from "./ThemeSelector";
 import PreviewPanel from "./PreviewPanel";
 import { useAuth } from "../context/AuthContext";
-import ReviewPopup from "./review/ReviewPopup";
 import SignupModal from "./auth/SignupModal";
-import { hasReviewAccess } from "../utils/reviewAccess";
+import PaymentModal from "./payment/PaymentModal";
 
 
 
@@ -58,8 +57,9 @@ const ResumeBuilder = () => {
   const [showWorkPopup, setShowWorkPopup] = useState(false);
   const [showSkillsPopup, setShowSkillsPopup] = useState(false);
   const [pendingAiAction, setPendingAiAction] = useState(null);
-  const [showReviewPopup, setShowReviewPopup] = useState(false);
   const [showSignupModal, setShowSignupModal] = useState(false);
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
+  const [paymentConfirmed, setPaymentConfirmed] = useState(false);
 
   const [resumeStyle, setResumeStyle] = useState(
     savedBuilderState.resumeStyle || resolvedTemplate
@@ -71,9 +71,10 @@ const ResumeBuilder = () => {
     text: savedBuilderState.theme?.text || "#000",
   });
 
-  const { user } = useAuth();
-
-  const canAccessPremium = hasReviewAccess(user);
+  const { user, isEmailVerified, refreshUser } = useAuth();
+  const canAccessPremium = import.meta.env.DEV || paymentConfirmed || Boolean(
+    user?.isPaid && user?.accessUntil && new Date(user.accessUntil).getTime() > Date.now()
+  );
 
   /* ---------------- EFFECTS ---------------- */
   useEffect(() => {
@@ -283,13 +284,13 @@ const ResumeBuilder = () => {
     setPendingAiAction(action);
 
     const token = localStorage.getItem("token");
-    if (!token || !user) {
+    if (!token || !user || !isEmailVerified) {
       setShowSignupModal(true);
       return;
     }
 
     if (!canAccessPremium) {
-      setShowReviewPopup(true);
+      setShowPaymentModal(true);
       return;
     }
 
@@ -297,10 +298,12 @@ const ResumeBuilder = () => {
     openAiPanel(action);
   };
 
-  const handleAiAccessSuccess = () => {
+  const handleAiPaymentSuccess = async () => {
     const action = pendingAiAction;
     setShowSignupModal(false);
-    setShowReviewPopup(false);
+    setShowPaymentModal(false);
+    setPaymentConfirmed(true);
+    await refreshUser();
     setPendingAiAction(null);
 
     if (action) {
@@ -309,7 +312,8 @@ const ResumeBuilder = () => {
   };
 
   const handleSignupSuccess = () => {
-    handleAiAccessSuccess();
+    setShowSignupModal(false);
+    if (pendingAiAction) setShowPaymentModal(true);
   };
 
   /* ---------------- RENDER ---------------- */
@@ -382,6 +386,7 @@ const ResumeBuilder = () => {
               resumeData={resumeDataForSave}
               showResetResume
               onResetResume={handleResetResume}
+              canDownloadPremium={canAccessPremium}
             />
           </div>
 
@@ -409,18 +414,18 @@ const ResumeBuilder = () => {
       </div>
 
 
-      {showReviewPopup && (
-        <ReviewPopup
-          templateId={resumeStyle}
-          onClose={() => setShowReviewPopup(false)}
-          onSuccess={handleAiAccessSuccess}
+      {showSignupModal && (
+        <SignupModal
+          initialMode={user && !isEmailVerified ? "verify" : "signup"}
+          onClose={() => setShowSignupModal(false)}
+          onSuccess={handleSignupSuccess}
         />
       )}
 
-      {showSignupModal && (
-        <SignupModal
-          onClose={() => setShowSignupModal(false)}
-          onSuccess={handleSignupSuccess}
+      {showPaymentModal && (
+        <PaymentModal
+          onClose={() => setShowPaymentModal(false)}
+          onSuccess={handleAiPaymentSuccess}
         />
       )}
 

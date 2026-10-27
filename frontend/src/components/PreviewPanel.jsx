@@ -7,11 +7,8 @@ import { paginateWorkEntries } from "../utils/paginateWorkEntries";
 import { paginateSkillsEntries } from "../utils/paginateSkillsEntries";
 import WorkPreview from "./WorkPreview";
 import SkillsPreview from "./SkillsPreview";
-import usePaymentGuard from "../hooks/usePaymentGuard";
-import ReviewPopup from "../components/review/ReviewPopup";
 import { useAuth } from "../context/AuthContext";
 import SignupModal from "./auth/SignupModal";
-import { hasReviewAccess } from "../utils/reviewAccess";
 
 
 export default function PreviewPanel({
@@ -52,17 +49,12 @@ export default function PreviewPanel({
 
   const [page1Skills, setPage1Skills] = useState([]);
   const [page2Skills, setPage2Skills] = useState([]);
-  const [showReviewPopup, setShowReviewPopup] = useState(false);
   const [showSignupModal, setShowSignupModal] = useState(false);
 
 
   const { user } = useAuth();
 
-  const {
-    isPaid,
-  } = usePaymentGuard("CleanProfessional");
-
-  const canEdit = hasReviewAccess(user);
+  const canEdit = Boolean(user);
 
   const triggerProfileSelect = () => {
     const token = localStorage.getItem("token");
@@ -72,15 +64,6 @@ export default function PreviewPanel({
       return;
     }
 
-    if (!canEdit) {
-      setShowReviewPopup(true);
-      return;
-    }
-    fileInputRef.current?.click();
-  };
-
-  const handleReviewSuccess = () => {
-    setShowReviewPopup(false);
     fileInputRef.current?.click();
   };
 
@@ -318,14 +301,6 @@ export default function PreviewPanel({
                 />
               </div>
             )}
-            {showReviewPopup && (
-              <ReviewPopup
-                templateId={resumeStyle}
-                onClose={() => setShowReviewPopup(false)}
-                onSuccess={handleReviewSuccess}
-              />
-            )}
-
             {showSignupModal && (
               <SignupModal
                 onClose={() => setShowSignupModal(false)}

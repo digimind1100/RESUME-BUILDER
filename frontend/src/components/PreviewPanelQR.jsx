@@ -6,12 +6,8 @@ import { paginateWorkEntries } from "../utils/paginateWorkEntries";
 import { paginateSkillsEntries } from "../utils/paginateSkillsEntries";
 import WorkPreview from "./WorkPreview";
 import SkillsPreview from "./SkillsPreview";
-// payment Guard
-import usePaymentGuard from "../hooks/usePaymentGuard";
-import ReviewPopup from "../components/review/ReviewPopup";
 import { useAuth } from "../context/AuthContext";
 import SignupModal from "./auth/SignupModal";
-import { hasReviewAccess } from "../utils/reviewAccess";
 
 
 
@@ -52,7 +48,6 @@ export default function PreviewPanelQR({
 
   const [page1Skills, setPage1Skills] = useState([]);
   const [page2Skills, setPage2Skills] = useState([]);
-  const [showReviewPopup, setShowReviewPopup] = useState(false);
   const [showSignupModal, setShowSignupModal] = useState(false);
 
 
@@ -78,11 +73,7 @@ export default function PreviewPanelQR({
   // Payment Guard Start
   const { user } = useAuth();
 
-  const {
-    isPaid,
-  } = usePaymentGuard("ClassicPreview");
-
-  const canEdit = hasReviewAccess(user);
+  const canEdit = Boolean(user);
 
   const triggerProfileSelect = () => {
     const token = localStorage.getItem("token");
@@ -92,15 +83,6 @@ export default function PreviewPanelQR({
       return;
     }
 
-    if (!canEdit) {
-      setShowReviewPopup(true);
-      return;
-    }
-    fileInputRef.current?.click();
-  };
-
-  const handleReviewSuccess = () => {
-    setShowReviewPopup(false);
     fileInputRef.current?.click();
   };
 
@@ -110,10 +92,6 @@ export default function PreviewPanelQR({
   };
 
   // Payment Guard End
-
-  useEffect(() => {
-    console.log("showReviewPopup =", showReviewPopup);
-  }, [showReviewPopup]);
 
 
   // ========= EDUCATION PAGINATION =========
@@ -317,13 +295,6 @@ export default function PreviewPanelQR({
                   isEditing={isEditing}
                 />
               </div>
-            )}
-            {showReviewPopup && (
-              <ReviewPopup
-                templateId="ClassicPreview"
-                onClose={() => setShowReviewPopup(false)}
-                onSuccess={handleReviewSuccess}
-              />
             )}
             {showSignupModal && (
               <SignupModal

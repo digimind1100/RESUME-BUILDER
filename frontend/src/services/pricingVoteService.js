@@ -8,6 +8,3 @@ export async function pricingRequest(path, options = {}) {
   if (!response.ok || data.success === false) throw new Error(data.message || "Could not save or load pricing votes. Please try again.");
   return data;
 }
-const key = (user) => PRICING_CAMPAIGN + ":" + (user?._id || user?.id || user?.email || "");
-export const hasPricingVote = (user) => Boolean(user && (user.pricingVoteCampaign === PRICING_CAMPAIGN || localStorage.getItem(key(user)) === "true"));
-export const rememberPricingVote = (user) => { try { if (user) localStorage.setItem(key(user), "true"); } catch { /* Server remains the source of truth if storage is unavailable. */ } };
