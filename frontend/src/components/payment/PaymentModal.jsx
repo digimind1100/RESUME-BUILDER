@@ -1,6 +1,6 @@
-﻿import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { FiArrowRight, FiAward, FiCreditCard, FiShield, FiX } from "react-icons/fi";
+import { FiAward, FiCheckCircle, FiClock, FiCreditCard, FiShield, FiTag, FiZap } from "react-icons/fi";
 import "./PaymentModal.css";
 
 import easypaisaLogo from "../../assets/payments/easypaisa.png";
@@ -30,22 +30,10 @@ export default function PaymentModal({ onClose, onSuccess }) {
   const [promoLoading, setPromoLoading] = useState(false);
 
   const [showPendingPopup, setShowPendingPopup] = useState(false);
-  const isPaymentBusy = easypaisaLoading || loading || lemonLoading || promoLoading;
-
-  useEffect(() => {
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape" && !isPaymentBusy && status !== "pending" && !showPendingPopup) onClose?.();
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isPaymentBusy, status, showPendingPopup, onClose]);
 
   const isPakistanVisitor = countryCode === "PK";
+  const originalPaymentPrice = "Rs 598";
+  const discountLabel = "50% OFF";
   const easypaisaPaymentAmount = 299;
   const easypaisaPaymentPrice = "Rs 299";
   const paymentAmount = isPakistanVisitor ? 299 : 2.55;
@@ -101,7 +89,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
   if (!modalRoot) return null;
 
   /* ===============================
-     ðŸ’³ PAYMENT ACCOUNTS
+     💳 PAYMENT ACCOUNTS
      =============================== */
   const LOCAL_PAYMENT_ACCOUNTS = {
     easypaisa: {
@@ -211,7 +199,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
 
       try {
         data = responseText ? JSON.parse(responseText) : {};
-      } catch {
+      } catch (error) {
         data = { message: responseText };
       }
 
@@ -286,7 +274,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
 
       try {
         data = responseText ? JSON.parse(responseText) : {};
-      } catch {
+      } catch (error) {
         data = { message: responseText };
       }
 
@@ -316,7 +304,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
   };
 
   /* ===============================
-     ðŸ¢ MANUAL PAYMENT SUBMIT
+     🐢 MANUAL PAYMENT SUBMIT
      =============================== */
   const handlePayment = async () => {
     if (!method || !transactionId || loading) {
@@ -351,13 +339,13 @@ export default function PaymentModal({ onClose, onSuccess }) {
         return;
       }
 
-      // âœ… ONLY THIS FOR MANUAL PAYMENT
+      // ✅ ONLY THIS FOR MANUAL PAYMENT
       setStatus("pending");
       setShowPendingPopup(true);
 
-      // âŒ DO NOT CALL onSuccess / handlePaymentSuccess here
+      // ❌ DO NOT CALL onSuccess / handlePaymentSuccess here
 
-    } catch {
+    } catch (err) {
       setLoading(false);
       alert("Network error. Try again.");
     }
@@ -365,7 +353,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
 
 
   /* ===============================
-     ðŸŽŸ PROMO CODE (INSTANT UNLOCK)
+     🎟 PROMO CODE (INSTANT UNLOCK)
      =============================== */
   const redeemPromo = async () => {
     if (!promoCode || promoLoading) return;
@@ -399,7 +387,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
       }
 
       await refreshUser();
-      alert("ðŸŽ‰ Premium unlocked!");
+      alert("🎉 Premium unlocked!");
       if (typeof onSuccess === "function") {
         onSuccess();
       }
@@ -427,36 +415,298 @@ export default function PaymentModal({ onClose, onSuccess }) {
   };
 
   /* ===============================
-     ðŸ§± RENDER
+     🧱 RENDER
      =============================== */
-  const paymentRows = [
-    { id: "easypaisa", name: "EasyPaisa", detail: "Approve in the EasyPaisa app", logo: easypaisaLogo, available: isPakistanVisitor },
-    { id: "jazzcash", name: "JazzCash", detail: "Manual payment with admin verification", logo: jazzcashLogo, available: isPakistanVisitor },
-    { id: "hbl", name: "HBL", detail: "Coming soon", available: false },
-    { id: "card", name: "Debit and Credit Card", detail: isPakistanVisitor ? "Card checkout unavailable in Pakistan" : "Hosted Lemon Squeezy checkout", available: !isPakistanVisitor },
-  ];
-  const selectPaymentRow = (id) => {
-    if (isPaymentBusy) return;
-    if (id === "easypaisa") setMethod(method === id ? "" : id);
-    if (id === "jazzcash") handleMethodToggle(id);
-    if (id === "card" && !isPakistanVisitor) startLemonSqueezyPayment();
-  };
   return createPortal(
-    <div className="payment-overlay" onMouseDown={(event) => event.stopPropagation()}>
-      <section className="payment-modal premium" role="dialog" aria-modal="true" aria-labelledby="payment-dialog-title">
-        <header className="payment-dialog-header"><div className="payment-summary"><span className="payment-summary-icon"><FiAward aria-hidden="true" /></span><div><p className="payment-info-kicker">ResumeBuilder.pk - Secure checkout</p><h2 id="payment-dialog-title">Premium access</h2><p className="payment-summary-subtitle">Your selected premium package - 30 days access</p></div></div><div className="payment-summary-price"><span>{paymentPrice}</span><small>one-time payment</small></div>{!isPaymentBusy && status !== "pending" && <button type="button" className="payment-close" aria-label="Close payment dialog" onClick={onClose}><FiX aria-hidden="true" /></button>}</header>
-        <div className="payment-dialog-content"><div className="payment-method-heading"><h3>Choose a payment method</h3><p>Select an option to continue with your payment.</p></div>
-          <div className="payment-methods" role="group" aria-label="Payment methods">{paymentRows.map((row) => { const selected = (row.id === "easypaisa" && method === "easypaisa") || (row.id === "jazzcash" && method === "jazzcash"); return <button key={row.id} type="button" className={"payment-option payment-method-row " + (selected ? "active" : "")} disabled={!row.available || isPaymentBusy} onClick={() => selectPaymentRow(row.id)} aria-pressed={selected}><span className="payment-method-icon">{row.logo ? <img src={row.logo} alt="" /> : <FiCreditCard aria-hidden="true" />}</span><span className="payment-method-copy"><strong>{row.name}</strong><small>{row.detail}</small></span>{!row.available ? <span className="payment-unavailable">Unavailable</span> : <FiArrowRight className="payment-chevron" aria-hidden="true" />}</button>; })}</div>
-          {status === "idle" && method === "easypaisa" && isPakistanVisitor && <div className="payment-method-detail"><label htmlFor="easypaisa-mobile">EasyPaisa mobile number</label><input id="easypaisa-mobile" type="tel" className="promo-input" placeholder="03XXXXXXXXX" value={easypaisaMobile} onChange={(e) => setEasypaisaMobile(e.target.value)} inputMode="numeric" autoComplete="tel" /><button className="unlock-btn" disabled={easypaisaLoading || !easypaisaMobile.trim()} onClick={startEasyPaisaPayment}>{easypaisaLoading ? "Waiting for EasyPaisa approval?" : "Continue ? " + easypaisaPaymentPrice}</button>{easypaisaStatusMessage && <p className="instant-payment-status" role="status">{easypaisaStatusMessage}</p>}</div>}
-          {status === "idle" && selectedAccount && method === "jazzcash" && <div className="payment-method-detail payment-instructions"><strong>Pay with JazzCash</strong><p>Send <b>{paymentPrice}</b> to <b>{selectedAccount.number}</b>.</p><p>Access unlocks after admin verification.</p><label htmlFor="payment-transaction-id">Transaction / reference ID</label><input id="payment-transaction-id" className="promo-input" placeholder="Enter transaction ID" value={transactionId} onChange={(e) => setTransactionId(e.target.value)} /><button className="unlock-btn" disabled={!transactionId || loading} onClick={handlePayment}>{loading ? "Submitting?" : "Submit for verification"}</button></div>}
-          {status === "idle" && method === "payoneer" && <div className="payment-method-detail payment-instructions"><strong>Payoneer manual payment</strong><p>Send payment to {payoneerAccountEmail}, then enter your reference ID.</p><input className="promo-input" placeholder="Transaction / reference ID" value={transactionId} onChange={(e) => setTransactionId(e.target.value)} /><button className="unlock-btn" disabled={!transactionId || loading} onClick={handlePayment}>{loading ? "Submitting?" : "Submit for verification"}</button></div>}
-          {status === "pending" && <div className="payment-success" role="status">{instantPaymentDetails ? "EasyPaisa payment is being confirmed automatically." : "Payment submitted. Manual verification is in progress."}{instantPaymentDetails?.orderId && <small>Order ID: {instantPaymentDetails.orderId}</small>}</div>}
-          {status === "idle" && <div className="payment-secondary-actions">{!isPakistanVisitor && <button type="button" className="payment-text-button" onClick={() => handleMethodToggle("payoneer")}>Pay with Payoneer instead</button>}<button type="button" className="payment-text-button" onClick={() => setShowPromo(!showPromo)}>I have a promo code</button></div>}
-          {showPromo && status === "idle" && <div className="promo-container"><input aria-label="Promo code" placeholder="Enter promo code" value={promoCode} onChange={(e) => setPromoCode(e.target.value)} className="promo-input" /><button className="promo-redeem-btn" onClick={redeemPromo} disabled={promoLoading}>{promoLoading ? "Checking?" : "Redeem code"}</button></div>}
-          <div className="payment-security"><FiShield aria-hidden="true" /><span>Payment verification follows your selected method</span></div>{status === "idle" && !isPaymentBusy && <button className="close-btn-1" onClick={onClose}>Cancel</button>}
+    <div className="payment-overlay">
+      <div className="payment-modal premium">
+        <div className="payment-info-panel">
+          <span className="payment-premium-icon">
+            <FiAward aria-hidden="true" />
+          </span>
+          <p className="payment-info-kicker">Premium access</p>
+          <h2>Unlock your professional resume toolkit</h2>
+          <p className="payment-info-lead">
+            Get full editing access, premium templates, and export-ready resume
+            tools for a focused 30-day career push.
+          </p>
+
+          <div className="payment-benefit-list">
+            <div className="payment-benefit-item">
+              <span><FiZap aria-hidden="true" /></span>
+              <p>
+                Instant access through {isPakistanVisitor ? "Easypaisa app approval" : "Lemon Squeezy"} after successful payment.
+              </p>
+            </div>
+            <div className="payment-benefit-item">
+              <span><FiCheckCircle aria-hidden="true" /></span>
+              <p>Unlock editing, templates, and download-ready resume features.</p>
+            </div>
+            {isPakistanVisitor ? (
+              <div className="payment-benefit-item">
+                <span><FiShield aria-hidden="true" /></span>
+                <p>JazzCash manual verification remains available as an admin-reviewed fallback.</p>
+              </div>
+            ) : (
+              <div className="payment-benefit-item">
+                <span><FiShield aria-hidden="true" /></span>
+                <p>International payments are available through Lemon Squeezy and Payoneer.</p>
+              </div>
+            )}
+            <div className="payment-benefit-item">
+              <span><FiClock aria-hidden="true" /></span>
+              <p>Premium access remains active for 30 days after successful payment.</p>
+            </div>
+          </div>
+
+          <div className="payment-trust-strip">
+            <FiCreditCard aria-hidden="true" />
+            <span>Simple payment. Clear access. No subscription.</span>
+          </div>
         </div>
-        {showPendingPopup && <div className="pending-popup-overlay"><div className="pending-popup" role="alertdialog" aria-modal="true" aria-labelledby="pending-payment-title"><h3 id="pending-payment-title">Payment submitted</h3>{instantPaymentDetails ? <p>EasyPaisa payment is pending automatic confirmation.</p> : <p>Your manual payment is pending admin approval (usually 5?30 minutes).</p>}<button className="unlock-btn" onClick={() => { setShowPendingPopup(false); onClose?.(); }}>Close</button></div></div>}
-      </section>
-    </div>, modalRoot
+
+        <div className="payment-action-panel">
+        <h2 className="payment-title">Unlock Resume</h2>
+        <p className="payment-subtitle">
+          One-time payment to unlock full editing
+        </p>
+
+        {isPakistanVisitor ? (
+          <div className="payment-price-card" aria-label="50 percent discounted price">
+            <div className="payment-offer-row">
+              <span className="payment-original-price">{originalPaymentPrice}</span>
+              <span className="payment-discount-badge">
+                <FiTag aria-hidden="true" />
+                {discountLabel}
+              </span>
+            </div>
+            <div className="payment-sale-row">
+              <span className="payment-sale-price">
+                {method !== "jazzcash" ? easypaisaPaymentPrice : paymentPrice}
+              </span>
+              <span className="payment-price-caption">one-time payment</span>
+            </div>
+          </div>
+        ) : (
+          <div className="payment-price">{paymentPrice}</div>
+        )}
+        <div className="payment-note">
+          {isPakistanVisitor
+            ? method === "jazzcash"
+              ? "Valid for 30 days - Manual JazzCash verification"
+              : "Valid for 30 days - Instant access after Easypaisa confirmation"
+            : "Valid for 30 days - Lemon Squeezy instant access or Payoneer manual review"}
+        </div>
+
+        {status === "idle" && isPakistanVisitor && (
+          <div className="instant-payment-box">
+            <div className="instant-payment-heading">
+              <img src={easypaisaLogo} alt="Easypaisa" />
+              <strong>Easypaisa App Payment</strong>
+            </div>
+            <input
+              type="tel"
+              className="promo-input"
+              placeholder="Easypaisa mobile number, e.g. 03XXXXXXXXX"
+              value={easypaisaMobile}
+              onChange={(e) => setEasypaisaMobile(e.target.value)}
+              inputMode="numeric"
+            />
+            <button
+              className="unlock-btn"
+              disabled={easypaisaLoading || !easypaisaMobile.trim()}
+              onClick={startEasyPaisaPayment}
+            >
+              {easypaisaLoading
+                ? "Waiting for Easypaisa approval..."
+                : `Pay ${easypaisaPaymentPrice} with Easypaisa App`}
+            </button>
+            {easypaisaStatusMessage && (
+              <p className="instant-payment-status">{easypaisaStatusMessage}</p>
+            )}
+          </div>
+        )}
+
+        {status === "idle" && !isPakistanVisitor && (
+          <button
+            type="button"
+            className="payment-option payment-option-button lemon-payment-option"
+            disabled={lemonLoading}
+            onClick={startLemonSqueezyPayment}
+          >
+            <FiZap aria-hidden="true" />
+            <span>{lemonLoading ? "Starting Lemon Squeezy..." : "Lemon Squeezy"}</span>
+            <small>Instant secure checkout</small>
+          </button>
+        )}
+
+        {status === "idle" && (
+          <div style={{ textAlign: "center", margin: "10px 0", color: "#777" }}>
+            {isPakistanVisitor ? "or use manual JazzCash verification" : "or pay with Payoneer"}
+          </div>
+        )}
+
+        {status === "idle" && (
+          <div className="payment-methods">
+            {Object.keys(MANUAL_PAYMENT_ACCOUNTS).map((p) => (
+              <label
+                key={p}
+                className={`payment-option ${method === p ? "active" : ""}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleMethodToggle(p);
+                }}
+              >
+                <input
+                  type="radio"
+                  name="payment"
+                  value={p}
+                  disabled={loading}
+                  checked={method === p}
+                  readOnly
+                />
+                {MANUAL_PAYMENT_ACCOUNTS[p].logo ? (
+                  <img
+                    src={MANUAL_PAYMENT_ACCOUNTS[p].logo}
+                    alt={MANUAL_PAYMENT_ACCOUNTS[p].name}
+                    style={{ width: 28, height: 28, marginRight: 8 }}
+                  />
+                ) : (
+                  <FiCreditCard
+                    aria-hidden="true"
+                    style={{ width: 24, height: 24, marginRight: 8 }}
+                  />
+                )}
+                <span>{MANUAL_PAYMENT_ACCOUNTS[p].name}</span>
+              </label>
+            ))}
+          </div>
+        )}
+
+        {status === "idle" && selectedAccount && (
+          <div className="payment-instructions">
+            <strong>{selectedAccount.name} Payment</strong>
+            <p>Send <b>{paymentPrice}</b> to:</p>
+            <p>
+              <b>{selectedAccount.detailLabel || "Account"}:</b> {selectedAccount.number}<br />
+              <b></b> {selectedAccount.holder}
+            </p>
+            <p>
+              After payment, enter your {isPakistanVisitor ? "JazzCash" : "Payoneer"} transaction/reference ID below.
+            </p>
+          </div>
+        )}
+
+
+        {status === "idle" && method && (
+          <input
+            type="text"
+            className="promo-input"
+            placeholder={
+              method === "payoneer"
+                ? "Enter Payoneer Transaction / Reference ID"
+                : "Enter Transaction ID"
+            }
+            value={transactionId}
+            onChange={(e) => setTransactionId(e.target.value)}
+          />
+        )}
+
+        {status === "idle" && method && (
+          <button
+            className="unlock-btn"
+            disabled={!transactionId || loading}
+            onClick={handlePayment}
+          >
+            {loading ? "Submitting..." : "Submit Manual Payment"}
+          </button>
+        )}
+
+        {status === "pending" && (
+          <div className="payment-success">
+            {instantPaymentDetails
+              ? "Easypaisa payment is being confirmed automatically."
+              : "Payment submitted. Manual verification is in progress."}
+            {instantPaymentDetails?.orderId && (
+              <small>Order ID: {instantPaymentDetails.orderId}</small>
+            )}
+          </div>
+        )}
+
+        {status === "idle" && (
+          <button
+            className="promo-toggle-btn"
+            onClick={() => setShowPromo(!showPromo)}
+          >
+            I have a promo code
+          </button>
+        )}
+
+        {showPendingPopup && (
+          <div className="pending-popup-overlay">
+            <div className="pending-popup">
+              <h3>⏳ Payment Submitted</h3>
+              {instantPaymentDetails ? (
+                <>
+                  <p>
+                    Your Easypaisa payment is pending automatic confirmation.
+                  </p>
+                  <p>
+                    Premium unlocks as soon as Easypaisa confirms the transaction.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p>
+                    Your manual payment has been received and is pending admin approval.
+                  </p>
+                  <p>
+                    Approval usually takes <b>5-30 minutes</b>.
+                  </p>
+                </>
+              )}
+
+              <button
+                className="unlock-btn"
+                onClick={() => {
+                  setShowPendingPopup(false);
+                  onClose(); // close payment modal
+                }}
+              >
+                OK
+              </button>
+            </div>
+          </div>
+        )}
+
+
+        {showPromo && status === "idle" && (
+          <div className="promo-container">
+            <input
+              type="text"
+              placeholder="Enter promo code"
+              value={promoCode}
+              onChange={(e) => setPromoCode(e.target.value)}
+              className="promo-input"
+            />
+            <button
+              className="promo-redeem-btn"
+              onClick={redeemPromo}
+              disabled={promoLoading}
+            >
+              {promoLoading ? "Checking..." : "Redeem Code"}
+            </button>
+          </div>
+        )}
+
+        {!loading && status === "idle" && (
+          <button className="close-btn-1" onClick={onClose}>
+            Cancel
+          </button>
+        )}
+        </div>
+      </div>
+    </div>,
+    modalRoot
   );
 }
