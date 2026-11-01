@@ -18,6 +18,8 @@ export default function PaymentModal({ onClose, onSuccess }) {
   const [method, setMethod] = useState("");
   const [transactionId, setTransactionId] = useState("");
   const [easypaisaMobile, setEasypaisaMobile] = useState("");
+  const [jazzcashMobile, setJazzcashMobile] = useState("");
+  const [jazzcashCnic, setJazzcashCnic] = useState("");
   const [easypaisaLoading, setEasypaisaLoading] = useState(false);
   const [easypaisaStatusMessage, setEasypaisaStatusMessage] = useState("");
   const [instantPaymentDetails, setInstantPaymentDetails] = useState(null);
@@ -91,19 +93,6 @@ export default function PaymentModal({ onClose, onSuccess }) {
   /* ===============================
      💳 PAYMENT ACCOUNTS
      =============================== */
-  const LOCAL_PAYMENT_ACCOUNTS = {
-    easypaisa: {
-      name: "EasyPaisa",
-      number: "0300-2463822",
-      logo: easypaisaLogo,
-    },
-    jazzcash: {
-      name: "JazzCash",
-      number: "0300-2463822",
-      logo: jazzcashLogo,
-    },
-  };
-
   const INTERNATIONAL_PAYMENT_ACCOUNTS = {
     payoneer: {
       name: "Payoneer",
@@ -113,13 +102,13 @@ export default function PaymentModal({ onClose, onSuccess }) {
   };
 
   const MANUAL_PAYMENT_ACCOUNTS = isPakistanVisitor
-    ? { jazzcash: LOCAL_PAYMENT_ACCOUNTS.jazzcash }
+    ? {}
     : INTERNATIONAL_PAYMENT_ACCOUNTS;
 
   /* ===============================
      EASYPAISA - INSTANT PAYMENT
      =============================== */
-  const pollPremiumAccess = async (attempts = 20) => {
+  const pollPremiumAccess = async (attempts = 20, provider = "easypaisa") => {
     const token = localStorage.getItem("token");
     if (!token) return false;
 
@@ -130,8 +119,10 @@ export default function PaymentModal({ onClose, onSuccess }) {
 
       setEasypaisaStatusMessage(
         attempt === 0
-          ? "Payment request sent. Approve it in your Easypaisa app."
-          : "Checking Easypaisa payment status..."
+          ? provider === "jazzcash"
+            ? "Payment request sent. Complete it in your JazzCash app."
+            : "Payment request sent. Approve it in your Easypaisa app."
+          : `Checking ${provider === "jazzcash" ? "JazzCash" : "Easypaisa"} payment status...`
       );
       await refreshUser();
 
@@ -154,7 +145,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
     }
 
     setEasypaisaStatusMessage(
-      "Payment is still pending. We will unlock premium when Easypaisa confirms it."
+      `Payment is still pending. We will unlock premium when ${provider === "jazzcash" ? "JazzCash" : "Easypaisa"} confirms it.`
     );
     return false;
   };
@@ -215,6 +206,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
 
       setStatus("pending");
       setInstantPaymentDetails({
+        provider: "easypaisa",
         orderId: data?.orderId,
         transactionId: data?.transactionId,
       });
@@ -238,6 +230,82 @@ export default function PaymentModal({ onClose, onSuccess }) {
       setEasypaisaStatusMessage("");
       console.error("Easypaisa error:", err);
       alert("Something went wrong. Please try again.");
+    }
+  };
+
+  const startJazzCashWalletPayment = async () => {
+    if (easypaisaLoading) return;
+    const mobileNumber = jazzcashMobile.trim();
+    const cnicLast6 = jazzcashCnic.trim();
+    if (!/^03\d{9}$/.test(mobileNumber)) {
+      alert("Enter the JazzCash mobile number in 03XXXXXXXXX format.");
+      return;
+    }
+    if (!/^\d{6}$/.test(cnicLast6)) {
+      alert("Enter the last 6 digits of the CNIC linked to the JazzCash account.");
+      return;
+    }
+    const token = localStorage.getItem("token");
+    if (!token) return alert("Please login again.");
+    setEasypaisaLoading(true);
+    setEasypaisaStatusMessage("");
+    setInstantPaymentDetails(null);
+    try {
+      const response = await fetch(apiUrl("jazzcash/mwallet/create-payment"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ mobileNumber, cnicLast6 }),
+      });
+      const data = await response.json();
+      if (!response.ok || !data?.success) throw new Error(data?.message || "Unable to start JazzCash wallet payment.");
+      setStatus("pending");
+      setInstantPaymentDetails({ provider: "jazzcash", orderId: data.orderId });
+      const unlocked = await pollPremiumAccess(20, "jazzcash");
+      setEasypaisaLoading(false);
+      setEasypaisaStatusMessage("");
+      if (unlocked) {
+        await refreshUser();
+        onSuccess?.();
+        onClose();
+      } else {
+        setShowPendingPopup(true);
+      }
+    } catch (error) {
+      setEasypaisaLoading(false);
+      alert(error.message || "Unable to start JazzCash wallet payment.");
+    }
+  };
+
+  const startJazzCashCardPayment = async () => {
+    if (easypaisaLoading) return;
+    const token = localStorage.getItem("token");
+    if (!token) return alert("Please login again.");
+    setEasypaisaLoading(true);
+    try {
+      const response = await fetch(apiUrl("jazzcash/card/create-payment"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        body: JSON.stringify({}),
+      });
+      const data = await response.json();
+      if (!response.ok || !data?.success || !data?.action || !data?.fields) {
+        throw new Error(data?.message || "Unable to start JazzCash card checkout.");
+      }
+      const form = document.createElement("form");
+      form.method = "POST";
+      form.action = data.action;
+      Object.entries(data.fields).forEach(([name, value]) => {
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = name;
+        input.value = String(value ?? "");
+        form.appendChild(input);
+      });
+      document.body.appendChild(form);
+      form.submit();
+    } catch (error) {
+      setEasypaisaLoading(false);
+      alert(error.message || "Unable to start JazzCash card checkout.");
     }
   };
 
@@ -435,7 +503,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
             <div className="payment-benefit-item">
               <span><FiZap aria-hidden="true" /></span>
               <p>
-                Instant access through {isPakistanVisitor ? "Easypaisa app approval" : "Lemon Squeezy"} after successful payment.
+                Instant access through {isPakistanVisitor ? "Easypaisa, JazzCash Wallet, or card" : "Lemon Squeezy"} after successful payment.
               </p>
             </div>
             <div className="payment-benefit-item">
@@ -492,9 +560,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
         )}
         <div className="payment-note">
           {isPakistanVisitor
-            ? method === "jazzcash"
-              ? "Valid for 30 days - Manual JazzCash verification"
-              : "Valid for 30 days - Instant access after Easypaisa confirmation"
+            ? "Valid for 30 days - access after provider confirmation"
             : "Valid for 30 days - Lemon Squeezy instant access or Payoneer manual review"}
         </div>
 
@@ -527,6 +593,52 @@ export default function PaymentModal({ onClose, onSuccess }) {
           </div>
         )}
 
+        {status === "idle" && isPakistanVisitor && (
+          <div className="instant-payment-box">
+            <div className="instant-payment-heading">
+              <img src={jazzcashLogo} alt="JazzCash" />
+              <strong>JazzCash Wallet</strong>
+            </div>
+            <input
+              type="tel"
+              className="promo-input"
+              placeholder="JazzCash mobile number, e.g. 03XXXXXXXXX"
+              value={jazzcashMobile}
+              onChange={(e) => setJazzcashMobile(e.target.value)}
+              inputMode="numeric"
+            />
+            <input
+              type="text"
+              className="promo-input"
+              placeholder="Last 6 digits of linked CNIC"
+              value={jazzcashCnic}
+              onChange={(e) => setJazzcashCnic(e.target.value.replace(/\D/g, "").slice(0, 6))}
+              inputMode="numeric"
+              maxLength={6}
+            />
+            <button
+              className="unlock-btn"
+              disabled={easypaisaLoading || !jazzcashMobile.trim() || jazzcashCnic.length !== 6}
+              onClick={startJazzCashWalletPayment}
+            >
+              {easypaisaLoading ? "Connecting to JazzCash..." : `Pay ${paymentPrice} with JazzCash Wallet`}
+            </button>
+            <button
+              type="button"
+              className="payment-option payment-option-button"
+              disabled={easypaisaLoading}
+              onClick={startJazzCashCardPayment}
+            >
+              <FiCreditCard aria-hidden="true" />
+              <span>{easypaisaLoading ? "Opening JazzCash..." : "Credit / Debit Card"}</span>
+              <small>Secure JazzCash hosted checkout</small>
+            </button>
+            {easypaisaStatusMessage && (
+              <p className="instant-payment-status">{easypaisaStatusMessage}</p>
+            )}
+          </div>
+        )}
+
         {status === "idle" && !isPakistanVisitor && (
           <button
             type="button"
@@ -540,9 +652,9 @@ export default function PaymentModal({ onClose, onSuccess }) {
           </button>
         )}
 
-        {status === "idle" && (
+        {status === "idle" && !isPakistanVisitor && (
           <div style={{ textAlign: "center", margin: "10px 0", color: "#777" }}>
-            {isPakistanVisitor ? "or use manual JazzCash verification" : "or pay with Payoneer"}
+            or pay with Payoneer
           </div>
         )}
 
@@ -648,11 +760,9 @@ export default function PaymentModal({ onClose, onSuccess }) {
               <h3>⏳ Payment Submitted</h3>
               {instantPaymentDetails ? (
                 <>
+                  <p>Your {instantPaymentDetails.provider === "jazzcash" ? "JazzCash" : "Easypaisa"} payment is pending automatic confirmation.</p>
                   <p>
-                    Your Easypaisa payment is pending automatic confirmation.
-                  </p>
-                  <p>
-                    Premium unlocks as soon as Easypaisa confirms the transaction.
+                    Premium unlocks as soon as {instantPaymentDetails.provider === "jazzcash" ? "JazzCash" : "Easypaisa"} confirms the transaction.
                   </p>
                 </>
               ) : (
