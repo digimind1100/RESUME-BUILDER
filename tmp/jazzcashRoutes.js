@@ -18,7 +18,7 @@ function getConfig() {
     merchantMpin: process.env.JAZZCASH_MERCHANT_MPIN,
     returnUrl: process.env.JAZZCASH_RETURN_URL,
     frontendReturnUrl: process.env.JAZZCASH_FRONTEND_RETURN_URL,
-    premiumAmount: Number(process.env.JAZZCASH_PREMIUM_AMOUNT || 299),
+    premiumAmount: Number(process.env.JAZZCASH_PREMIUM_AMOUNT || 10),
     apiBase: process.env.JAZZCASH_API_BASE_URL || "https://onlinepayments.jazzcash.com.pk/payment-orchestrator",
     checkoutUrl: process.env.JAZZCASH_CHECKOUT_URL || "https://onlinepayments.jazzcash.com.pk/payment-orchestrator/CustomerPortal/transactionmanagement/merchantform",
   };

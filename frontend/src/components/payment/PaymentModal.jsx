@@ -34,13 +34,13 @@ export default function PaymentModal({ onClose, onSuccess }) {
   const [showPendingPopup, setShowPendingPopup] = useState(false);
 
   const isPakistanVisitor = countryCode === "PK";
-  const originalPaymentPrice = "Rs 598";
+  const originalPaymentPrice = "Rs 20";
   const discountLabel = "50% OFF";
-  const easypaisaPaymentAmount = 299;
-  const easypaisaPaymentPrice = "Rs 299";
-  const paymentAmount = isPakistanVisitor ? 299 : 2.55;
+  const easypaisaPaymentAmount = 10;
+  const easypaisaPaymentPrice = "Rs 10";
+  const paymentAmount = isPakistanVisitor ? 10 : 2.55;
   const paymentCurrency = isPakistanVisitor ? "PKR" : "USD";
-  const paymentPrice = isPakistanVisitor ? "Rs 299" : "$2.55";
+  const paymentPrice = isPakistanVisitor ? "Rs 10" : "$2.55";
   const payoneerAccountEmail =
     import.meta.env.VITE_PAYONEER_ACCOUNT_EMAIL || "Add Payoneer email in VITE_PAYONEER_ACCOUNT_EMAIL";
   const lemonSqueezyCheckoutEndpoint =

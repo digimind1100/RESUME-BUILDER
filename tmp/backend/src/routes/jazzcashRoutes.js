@@ -18,7 +18,7 @@ function getConfig() {
     merchantMpin: process.env.JAZZCASH_MERCHANT_MPIN,
     returnUrl: process.env.JAZZCASH_RETURN_URL,
     frontendReturnUrl: process.env.JAZZCASH_FRONTEND_RETURN_URL,
-    premiumAmount: Number(process.env.JAZZCASH_PREMIUM_AMOUNT || 299),
+    premiumAmount: Number(process.env.JAZZCASH_PREMIUM_AMOUNT || 10),
     apiBase: process.env.JAZZCASH_API_BASE_URL || "https://onlinepayments.jazzcash.com.pk/payment-orchestrator",
     checkoutUrl: process.env.JAZZCASH_CHECKOUT_URL || "https://onlinepayments.jazzcash.com.pk/payment-orchestrator/CustomerPortal/transactionmanagement/merchantform",
   };
@@ -34,7 +34,7 @@ function datePKT(date = new Date()) {
 }
 
 function newReference() {
-  return `JC${datePKT()}${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
+  return `RES${datePKT()}${crypto.randomBytes(2).toString("hex").slice(0, 3).toUpperCase()}`;
 }
 
 function signParams(params, salt) {
@@ -110,7 +110,13 @@ function inquiryConfirmsPaid(body, payment, config) {
   if (body.pp_TxnCurrency && body.pp_TxnCurrency !== "PKR") return false;
   if (!validHash(body, config.integritySalt)) return false;
   const amount = Number(body.pp_Amount);
-  return Number.isFinite(amount) && amount === Math.round(Number(payment.amount) * 100);
+  const expectedAmount = Math.round(Number(payment.amount) * 100);
+  if (Number.isFinite(amount) && amount !== expectedAmount) return false;
+  const notificationAmount = Number(payment.ipnPayload?.pp_Amount);
+  if (Number.isFinite(notificationAmount) && notificationAmount !== expectedAmount) return false;
+  // The v1.1 inquiry sample omits amount and transaction reference fields;
+  // its signed completed status is linked to our locally stored unique ref.
+  return Number.isFinite(amount) || payment.jazzcashVersion === "1.1";
 }
 
 async function markPaid(payment, providerResponse) {
@@ -173,8 +179,12 @@ router.post("/mwallet/create-payment", requireAuth, async (req, res) => {
     }, config.integritySalt);
     const result = await requestJson(transactionUrl("2.0", "wallet"), params);
     payment.providerResponse = result.body;
+    const responseCode = String(result.body?.pp_ResponseCode || "");
+    if (!result.ok || (responseCode && responseCode !== SUCCESS_RESPONSE_CODE)) {
+      payment.status = "rejected";
+    }
     await payment.save();
-    if (!result.ok) return res.status(502).json({ success: false, message: "JazzCash did not accept the wallet request.", paymentId: payment._id });
+    if (payment.status === "rejected") return res.status(502).json({ success: false, message: "JazzCash did not accept the wallet request.", paymentId: payment._id });
     return res.status(201).json({ success: true, paymentId: payment._id, orderId: ref, status: "pending", jazzcash: result.body });
   } catch (error) {
     console.error("JazzCash MWallet request failed:", error.message);
