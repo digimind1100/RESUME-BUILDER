@@ -211,6 +211,10 @@ export default function PaymentModal({ onClose, onSuccess }) {
         transactionId: data?.transactionId,
       });
 
+      setEasypaisaStatusMessage(
+        "Payment request sent. Open the Easypaisa app for this mobile number and approve the payment."
+      );
+
       const unlocked = await pollPremiumAccess();
       setEasypaisaLoading(false);
       setEasypaisaStatusMessage("");
@@ -737,7 +741,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
         {status === "pending" && (
           <div className="payment-success">
             {instantPaymentDetails
-              ? "Easypaisa payment is being confirmed automatically."
+              ? "Payment request sent. Check the Easypaisa app on the entered number and approve the payment. Premium will unlock after confirmation."
               : "Payment submitted. Manual verification is in progress."}
             {instantPaymentDetails?.orderId && (
               <small>Order ID: {instantPaymentDetails.orderId}</small>
@@ -760,9 +764,13 @@ export default function PaymentModal({ onClose, onSuccess }) {
               <h3>⏳ Payment Submitted</h3>
               {instantPaymentDetails ? (
                 <>
-                  <p>Your {instantPaymentDetails.provider === "jazzcash" ? "JazzCash" : "Easypaisa"} payment is pending automatic confirmation.</p>
                   <p>
-                    Premium unlocks as soon as {instantPaymentDetails.provider === "jazzcash" ? "JazzCash" : "Easypaisa"} confirms the transaction.
+                    {instantPaymentDetails.provider === "jazzcash"
+                      ? "Check the JazzCash app on the entered number and approve the payment."
+                      : "Check the Easypaisa app on the entered number and approve the payment."}
+                  </p>
+                  <p>
+                    Premium unlocks after {instantPaymentDetails.provider === "jazzcash" ? "JazzCash" : "Easypaisa"} confirms your payment.
                   </p>
                 </>
               ) : (
