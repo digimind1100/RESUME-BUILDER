@@ -209,10 +209,16 @@ export default function PaymentModal({ onClose, onSuccess }) {
         provider: "easypaisa",
         orderId: data?.orderId,
         transactionId: data?.transactionId,
+        providerPending: data?.providerPending === true,
+        existingOrder: data?.existingOrder === true,
       });
 
       setEasypaisaStatusMessage(
-        "Payment request sent. Open the Easypaisa app for this mobile number and approve the payment."
+        data?.existingOrder
+          ? "An Easypaisa payment is already pending. Check its status before starting another payment."
+          : data?.providerPending
+            ? "We could not confirm whether Easypaisa received the request. This payment is being checked; do not start another payment while it is pending."
+          : "Payment request sent. Open the Easypaisa app for this mobile number and approve the payment."
       );
 
       const unlocked = await pollPremiumAccess();
@@ -741,7 +747,11 @@ export default function PaymentModal({ onClose, onSuccess }) {
         {status === "pending" && (
           <div className="payment-success">
             {instantPaymentDetails
-              ? "Payment request sent. Check the Easypaisa app on the entered number and approve the payment. Premium will unlock after confirmation."
+              ? instantPaymentDetails.existingOrder
+                ? "An Easypaisa payment is already pending. Check its status before starting another payment."
+                : instantPaymentDetails.providerPending
+                  ? "We could not confirm whether Easypaisa received this request. Its status is being checked. Do not start another payment while it is pending."
+                  : "Payment request sent. Check the Easypaisa app on the entered number and approve the payment. Premium will unlock after confirmation."
               : "Payment submitted. Manual verification is in progress."}
             {instantPaymentDetails?.orderId && (
               <small>Order ID: {instantPaymentDetails.orderId}</small>
@@ -765,9 +775,13 @@ export default function PaymentModal({ onClose, onSuccess }) {
               {instantPaymentDetails ? (
                 <>
                   <p>
-                    {instantPaymentDetails.provider === "jazzcash"
-                      ? "Check the JazzCash app on the entered number and approve the payment."
-                      : "Check the Easypaisa app on the entered number and approve the payment."}
+                    {instantPaymentDetails.existingOrder
+                      ? "An Easypaisa payment is already pending. Check its status before starting another payment."
+                      : instantPaymentDetails.providerPending
+                        ? "We could not confirm whether Easypaisa received this request. Its status is being checked. Do not start another payment while it is pending."
+                        : instantPaymentDetails.provider === "jazzcash"
+                          ? "Check the JazzCash app on the entered number and approve the payment."
+                          : "Check the Easypaisa app on the entered number and approve the payment."}
                   </p>
                   <p>
                     Premium unlocks after {instantPaymentDetails.provider === "jazzcash" ? "JazzCash" : "Easypaisa"} confirms your payment.

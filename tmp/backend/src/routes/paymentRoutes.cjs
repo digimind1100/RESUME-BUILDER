@@ -1,5 +1,4 @@
 const express = require("express");
-const mongoose = require("mongoose");
 const User = require("../models/User"); // assume User model already CommonJS
 const requireAuth = require("../middleware/auth");
 const { requireAdmin } = require("../middleware/auth");
@@ -8,6 +7,10 @@ const Review = require("../models/Review");
 const { activateMonthlyPro } = require("../utils/activatePro");
 const { syncPendingJazzCashPayment } = require("./jazzcashRoutes");
 const {
+  handleIpn: handleEasypaisaWebhook,
+  reconcilePendingEasypaisaPayment: syncPendingEasypaisaPayment,
+} = require("./easypaisaRoutes");
+const {
   getCoverLetterState,
   getPdfDownloadState,
   hasActivePaidAccess,
@@ -15,367 +18,13 @@ const {
 
 const router = express.Router();
 
-const EASYPAISA_SUCCESS_STATUSES = new Set([
-  "paid",
-  "success",
-  "successful",
-  "complete",
-  "completed",
-  "approved",
-]);
-
-const EASYPAISA_SUCCESS_CODES = new Set(["000", "00", "0"]);
-const EASYPAISA_INQUIRY_SUCCESS_CODES = new Set(["0000", "000", "00", "0"]);
 const MANUAL_PAYMENT_METHODS = ["easypaisa", "jazzcash", "sadapay"];
-
-function firstPresent(...values) {
-  return values.find((value) => value !== undefined && value !== null && value !== "");
-}
-
-function normalizeStatus(value) {
-  return String(value || "").trim().toLowerCase();
-}
-
-function parseWebhookAmount(value) {
-  const numericValue = Number(String(value || "").replace(/,/g, ""));
-  return Number.isFinite(numericValue) ? numericValue : null;
-}
 
 function isInstantGatewayPayment(payment) {
   return Boolean(
     ((payment?.method === "easypaisa" || payment?.method === "jazzcash") &&
       (payment.providerOrderId || payment.providerTransactionId || payment.providerResponse))
   );
-}
-
-function getEasypaisaConfig() {
-  const env = String(process.env.EASYPAISA_ENV || "sandbox").toLowerCase();
-  const baseUrl =
-    process.env.EASYPAISA_BASE_URL ||
-    (env === "production"
-      ? "https://easypay.easypaisa.com.pk/easypay-service/rest/v4"
-      : "https://easypaystg.easypaisa.com.pk/easypay-service/rest/v4");
-
-  return {
-    baseUrl,
-    storeId: process.env.EASYPAISA_STORE_ID,
-    username: process.env.EASYPAISA_USERNAME,
-    password: process.env.EASYPAISA_PASSWORD,
-    accountNum: process.env.EASYPAISA_ACCOUNT_NUM,
-  };
-}
-
-function buildEasypaisaCredentialsHeader(config) {
-  return Buffer.from(`${config.username}:${config.password}`).toString("base64");
-}
-
-function canInquireEasypaisa(config) {
-  return Boolean(
-    config.storeId &&
-      config.username &&
-      config.password &&
-      config.accountNum
-  );
-}
-
-async function inquireEasypaisaPayment(payment) {
-  const config = getEasypaisaConfig();
-  const orderId = payment.providerOrderId || payment.transactionId;
-
-  if (!orderId || !canInquireEasypaisa(config)) {
-    return null;
-  }
-
-  const response = await fetch(`${config.baseUrl}/inquire-transaction`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Credentials: buildEasypaisaCredentialsHeader(config),
-    },
-    body: JSON.stringify({
-      orderId,
-      storeId: config.storeId,
-      accountNum: config.accountNum,
-    }),
-  });
-
-  const responseText = await response.text();
-  let responseBody = null;
-  try {
-    responseBody = responseText ? JSON.parse(responseText) : null;
-  } catch (_) {
-    responseBody = { raw: responseText };
-  }
-
-  const inquiry = {
-    ok: response.ok,
-    status: response.status,
-    responseBody,
-  };
-
-  console.log("Easypaisa /payments/check inquiry response", {
-    paymentId: String(payment._id),
-    orderId,
-    httpStatus: inquiry.status,
-    responseBody: inquiry.responseBody,
-  });
-
-  return inquiry;
-}
-
-function isPaidEasypaisaInquiry(inquiry) {
-  const body = inquiry?.responseBody || {};
-  const transactionStatus = normalizeStatus(
-    firstPresent(body.transactionStatus, body.paymentStatus, body.status)
-  );
-
-  return EASYPAISA_SUCCESS_STATUSES.has(transactionStatus);
-}
-
-async function syncPendingEasypaisaPayment(user) {
-  const payment = await Payment.findOne({
-    userId: user._id,
-    method: "easypaisa",
-    status: "pending",
-    providerOrderId: { $ne: null },
-  }).sort({ createdAt: -1 });
-
-  if (!payment) {
-    return false;
-  }
-
-  let inquiry = null;
-  try {
-    inquiry = await inquireEasypaisaPayment(payment);
-  } catch (err) {
-    console.error("Easypaisa /payments/check inquiry failed:", {
-      paymentId: String(payment._id),
-      message: err.message,
-    });
-    return false;
-  }
-
-  if (!isPaidEasypaisaInquiry(inquiry)) {
-    if (inquiry?.responseBody) {
-      payment.providerResponse = inquiry.responseBody;
-      await payment.save();
-    }
-    return false;
-  }
-
-  await activateMonthlyPro(user);
-  payment.status = "paid";
-  if (inquiry?.responseBody) {
-    payment.providerResponse = inquiry.responseBody;
-  }
-  await payment.save();
-
-  console.log("Easypaisa payment activated from /payments/check inquiry", {
-    userId: String(user._id),
-    paymentId: String(payment._id),
-    accessUntil: user.accessUntil,
-  });
-
-  return true;
-}
-
-function verifyEasypaisaWebhook(req) {
-  const token = process.env.EASYPAISA_WEBHOOK_TOKEN;
-
-  if (!token) {
-    return true;
-  }
-
-  const received =
-    req.get("X-Easypaisa-Token") ||
-    req.get("X-Webhook-Token") ||
-    req.query.token;
-
-  return received === token;
-}
-
-function getEasypaisaNotification(body = {}) {
-  const metadata = body.metadata || body.meta || body.customData || body.custom_data || {};
-  const status = normalizeStatus(
-    firstPresent(
-      body.status,
-      body.paymentStatus,
-      body.transactionStatus,
-      body.orderStatus,
-      body.pp_ResponseMessage
-    )
-  );
-  const responseCode = String(
-    firstPresent(body.responseCode, body.transactionCode, body.pp_ResponseCode, "")
-  ).trim();
-  const transactionId = String(
-    firstPresent(
-      body.transactionId,
-      body.transaction_id,
-      body.transactionRef,
-      body.transactionReference,
-      body.orderRefNumber,
-      body.orderId,
-      body.order_id,
-      body.txnRefNo,
-      body.pp_TxnRefNo
-    ) || ""
-  ).trim();
-  const userId = String(
-    firstPresent(
-      body.userId,
-      body.user_id,
-      body.customerId,
-      body.customer_id,
-      metadata.userId,
-      metadata.user_id,
-      metadata.user
-    ) || ""
-  ).trim();
-  const amount = parseWebhookAmount(
-    firstPresent(body.amount, body.transactionAmount, body.paidAmount, body.pp_Amount)
-  );
-
-  return {
-    transactionId,
-    userId,
-    amount,
-    status,
-    responseCode,
-    isPaid:
-      EASYPAISA_SUCCESS_STATUSES.has(status) ||
-      EASYPAISA_SUCCESS_CODES.has(responseCode),
-  };
-}
-
-async function findOrCreateEasypaisaPayment(notification) {
-  let payment = await Payment.findOne({
-    method: "easypaisa",
-    transactionId: notification.transactionId,
-  });
-
-  if (payment) {
-    return payment;
-  }
-
-  if (
-    !notification.userId ||
-    !mongoose.Types.ObjectId.isValid(notification.userId)
-  ) {
-    return null;
-  }
-
-  try {
-    return await Payment.create({
-      userId: notification.userId,
-      amount:
-        notification.amount ??
-        Number(process.env.EASYPAISA_PREMIUM_AMOUNT || 0),
-      method: "easypaisa",
-      transactionId: notification.transactionId,
-      status: "pending",
-    });
-  } catch (err) {
-    if (err?.code === 11000) {
-      return Payment.findOne({
-        method: "easypaisa",
-        transactionId: notification.transactionId,
-      });
-    }
-    throw err;
-  }
-}
-
-async function handleEasypaisaWebhook(req, res) {
-  try {
-    if (!verifyEasypaisaWebhook(req)) {
-      console.error("Easypaisa webhook token verification failed");
-      return res.status(401).json({ success: false, message: "Invalid webhook token" });
-    }
-
-    const notification = getEasypaisaNotification(req.body);
-
-    if (!notification.transactionId) {
-      console.error("Easypaisa webhook missing transaction id", req.body);
-      return res.status(400).json({
-        success: false,
-        message: "Missing transaction id",
-      });
-    }
-
-    const payment = await findOrCreateEasypaisaPayment(notification);
-
-    if (!notification.isPaid) {
-      if (payment && payment.status === "pending") {
-        payment.status = "rejected";
-        await payment.save();
-      }
-
-      console.log("Easypaisa webhook ignored unpaid status", {
-        transactionId: notification.transactionId,
-        status: notification.status,
-        responseCode: notification.responseCode,
-      });
-      return res.status(200).json({ success: true, message: "Payment not completed" });
-    }
-
-    if (!payment) {
-      console.error("Easypaisa webhook could not be linked to a user", {
-        transactionId: notification.transactionId,
-        hasUserId: Boolean(notification.userId),
-      });
-      return res.status(200).json({
-        success: true,
-        message: "Payment received but user was not found",
-      });
-    }
-
-    if (!mongoose.Types.ObjectId.isValid(payment.userId)) {
-      console.error("Easypaisa webhook invalid payment user id", {
-        transactionId: notification.transactionId,
-        userId: payment.userId,
-      });
-      return res.status(200).json({ success: true, message: "Invalid user" });
-    }
-
-    const user = await User.findById(payment.userId);
-    if (!user) {
-      console.error("Easypaisa webhook user not found", {
-        transactionId: notification.transactionId,
-        userId: payment.userId,
-      });
-      return res.status(200).json({ success: true, message: "User not found" });
-    }
-
-    if (payment.status !== "paid") {
-      await activateMonthlyPro(user);
-      payment.status = "paid";
-      if (notification.amount !== null) {
-        payment.amount = notification.amount;
-      }
-      await payment.save();
-    }
-
-    console.log("Easypaisa payment processed", {
-      userId: String(user._id),
-      paymentId: String(payment._id),
-      transactionId: notification.transactionId,
-      accessUntil: user.accessUntil,
-    });
-
-    return res.status(200).json({
-      success: true,
-      message: "Payment processed",
-      paymentId: payment._id,
-      accessUntil: user.accessUntil,
-    });
-  } catch (err) {
-    console.error("Easypaisa webhook processing failed:", err.message);
-    return res.status(500).json({
-      success: false,
-      message: "Webhook processing failed",
-    });
-  }
 }
 
 /**
@@ -439,13 +88,16 @@ router.post("/easypaisa/callback", handleEasypaisaWebhook);
  */
 router.get("/check", requireAuth, async (req, res) => {
   try {
-    const user = await User.findById(req.user.id).select(
+    let user = await User.findById(req.user.id).select(
       "isPaid plan accessUntil pdfDownloadCount firstPdfDownloadedAt lastPdfDownloadedAt coverLetterGenerateCount firstCoverLetterGeneratedAt lastCoverLetterGeneratedAt"
     );
 
     if (user && !hasActivePaidAccess(user)) {
       await syncPendingEasypaisaPayment(user);
       await syncPendingJazzCashPayment(user);
+      user = await User.findById(req.user.id).select(
+        "isPaid plan accessUntil pdfDownloadCount firstPdfDownloadedAt lastPdfDownloadedAt coverLetterGenerateCount firstCoverLetterGeneratedAt lastCoverLetterGeneratedAt"
+      );
     }
 
     const review = await Review.findOne({ userId: req.user._id }).select(

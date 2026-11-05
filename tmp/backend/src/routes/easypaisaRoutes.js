@@ -6,40 +6,24 @@ const requireAuth = require("../middleware/auth");
 const Payment = require("../models/payment.cjs");
 const User = require("../models/User");
 const { activateMonthlyPro } = require("../utils/activatePro");
+const {
+  acquireInitiationLease,
+  classifyProviderError,
+  inspectInquiry,
+  paymentBelongsToUser,
+  releaseInitiationLease,
+  safeInquiryRecord,
+  transitionableStatuses,
+} = require("../utils/easypaisaSafety.cjs");
 
 const router = express.Router();
 
-const EASYPAISA_SUCCESS_STATUSES = new Set([
-  "paid",
-  "success",
-  "successful",
-  "complete",
-  "completed",
-  "approved",
+const EASYPAISA_EXPLICIT_INITIATION_FAILURE_CODES = new Set([
+  "0002", "0003", "0004", "0005", "0006", "0007", "0008", "0010",
+  "0013", "0014", "0020", "0021", "0022", "9999",
 ]);
-const EASYPAISA_SUCCESS_CODES = new Set(["0000", "000", "00", "0"]);
-const EASYPAISA_FAILURE_STATUSES = new Set([
-  "failed",
-  "failure",
-  "rejected",
-  "cancelled",
-  "canceled",
-  "expired",
-]);
-const EASYPAISA_FAILURE_CODES = new Set([
-  "0014",
-  "0020",
-  "0021",
-  "0022",
-  "9999",
-]);
-
 function firstPresent(...values) {
   return values.find((value) => value !== undefined && value !== null && value !== "");
-}
-
-function normalizeStatus(value) {
-  return String(value || "").trim().toLowerCase();
 }
 
 function parseAmount(value) {
@@ -66,6 +50,14 @@ function getEasypaisaConfig() {
     premiumAmount: Number(process.env.EASYPAISA_PREMIUM_AMOUNT || 10),
     webhookToken: process.env.EASYPAISA_WEBHOOK_TOKEN,
   };
+}
+
+function getProviderHostname(config = getEasypaisaConfig()) {
+  try {
+    return new URL(config.baseUrl).hostname;
+  } catch (_) {
+    return "invalid-provider-url";
+  }
 }
 
 function requireCreatePaymentConfig(config) {
@@ -109,78 +101,15 @@ function verifyWebhookToken(req, config) {
   return received === config.webhookToken;
 }
 
-function getNotification(req) {
-  const body = req.body || {};
-  const query = req.query || {};
-  const metadata = firstPresent(
-    body.metadata,
-    body.meta,
-    body.customData,
-    body.custom_data,
-    {}
-  );
-  const source = { ...query, ...body };
-
-  const orderId = String(
-    firstPresent(
-      source.orderId,
-      source.order_id,
-      source.orderRefNumber,
-      source.orderRefNum,
-      source.pp_TxnRefNo
-    ) || ""
-  ).trim();
-  const providerTransactionId = String(
-    firstPresent(
-      source.transactionId,
-      source.transaction_id,
-      source.transactionRef,
-      source.transactionReference,
-      source.txnId,
-      source.txnRefNo
-    ) || ""
-  ).trim();
-  const status = normalizeStatus(
-    firstPresent(
-      source.status,
-      source.paymentStatus,
-      source.transactionStatus,
-      source.orderStatus,
-      source.responseDesc,
-      source.pp_ResponseMessage
-    )
-  );
-  const responseCode = String(
-    firstPresent(source.responseCode, source.transactionCode, source.pp_ResponseCode, "")
-  ).trim();
-  const userId = String(
-    firstPresent(
-      source.userId,
-      source.user_id,
-      source.customerId,
-      source.customer_id,
-      metadata.userId,
-      metadata.user_id,
-      metadata.user
-    ) || ""
-  ).trim();
-  const amount = parseAmount(
-    firstPresent(source.amount, source.transactionAmount, source.paidAmount, source.pp_Amount)
-  );
-
-  return {
-    orderId,
-    providerTransactionId,
-    transactionId: firstPresent(providerTransactionId, orderId),
-    userId,
-    amount,
-    status,
-    responseCode,
-    isPaid:
-      EASYPAISA_SUCCESS_STATUSES.has(status) ||
-      EASYPAISA_SUCCESS_CODES.has(responseCode),
-    payload: { query, body },
-  };
+function callbackOrderId(req) {
+  const source = { ...(req.query || {}), ...(req.body || {}) };
+  return String(firstPresent(
+    source.orderId,
+    source.order_id,
+    source.orderRefNumber,
+    source.orderRefNum,
+    source.pp_TxnRefNo
+  ) || "").trim();
 }
 
 async function initiateMobileAccountTransaction({ orderId, amount, mobileAccountNo, email }) {
@@ -203,6 +132,7 @@ async function initiateMobileAccountTransaction({ orderId, amount, mobileAccount
       Credentials: buildCredentialsHeader(config),
     },
     body: JSON.stringify(requestBody),
+    signal: AbortSignal.timeout(20000),
   });
 
   let responseBody = null;
@@ -216,7 +146,6 @@ async function initiateMobileAccountTransaction({ orderId, amount, mobileAccount
   return {
     ok: response.ok,
     status: response.status,
-    requestBody,
     responseBody,
   };
 }
@@ -240,6 +169,7 @@ async function inquireTransaction(orderId) {
       storeId: config.storeId,
       accountNum: config.accountNum,
     }),
+    signal: AbortSignal.timeout(20000),
   });
 
   let responseBody = null;
@@ -256,102 +186,115 @@ async function inquireTransaction(orderId) {
     responseBody,
   };
 
-  console.log("Easypaisa inquiry response", {
-    orderId,
+  console.log("Easypaisa inquiry response received", {
+    host: getProviderHostname(config),
     httpStatus: inquiryResult.status,
-    responseBody: inquiryResult.responseBody,
   });
 
   return inquiryResult;
 }
 
-async function findPayment(notification) {
-  const ids = [
-    notification.orderId,
-    notification.providerTransactionId,
-    notification.transactionId,
-  ].filter(Boolean);
-
-  if (ids.length === 0) {
-    return null;
+async function reconcilePayment(payment) {
+  if (payment.status === "paid") return "paid";
+  const config = getEasypaisaConfig();
+  let inquiry;
+  try {
+    inquiry = await inquireTransaction(payment.providerOrderId);
+  } catch (error) {
+    const diagnostic = classifyProviderError(error);
+    console.error("Easypaisa inquiry failed", {
+      paymentId: String(payment._id),
+      host: getProviderHostname(config),
+      phase: diagnostic.phase,
+      errorCode: diagnostic.code,
+    });
+    return "unknown";
   }
 
-  return Payment.findOne({
-    method: "easypaisa",
-    $or: [
-      { transactionId: { $in: ids } },
-      { providerOrderId: { $in: ids } },
-      { providerTransactionId: { $in: ids } },
-    ],
-  });
+  const providerState = inspectInquiry(
+    inquiry,
+    payment,
+    config.storeId,
+    config.accountNum
+  );
+  if (providerState === "unknown") return providerState;
+
+  const responseBody = inquiry.responseBody;
+  const safeResponse = safeInquiryRecord(responseBody);
+  if (providerState === "failed") {
+    await Payment.updateOne(
+      {
+        _id: payment._id,
+        method: "easypaisa",
+        status: { $in: transitionableStatuses("rejected") },
+      },
+      { $set: { status: "rejected", providerResponse: safeResponse } }
+    );
+    const latest = await Payment.findById(payment._id);
+    return latest?.status === "paid" ? "paid" : latest?.status === "rejected" ? "failed" : "unknown";
+  }
+
+  if (providerState === "pending") {
+    await Payment.updateOne(
+      { _id: payment._id, method: "easypaisa", status: "pending" },
+      { $set: {
+        providerResponse: safeResponse,
+        ...(safeResponse.transactionId ? { providerTransactionId: safeResponse.transactionId } : {}),
+      } }
+    );
+    const latest = await Payment.findById(payment._id);
+    return latest?.status === "paid" ? "paid" : latest?.status === "rejected" ? "failed" : "pending";
+  }
+
+  // Entitlement and payment state commit together. Concurrent callbacks retry
+  // the transaction and observe the already-paid record, so only one extends access.
+  const session = await mongoose.startSession();
+  let reconciliationResult = "paid";
+  try {
+    await session.withTransaction(async () => {
+      reconciliationResult = "paid";
+      const currentPayment = await Payment.findOne({
+        _id: payment._id,
+        method: "easypaisa",
+        status: { $in: transitionableStatuses("paid") },
+        userId: payment.userId,
+      }).session(session);
+
+      if (!currentPayment) {
+        const latest = await Payment.findById(payment._id).session(session);
+        reconciliationResult = latest?.status === "paid" ? "paid" : "unknown";
+        return;
+      }
+
+      const user = await User.findById(currentPayment.userId).session(session);
+      if (!user) throw new Error("Easypaisa payment owner not found");
+
+      await activateMonthlyPro(user);
+      currentPayment.status = "paid";
+      currentPayment.providerResponse = safeResponse;
+      if (safeResponse.transactionId) {
+        currentPayment.providerTransactionId = safeResponse.transactionId;
+      }
+      await currentPayment.save({ session });
+    });
+  } finally {
+    await session.endSession();
+  }
+
+  return reconciliationResult;
 }
 
-async function findOrCreatePayment(notification) {
-  const existing = await findPayment(notification);
-  if (existing) {
-    return existing;
-  }
-
-  if (!notification.userId || !mongoose.Types.ObjectId.isValid(notification.userId)) {
-    return null;
-  }
-
-  return Payment.create({
-    userId: notification.userId,
-    amount: notification.amount || getEasypaisaConfig().premiumAmount,
-    currency: "PKR",
+async function reconcilePendingEasypaisaPayment(user) {
+  const payment = await Payment.findOne({
+    userId: user._id,
     method: "easypaisa",
-    transactionId: notification.orderId || notification.providerTransactionId,
-    providerOrderId: notification.orderId || null,
-    providerTransactionId: notification.providerTransactionId || null,
     status: "pending",
-    ipnPayload: notification.payload,
-  });
-}
+    providerOrderId: { $ne: null },
+  }).sort({ createdAt: -1 });
+  if (!payment || !paymentBelongsToUser(payment, user._id)) return false;
 
-function isInquiryPaid(inquiry) {
-  const body = inquiry?.responseBody || {};
-  const transactionStatus = normalizeStatus(
-    firstPresent(body.transactionStatus, body.paymentStatus, body.status)
-  );
-
-  return EASYPAISA_SUCCESS_STATUSES.has(transactionStatus);
-}
-
-function isFailedNotification(notification, inquiry = null) {
-  if (EASYPAISA_FAILURE_STATUSES.has(notification.status)) {
-    return true;
-  }
-
-  const inquiryBody = inquiry?.responseBody || {};
-  const inquiryStatus = normalizeStatus(
-    firstPresent(
-      inquiryBody.status,
-      inquiryBody.paymentStatus,
-      inquiryBody.transactionStatus,
-      inquiryBody.responseDesc
-    )
-  );
-
-  return EASYPAISA_FAILURE_STATUSES.has(inquiryStatus);
-}
-
-function isExplicitProviderFailure(responseBody = {}) {
-  const responseCode = String(
-    firstPresent(responseBody.responseCode, responseBody.transactionCode, "")
-  ).trim();
-  const responseDesc = normalizeStatus(
-    firstPresent(responseBody.responseDesc, responseBody.responseMessage, "")
-  );
-
-  return (
-    EASYPAISA_FAILURE_CODES.has(responseCode) ||
-    responseDesc.includes("does not exist") ||
-    responseDesc.includes("invalid") ||
-    responseDesc.includes("failed") ||
-    responseDesc.includes("failure") ||
-    responseDesc.includes("rejected")
-  );
+  const state = await reconcilePayment(payment);
+  return state === "paid";
 }
 
 function getProviderTransactionId(responseBody = {}) {
@@ -366,37 +309,60 @@ function getProviderTransactionId(responseBody = {}) {
   ).trim();
 }
 
-async function activatePayment(payment, notification, inquiry = null) {
-  if (!payment || !mongoose.Types.ObjectId.isValid(payment.userId)) {
-    return null;
+function isExplicitInitiationFailure(responseBody = {}) {
+  return EASYPAISA_EXPLICIT_INITIATION_FAILURE_CODES.has(
+    String(responseBody.responseCode ?? "").trim()
+  );
+}
+
+function safeInitiationRecord(body = {}, orderId, storeId) {
+  return {
+    orderId,
+    storeId: String(storeId),
+    responseCode: String(body.responseCode ?? ""),
+  };
+}
+
+async function findPendingPayment(userId) {
+  return Payment.findOne({
+    userId,
+    method: "easypaisa",
+    status: "pending",
+    providerOrderId: { $ne: null },
+  }).sort({ createdAt: -1 });
+}
+
+async function respondForExistingPayment(res, payment) {
+  const state = await reconcilePayment(payment);
+  const latest = await Payment.findById(payment._id);
+  if (!latest) return null;
+
+  if (latest.status === "paid") {
+    return res.status(200).json({
+      success: true,
+      message: "Easypaisa confirmed this payment",
+      paymentId: latest._id,
+      orderId: latest.providerOrderId,
+      amount: latest.amount,
+      currency: latest.currency,
+      status: "paid",
+    });
   }
 
-  const user = await User.findById(payment.userId);
-  if (!user) {
-    return null;
-  }
+  if (latest.status !== "pending") return null;
 
-  if (payment.status !== "paid") {
-    await activateMonthlyPro(user);
-  }
-
-  payment.status = "paid";
-  payment.ipnPayload = notification.payload;
-  if (notification.amount !== null) {
-    payment.amount = notification.amount;
-  }
-  if (notification.orderId) {
-    payment.providerOrderId = notification.orderId;
-  }
-  if (notification.providerTransactionId) {
-    payment.providerTransactionId = notification.providerTransactionId;
-  }
-  if (inquiry?.responseBody) {
-    payment.providerResponse = inquiry.responseBody;
-  }
-  await payment.save();
-
-  return user;
+  return res.status(200).json({
+    success: true,
+    message: "An Easypaisa payment is still being confirmed. Check its status before starting another payment.",
+    paymentId: latest._id,
+    orderId: latest.providerOrderId,
+    transactionId: latest.providerTransactionId || null,
+    amount: latest.amount,
+    currency: latest.currency,
+    status: "pending",
+    providerPending: state === "unknown",
+    existingOrder: true,
+  });
 }
 
 router.post("/create-payment", requireAuth, async (req, res) => {
@@ -435,88 +401,139 @@ router.post("/create-payment", requireAuth, async (req, res) => {
       });
     }
 
-    const orderId = createOrderId(req.user._id);
-    const payment = await Payment.create({
-      userId: req.user._id,
-      amount: requestedAmount,
-      currency: "PKR",
-      method: "easypaisa",
-      transactionId: orderId,
-      providerOrderId: orderId,
-      status: "pending",
-    });
+    const existingPending = await findPendingPayment(req.user._id);
+    if (existingPending) {
+      const existingResult = await respondForExistingPayment(res, existingPending);
+      if (existingResult) return existingResult;
+    }
 
-    let easypaisaResult;
-    try {
-      easypaisaResult = await initiateMobileAccountTransaction({
-        orderId,
-        amount: requestedAmount,
-        mobileAccountNo: String(mobileAccountNo).trim(),
-        email: req.user.email,
-      });
-    } catch (providerErr) {
-      console.error("Easypaisa create-payment provider request failed", {
-        orderId,
-        paymentId: String(payment._id),
-        message: providerErr.message,
-      });
-
-      await payment.save();
-
-      return res.status(201).json({
-        success: true,
-        message: "Easypaisa payment saved as pending",
-        paymentId: payment._id,
-        orderId,
-        transactionId: null,
-        amount: requestedAmount,
-        currency: "PKR",
-        status: "pending",
+    const lockId = crypto.randomUUID();
+    const lockAcquired = await acquireInitiationLease(
+      User.collection,
+      req.user._id,
+      lockId
+    );
+    if (!lockAcquired) {
+      const concurrentPending = await findPendingPayment(req.user._id);
+      if (concurrentPending) {
+        const existingResult = await respondForExistingPayment(res, concurrentPending);
+        if (existingResult) return existingResult;
+      }
+      return res.status(409).json({
+        success: false,
+        message: "An Easypaisa request is being started. Check payment status before retrying.",
         providerPending: true,
       });
     }
 
-    console.log("Easypaisa create-payment response", {
-      orderId,
-      paymentId: String(payment._id),
-      httpStatus: easypaisaResult.status,
-      requestBody: easypaisaResult.requestBody,
-      responseBody: easypaisaResult.responseBody,
-    });
+    try {
+      // Recheck after acquiring the cross-instance lease.
+      const lockedPending = await findPendingPayment(req.user._id);
+      if (lockedPending) {
+        const existingResult = await respondForExistingPayment(res, lockedPending);
+        if (existingResult) return existingResult;
+      }
 
-    const providerTransactionId = getProviderTransactionId(easypaisaResult.responseBody);
-    payment.providerResponse = easypaisaResult.responseBody;
-    if (providerTransactionId) {
-      payment.providerTransactionId = String(providerTransactionId);
-    }
-
-    if (isExplicitProviderFailure(easypaisaResult.responseBody)) {
-      payment.status = "rejected";
-      await payment.save();
-
-      return res.status(502).json({
-        success: false,
-        message: "Easypaisa payment request was not accepted",
-        orderId,
-        paymentId: payment._id,
-        easypaisa: easypaisaResult.responseBody,
+      const orderId = createOrderId(req.user._id);
+      const payment = await Payment.create({
+        userId: req.user._id,
+        amount: requestedAmount,
+        currency: "PKR",
+        method: "easypaisa",
+        transactionId: orderId,
+        providerOrderId: orderId,
+        status: "pending",
       });
+
+      let easypaisaResult;
+      try {
+        easypaisaResult = await initiateMobileAccountTransaction({
+        orderId,
+        amount: requestedAmount,
+        mobileAccountNo: String(mobileAccountNo).trim(),
+        email: req.user.email,
+        });
+      } catch (providerError) {
+        const diagnostic = classifyProviderError(providerError);
+        console.error("Easypaisa initiation failed", {
+          paymentId: String(payment._id),
+          host: getProviderHostname(config),
+          phase: diagnostic.phase,
+          errorCode: diagnostic.code,
+        });
+
+        return res.status(201).json({
+          success: true,
+          message: "We could not confirm whether Easypaisa received the request. The payment will remain pending while its status is checked.",
+          paymentId: payment._id,
+          orderId,
+          transactionId: null,
+          amount: requestedAmount,
+          currency: "PKR",
+          status: "pending",
+          providerPending: true,
+        });
+      }
+
+      console.log("Easypaisa initiation response received", {
+        paymentId: String(payment._id),
+        host: getProviderHostname(config),
+        httpStatus: easypaisaResult.status,
+      });
+
+      const providerTransactionId = getProviderTransactionId(easypaisaResult.responseBody);
+      const safeResponse = safeInitiationRecord(
+        easypaisaResult.responseBody,
+        orderId,
+        config.storeId
+      );
+      const initiationCode = String(easypaisaResult.responseBody?.responseCode ?? "").trim();
+
+      if (isExplicitInitiationFailure(easypaisaResult.responseBody)) {
+        await Payment.updateOne(
+          { _id: payment._id, status: "pending" },
+          { $set: { status: "rejected", providerResponse: safeResponse } }
+        );
+
+        return res.status(502).json({
+          success: false,
+          message: "Easypaisa payment request was not accepted",
+          orderId,
+          paymentId: payment._id,
+        });
+      }
+
+      const initiationConfirmed = Boolean(
+        easypaisaResult.ok &&
+        initiationCode === "0000" &&
+        String(easypaisaResult.responseBody?.orderId ?? "") === orderId &&
+        String(easypaisaResult.responseBody?.storeId ?? "") === String(config.storeId)
+      );
+
+      await Payment.updateOne(
+        { _id: payment._id, status: "pending" },
+        { $set: {
+          ...(initiationConfirmed && providerTransactionId ? { providerTransactionId } : {}),
+          providerResponse: safeResponse,
+        } }
+      );
+
+      return res.status(201).json({
+        success: true,
+        message: initiationConfirmed
+          ? "Easypaisa payment initiated"
+          : "We could not confirm whether Easypaisa received the request. The payment will remain pending while its status is checked.",
+        paymentId: payment._id,
+        orderId,
+        transactionId: initiationConfirmed ? providerTransactionId || null : null,
+        amount: requestedAmount,
+        currency: "PKR",
+        status: "pending",
+        ...(!initiationConfirmed ? { providerPending: true } : {}),
+      });
+    } finally {
+      await releaseInitiationLease(User.collection, req.user._id, lockId);
     }
-
-    payment.status = "pending";
-    await payment.save();
-
-    return res.status(201).json({
-      success: true,
-      message: "Easypaisa payment initiated",
-      paymentId: payment._id,
-      orderId,
-      transactionId: providerTransactionId || null,
-      amount: requestedAmount,
-      currency: "PKR",
-      status: payment.status,
-      easypaisa: easypaisaResult.responseBody,
-    });
   } catch (err) {
     if (err.code === "EASYPAISA_CONFIG_MISSING") {
       console.error("Easypaisa configuration missing:", err.missing);
@@ -534,7 +551,9 @@ router.post("/create-payment", requireAuth, async (req, res) => {
       });
     }
 
-    console.error("Easypaisa create-payment failed:", err.message);
+    console.error("Easypaisa create-payment failed", {
+      errorCode: String(err?.code || err?.name || "INTERNAL_ERROR"),
+    });
     return res.status(500).json({
       success: false,
       message: "Unable to create Easypaisa payment",
@@ -546,103 +565,49 @@ async function handleIpn(req, res) {
   try {
     const config = getEasypaisaConfig();
 
-    console.log("Easypaisa IPN request", {
-      method: req.method,
-      query: req.query,
-      body: req.body,
-      headers: {
-        "x-easypaisa-token": req.get("X-Easypaisa-Token") ? "[present]" : undefined,
-        "x-webhook-token": req.get("X-Webhook-Token") ? "[present]" : undefined,
-      },
-    });
+    console.log("Easypaisa IPN received", { method: req.method });
 
     if (!verifyWebhookToken(req, config)) {
       console.error("Easypaisa IPN token verification failed");
       return res.status(401).json({ success: false, message: "Invalid IPN token" });
     }
 
-    const notification = getNotification(req);
-    if (!notification.transactionId) {
-      console.error("Easypaisa IPN missing order/transaction id", notification.payload);
+    const orderId = callbackOrderId(req);
+    if (!orderId) {
+      console.error("Easypaisa IPN missing order/transaction id");
       return res.status(400).json({
         success: false,
-        message: "Missing order or transaction id",
+        message: "Missing order id",
       });
     }
 
-    const payment = await findOrCreatePayment(notification);
-    if (!payment) {
-      console.error("Easypaisa IPN could not be linked to a user", {
-        orderId: notification.orderId,
-        providerTransactionId: notification.providerTransactionId,
-        hasUserId: Boolean(notification.userId),
-      });
-      return res.status(200).json({
-        success: true,
-        message: "Payment received but no matching user/payment was found",
-      });
-    }
-
-    let inquiry = null;
-    if (!notification.isPaid && notification.orderId) {
-      try {
-        inquiry = await inquireTransaction(notification.orderId);
-      } catch (err) {
-        console.error("Easypaisa inquiry failed:", err.message);
-      }
-    }
-
-    const paid = notification.isPaid || isInquiryPaid(inquiry);
-
-    payment.ipnPayload = notification.payload;
-    if (notification.providerTransactionId) {
-      payment.providerTransactionId = notification.providerTransactionId;
-    }
-    if (inquiry?.responseBody) {
-      payment.providerResponse = inquiry.responseBody;
-    }
-
-    if (!paid) {
-      if (payment.status === "pending" && isFailedNotification(notification, inquiry)) {
-        payment.status = "rejected";
-      }
-      await payment.save();
-
-      console.log("Easypaisa IPN ignored unpaid status", {
-        paymentId: String(payment._id),
-        orderId: notification.orderId,
-        providerTransactionId: notification.providerTransactionId,
-        status: notification.status,
-        responseCode: notification.responseCode,
-      });
-      return res.status(200).json({ success: true, message: "Payment not completed" });
-    }
-
-    const user = await activatePayment(payment, notification, inquiry);
-    if (!user) {
-      console.error("Easypaisa IPN payment user not found", {
-        paymentId: String(payment._id),
-        userId: payment.userId,
-      });
-      return res.status(200).json({ success: true, message: "User not found" });
-    }
-
-    console.log("Easypaisa payment processed", {
-      userId: String(user._id),
-      paymentId: String(payment._id),
-      orderId: payment.providerOrderId,
-      providerTransactionId: payment.providerTransactionId,
-      accessUntil: user.accessUntil,
+    // Callback data is only a prompt to reconcile. Never create or locate a
+    // payment from callback-supplied user, amount, or provider transaction IDs.
+    const payment = await Payment.findOne({
+      method: "easypaisa",
+      providerOrderId: orderId,
     });
+    if (!payment) {
+      return res.status(404).json({ success: false, message: "Payment order not found" });
+    }
 
-    return res.status(200).json({
-      success: true,
-      message: "Payment processed",
+    const state = await reconcilePayment(payment);
+    return res.status(state === "unknown" ? 503 : 200).json({
+      success: state !== "unknown",
+      message: state === "paid"
+        ? "Payment processed"
+        : state === "failed"
+          ? "Payment was not completed"
+          : state === "pending"
+            ? "Payment is still pending"
+            : "Payment status could not be confirmed",
       paymentId: payment._id,
-      accessUntil: user.accessUntil,
+      status: state,
     });
   } catch (err) {
-    console.error("Easypaisa IPN processing failed:", err.message);
+    console.error("Easypaisa IPN processing failed", {
+      errorCode: String(err?.code || err?.name || "INTERNAL_ERROR"),
+    });
     return res.status(500).json({
       success: false,
       message: "IPN processing failed",
@@ -654,3 +619,5 @@ router.get("/ipn", handleIpn);
 router.post("/ipn", handleIpn);
 
 module.exports = router;
+module.exports.handleIpn = handleIpn;
+module.exports.reconcilePendingEasypaisaPayment = reconcilePendingEasypaisaPayment;
