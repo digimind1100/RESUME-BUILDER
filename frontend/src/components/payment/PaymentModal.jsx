@@ -20,8 +20,8 @@ export default function PaymentModal({ onClose, onSuccess }) {
   const [easypaisaMobile, setEasypaisaMobile] = useState("");
   const [jazzcashMobile, setJazzcashMobile] = useState("");
   const [jazzcashCnic, setJazzcashCnic] = useState("");
-  const [easypaisaLoading, setEasypaisaLoading] = useState(false);
-  const [easypaisaStatusMessage, setEasypaisaStatusMessage] = useState("");
+  const [instantPaymentLoading, setInstantPaymentLoading] = useState(false);
+  const [instantPaymentStatusMessage, setInstantPaymentStatusMessage] = useState("");
   const [instantPaymentDetails, setInstantPaymentDetails] = useState(null);
   const [loading, setLoading] = useState(false);
   const [lemonLoading, setLemonLoading] = useState(false);
@@ -117,7 +117,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
         await new Promise((resolve) => setTimeout(resolve, 3000));
       }
 
-      setEasypaisaStatusMessage(
+      setInstantPaymentStatusMessage(
         attempt === 0
           ? provider === "jazzcash"
             ? "Payment request sent. Complete it in your JazzCash app."
@@ -144,14 +144,14 @@ export default function PaymentModal({ onClose, onSuccess }) {
       }
     }
 
-    setEasypaisaStatusMessage(
+    setInstantPaymentStatusMessage(
       `Payment is still pending. We will unlock premium when ${provider === "jazzcash" ? "JazzCash" : "Easypaisa"} confirms it.`
     );
     return false;
   };
 
   const startEasyPaisaPayment = async () => {
-    if (easypaisaLoading) return;
+    if (instantPaymentLoading) return;
 
     const mobileAccountNo = easypaisaMobile.trim();
 
@@ -160,15 +160,15 @@ export default function PaymentModal({ onClose, onSuccess }) {
       return;
     }
 
-    setEasypaisaLoading(true);
-    setEasypaisaStatusMessage("");
+    setInstantPaymentLoading(true);
+    setInstantPaymentStatusMessage("");
     setInstantPaymentDetails(null);
 
     try {
       const token = localStorage.getItem("token");
       if (!token) {
         alert("Please login again");
-        setEasypaisaLoading(false);
+        setInstantPaymentLoading(false);
         return;
       }
 
@@ -190,7 +190,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
 
       try {
         data = responseText ? JSON.parse(responseText) : {};
-      } catch (error) {
+      } catch {
         data = { message: responseText };
       }
 
@@ -200,7 +200,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
         } else {
           alert(data?.message || "Unable to start Easypaisa payment");
         }
-        setEasypaisaLoading(false);
+        setInstantPaymentLoading(false);
         return;
       }
 
@@ -213,7 +213,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
         existingOrder: data?.existingOrder === true,
       });
 
-      setEasypaisaStatusMessage(
+      setInstantPaymentStatusMessage(
         data?.existingOrder
           ? "An Easypaisa payment is already pending. Check its status before starting another payment."
           : data?.providerPending
@@ -222,8 +222,8 @@ export default function PaymentModal({ onClose, onSuccess }) {
       );
 
       const unlocked = await pollPremiumAccess();
-      setEasypaisaLoading(false);
-      setEasypaisaStatusMessage("");
+      setInstantPaymentLoading(false);
+      setInstantPaymentStatusMessage("");
 
       if (unlocked) {
         await refreshUser();
@@ -236,15 +236,15 @@ export default function PaymentModal({ onClose, onSuccess }) {
 
       setShowPendingPopup(true);
     } catch (err) {
-      setEasypaisaLoading(false);
-      setEasypaisaStatusMessage("");
+      setInstantPaymentLoading(false);
+      setInstantPaymentStatusMessage("");
       console.error("Easypaisa error:", err);
       alert("Something went wrong. Please try again.");
     }
   };
 
   const startJazzCashWalletPayment = async () => {
-    if (easypaisaLoading) return;
+    if (instantPaymentLoading) return;
     const mobileNumber = jazzcashMobile.trim();
     const cnicLast6 = jazzcashCnic.trim();
     if (!/^03\d{9}$/.test(mobileNumber)) {
@@ -257,9 +257,11 @@ export default function PaymentModal({ onClose, onSuccess }) {
     }
     const token = localStorage.getItem("token");
     if (!token) return alert("Please login again.");
-    setEasypaisaLoading(true);
-    setEasypaisaStatusMessage("");
+    setInstantPaymentLoading(true);
+    setInstantPaymentStatusMessage("");
     setInstantPaymentDetails(null);
+    setStatus("idle");
+    setShowPendingPopup(false);
     try {
       const response = await fetch(apiUrl("jazzcash/mwallet/create-payment"), {
         method: "POST",
@@ -271,8 +273,8 @@ export default function PaymentModal({ onClose, onSuccess }) {
       setStatus("pending");
       setInstantPaymentDetails({ provider: "jazzcash", orderId: data.orderId });
       const unlocked = await pollPremiumAccess(20, "jazzcash");
-      setEasypaisaLoading(false);
-      setEasypaisaStatusMessage("");
+      setInstantPaymentLoading(false);
+      setInstantPaymentStatusMessage("");
       if (unlocked) {
         await refreshUser();
         onSuccess?.();
@@ -281,16 +283,17 @@ export default function PaymentModal({ onClose, onSuccess }) {
         setShowPendingPopup(true);
       }
     } catch (error) {
-      setEasypaisaLoading(false);
+      setInstantPaymentLoading(false);
+      setInstantPaymentStatusMessage("");
       alert(error.message || "Unable to start JazzCash wallet payment.");
     }
   };
 
   const startJazzCashCardPayment = async () => {
-    if (easypaisaLoading) return;
+    if (instantPaymentLoading) return;
     const token = localStorage.getItem("token");
     if (!token) return alert("Please login again.");
-    setEasypaisaLoading(true);
+    setInstantPaymentLoading(true);
     try {
       const response = await fetch(apiUrl("jazzcash/card/create-payment"), {
         method: "POST",
@@ -314,7 +317,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
       document.body.appendChild(form);
       form.submit();
     } catch (error) {
-      setEasypaisaLoading(false);
+      setInstantPaymentLoading(false);
       alert(error.message || "Unable to start JazzCash card checkout.");
     }
   };
@@ -352,7 +355,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
 
       try {
         data = responseText ? JSON.parse(responseText) : {};
-      } catch (error) {
+      } catch {
         data = { message: responseText };
       }
 
@@ -423,7 +426,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
 
       // ❌ DO NOT CALL onSuccess / handlePaymentSuccess here
 
-    } catch (err) {
+    } catch {
       setLoading(false);
       alert("Network error. Try again.");
     }
@@ -590,15 +593,16 @@ export default function PaymentModal({ onClose, onSuccess }) {
             />
             <button
               className="unlock-btn"
-              disabled={easypaisaLoading || !easypaisaMobile.trim()}
+              type="button"
+              disabled={instantPaymentLoading || !easypaisaMobile.trim()}
               onClick={startEasyPaisaPayment}
             >
-              {easypaisaLoading
+              {instantPaymentLoading
                 ? "Waiting for Easypaisa approval..."
                 : `Pay ${easypaisaPaymentPrice} with Easypaisa App`}
             </button>
-            {easypaisaStatusMessage && (
-              <p className="instant-payment-status">{easypaisaStatusMessage}</p>
+            {instantPaymentStatusMessage && (
+              <p className="instant-payment-status">{instantPaymentStatusMessage}</p>
             )}
           </div>
         )}
@@ -628,23 +632,24 @@ export default function PaymentModal({ onClose, onSuccess }) {
             />
             <button
               className="unlock-btn"
-              disabled={easypaisaLoading || !jazzcashMobile.trim() || jazzcashCnic.length !== 6}
+              type="button"
+              disabled={instantPaymentLoading || !jazzcashMobile.trim() || jazzcashCnic.length !== 6}
               onClick={startJazzCashWalletPayment}
             >
-              {easypaisaLoading ? "Connecting to JazzCash..." : `Pay ${paymentPrice} with JazzCash Wallet`}
+              {instantPaymentLoading ? "Connecting to JazzCash..." : `Pay ${paymentPrice} with JazzCash Wallet`}
             </button>
             <button
               type="button"
               className="payment-option payment-option-button"
-              disabled={easypaisaLoading}
+              disabled={instantPaymentLoading}
               onClick={startJazzCashCardPayment}
             >
               <FiCreditCard aria-hidden="true" />
-              <span>{easypaisaLoading ? "Opening JazzCash..." : "Credit / Debit Card"}</span>
+              <span>{instantPaymentLoading ? "Opening JazzCash..." : "Credit / Debit Card"}</span>
               <small>Secure JazzCash hosted checkout</small>
             </button>
-            {easypaisaStatusMessage && (
-              <p className="instant-payment-status">{easypaisaStatusMessage}</p>
+            {instantPaymentStatusMessage && (
+              <p className="instant-payment-status">{instantPaymentStatusMessage}</p>
             )}
           </div>
         )}
@@ -748,10 +753,10 @@ export default function PaymentModal({ onClose, onSuccess }) {
           <div className="payment-success">
             {instantPaymentDetails
               ? instantPaymentDetails.existingOrder
-                ? "An Easypaisa payment is already pending. Check its status before starting another payment."
+                ? `A ${instantPaymentDetails.provider === "jazzcash" ? "JazzCash" : "Easypaisa"} payment is already pending. Check its status before starting another payment.`
                 : instantPaymentDetails.providerPending
-                  ? "We could not confirm whether Easypaisa received this request. Its status is being checked. Do not start another payment while it is pending."
-                  : "Payment request sent. Check the Easypaisa app on the entered number and approve the payment. Premium will unlock after confirmation."
+                  ? `We could not confirm whether ${instantPaymentDetails.provider === "jazzcash" ? "JazzCash" : "Easypaisa"} received this request. Its status is being checked. Do not start another payment while it is pending.`
+                  : `Payment request sent. Check the ${instantPaymentDetails.provider === "jazzcash" ? "JazzCash" : "Easypaisa"} app on the entered number and approve the payment. Premium will unlock after confirmation.`
               : "Payment submitted. Manual verification is in progress."}
             {instantPaymentDetails?.orderId && (
               <small>Order ID: {instantPaymentDetails.orderId}</small>
@@ -776,9 +781,9 @@ export default function PaymentModal({ onClose, onSuccess }) {
                 <>
                   <p>
                     {instantPaymentDetails.existingOrder
-                      ? "An Easypaisa payment is already pending. Check its status before starting another payment."
+                      ? `A ${instantPaymentDetails.provider === "jazzcash" ? "JazzCash" : "Easypaisa"} payment is already pending. Check its status before starting another payment.`
                       : instantPaymentDetails.providerPending
-                        ? "We could not confirm whether Easypaisa received this request. Its status is being checked. Do not start another payment while it is pending."
+                        ? `We could not confirm whether ${instantPaymentDetails.provider === "jazzcash" ? "JazzCash" : "Easypaisa"} received this request. Its status is being checked. Do not start another payment while it is pending.`
                         : instantPaymentDetails.provider === "jazzcash"
                           ? "Check the JazzCash app on the entered number and approve the payment."
                           : "Check the Easypaisa app on the entered number and approve the payment."}
