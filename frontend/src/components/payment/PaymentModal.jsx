@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { FiAward, FiCheckCircle, FiClock, FiCreditCard, FiShield, FiTag, FiZap } from "react-icons/fi";
 import "./PaymentModal.css";
@@ -8,6 +8,24 @@ import jazzcashLogo from "../../assets/payments/jazzcash.png";
 
 import { useAuth } from "../../context/AuthContext";
 import { apiUrl } from "../../api/apiBase";
+
+function waitForPollingDelay(signal) {
+  return new Promise((resolve) => {
+    if (signal.aborted) {
+      resolve(false);
+      return;
+    }
+
+    const finish = (continuePolling) => {
+      window.clearTimeout(timer);
+      signal.removeEventListener("abort", handleAbort);
+      resolve(continuePolling);
+    };
+    const handleAbort = () => finish(false);
+    const timer = window.setTimeout(() => finish(true), 3000);
+    signal.addEventListener("abort", handleAbort, { once: true });
+  });
+}
 
 
 export default function PaymentModal({ onClose, onSuccess }) {
@@ -20,6 +38,8 @@ export default function PaymentModal({ onClose, onSuccess }) {
   const [easypaisaMobile, setEasypaisaMobile] = useState("");
   const [jazzcashMobile, setJazzcashMobile] = useState("");
   const [jazzcashCnic, setJazzcashCnic] = useState("");
+  const pollingControllerRef = useRef(null);
+  const modalActiveRef = useRef(true);
   const [instantPaymentLoading, setInstantPaymentLoading] = useState(false);
   const [instantPaymentStatusMessage, setInstantPaymentStatusMessage] = useState("");
   const [instantPaymentDetails, setInstantPaymentDetails] = useState(null);
@@ -88,6 +108,15 @@ export default function PaymentModal({ onClose, onSuccess }) {
     }
   }, [isPakistanVisitor, method]);
 
+  useEffect(() => {
+    modalActiveRef.current = true;
+    return () => {
+      modalActiveRef.current = false;
+      pollingControllerRef.current?.abort();
+      pollingControllerRef.current = null;
+    };
+  }, []);
+
   if (!modalRoot) return null;
 
   /* ===============================
@@ -108,46 +137,66 @@ export default function PaymentModal({ onClose, onSuccess }) {
   /* ===============================
      EASYPAISA - INSTANT PAYMENT
      =============================== */
-  const pollPremiumAccess = async (attempts = 20, provider = "easypaisa") => {
+  const closeModal = () => {
+    modalActiveRef.current = false;
+    pollingControllerRef.current?.abort();
+    onClose();
+  };
+
+  const pollPremiumAccess = async (provider, reference, attempts = 20) => {
+    if (!modalActiveRef.current || pollingControllerRef.current) return "cancelled";
     const token = localStorage.getItem("token");
-    if (!token) return false;
+    if (!token) return "failed";
 
-    for (let attempt = 0; attempt < attempts; attempt += 1) {
-      if (attempt > 0) {
-        await new Promise((resolve) => setTimeout(resolve, 3000));
-      }
+    const controller = new AbortController();
+    pollingControllerRef.current = controller;
 
-      setInstantPaymentStatusMessage(
-        attempt === 0
-          ? provider === "jazzcash"
-            ? "Payment request sent. Complete it in your JazzCash app."
-            : "Payment request sent. Approve it in your Easypaisa app."
-          : `Checking ${provider === "jazzcash" ? "JazzCash" : "Easypaisa"} payment status...`
-      );
-      await refreshUser();
-
-      try {
-        const res = await fetch(apiUrl("payments/check"), {
-          method: "GET",
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
-
-        const data = await res.json();
-
-        if (data?.isPaid === true || data?.canAccessPremium === true) {
-          return true;
+    try {
+      for (let attempt = 0; attempt < attempts; attempt += 1) {
+        if (attempt > 0 && !(await waitForPollingDelay(controller.signal))) {
+          return "cancelled";
         }
-      } catch (error) {
-        console.warn("Payment status polling failed:", error);
-      }
-    }
+        if (!modalActiveRef.current || controller.signal.aborted) return "cancelled";
 
-    setInstantPaymentStatusMessage(
-      `Payment is still pending. We will unlock premium when ${provider === "jazzcash" ? "JazzCash" : "Easypaisa"} confirms it.`
-    );
-    return false;
+        setInstantPaymentStatusMessage(
+          attempt === 0
+            ? `Payment request sent. Check the ${provider === "jazzcash" ? "JazzCash" : "Easypaisa"} app for this payment.`
+            : `Checking ${provider === "jazzcash" ? "JazzCash" : "Easypaisa"} payment status...`
+        );
+
+        try {
+          const res = await fetch(
+            apiUrl(`payments/check/${provider}/${encodeURIComponent(reference)}`),
+            {
+              method: "GET",
+              headers: { Authorization: `Bearer ${token}` },
+              signal: controller.signal,
+            }
+          );
+
+          const data = await res.json();
+          if (res.status === 400 || res.status === 404) return "failed";
+          if (!res.ok) throw new Error(data?.message || "Payment status check failed.");
+          if (data?.provider !== provider || data?.reference !== reference) return "failed";
+          if (data?.paymentStatus === "paid") return "paid";
+          if (data?.paymentStatus !== "pending") return "failed";
+        } catch (error) {
+          if (controller.signal.aborted || error?.name === "AbortError") return "cancelled";
+          console.warn("Payment status polling failed:", error);
+        }
+
+        if (!modalActiveRef.current || controller.signal.aborted) return "cancelled";
+      }
+
+      if (modalActiveRef.current && !controller.signal.aborted) {
+        setInstantPaymentStatusMessage(
+          `Payment is still pending. We will unlock premium when ${provider === "jazzcash" ? "JazzCash" : "Easypaisa"} confirms it.`
+        );
+      }
+      return "pending";
+    } finally {
+      if (pollingControllerRef.current === controller) pollingControllerRef.current = null;
+    }
   };
 
   const startEasyPaisaPayment = async () => {
@@ -184,6 +233,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
           currency: paymentCurrency,
         }),
       });
+      if (!modalActiveRef.current) return;
 
       const responseText = await res.text();
       let data = {};
@@ -203,6 +253,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
         setInstantPaymentLoading(false);
         return;
       }
+      if (!data?.orderId) throw new Error("Easypaisa did not return a payment reference.");
 
       setStatus("pending");
       setInstantPaymentDetails({
@@ -221,21 +272,32 @@ export default function PaymentModal({ onClose, onSuccess }) {
           : "Payment request sent. Open the Easypaisa app for this mobile number and approve the payment."
       );
 
-      const unlocked = await pollPremiumAccess();
+      const pollResult = await pollPremiumAccess("easypaisa", data.orderId);
+      if (pollResult === "cancelled" || !modalActiveRef.current) return;
       setInstantPaymentLoading(false);
-      setInstantPaymentStatusMessage("");
 
-      if (unlocked) {
+      if (pollResult === "paid") {
+        setInstantPaymentStatusMessage("");
         await refreshUser();
+        if (!modalActiveRef.current) return;
         if (typeof onSuccess === "function") {
           onSuccess();
         }
-        onClose();
+        closeModal();
         return;
       }
 
+      if (pollResult === "failed") {
+        setStatus("idle");
+        setInstantPaymentDetails(null);
+        setInstantPaymentStatusMessage("Easypaisa payment failed. You can try again.");
+        return;
+      }
+
+      setInstantPaymentStatusMessage("");
       setShowPendingPopup(true);
     } catch (err) {
+      if (!modalActiveRef.current) return;
       setInstantPaymentLoading(false);
       setInstantPaymentStatusMessage("");
       console.error("Easypaisa error:", err);
@@ -268,21 +330,35 @@ export default function PaymentModal({ onClose, onSuccess }) {
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
         body: JSON.stringify({ mobileNumber, cnicLast6 }),
       });
+      if (!modalActiveRef.current) return;
       const data = await response.json();
       if (!response.ok || !data?.success) throw new Error(data?.message || "Unable to start JazzCash wallet payment.");
+      if (!data?.orderId) throw new Error("JazzCash did not return a payment reference.");
       setStatus("pending");
       setInstantPaymentDetails({ provider: "jazzcash", orderId: data.orderId });
-      const unlocked = await pollPremiumAccess(20, "jazzcash");
+      const pollResult = await pollPremiumAccess("jazzcash", data.orderId);
+      if (pollResult === "cancelled" || !modalActiveRef.current) return;
       setInstantPaymentLoading(false);
-      setInstantPaymentStatusMessage("");
-      if (unlocked) {
+      if (pollResult === "paid") {
+        setInstantPaymentStatusMessage("");
         await refreshUser();
+        if (!modalActiveRef.current) return;
         onSuccess?.();
-        onClose();
-      } else {
-        setShowPendingPopup(true);
+        closeModal();
+        return;
       }
+
+      if (pollResult === "failed") {
+        setStatus("idle");
+        setInstantPaymentDetails(null);
+        setInstantPaymentStatusMessage("JazzCash payment failed. You can try again.");
+        return;
+      }
+
+      setInstantPaymentStatusMessage("");
+      setShowPendingPopup(true);
     } catch (error) {
+      if (!modalActiveRef.current) return;
       setInstantPaymentLoading(false);
       setInstantPaymentStatusMessage("");
       alert(error.message || "Unable to start JazzCash wallet payment.");
@@ -807,7 +883,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
                 className="unlock-btn"
                 onClick={() => {
                   setShowPendingPopup(false);
-                  onClose(); // close payment modal
+                  closeModal();
                 }}
               >
                 OK
@@ -837,7 +913,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
         )}
 
         {!loading && status === "idle" && (
-          <button className="close-btn-1" onClick={onClose}>
+          <button className="close-btn-1" onClick={closeModal}>
             Cancel
           </button>
         )}
