@@ -40,7 +40,8 @@ export default function PaymentModal({ onClose, onSuccess }) {
   const [jazzcashCnic, setJazzcashCnic] = useState("");
   const pollingControllerRef = useRef(null);
   const modalActiveRef = useRef(true);
-  const [instantPaymentLoading, setInstantPaymentLoading] = useState(false);
+  const [instantPaymentLoadingProvider, setInstantPaymentLoadingProvider] = useState(null);
+  const instantPaymentLoading = Boolean(instantPaymentLoadingProvider);
   const [instantPaymentStatusMessage, setInstantPaymentStatusMessage] = useState("");
   const [instantPaymentDetails, setInstantPaymentDetails] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -209,7 +210,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
       return;
     }
 
-    setInstantPaymentLoading(true);
+    setInstantPaymentLoadingProvider("easypaisa");
     setInstantPaymentStatusMessage("");
     setInstantPaymentDetails(null);
 
@@ -217,7 +218,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
       const token = localStorage.getItem("token");
       if (!token) {
         alert("Please login again");
-        setInstantPaymentLoading(false);
+        setInstantPaymentLoadingProvider(null);
         return;
       }
 
@@ -250,7 +251,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
         } else {
           alert(data?.message || "Unable to start Easypaisa payment");
         }
-        setInstantPaymentLoading(false);
+        setInstantPaymentLoadingProvider(null);
         return;
       }
       if (!data?.orderId) throw new Error("Easypaisa did not return a payment reference.");
@@ -274,7 +275,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
 
       const pollResult = await pollPremiumAccess("easypaisa", data.orderId);
       if (pollResult === "cancelled" || !modalActiveRef.current) return;
-      setInstantPaymentLoading(false);
+      setInstantPaymentLoadingProvider(null);
 
       if (pollResult === "paid") {
         setInstantPaymentStatusMessage("");
@@ -298,7 +299,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
       setShowPendingPopup(true);
     } catch (err) {
       if (!modalActiveRef.current) return;
-      setInstantPaymentLoading(false);
+      setInstantPaymentLoadingProvider(null);
       setInstantPaymentStatusMessage("");
       console.error("Easypaisa error:", err);
       alert("Something went wrong. Please try again.");
@@ -319,7 +320,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
     }
     const token = localStorage.getItem("token");
     if (!token) return alert("Please login again.");
-    setInstantPaymentLoading(true);
+    setInstantPaymentLoadingProvider("jazzcash-wallet");
     setInstantPaymentStatusMessage("");
     setInstantPaymentDetails(null);
     setStatus("idle");
@@ -338,7 +339,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
       setInstantPaymentDetails({ provider: "jazzcash", orderId: data.orderId });
       const pollResult = await pollPremiumAccess("jazzcash", data.orderId);
       if (pollResult === "cancelled" || !modalActiveRef.current) return;
-      setInstantPaymentLoading(false);
+      setInstantPaymentLoadingProvider(null);
       if (pollResult === "paid") {
         setInstantPaymentStatusMessage("");
         await refreshUser();
@@ -359,7 +360,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
       setShowPendingPopup(true);
     } catch (error) {
       if (!modalActiveRef.current) return;
-      setInstantPaymentLoading(false);
+      setInstantPaymentLoadingProvider(null);
       setInstantPaymentStatusMessage("");
       alert(error.message || "Unable to start JazzCash wallet payment.");
     }
@@ -369,7 +370,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
     if (instantPaymentLoading) return;
     const token = localStorage.getItem("token");
     if (!token) return alert("Please login again.");
-    setInstantPaymentLoading(true);
+    setInstantPaymentLoadingProvider("jazzcash-card");
     try {
       const response = await fetch(apiUrl("jazzcash/card/create-payment"), {
         method: "POST",
@@ -393,7 +394,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
       document.body.appendChild(form);
       form.submit();
     } catch (error) {
-      setInstantPaymentLoading(false);
+      setInstantPaymentLoadingProvider(null);
       alert(error.message || "Unable to start JazzCash card checkout.");
     }
   };
@@ -673,7 +674,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
               disabled={instantPaymentLoading || !easypaisaMobile.trim()}
               onClick={startEasyPaisaPayment}
             >
-              {instantPaymentLoading
+              {instantPaymentLoadingProvider === "easypaisa"
                 ? "Waiting for Easypaisa approval..."
                 : `Pay ${easypaisaPaymentPrice} with Easypaisa App`}
             </button>
@@ -712,7 +713,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
               disabled={instantPaymentLoading || !jazzcashMobile.trim() || jazzcashCnic.length !== 6}
               onClick={startJazzCashWalletPayment}
             >
-              {instantPaymentLoading ? "Connecting to JazzCash..." : `Pay ${paymentPrice} with JazzCash Wallet`}
+              {instantPaymentLoadingProvider === "jazzcash-wallet" ? "Connecting to JazzCash..." : `Pay ${paymentPrice} with JazzCash Wallet`}
             </button>
             <button
               type="button"
@@ -721,7 +722,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
               onClick={startJazzCashCardPayment}
             >
               <FiCreditCard aria-hidden="true" />
-              <span>{instantPaymentLoading ? "Opening JazzCash..." : "Credit / Debit Card"}</span>
+              <span>{instantPaymentLoadingProvider === "jazzcash-card" ? "Opening JazzCash..." : "Credit / Debit Card"}</span>
               <small>Secure JazzCash hosted checkout</small>
             </button>
             {instantPaymentStatusMessage && (
