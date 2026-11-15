@@ -2,12 +2,14 @@ import { useAuth } from "../context/AuthContext";
 import React, { useEffect, useState, useRef } from "react";
 
 import SignupModal from "../components/auth/SignupModal";
+import ReviewPopup from "../components/review/ReviewPopup";
 import PaymentModal from "../components/payment/PaymentModal";
 import { useReview } from "../context/ReviewContext";
 import "./TemplateLayout.css";
 import { useLocation, useNavigate } from "react-router-dom";
 import API from "../api/authApi";
 import { NON_AI_TEMPLATE_GALLERY } from "../config/templateCatalog";
+import { hasReviewAccess } from "../utils/reviewAccess";
 import { downloadResumeDocx } from "./resumeDocx";
 import { downloadTemplateDocx } from "./templateDocxRegistry";
 
@@ -36,6 +38,7 @@ const TemplateLayout = ({
 
   const [pendingAction, setPendingAction] = useState(null);
   const [showSignupModal, setShowSignupModal] = useState(false);
+  const [showReviewPopup, setShowReviewPopup] = useState(false);
   const [showPaymentModal, setShowPaymentModal] = useState(false);
 
   const resumeRef = React.useRef(null);
@@ -86,7 +89,7 @@ const TemplateLayout = ({
     };
   }, [templateId]);
   
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, isEmailVerified, user } = useAuth();
   const { triggerReview } = useReview();
   const navigate = useNavigate();
   const location = useLocation();
@@ -100,6 +103,7 @@ const TemplateLayout = ({
 
   const runDownload = async (format = "pdf") => {
     const token = localStorage.getItem("token");
+    setPendingAction(format === "word" ? "downloadWord" : "download");
 
     if (!token) {
       setPendingAction(format === "word" ? "downloadWord" : "download");
@@ -121,6 +125,7 @@ const TemplateLayout = ({
         accessRes.data.paymentRequired ||
         accessRes.data.canDownloadPdf === false
       ) {
+        setPendingAction(format === "word" ? "downloadWord" : "download");
         setShowPaymentModal(true);
         return false;
       }
@@ -128,6 +133,7 @@ const TemplateLayout = ({
       console.error("Download access check error:", err.response?.data || err.message);
 
       if (err.response?.status === 402 || err.response?.data?.paymentRequired) {
+        setPendingAction(format === "word" ? "downloadWord" : "download");
         setShowPaymentModal(true);
         return false;
       }
@@ -165,6 +171,7 @@ const TemplateLayout = ({
       console.error("Download mark error:", err.response?.data || err.message);
     }
 
+    setPendingAction(null);
     return true;
   };
 
@@ -197,15 +204,20 @@ const TemplateLayout = ({
 
   const handleDownload = async (format = "pdf") => {
     const token = localStorage.getItem("token");
+    const action = format === "word" ? "downloadWord" : "download";
+    setPendingAction(action);
 
-    if (!token || !isAuthenticated) {
-      setPendingAction(format === "word" ? "downloadWord" : "download");
+    if (!token || !isAuthenticated || !isEmailVerified) {
       window.dispatchEvent(new Event("openSignupModal"));
       return;
     }
 
-    setPendingAction(format === "word" ? "downloadWord" : "download");
-    setShowPaymentModal(true);
+    if (!hasReviewAccess(user)) {
+      setShowReviewPopup(true);
+      return;
+    }
+
+    await runDownload(format);
   };
 
   const continuePendingAction = async () => {
@@ -237,9 +249,18 @@ const TemplateLayout = ({
           return;
         }
 
-        setShowPaymentModal(true);
+        if (hasReviewAccess(user)) {
+          continuePendingAction();
+        } else {
+          setShowReviewPopup(true);
+        }
       }, 500);
     }
+  };
+
+  const handleReviewSuccess = () => {
+    setShowReviewPopup(false);
+    continuePendingAction();
   };
 
   const handlePaymentSuccess = async () => {
@@ -397,8 +418,17 @@ const TemplateLayout = ({
 
       {showSignupModal && (
         <SignupModal
+          initialMode={user && !isEmailVerified ? "verify" : "signup"}
           onClose={() => setShowSignupModal(false)}
           onSuccess={handleSignupSuccess}
+        />
+      )}
+
+      {showReviewPopup && (
+        <ReviewPopup
+          templateId={templateId}
+          onClose={() => setShowReviewPopup(false)}
+          onSuccess={handleReviewSuccess}
         />
       )}
 

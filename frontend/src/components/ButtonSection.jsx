@@ -6,6 +6,8 @@ import { useAuth } from "../context/AuthContext";
 import { useReview } from "../context/ReviewContext";
 import SignupModal from "./auth/SignupModal";
 import PaymentModal from "./payment/PaymentModal";
+import ReviewPopup from "./review/ReviewPopup";
+import { hasReviewAccess } from "../utils/reviewAccess";
 import API from "../api/authApi";
 import { downloadResumeDocx } from "../Template/resumeDocx";
 
@@ -28,6 +30,7 @@ export default function ButtonSection({
   const { triggerReview } = useReview();
   const navigate = useNavigate();
   const [showSignupModal, setShowSignupModal] = useState(false);
+  const [showReviewPopup, setShowReviewPopup] = useState(false);
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [pendingAction, setPendingAction] = useState(null);
   const [paymentConfirmed, setPaymentConfirmed] = useState(false);
@@ -42,8 +45,8 @@ export default function ButtonSection({
       return;
     }
 
-    if (!hasPremiumAccess) {
-      setShowPaymentModal(true);
+    if (!hasReviewAccess(user) && !hasPremiumAccess) {
+      setShowReviewPopup(true);
       return;
     }
 
@@ -123,6 +126,7 @@ export default function ButtonSection({
         console.error("AI download tracking failed:", err.response?.data || err.message);
       }
       triggerReview?.();
+      setPendingAction(null);
     } catch (err) {
       console.error("AI download failed:", err);
       alert("Could not create the download. Please try again.");
@@ -170,7 +174,20 @@ export default function ButtonSection({
       runSaveResume();
       return;
     }
-    setShowPaymentModal(true);
+    if (!hasReviewAccess(user) && !hasPremiumAccess) {
+      setShowReviewPopup(true);
+      return;
+    }
+    if (pendingAction === "pdf" || pendingAction === "word") {
+      runDownload(pendingAction);
+    }
+  };
+
+  const handleReviewSuccess = () => {
+    setShowReviewPopup(false);
+    if (pendingAction === "pdf" || pendingAction === "word") {
+      runDownload(pendingAction);
+    }
   };
 
   const handlePaymentSuccess = async () => {
@@ -215,6 +232,14 @@ export default function ButtonSection({
           initialMode={user && !isEmailVerified ? "verify" : "signup"}
           onClose={() => setShowSignupModal(false)}
           onSuccess={handleSignupSuccess}
+        />
+      )}
+
+      {showReviewPopup && (
+        <ReviewPopup
+          templateId={saveTemplateId}
+          onClose={() => setShowReviewPopup(false)}
+          onSuccess={handleReviewSuccess}
         />
       )}
 
