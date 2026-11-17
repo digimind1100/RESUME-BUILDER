@@ -144,7 +144,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
     onClose();
   };
 
-  const pollPremiumAccess = async (provider, reference, attempts = 20) => {
+  const pollPremiumAccess = async (provider, attempts = 20) => {
     if (!modalActiveRef.current || pollingControllerRef.current) return "cancelled";
     const token = localStorage.getItem("token");
     if (!token) return "failed";
@@ -167,7 +167,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
 
         try {
           const res = await fetch(
-            apiUrl(`payments/check/${provider}/${encodeURIComponent(reference)}`),
+            apiUrl("payments/check"),
             {
               method: "GET",
               headers: { Authorization: `Bearer ${token}` },
@@ -178,9 +178,13 @@ export default function PaymentModal({ onClose, onSuccess }) {
           const data = await res.json();
           if (res.status === 400 || res.status === 404) return "failed";
           if (!res.ok) throw new Error(data?.message || "Payment status check failed.");
-          if (data?.provider !== provider || data?.reference !== reference) return "failed";
-          if (data?.paymentStatus === "paid") return "paid";
-          if (data?.paymentStatus !== "pending") return "failed";
+          if (
+            data?.isPaid === true ||
+            data?.hasPaidAccess === true ||
+            data?.canAccessPremium === true
+          ) {
+            return "paid";
+          }
         } catch (error) {
           if (controller.signal.aborted || error?.name === "AbortError") return "cancelled";
           console.warn("Payment status polling failed:", error);
@@ -273,7 +277,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
           : "Payment request sent. Open the Easypaisa app for this mobile number and approve the payment."
       );
 
-      const pollResult = await pollPremiumAccess("easypaisa", data.orderId);
+      const pollResult = await pollPremiumAccess("easypaisa");
       if (pollResult === "cancelled" || !modalActiveRef.current) return;
       setInstantPaymentLoadingProvider(null);
 
@@ -337,7 +341,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
       if (!data?.orderId) throw new Error("JazzCash did not return a payment reference.");
       setStatus("pending");
       setInstantPaymentDetails({ provider: "jazzcash", orderId: data.orderId });
-      const pollResult = await pollPremiumAccess("jazzcash", data.orderId);
+      const pollResult = await pollPremiumAccess("jazzcash");
       if (pollResult === "cancelled" || !modalActiveRef.current) return;
       setInstantPaymentLoadingProvider(null);
       if (pollResult === "paid") {
