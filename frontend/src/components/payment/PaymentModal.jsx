@@ -379,7 +379,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
       const response = await fetch(apiUrl("jazzcash/card/create-payment"), {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-        body: JSON.stringify({}),
+        body: JSON.stringify({ returnUrl: window.location.href }),
       });
       const data = await response.json();
       if (!response.ok || !data?.success || !data?.action || !data?.fields) {

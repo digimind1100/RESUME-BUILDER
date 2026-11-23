@@ -1,0 +1,63 @@
+.jazzcash-result-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.62);
+}
+
+.jazzcash-result-dialog {
+  width: min(100%, 430px);
+  padding: 30px 26px 24px;
+  border-radius: 16px;
+  background: #fff;
+  color: #142033;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+  text-align: center;
+}
+
+.jazzcash-result-icon {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 14px;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.jazzcash-result-icon.is-success {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.jazzcash-result-icon.is-failure {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.jazzcash-result-dialog h2 {
+  margin: 0 0 10px;
+  font-size: 23px;
+}
+
+.jazzcash-result-dialog p {
+  margin: 0 0 22px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.jazzcash-result-dialog button {
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  border-radius: 10px;
+  background: #0b5ed7;
+  color: #fff;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 700;
+}

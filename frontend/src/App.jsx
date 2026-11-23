@@ -89,6 +89,7 @@ import AtsKeywordsForResumes from "./content-categories/resume-guides/AtsKeyword
 import JobSearchLab from "./pages/JobSearchLab";
 import JobApiLab from "./pages/JobApiLab";
 import JobPost from "./pages/JobPost";
+import JazzCashReturnNotice from "./components/payment/JazzCashReturnNotice";
 const routePrefixes = [
   "/cv-maker",
   "/ai-resume-builder",
@@ -244,6 +245,7 @@ function AppContent() {
   return (
     <>
       {!isAdminRoute && <Navbar />}
+      <JazzCashReturnNotice />
       <ScrollToTop />
       <Toaster position="top-center" />
       <Routes>
