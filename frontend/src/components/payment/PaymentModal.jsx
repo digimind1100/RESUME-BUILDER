@@ -144,7 +144,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
     onClose();
   };
 
-  const pollPremiumAccess = async (provider, attempts = 20) => {
+  const pollPremiumAccess = async (provider, orderId = null, attempts = 20) => {
     if (!modalActiveRef.current || pollingControllerRef.current) return "cancelled";
     const token = localStorage.getItem("token");
     if (!token) return "failed";
@@ -166,18 +166,22 @@ export default function PaymentModal({ onClose, onSuccess }) {
         );
 
         try {
-          const res = await fetch(
-            apiUrl("payments/check"),
-            {
-              method: "GET",
-              headers: { Authorization: `Bearer ${token}` },
-              signal: controller.signal,
-            }
-          );
+          const statusUrl = provider === "jazzcash" && orderId
+            ? apiUrl(`jazzcash/return-status/${encodeURIComponent(orderId)}`)
+            : apiUrl("payments/check");
+          const res = await fetch(statusUrl, {
+            method: "GET",
+            headers: { Authorization: `Bearer ${token}` },
+            signal: controller.signal,
+          });
 
           const data = await res.json();
           if (res.status === 400 || res.status === 404) return "failed";
           if (!res.ok) throw new Error(data?.message || "Payment status check failed.");
+          if (provider === "jazzcash" && orderId) {
+            if (data?.status === "success") return "paid";
+            if (data?.status === "failed") return "failed";
+          }
           if (
             data?.isPaid === true ||
             data?.hasPaidAccess === true ||
@@ -341,11 +345,14 @@ export default function PaymentModal({ onClose, onSuccess }) {
       if (!data?.orderId) throw new Error("JazzCash did not return a payment reference.");
       setStatus("pending");
       setInstantPaymentDetails({ provider: "jazzcash", orderId: data.orderId });
-      const pollResult = await pollPremiumAccess("jazzcash");
+      const pollResult = await pollPremiumAccess("jazzcash", data.orderId);
       if (pollResult === "cancelled" || !modalActiveRef.current) return;
       setInstantPaymentLoadingProvider(null);
       if (pollResult === "paid") {
         setInstantPaymentStatusMessage("");
+        window.dispatchEvent(new CustomEvent("payment-result", {
+          detail: { provider: "jazzcash", status: "success" },
+        }));
         await refreshUser();
         if (!modalActiveRef.current) return;
         onSuccess?.();
@@ -357,6 +364,9 @@ export default function PaymentModal({ onClose, onSuccess }) {
         setStatus("idle");
         setInstantPaymentDetails(null);
         setInstantPaymentStatusMessage("JazzCash payment failed. You can try again.");
+        window.dispatchEvent(new CustomEvent("payment-result", {
+          detail: { provider: "jazzcash", status: "failed" },
+        }));
         return;
       }
 

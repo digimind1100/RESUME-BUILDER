@@ -17,6 +17,16 @@ export default function JazzCashReturnNotice() {
   }, [refreshUser]);
 
   useEffect(() => {
+    const handlePaymentResult = (event) => {
+      if (event.detail?.provider === "jazzcash") {
+        setResult(event.detail.status === "success" ? "success" : "failed");
+      }
+    };
+    window.addEventListener("payment-result", handlePaymentResult);
+    return () => window.removeEventListener("payment-result", handlePaymentResult);
+  }, []);
+
+  useEffect(() => {
     const returnParams = new URLSearchParams(location.search);
     if (returnParams.get("provider") !== "jazzcash") return;
 
