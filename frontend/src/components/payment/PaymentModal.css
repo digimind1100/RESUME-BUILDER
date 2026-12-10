@@ -627,16 +627,21 @@
 .payment-action-panel {
   min-height: 0;
   max-height: none;
-  overflow-y: auto;
-  padding: clamp(28px, 5.5vw, 76px) clamp(24px, 7vw, 104px);
-  scrollbar-gutter: stable;
-  background: #fff;
+  overflow: hidden;
+  padding: clamp(24px, 3.4vh, 42px) clamp(28px, 5vw, 72px);
+  background:
+    radial-gradient(circle at 95% 5%, rgba(16, 163, 127, 0.13), transparent 32%),
+    linear-gradient(155deg, #202123 0%, #171819 100%);
   text-align: left;
+  color: #ececf1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .payment-action-panel .payment-title {
   margin: 0 0 8px;
-  color: #202123;
+  color: #fff;
   font-family: inherit;
   font-size: clamp(25px, 2.7vw, 34px);
   font-weight: 650;
@@ -644,26 +649,28 @@
 }
 
 .payment-action-panel .payment-subtitle {
-  margin: 0 0 24px;
-  color: #6b6d72;
+  margin: 0 0 18px;
+  color: #b9bbc1;
   font-size: 14px;
 }
 
 .payment-action-panel .payment-price-card {
   margin: 0 0 12px;
   padding: 18px 20px;
-  border: 1px solid #e5e5e7;
+  border: 1px solid rgba(255, 255, 255, 0.13);
   border-radius: 16px;
-  background: #fafafa;
+  background: rgba(255, 255, 255, 0.055);
   box-shadow: none;
 }
 
-.payment-action-panel .payment-sale-price { color: #202123; }
-.payment-action-panel .payment-price { color: #202123; text-align: left; }
+.payment-action-panel .payment-sale-price { color: #fff; }
+.payment-action-panel .payment-price { color: #fff; text-align: left; }
+.payment-action-panel .payment-price-caption { color: #b9bbc1; }
+.payment-action-panel .payment-original-price { color: #92949b; }
 
 .payment-action-panel .payment-note {
   margin: 0 0 22px;
-  color: #77797e;
+  color: #a9abb1;
   font-size: 12px;
   text-align: left;
 }
@@ -672,13 +679,13 @@
   margin: 0 0 14px;
   padding: 18px;
   gap: 12px;
-  border: 1px solid #e5e5e7;
+  border: 1px solid rgba(255, 255, 255, 0.13);
   border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.035);
+  background: rgba(255, 255, 255, 0.055);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 }
 
-.payment-action-panel .instant-payment-box strong { color: #202123; font-size: 14px; }
+.payment-action-panel .instant-payment-box strong { color: #f3f4f6; font-size: 14px; }
 
 .payment-action-panel .instant-payment-heading { gap: 12px; }
 
@@ -686,20 +693,22 @@
   width: 36px;
   height: 36px;
   padding: 3px;
-  border: 1px solid #eeeeef;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 10px;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.95);
   object-fit: contain;
 }
 
 .payment-action-panel .promo-input {
   min-height: 46px;
   padding: 12px 14px;
-  border: 1px solid #d9dadd;
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 11px;
-  background: #fff;
-  color: #202123;
+  background: #2b2c2f;
+  color: #f3f4f6;
 }
+
+.payment-action-panel .promo-input::placeholder { color: #a4a6ad; }
 
 .payment-action-panel .promo-input:focus {
   border-color: #10a37f;
@@ -731,9 +740,9 @@
   padding: 13px 15px;
   border: 1px solid #d9dadd;
   border-radius: 13px;
-  background: linear-gradient(135deg, #fff 0%, #f8f9f8 100%);
-  box-shadow: 0 5px 14px rgba(32, 33, 35, 0.05);
-  color: #202123;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(16, 163, 127, 0.08) 100%);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.14);
+  color: #f3f4f6;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
@@ -743,8 +752,8 @@
   color: #10a37f;
 }
 
-.payment-action-panel .jazzcash-card-option span { color: #202123; font-weight: 700; }
-.payment-action-panel .jazzcash-card-option small { color: #77797e; }
+.payment-action-panel .jazzcash-card-option span { color: #f3f4f6; font-weight: 700; }
+.payment-action-panel .jazzcash-card-option small { color: #b9bbc1; }
 
 .payment-action-panel .jazzcash-card-option:hover:not(:disabled) {
   transform: translateY(-1px);
@@ -756,18 +765,106 @@
 
 .payment-action-panel .lemon-payment-option,
 .payment-action-panel .payment-option {
-  border-color: #e1e2e4;
+  border-color: rgba(255, 255, 255, 0.15);
   border-radius: 12px;
-  background: #fff;
-  color: #202123;
+  background: rgba(255, 255, 255, 0.055);
+  color: #f3f4f6;
 }
 
+.payment-action-panel .payment-option-button svg { color: #75d5bb; }
+.payment-action-panel .payment-option small { color: #b9bbc1; }
 .payment-action-panel .payment-option:hover { border-color: #10a37f; }
-.payment-action-panel .payment-option.active { border-color: #10a37f; background: #f1faf7; }
+.payment-action-panel .payment-option.active { border-color: #10a37f; background: rgba(16, 163, 127, 0.14); }
 .payment-action-panel .payment-methods { gap: 9px; margin: 0 0 18px; }
-.payment-action-panel .payment-instructions { border-color: #dfe7e3; border-radius: 12px; background: #f8fbf9; text-align: left; }
-.payment-action-panel .close-btn-1 { display: block; margin: 18px auto 0; color: #6b6d72; text-decoration: none; }
-.payment-action-panel .promo-toggle-btn { color: #0e8f70; }
+.payment-action-panel .payment-instructions { border-color: rgba(255, 255, 255, 0.14); border-radius: 12px; background: rgba(255, 255, 255, 0.06); color: #d0d1d5; text-align: left; }
+.payment-action-panel .payment-instructions strong { color: #fff; }
+.payment-action-panel .instant-payment-status { color: #c4c6cb; }
+.payment-action-panel .payment-success { background: rgba(16, 163, 127, 0.16); color: #a5ead5; }
+.payment-action-panel .payment-success small { color: #a5ead5; }
+.payment-action-panel .close-btn-1 { display: block; margin: 12px auto 0; color: #c4c6cb; text-decoration: none; }
+.payment-action-panel .promo-toggle-btn { color: #75d5bb; }
+
+@media (min-width: 1024px) {
+  .payment-action-panel.payment-action-pakistan {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-content: center;
+    align-items: start;
+    column-gap: 16px;
+    row-gap: 0;
+  }
+
+  .payment-action-pakistan > .payment-title,
+  .payment-action-pakistan > .payment-subtitle,
+  .payment-action-pakistan > .payment-price-card,
+  .payment-action-pakistan > .payment-note,
+  .payment-action-pakistan > .promo-toggle-btn,
+  .payment-action-pakistan > .close-btn-1,
+  .payment-action-pakistan > .pending-popup-overlay,
+  .payment-action-pakistan > .payment-success {
+    grid-column: 1 / -1;
+  }
+
+  .payment-action-pakistan > .payment-title { margin-bottom: 5px; }
+  .payment-action-pakistan > .payment-subtitle { margin-bottom: 12px; }
+  .payment-action-pakistan > .payment-price-card { padding: 12px 16px; margin-bottom: 8px; }
+  .payment-action-pakistan > .payment-note { margin-bottom: 12px; }
+  .payment-action-panel .easypaisa-payment-box,
+  .payment-action-panel .jazzcash-payment-box { height: 100%; margin-bottom: 0; padding: 14px; gap: 9px; }
+  .payment-action-panel .easypaisa-payment-box .promo-input,
+  .payment-action-panel .jazzcash-payment-box .promo-input { min-height: 40px; padding: 9px 11px; font-size: 12px; }
+  .payment-action-panel .easypaisa-payment-box .unlock-btn,
+  .payment-action-panel .jazzcash-payment-box .unlock-btn { min-height: 42px; padding: 10px 11px; font-size: 12px; }
+  .payment-action-panel .jazzcash-card-option { min-height: 56px; padding: 9px 11px; }
+  .payment-action-panel .jazzcash-card-option small { font-size: 10px; }
+  .payment-action-panel .promo-toggle-btn { grid-column: 1 / -1; margin-top: 10px; }
+  .payment-action-panel .close-btn-1 { grid-column: 1 / -1; }
+}
+
+@media (min-width: 821px) and (max-width: 1023px) {
+  .payment-action-panel.payment-action-pakistan {
+    display: flex;
+    padding: 16px 28px;
+    overflow: hidden;
+  }
+
+  .payment-action-panel .easypaisa-payment-box,
+  .payment-action-panel .jazzcash-payment-box {
+    padding: 11px 13px;
+    gap: 7px;
+  }
+
+  .payment-action-panel .easypaisa-payment-box .promo-input,
+  .payment-action-panel .jazzcash-payment-box .promo-input {
+    min-height: 38px;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .payment-action-panel .easypaisa-payment-box .unlock-btn,
+  .payment-action-panel .jazzcash-payment-box .unlock-btn {
+    min-height: 40px;
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 681px) and (max-height: 700px) {
+  .payment-action-panel.payment-action-pakistan { padding-top: 12px; padding-bottom: 12px; }
+  .payment-action-panel .payment-subtitle { margin-bottom: 8px; }
+  .payment-action-panel .payment-price-card { padding-top: 9px; padding-bottom: 9px; }
+  .payment-action-panel .payment-note { margin-bottom: 8px; }
+  .payment-action-panel .easypaisa-payment-box,
+  .payment-action-panel .jazzcash-payment-box { padding-top: 9px; padding-bottom: 9px; gap: 6px; }
+  .payment-action-panel .instant-payment-heading img { width: 30px; height: 30px; }
+  .payment-action-panel .easypaisa-payment-box .promo-input,
+  .payment-action-panel .jazzcash-payment-box .promo-input { min-height: 34px; padding-top: 6px; padding-bottom: 6px; }
+  .payment-action-panel .easypaisa-payment-box .unlock-btn,
+  .payment-action-panel .jazzcash-payment-box .unlock-btn { min-height: 36px; padding-top: 7px; padding-bottom: 7px; }
+  .payment-action-panel .jazzcash-card-option { min-height: 48px; }
+  .payment-action-panel .promo-toggle-btn { margin-top: 4px; }
+  .payment-action-panel .close-btn-1 { margin-top: 5px; }
+}
 
 @media (max-width: 820px) {
   .payment-modal.premium {
@@ -804,6 +901,9 @@
   .payment-action-panel {
     padding: 26px 20px calc(28px + env(safe-area-inset-bottom));
     overflow: visible;
+    background:
+      radial-gradient(circle at 95% 5%, rgba(16, 163, 127, 0.13), transparent 32%),
+      linear-gradient(155deg, #202123 0%, #171819 100%);
   }
 
   .payment-action-panel .instant-payment-box { padding: 15px; }

@@ -637,7 +637,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
           </div>
         </div>
 
-        <div className="payment-action-panel">
+        <div className={`payment-action-panel ${isPakistanVisitor ? "payment-action-pakistan" : "payment-action-international"}`}>
         <h2 className="payment-title">Unlock Resume</h2>
         <p className="payment-subtitle">
           One-time payment to unlock full editing
@@ -669,7 +669,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
         </div>
 
         {status === "idle" && isPakistanVisitor && (
-          <div className="instant-payment-box">
+          <div className="instant-payment-box easypaisa-payment-box">
             <div className="instant-payment-heading">
               <img src={easypaisaLogo} alt="Easypaisa" />
               <strong>Easypaisa App Payment</strong>
@@ -699,7 +699,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
         )}
 
         {status === "idle" && isPakistanVisitor && (
-          <div className="instant-payment-box">
+          <div className="instant-payment-box jazzcash-payment-box">
             <div className="instant-payment-heading">
               <img src={jazzcashLogo} alt="JazzCash" />
               <strong>JazzCash Wallet</strong>
