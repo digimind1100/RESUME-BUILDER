@@ -5,6 +5,8 @@ import "./PaymentModal.css";
 
 import easypaisaLogo from "../../assets/payments/easypaisa.png";
 import jazzcashLogo from "../../assets/payments/jazzcash.png";
+import hblLogo from "../../assets/payments/hbl-logo.png";
+import hblQrCode from "../../assets/payments/hbl-qr-rs10.jpeg";
 
 import { useAuth } from "../../context/AuthContext";
 import { apiUrl } from "../../api/apiBase";
@@ -743,6 +745,37 @@ export default function PaymentModal({ onClose, onSuccess }) {
               <p className="instant-payment-status">{instantPaymentStatusMessage}</p>
             )}
           </div>
+        )}
+
+        {status === "idle" && isPakistanVisitor && (
+          <section className="hbl-payment-card" aria-labelledby="hbl-payment-title">
+            <div className="hbl-payment-header">
+              <img src={hblLogo} alt="HBL" />
+              <div>
+                <span className="hbl-payment-eyebrow">Scan &amp; pay</span>
+                <h3 id="hbl-payment-title">HBL Payment QR</h3>
+              </div>
+              <span className="hbl-payment-amount">PKR 10</span>
+            </div>
+            <div className="hbl-payment-content">
+              <img className="hbl-payment-qr" src={hblQrCode} alt="HBL payment QR code for PKR 10" />
+              <div className="hbl-payment-details">
+                <p>Open your banking app, scan this QR code, and complete the PKR 10 payment.</p>
+                <ol>
+                  <li>Scan the QR with your banking app.</li>
+                  <li>Confirm the amount is PKR 10 and pay.</li>
+                  <li>Email your transaction reference and payment proof for manual verification.</li>
+                </ol>
+                <a
+                  className="hbl-payment-support"
+                  href="mailto:contact@resumebuilder.pk?subject=HBL%20QR%20payment%20verification"
+                >
+                  Send payment proof
+                </a>
+                <p className="hbl-payment-expiry">QR code expires on 20 December 2026.</p>
+              </div>
+            </div>
+          </section>
         )}
 
         {status === "idle" && !isPakistanVisitor && (
