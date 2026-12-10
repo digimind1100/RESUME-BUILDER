@@ -731,7 +731,7 @@ export default function PaymentModal({ onClose, onSuccess }) {
             </button>
             <button
               type="button"
-              className="payment-option payment-option-button"
+              className="payment-option payment-option-button jazzcash-card-option"
               disabled={instantPaymentLoading}
               onClick={startJazzCashCardPayment}
             >
