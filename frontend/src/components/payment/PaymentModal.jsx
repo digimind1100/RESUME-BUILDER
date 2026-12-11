@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { FiAward, FiCheckCircle, FiClock, FiCreditCard, FiShield, FiTag, FiZap } from "react-icons/fi";
+import { SiMastercard, SiVisa } from "react-icons/si";
 import "./PaymentModal.css";
 
 import easypaisaLogo from "../../assets/payments/easypaisa.png";
@@ -738,6 +739,10 @@ export default function PaymentModal({ onClose, onSuccess }) {
               <FiCreditCard aria-hidden="true" />
               <span>{instantPaymentLoadingProvider === "jazzcash-card" ? "Opening JazzCash..." : "Credit / Debit Card"}</span>
               <small>Secure JazzCash hosted checkout</small>
+              <span className="card-network-logos" aria-label="Visa and Mastercard accepted">
+                <SiVisa className="visa-network-logo" aria-hidden="true" />
+                <SiMastercard className="mastercard-network-logo" aria-hidden="true" />
+              </span>
             </button>
             {instantPaymentStatusMessage && (
               <p className="instant-payment-status">{instantPaymentStatusMessage}</p>

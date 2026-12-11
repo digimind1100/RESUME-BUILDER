@@ -755,6 +755,25 @@
 .payment-action-panel .jazzcash-card-option span { color: #f3f4f6; font-weight: 700; }
 .payment-action-panel .jazzcash-card-option small { color: #b9bbc1; }
 
+.payment-action-panel .card-network-logos {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 10px;
+  flex: 0 0 auto;
+}
+
+.payment-action-panel .card-network-logos svg {
+  width: 38px;
+  height: 25px;
+  padding: 4px 5px;
+  border-radius: 5px;
+  background: #fff;
+}
+
+.payment-action-panel .card-network-logos .visa-network-logo { color: #1a1f71; }
+.payment-action-panel .card-network-logos .mastercard-network-logo { color: #eb001b; }
+
 .payment-action-panel .jazzcash-card-option:hover:not(:disabled) {
   transform: translateY(-1px);
   border-color: #10a37f;
@@ -919,6 +938,7 @@
   .payment-action-panel .instant-payment-box { padding: 15px; }
   .payment-action-panel .jazzcash-card-option { flex-wrap: wrap; }
   .payment-action-panel .jazzcash-card-option small { margin-left: 34px; width: 100%; }
+  .payment-action-panel .card-network-logos { margin-left: 34px; }
 }
 
 @media (max-width: 380px) {
