@@ -53,7 +53,8 @@ export function contentBlocks(data, includeEmpty = false) {
     for(const cells of [primary,secondary])if(cells.length)blocks.push({kind:'contactRow',column:'header',cells:cells.map(cell=>({...cell,weight:1})),paddingTop:4});
   } else if (contact.length) blocks.push({ kind: 'contactRow', column: 'header', cells: contact });
   if (blocks.length) { blocks[0].borderTop = true; blocks[0].borderTopPadding = 0; blocks.at(-1).borderBottom = true; }
-  const achievements = (data.achievements || []).map((entry,i) => ({ entry, i })).filter(({entry}) => hasContent(entry) || includeEmpty);
+  const hiddenSections = new Set(data.hiddenSections || []);
+  const achievements = hiddenSections.has('achievements') ? [] : (data.achievements || []).map((entry,i) => ({ entry, i })).filter(({entry}) => hasContent(entry) || includeEmpty);
   if (achievements.length) {
     const headingStyle = style('heading');
     // Match visible uppercase text bounds (Helvetica Bold cap height: 718/1000).
@@ -108,7 +109,7 @@ export function contentBlocks(data, includeEmpty = false) {
     heading('Skills','skills','skills');
     for(let i=0;i<skills.length;i++) blocks.push({kind:'skills',column:'skills',columns:1,groups:skills.slice(i,i+1).map(({entry,i})=>({fields:[field(entry.title,['skills',i,'title'],'pairTitle'),field(entry.detail,['skills',i,'detail'],'pair')]}))});
   }
-  const tools=(data.tools || []).map((entry,i)=>({entry,i})).filter(({entry})=>hasContent(entry)||includeEmpty);
+  const tools=hiddenSections.has('tools') ? [] : (data.tools || []).map((entry,i)=>({entry,i})).filter(({entry})=>hasContent(entry)||includeEmpty);
   if(tools.length) {
     heading('Tools & Platforms','right','tools');
     const badges = ['C','M','N','Z','arrow','A'];
@@ -116,8 +117,8 @@ export function contentBlocks(data, includeEmpty = false) {
     const stackedTools = [...tools.filter(({i})=>i%2===0), ...tools.filter(({i})=>i%2===1)];
     for(let n=0;n<stackedTools.length;n++) blocks.push({kind:'tools',column:'right',columns:1,groups:stackedTools.slice(n,n+1).map(({entry,i})=>({badge:badges[i] || entry.title?.charAt(0) || 'T',fields:[field(entry.title,['tools',i,'title'],'toolTitle',{uppercase:true}),field(entry.detail,['tools',i,'detail'],'toolDetail')]}))});
   }
-  pairs('Certifications','certifications','right');
-  jobs('Additional Experience','additional','right');
+  if (!hiddenSections.has('certifications')) pairs('Certifications','certifications','right');
+  if (!hiddenSections.has('additional')) jobs('Additional Experience','additional','right');
   pairs('Education','education','footer');
   return blocks;
 }
