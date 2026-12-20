@@ -113,9 +113,9 @@ const TemplateLayout = ({
       return;
     }
 
-    // International resume downloads are currently free. Keep the existing
-    // download-access/payment gate for visitors in Pakistan only.
-    if (isPakistanVisitor) try {
+    // Ask the server to enforce the account's remaining free downloads before
+    // generating a file, including for international visitors.
+    try {
       const accessRes = await API.get(
         "/stats/download/access",
         {
@@ -130,7 +130,12 @@ const TemplateLayout = ({
         accessRes.data.canDownloadPdf === false
       ) {
         setPendingAction(format === "word" ? "downloadWord" : "download");
-        setShowPaymentModal(true);
+        if (isPakistanVisitor) {
+          setShowPaymentModal(true);
+        } else {
+          alert("You have used all 3 free downloads available after submitting a review.");
+          setPendingAction(null);
+        }
         return false;
       }
     } catch (err) {
@@ -138,7 +143,12 @@ const TemplateLayout = ({
 
       if (err.response?.status === 402 || err.response?.data?.paymentRequired) {
         setPendingAction(format === "word" ? "downloadWord" : "download");
-        setShowPaymentModal(true);
+        if (isPakistanVisitor) {
+          setShowPaymentModal(true);
+        } else {
+          alert(err.response?.data?.message || "You have used all 3 free downloads available after submitting a review.");
+          setPendingAction(null);
+        }
         return false;
       }
 
