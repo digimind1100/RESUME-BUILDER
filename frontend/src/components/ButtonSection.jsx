@@ -10,6 +10,7 @@ import ReviewPopup from "./review/ReviewPopup";
 import { hasReviewAccess } from "../utils/reviewAccess";
 import API from "../api/authApi";
 import { downloadResumeDocx } from "../Template/resumeDocx";
+import usePakistanVisitor from "../hooks/usePakistanVisitor";
 
 const hasActivePremium = (user) => Boolean(
   user?.isPaid && user?.accessUntil && new Date(user.accessUntil).getTime() > Date.now()
@@ -27,6 +28,7 @@ export default function ButtonSection({
   canDownloadPremium = false,
 }) {
   const { user, isEmailVerified, refreshUser } = useAuth();
+  const { isPakistanVisitor } = usePakistanVisitor();
   const { triggerReview } = useReview();
   const navigate = useNavigate();
   const [showSignupModal, setShowSignupModal] = useState(false);
@@ -61,7 +63,9 @@ export default function ButtonSection({
       return;
     }
 
-    try {
+    // International resume downloads are currently free. Keep the existing
+    // download-access/payment gate for visitors in Pakistan only.
+    if (isPakistanVisitor) try {
       const accessRes = await API.get("/stats/download/access", {
         headers: { Authorization: `Bearer ${token}` },
       });

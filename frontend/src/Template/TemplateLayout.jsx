@@ -10,6 +10,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import API from "../api/authApi";
 import { NON_AI_TEMPLATE_GALLERY } from "../config/templateCatalog";
 import { hasReviewAccess } from "../utils/reviewAccess";
+import usePakistanVisitor from "../hooks/usePakistanVisitor";
 import { downloadResumeDocx } from "./resumeDocx";
 import { downloadTemplateDocx } from "./templateDocxRegistry";
 
@@ -90,6 +91,7 @@ const TemplateLayout = ({
   }, [templateId]);
   
   const { isAuthenticated, isEmailVerified, user } = useAuth();
+  const { isPakistanVisitor } = usePakistanVisitor();
   const { triggerReview } = useReview();
   const navigate = useNavigate();
   const location = useLocation();
@@ -111,7 +113,9 @@ const TemplateLayout = ({
       return;
     }
 
-    try {
+    // International resume downloads are currently free. Keep the existing
+    // download-access/payment gate for visitors in Pakistan only.
+    if (isPakistanVisitor) try {
       const accessRes = await API.get(
         "/stats/download/access",
         {
