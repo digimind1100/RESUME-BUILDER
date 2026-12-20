@@ -75,7 +75,7 @@ export default function ButtonSection({
         if (isPakistanVisitor) {
           setShowPaymentModal(true);
         } else {
-          alert("You have used all 3 free downloads available after submitting a review.");
+          alert("You have used your 1 free download available after submitting a review.");
           setPendingAction(null);
         }
         return;
@@ -87,7 +87,7 @@ export default function ButtonSection({
         if (isPakistanVisitor) {
           setShowPaymentModal(true);
         } else {
-          alert(err.response?.data?.message || "You have used all 3 free downloads available after submitting a review.");
+          alert(err.response?.data?.message || "You have used your 1 free download available after submitting a review.");
           setPendingAction(null);
         }
       } else {
