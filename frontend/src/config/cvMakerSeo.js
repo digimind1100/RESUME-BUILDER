@@ -1,7 +1,7 @@
 export const cvMakerSeo = {
-  name: "CV Maker Online - Create a Professional CV",
-  title: "CV Maker Online - Create a Professional CV | ResumeBuilder.pk",
+  name: "Free CV Maker Online in Pakistan | Free PDF Download",
+  title: "Free CV Maker Online in Pakistan | Free PDF Download",
   description:
-    "Create a professional CV online with ResumeBuilder.pk. Choose modern CV templates, edit your details easily, and download your CV as PDF.",
+    "Create a professional CV with our free online CV maker. Choose a template, customize your details, and download your CV as a PDF for free.",
   url: "https://www.resumebuilder.pk/cv-maker",
 };

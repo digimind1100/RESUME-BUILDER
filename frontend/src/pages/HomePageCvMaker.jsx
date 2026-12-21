@@ -15,6 +15,26 @@ import Footer from "../components/Footer";
 
 const cvMakerFaqs = [
   {
+    "question": "Is this CV maker completely free?",
+    "answer": "You can use the CV maker to create and edit your CV, and each user receives one free PDF download. Additional PDF downloads may require a premium plan, so free downloads are not unlimited."
+  },
+  {
+    "question": "Can I download my CV as a PDF for free?",
+    "answer": "Yes. Each user can download one completed CV as a PDF for free. Additional PDF downloads may require a premium plan."
+  },
+  {
+    "question": "How can I create a CV online for free?",
+    "answer": "Choose a CV template, enter your personal details, and add your education, experience, and skills. Review and customize your CV, then use your one free PDF download when it is ready."
+  },
+  {
+    "question": "Can I edit my CV before downloading it?",
+    "answer": "Yes. You can customize your CV details and review the layout before downloading the completed document."
+  },
+  {
+    "question": "Do I need to pay to use the CV maker?",
+    "answer": "You can create and edit a CV without payment and receive one free PDF download. A premium plan may be needed for additional PDF downloads."
+  },
+  {
     "question": "What is a CV maker?",
     "answer": "A CV maker is an online tool for organizing your qualifications, skills, and experience into a document for job applications. ResumeBuilder.pk provides templates, editable details, and PDF export."
   },
@@ -46,7 +66,7 @@ function CvMakerHero() {
       <div className="hero-content">
         <div className="hero-text">
           <h1 className="hero-title">
-            CV Maker Online - Create a <span>Professional CV</span>
+            Free CV Maker Online with Free PDF Download
           </h1>
 
           <h2 className="hero-titleh3">
@@ -54,8 +74,7 @@ function CvMakerHero() {
           </h2>
 
           <p className="hero-subtitle">
-            Create a professional CV online with modern templates, simple editing,
-            and a clear structure designed for job applications in Pakistan and abroad.
+            Create a professional CV in minutes with our simple and free online CV maker. Choose a CV template, add your personal, education, and work details, customize your CV, and download it as a PDF for free.
           </p>
 
           <Link to="/cv-maker/templates" className="hero-btn">
@@ -88,11 +107,11 @@ function CvMakerSEOContent() {
       <div className="seo-container">
         <h2>Create a Professional CV Online</h2>
         <p>
-          Our CV maker helps you turn your education, experience, and skills into
-          a clear document for your next application. Start with a template, add
-          your details in the editor, and review how your information fits
-          together. You can focus on what an employer needs to know rather than
-          arranging every heading and margin yourself.
+          ResumeBuilder.pk is a free online CV maker for creating a professional
+          CV in a simple set of steps. Choose a template, enter your personal
+          information, add education and experience, then review and customize
+          the result. You can download one completed CV as a PDF for free; a
+          premium plan may be required for additional PDF downloads.
         </p>
         <p>
           A professional CV should explain what you can contribute to a specific
@@ -212,9 +231,10 @@ function CvMakerSEOContent() {
           checking that descriptions fit comfortably within their sections.
         </p>
         <p>
-          Once your CV is ready, download it as a PDF so the layout stays
-          consistent when you email it or upload it to a job portal that accepts
-          PDFs. Open the downloaded file to check page breaks, spelling, and
+          Once your CV is ready, use your one free PDF download so the layout
+          stays consistent when you email it or upload it to a job portal that
+          accepts PDFs. Additional PDF downloads may require a premium plan.
+          Open the downloaded file to check page breaks, spelling, and
           contact details. Use our <Link to="/content-categories/resume-guides/resume-checklist-before-applying">checklist before applying</Link>
           {" "}for a final review, then give the file a clear name containing your
           name and the role. Ready to begin? <Link to="/cv-maker/templates">Build your CV</Link>
