@@ -12,6 +12,8 @@ import PreviewPanel from "./PreviewPanel";
 import { useAuth } from "../context/AuthContext";
 import SignupModal from "./auth/SignupModal";
 import PaymentModal from "./payment/PaymentModal";
+import ReviewPopup from "./review/ReviewPopup";
+import { hasReviewAccess } from "../utils/reviewAccess";
 
 
 
@@ -59,6 +61,7 @@ const ResumeBuilder = () => {
   const [pendingAiAction, setPendingAiAction] = useState(null);
   const [showSignupModal, setShowSignupModal] = useState(false);
   const [showPaymentModal, setShowPaymentModal] = useState(false);
+  const [showReviewPopup, setShowReviewPopup] = useState(false);
   const [paymentConfirmed, setPaymentConfirmed] = useState(false);
 
   const [resumeStyle, setResumeStyle] = useState(
@@ -289,6 +292,11 @@ const ResumeBuilder = () => {
       return;
     }
 
+    if (!hasReviewAccess(user) && !canAccessPremium) {
+      setShowReviewPopup(true);
+      return;
+    }
+
     if (!canAccessPremium) {
       setShowPaymentModal(true);
       return;
@@ -311,9 +319,26 @@ const ResumeBuilder = () => {
     }
   };
 
+  const handleAiReviewSuccess = () => {
+    const action = pendingAiAction;
+    setShowReviewPopup(false);
+    setPendingAiAction(null);
+    if (action) openAiPanel(action);
+  };
+
   const handleSignupSuccess = () => {
     setShowSignupModal(false);
-    if (pendingAiAction) setShowPaymentModal(true);
+    if (!pendingAiAction) return;
+    if (!hasReviewAccess(user) && !canAccessPremium) {
+      setShowReviewPopup(true);
+      return;
+    }
+    if (!canAccessPremium) setShowPaymentModal(true);
+    else {
+      const action = pendingAiAction;
+      setPendingAiAction(null);
+      openAiPanel(action);
+    }
   };
 
   /* ---------------- RENDER ---------------- */
@@ -426,6 +451,13 @@ const ResumeBuilder = () => {
         <PaymentModal
           onClose={() => setShowPaymentModal(false)}
           onSuccess={handleAiPaymentSuccess}
+        />
+      )}
+      {showReviewPopup && (
+        <ReviewPopup
+          templateId={databaseTemplateId}
+          onClose={() => setShowReviewPopup(false)}
+          onSuccess={handleAiReviewSuccess}
         />
       )}
 
