@@ -4,6 +4,7 @@ import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer";
 import { cvMakerSeo } from "../src/config/cvMakerSeo.js";
+import { assertPrerenderRoutePath } from "./prerender-route-validation.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -51,6 +52,17 @@ const routes = readSitemapRoutes();
 const previewPort = 4179;
 const previewOrigin = `http://127.0.0.1:${previewPort}`;
 const viteBin = path.join(rootDir, "node_modules", "vite", "bin", "vite.js");
+const browserExecutable = puppeteer.executablePath({ headless: true });
+
+if (!fs.existsSync(browserExecutable)) {
+  throw new Error(
+    `Puppeteer Chrome was not found at ${browserExecutable}. ` +
+      "Install the pinned browser with `npm run install:browser` before prerendering.",
+  );
+}
+
+console.log(`Using Puppeteer browser executable: ${browserExecutable}`);
+
 const preview = spawn(
   process.execPath,
   [viteBin, "preview", "--host", "127.0.0.1", "--port", String(previewPort), "--strictPort"],
@@ -81,13 +93,47 @@ try {
     throw new Error("Vite preview did not become ready for SEO prerendering.");
   }
 
-  browser = await puppeteer.launch({ headless: true });
+  browser = await puppeteer.launch({
+    browser: "chrome",
+    executablePath: browserExecutable,
+    headless: true,
+    // Vercel runs build steps in a Linux environment where Chrome may not have a usable sandbox.
+    args: ["--no-sandbox"],
+  });
+  const actualBrowserVersion = (await browser.version()).replace(/^Chrome\//, "");
+  if (actualBrowserVersion !== puppeteer.browserVersion) {
+    throw new Error(
+      `Puppeteer expected Chrome ${puppeteer.browserVersion}, but launched ${actualBrowserVersion}.`,
+    );
+  }
+  console.log(`Launched Puppeteer Chrome ${actualBrowserVersion}.`);
   const page = await browser.newPage();
   page.setDefaultNavigationTimeout(30_000);
   page.setDefaultTimeout(20_000);
+  await page.setRequestInterception(true);
+  page.on("request", async (request) => {
+    const requestUrl = new URL(request.url());
+    if (
+      (requestUrl.origin === "https://ipapi.co" && requestUrl.pathname === "/json/") ||
+      (requestUrl.origin === "https://ipwho.is" && requestUrl.pathname === "/")
+    ) {
+      await request.respond({
+        status: 200,
+        contentType: "application/json",
+        headers: { "access-control-allow-origin": "*" },
+        body: JSON.stringify({ country_code: "PK" }),
+      });
+      return;
+    }
+
+    await request.continue();
+  });
+  let internalAnchorCount = 0;
+  let externalAnchorCount = 0;
 
   for (const route of routes) {
-    const response = await page.goto(`${previewOrigin}${route}`, { waitUntil: "domcontentloaded" });
+    const requestedUrl = `${previewOrigin}${route}`;
+    const response = await page.goto(requestedUrl, { waitUntil: "domcontentloaded" });
     if (!response?.ok()) {
       throw new Error(`Could not prerender ${route}: HTTP ${response?.status() ?? "no response"}.`);
     }
@@ -100,8 +146,23 @@ try {
     // Allow route metadata effects and deferred content to settle before saving HTML.
     await new Promise((resolve) => setTimeout(resolve, 300));
 
+    assertPrerenderRoutePath(requestedUrl, page.url());
+
     let html = await page.evaluate(() => `<!doctype html>\n${document.documentElement.outerHTML}`);
     html = withCanonical(html, getCanonical(route));
+
+    const hrefs = [...html.matchAll(/<a\b[^>]*\bhref=["']([^"']+)["']/gi)].map((match) => match[1]);
+    const internalCount = hrefs.filter((href) => href.startsWith("/") && !href.startsWith("//")).length;
+    const externalCount = hrefs.filter((href) => {
+      if (!/^https?:\/\//i.test(href)) return false;
+      return new URL(href).host !== new URL(siteUrl).host;
+    }).length;
+
+    if (internalCount === 0) {
+      throw new Error(`Rendered route ${route} has no crawlable internal anchors.`);
+    }
+    internalAnchorCount += internalCount;
+    externalAnchorCount += externalCount;
 
     if (route === "/cv-maker") {
       html = html
@@ -115,7 +176,16 @@ try {
     const outputPath = getOutputPath(route);
     fs.mkdirSync(path.dirname(outputPath), { recursive: true });
     fs.writeFileSync(outputPath, html);
+
+    if (!fs.existsSync(outputPath) || fs.statSync(outputPath).size === 0) {
+      throw new Error(`Prerendered HTML was not written to the Vercel output directory for ${route}.`);
+    }
   }
+
+  console.log(
+    `Verified ${routes.length} prerendered routes in ${distDir}: ` +
+      `${internalAnchorCount} internal anchors and ${externalAnchorCount} external anchors.`,
+  );
 } finally {
   if (browser) await browser.close();
   preview.kill();

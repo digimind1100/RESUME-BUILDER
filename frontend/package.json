@@ -7,7 +7,8 @@
     "dev": "vite",
     "generate:template-thumbnails": "node scripts/generate-template-thumbnails.mjs",
     "generate:sitemap": "node scripts/generate-sitemap.mjs",
-    "build": "npm run generate:sitemap && vite build && node scripts/prerender-seo.mjs",
+    "install:browser": "puppeteer browsers install",
+    "build": "npm run generate:sitemap && npm run install:browser && vite build && node scripts/prerender-seo.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },
