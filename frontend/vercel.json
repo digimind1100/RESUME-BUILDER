@@ -1,4 +1,5 @@
 {
+  "installCommand": "dnf install -y nspr nss nss-util dbus-libs atk at-spi2-atk cups-libs libxcb libxkbcommon at-spi2-core libX11 libXcomposite libXdamage libXext libXfixes libXrandr mesa-libgbm cairo pango systemd-libs alsa-lib && npm ci --include=dev",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "redirects": [
