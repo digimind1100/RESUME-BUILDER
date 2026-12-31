@@ -94,7 +94,7 @@ export default function Policies() {
 
           <p>
             If you have any privacy-related questions, please contact us at
-            <strong> suhz1100@gmail.com </strong> or call
+            <strong> <a href="mailto:suhz1100@gmail.com">suhz1100@gmail.com</a> </strong> or call
             <strong> 0318-2899723 </strong>.
           </p>
         </section>
