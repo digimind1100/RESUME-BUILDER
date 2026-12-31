@@ -123,7 +123,7 @@ export default function Contact() {
             <h3>Business Information</h3>
             <p><strong>Business Name:</strong> Resume Builder</p>
             <p><strong>Business Type:</strong> Sole Proprietor</p>
-            <p><strong>Email:</strong> contact@resumebuilder.pk</p>
+            <p><strong>Email:</strong> <a href="mailto:contact@resumebuilder.pk">contact@resumebuilder.pk</a></p>
             <p><strong>Phone:</strong> +92-318-2899723</p>
             <p>
               <strong>Address:</strong> Gulshan-e-Iqbal, Karachi, Pakistan

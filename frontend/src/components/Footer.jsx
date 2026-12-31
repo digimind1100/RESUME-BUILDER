@@ -103,7 +103,7 @@ const Footer = () => {
             </a>
           </div>
           <p className="footer-contact">
-            <a href="mailto:support@resumebuilder.com">support@resumebuilder.pk</a>
+            <a href="mailto:support@resumebuilder.pk">support@resumebuilder.pk</a>
           </p>
         </div>
       </div>
