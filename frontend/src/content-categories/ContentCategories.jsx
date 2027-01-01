@@ -465,7 +465,10 @@ export default function ContentAndCategories() {
 
           <div className="cc-footer-col cc-contact">
             <h3>Contact Us</h3>
-            <span><FiMail /> info@resumebuilder.pk</span>
+            <span>
+              <FiMail />{" "}
+              <span dangerouslySetInnerHTML={{ __html: "<!--email_off-->info@resumebuilder.pk<!--/email_off-->" }} />
+            </span>
             <span><FiMapPin /> Karachi, Pakistan</span>
             <span><FiCheckCircle /> Fresh guides for 2026</span>
           </div>

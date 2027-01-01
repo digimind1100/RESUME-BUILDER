@@ -298,7 +298,8 @@ export default function SoftwareEngineerResume2026() {
                   <h3>Muhammad Ali</h3>
                   <p><strong>Software Engineer</strong></p>
                   <p>
-                    Karachi, Pakistan | muhammadali@email.com | +92 300 1234567 |
+                    Karachi, Pakistan |{" "}
+                    <span dangerouslySetInnerHTML={{ __html: "<!--email_off-->muhammadali@email.com<!--/email_off-->" }} />{" "}| +92 300 1234567 |
                     linkedin.com/in/muhammadali | github.com/muhammadali
                   </p>
                   <h3>Professional Summary</h3>

@@ -8,6 +8,15 @@ import { FaEnvelope, FaLock, FaMapMarkerAlt, FaPhoneAlt } from "react-icons/fa";
 import SignupModal from "./auth/SignupModal";
 import API from "../api/authApi";
 
+const escapeEmailHtml = (value) =>
+  String(value).replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  })[character]);
+
 export default function CoverLetterPanel() {
   const { user, isEmailVerified, refreshUser } = useAuth();
 
@@ -441,7 +450,12 @@ const fullPreviewRef = useRef(null);
                 </span>
                 <span>
                   <FaEnvelope className="cover-contact-icon" aria-hidden="true" />
-                  <span className="cover-contact-text">{email || "michael.anderson@email.com"}</span>
+                  <span
+                    className="cover-contact-text"
+                    dangerouslySetInnerHTML={{
+                      __html: `<!--email_off-->${escapeEmailHtml(email || "michael.anderson@email.com")}<!--/email_off-->`,
+                    }}
+                  />
                 </span>
                 <span>
                   <FaMapMarkerAlt className="cover-contact-icon" aria-hidden="true" />

@@ -259,7 +259,8 @@ export default function AccountantResume2026() {
                   <h3>Ahmed Raza</h3>
                   <p><strong>Accountant</strong></p>
                   <p>
-                    Lahore, Pakistan | ahmedraza@email.com | +92 300 1234567
+                    Lahore, Pakistan |{" "}
+                    <span dangerouslySetInnerHTML={{ __html: "<!--email_off-->ahmedraza@email.com<!--/email_off-->" }} />{" "}| +92 300 1234567
                   </p>
                   <h3>Professional Summary</h3>
                   <p>

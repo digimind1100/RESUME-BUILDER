@@ -709,7 +709,12 @@ export default function BestCvFormatForFreshers() {
               <a href="https://facebook.com/ResumeBuilderPK" aria-label="Facebook"><FiFacebook /></a>
               <a href="https://twitter.com" aria-label="Twitter"><FiTwitter /></a>
               <a href="https://www.linkedin.com" aria-label="LinkedIn"><FiLinkedin /></a>
-              <a href="mailto:support@resumebuilder.com" aria-label="Email"><FiMail /></a>
+              <span
+                style={{ display: "contents" }}
+                dangerouslySetInnerHTML={{
+                  __html: '<!--email_off--><a href="mailto:support@resumebuilder.com" aria-label="Email"><svg stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" height="1em" width="1em"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></a><!--/email_off-->',
+                }}
+              />
             </div>
             <p className="fresh-copyright">© 2026 Resume Builder. All rights reserved.</p>
           </section>

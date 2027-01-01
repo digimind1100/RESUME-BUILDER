@@ -293,7 +293,8 @@ export default function TeacherResume2026() {
                   <h3>{article.sample.name}</h3>
                   <p><strong>{article.sample.role}</strong></p>
                   <p>
-                    {article.sample.location} | {article.sample.email} | {article.sample.phone}
+                    {article.sample.location} |{" "}
+                    <span dangerouslySetInnerHTML={{ __html: `<!--email_off-->${article.sample.email}<!--/email_off-->` }} />{" "}| {article.sample.phone}
                   </p>
                   <h3>Professional Summary</h3>
                   <p>{article.sample.summary}</p>

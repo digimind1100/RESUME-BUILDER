@@ -103,7 +103,11 @@ const Footer = () => {
             </a>
           </div>
           <p className="footer-contact">
-            <a href="mailto:support@resumebuilder.pk">support@resumebuilder.pk</a>
+            <span
+              dangerouslySetInnerHTML={{
+                __html: '<!--email_off--><a href="mailto:support@resumebuilder.pk">support@resumebuilder.pk</a><!--/email_off-->',
+              }}
+            />
           </p>
         </div>
       </div>

@@ -238,6 +238,15 @@ function findByTitle(items, title, fallback) {
   return items.find(({ match }) => title.includes(match)) || fallback;
 }
 
+const escapeEmailHtml = (value) =>
+  String(value).replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  })[character]);
+
 function AvatarArt({ small = false }) {
   return (
     <span className={`fresh-avatar-art ${small ? "fresh-avatar-art-small" : ""}`} aria-hidden="true">
@@ -362,7 +371,14 @@ export default function ResumeGuideArticle({ article }) {
                   <h3>{article.sample.name}</h3>
                   <p><strong>{article.sample.role}</strong></p>
                   <p>
-                    {article.sample.location} | {article.sample.email} | {article.sample.phone}
+                    {article.sample.location} |{" "}
+                    {article.sample.email ? (
+                      <span
+                        dangerouslySetInnerHTML={{
+                          __html: `<!--email_off-->${escapeEmailHtml(article.sample.email)}<!--/email_off-->`,
+                        }}
+                      />
+                    ) : null}{" "}| {article.sample.phone}
                   </p>
                   <h3>Professional Summary</h3>
                   <p>{article.sample.summary}</p>
