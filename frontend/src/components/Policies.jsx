@@ -1,6 +1,10 @@
 import React from "react";
 import "./Policies.css";
 
+const POLICY_EMAIL_HTML = "<!--email_off-->suhz1100@gmail.com<!--/email_off-->";
+const POLICY_EMAIL_LINK_HTML =
+  '<!--email_off--><a href="mailto:suhz1100@gmail.com">suhz1100@gmail.com</a><!--/email_off-->';
+
 export default function Policies() {
   return (
     <div className="policies-page">
@@ -94,7 +98,7 @@ export default function Policies() {
 
           <p>
             If you have any privacy-related questions, please contact us at
-            <strong> <a href="mailto:suhz1100@gmail.com">suhz1100@gmail.com</a> </strong> or call
+            <strong dangerouslySetInnerHTML={{ __html: POLICY_EMAIL_LINK_HTML }} /> or call
             <strong> 0318-2899723 </strong>.
           </p>
         </section>
@@ -178,7 +182,7 @@ export default function Policies() {
 
           <p>
             For any questions regarding these Terms & Conditions, contact us at
-            <strong> suhz1100@gmail.com </strong> or call
+            <strong dangerouslySetInnerHTML={{ __html: POLICY_EMAIL_HTML }} /> or call
             <strong> 0318-2899723 </strong>.
           </p>
         </section>
@@ -229,7 +233,7 @@ export default function Policies() {
           <h4>5. Refund Process</h4>
           <p>
             To request a refund for eligible cases, contact us at
-            <strong> suhz1100@gmail.com </strong> with your payment details
+            <strong dangerouslySetInnerHTML={{ __html: POLICY_EMAIL_HTML }} /> with your payment details
             and transaction proof.
           </p>
 
