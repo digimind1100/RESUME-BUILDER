@@ -274,6 +274,49 @@ export default function CvMakerGuides() {
           </figure>
         </section>
 
+        <section className="rg-learning-path" aria-labelledby="cv-maker-guides-articles-title">
+          <div>
+            <p className="rg-eyebrow">CV Maker Guide Library</p>
+            <h2 id="cv-maker-guides-articles-title">Explore All Articles</h2>
+          </div>
+          <nav aria-label="All CV maker guide articles">
+            <ul
+              style={{
+                listStyle: "none",
+                margin: "24px 0 0",
+                padding: 0,
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))",
+                gap: "12px",
+              }}
+            >
+              {cvMakerGuides
+                .filter((guide) => guide.slug !== activeGuide.slug)
+                .map((guide) => (
+                  <li key={guide.slug}>
+                    <Link
+                      to={`${guideBasePath}/${guide.slug}`}
+                      style={{
+                        display: "block",
+                        minHeight: "48px",
+                        padding: "12px 14px",
+                        border: "1px solid #e6edf7",
+                        borderRadius: "12px",
+                        background: "#f9fcff",
+                        color: "#1646c8",
+                        fontWeight: 750,
+                        lineHeight: 1.4,
+                        textDecoration: "underline",
+                      }}
+                    >
+                      {guide.title}
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          </nav>
+        </section>
+
         <section className="rg-learning-path">
           <div>
             <p className="rg-eyebrow">Suggested Path</p>
